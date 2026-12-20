@@ -1,66 +1,69 @@
-# Change Request 0457 — One build and test plan, independent workflow responsibilities
+# Change Request 0457 — One build and test request, separate publication
 
-**Status:** Proposed design  
+**Status:** Proposed technical design; no implementation accepted  
 **Issue:** [#1140](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/1140)  
-**Previous change:** [CR 0456](0456-draft-qualification-performance.md) (unchanged)  
-**DEV design baseline:** `44d1f9093d6591bb5ed4a2baac517a849f0960ec`  
-**Category:** Development infrastructure. No product API, CAD behavior or milestone change.
+**Previous change:** [CR 0456](0456-draft-qualification-performance.md) — unchanged  
+**DEV:** [44d1f909](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/44d1f9093d6591bb5ed4a2baac517a849f0960ec)  
+**MAIN:** [91521015](https://github.com/brainboxemb/lib.py.cad.cbpf/tree/91521015e9bccafbb2114b1b0bb426abe8841f00)  
+**Category:** Development infrastructure; no CBPF API, CAD behavior, runtime or functional milestone change.
 
-## 1. Objective
+## 1. Problem
 
-A developer must be able to specify exactly what to build and test in the branch-owned build.yml. The root ci.yml defines mandatory acceptance. Both use the same build and test selection. GitHub Actions executes that selection; it must not independently invent additional work.
+build.yml is the developer's request to build and test selected software. Today it selects product checks but does not select tests of the eight Python infrastructure packages. A second selector uses the changed paths to decide which packages to test. Changing build.yml itself can select the Build package and its dependents and forces installed-package mode, even when the developer only asked for one product test.
 
-Separate software testing from publication, archiving and website delivery. A software run must not wait for publication. A module-only test run must not contain unrelated product, archive or publication jobs. Keep the existing independent environments and parallel module matrix where useful, without running the same test suite twice merely because it has two entry points.
+The software workflow can also run the same package test directories as the independent package matrix. It combines product testing, package tests, evidence publication, archive and agent work in one YAML file. Separating runs in CR 0456 did not separate the jobs defined by that file.
 
-## 2. Current implementation and defects
+### 1.1 Observed execution and exact cause
 
-| Owner / code | Current behavior | Defect |
+| Evidence | Actual work |
+| --- | --- |
+| [50494875083](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50494875083), software PR | One successful qualify-read-only job; six skipped jobs. |
+| [50495288551](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50495288551), package follow-up | One selection job, eight successful package jobs, five irrelevant skipped jobs. |
+| [50474387794](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50474387794), permanent S185 | qualify-and-publish, archive-accepted, publish-agent and request-dev-pages all ran. The software job's tooling_tests ran 539 cases in 39.3 s (job 155742402556). |
+
+The source-level overlap is concrete:
+
+| Package suite | Aggregate tooling_tests in product static checks | Independent package job |
 | --- | --- | --- |
-| Root build.yml and ci.yml | Select milestone, product test layers and supported focused backend test paths. | Cannot explicitly select infrastructure module suites. |
-| modules/build/src/forge_dev_tools/selection.py: select() | Resolves branch-local, automatic Draft, Ready and permanent product requests. | Does not resolve module test scope. |
-| modules/ci/src/forge_dev_ci/module_selection.py: main(), select_modules(), execution_matrix() | Independently selects module owners from PR diff and dependency metadata or a manual dispatch input. | An explicit build request does not control this additional test work. A build.yml change also forces installed mode. |
-| modules/build/src/forge_dev_tools/runner.py: aggregate_tooling; qualification_plan.py: tooling_tests | The static layer can run the aggregate suites of common, verification, documentation and build, excluding the separately handled API-contract file. | These same owner test directories can subsequently be selected by the independent matrix. |
-| modules/ci/src/forge_dev_ci/pr_followup.py: dispatch() | After successful eligible DEV PR software execution, dispatches ci.yml with module=all and parent_run. | The follow-up independently selects tests and displays skipped unrelated jobs. |
-| .github/workflows/ci.yml | Combines product checks, module matrix, permanent evidence publication, archive, agent and Pages requests. | Multiple responsibilities and unnecessary wait dependencies. |
+| modules/common/tests | Yes | common |
+| modules/verification/tests | Yes | verification |
+| modules/documentation/tests | Yes, except test_api_contracts.py | documentation |
+| modules/build/tests | Yes | build |
+| modules/archive/tests | No | archive |
+| modules/pages/tests | No | pages |
+| modules/ci/tests | No | ci |
+| modules/merge-policy/tests | Separate unconditional unittest step on PRs | merge-policy |
 
-The overlap is confirmed at test-directory level. The exact collected test identities, source and installed environments, API checks and merge-governance checks must be compared before deleting redundant execution. A genuine installed-package isolation check is not automatically equivalent to a source test.
+The four aggregate paths are returned by source_setup.qualification_packages(), read by qualification_plan._tool_packages(), and passed to pytest by qualification_plan.build_checks(). runner.run_step() sets aggregate_tooling for full Ready/permanent and certain Draft requests. CI module_selection.execution_matrix() selects the same owner directories, then workflow.run_module_tests() runs each directory in a separate environment. Thus the duplication is in the invocation, not merely in test names. Exact matching testcase IDs and environment-specific differences have not yet been measured on the same revision; the implementation tests must establish equivalence before removing the aggregate invocation. The 539 count is a baseline, not a claim that precisely 539 cases run twice in every PR.
 
-The eight independently owned Python packages are common, build, verification, documentation, archive, pages, ci and merge-policy. They are software, just like the CBPF package; they are not CAD model tests or publication operations.
+## 2. Required behavior
 
-## 3. Target design
+1. Explicit build.yml requests control all developer software test work. A request for only a SolidCraft adapter test must not start unrelated package tests.
+2. The root ci.yml supplies automatic Draft defaults and mandatory Ready/permanent scope. A temporary request cannot waive acceptance.
+3. Product and package tests use one resolved request. Package test execution remains independent and parallel; package dependencies are installed as dependencies, not automatically tested for an explicit owner request.
+4. Product feedback ends before independent package work. All required software results must pass before permanent evidence publication or merge. No software run waits for publication, archive, agent or Pages delivery.
+5. Keep existing product and API checks, package isolation, runtime pins, exact source checks and frozen archives. Do not remove assertions to meet the elapsed-time objective.
+6. GitHub YAML only wires existing Python commands, permissions, inputs, outputs and jobs. No new service, scheduler, branch family, separate request file or second test selector.
 
-~~~mermaid
-flowchart TD
-    B["build.yml — explicit development request"] --> S
-    C["ci.yml — mandatory acceptance policy"] --> S
-    D["Exact source, event, diff and package dependencies"] --> S
-    S["Existing build selector — one resolved test plan"] --> P["Selected product checks"]
-    S --> M["Selected Python package checks"]
-    M --> T["Independent parallel module runners"]
-    P --> R["Software result"]
-    T --> R
-    R -. "Successful applicable permanent acceptance" .-> E["Independent evidence publication"]
-    R -. "Successful applicable PR" .-> W["Independent Pages preview"]
-    E -.-> A["Archive if required"]
-    E -.-> G["Agent and Pages delivery"]
-    A -. "If required, archive complete" .-> G
-~~~
+## 3. Configuration changes
 
-The software result represents all required software checks in the resolved plan, not just the first successful runner. Individual runners report their own outcomes immediately. The product run does not wait for separate module execution or publication. Acceptance uses the exact outcomes of the required software work; it must not interpret a green product check as completion of a plan with outstanding required module checks.
+### 3.1 Root build.yml (temporary development request)
 
-For a combined request, retain software-first feedback: run the selected product checks first, then the selected module matrix if the product checks succeed. A module-only request starts the matrix directly; do not create an empty product run just to trigger it. A product-only request does not start module tests. Ready and permanent acceptance retain all mandatory software and package checks, regardless of a temporary branch's narrower request.
+The existing schema and branch ownership remain. Extend schema 1 with the optional keys modules and pages_preview. Product selection remains steps, layers and, for the current backend layer, library_tests. A module-only request omits both steps and layers. Reject exactly one of those keys, empty product selections, unknown keys, duplicate owners, invalid names and a request that selects neither product nor packages. pages_preview is a separate optional boolean for a PR preview, not a package suite.
 
-### 3.1 Configuration contract
-
-Extend the existing root configuration, not a second request file or new test scheduler. Proposed development requests (the branch value must match the issue branch):
+Example A — only a CAD test (no automatic package or website work):
 
 ~~~yaml
 schema: 1
 branch: issue/1140-ci-workflow-separation
 steps: [step0185]
-layers: [unit, integration]
+layers: [backend]
+library_tests:
+  - integration/backend/solidcraft/test_adapter_box.py
 modules: []
 ~~~
+
+Example B — only the CI and Build package suites:
 
 ~~~yaml
 schema: 1
@@ -68,91 +71,342 @@ branch: issue/1140-ci-workflow-separation
 modules: [ci, build]
 ~~~
 
+Example C — selected product and package checks:
+
 ~~~yaml
 schema: 1
 branch: issue/1140-ci-workflow-separation
 steps: [step0185]
 layers: [static, unit]
 modules: [documentation, verification]
+pages_preview: true
 ~~~
 
-| Input | Meaning |
+| modules value in an explicit request | Result |
 | --- | --- |
-| steps + layers | Existing product scope, ordering and supported library_tests selection. Both are required when product work is requested; both can be omitted for a module-only request. |
-| modules: [] | No infrastructure module suites requested. |
-| modules: [name, ...] | Test exactly the listed owners in their isolated environments; install dependencies without automatically testing their suites. |
-| modules: all | Test all registered infrastructure owners. |
-| modules: auto | Resolve affected owners and reverse dependencies from the exact diff, using the existing ownership helper. |
+| Omitted or [] | No package suites. Existing branch-owned product requests therefore become truly product-only. |
+| Nonempty list | Exactly these owners, in deterministic order. |
+| all | All registered owners, each once. |
+| auto | Affected owners plus reverse dependency owners, using the existing ownership helper. |
 
-For a valid explicit build.yml request with product work and no modules key, do not add unrequested module suites. For ordinary Draft feedback without an explicit request, apply the existing automatic product scope and affected-owner policy. Root ci.yml declares the mandatory product layers and module policy for Ready and permanent acceptance; preserve at least the current mandatory coverage. Explicit development selection cannot waive these gates. Reject unknown names, invalid combinations and empty requests rather than silently broadening scope.
+Explicit requests use source-mode package tests. Ready and permanent use installed-package tests. A build.yml edit alone does not force installed mode. The automatic mode ignores build.yml as a reason to run the Build suite: the request controls selection, not the fact that its file changed. A change to the actual Build implementation or root ci.yml still selects the applicable owner. Explicit pages_preview defaults to false. Automatic Draft and Ready retain the existing Pages path-selection rule; a successful product/module result is not a Pages result. A standalone module-only manual request cannot request a PR Pages preview.
 
-Package execution mode is an independent policy: ordinary focused development can use source mode; installed-package verification remains required where the acceptance contract calls for it. Changing build.yml alone is not a reason to run unrelated suites or force a different mode.
+### 3.2 Root ci.yml (permanent policy)
 
-### 3.2 One selection and one owner per test
+Preserve runtime pins, active_step, steps and run_strategy. Add the following exact policy at the root:
 
-Extend the existing build selector and its RunSelection contract. Reuse module_selection.py ownership, dependency closure and matrix construction as helpers; do not maintain a second top-level selection policy. The resolved plan records exact source/tree, requested product scope, selected module owners, execution mode, and mandatory checks. Every execution consumes that plan or an independently validated binding to it, not a fresh unrelated interpretation of the diff. The trusted route validates mandatory scope and exact revision before accepting results.
+~~~yaml
+modules:
+  draft: auto
+  ready:
+    required: [common, verification, documentation, build, merge-policy]
+    affected: true
+  permanent:
+    required: [common, verification, documentation, build]
+    affected: false
+~~~
 
-Move general infrastructure owner suite execution out of the product static layer after the exact inventory and acceptance audit. Keep CBPF lint, typing, architecture and genuine product API/composition contract checks where their dependencies require them. Retain the distinct installed-package isolation checks. Where source and installed executions prove different requirements, identify the purpose and keep only the necessary checks; otherwise remove the duplicate route. No test assertion or required acceptance coverage is removed to improve timing.
+This retains the current mandatory four aggregate owners in Ready/permanent, the unconditional Ready merge-governance suite and the Ready affected-owner checks. The union is deduplicated. Mandatory acceptance uses this policy, never build.yml. Automatic Draft retains cheap product feedback and selects affected packages, but does not automatically run the governance unit suite for unrelated focused work. The lightweight branch-role and live governance validation remain where necessary. Permanent does not repeat unrelated additional Ready suites.
 
-### 3.3 Workflow responsibilities
+A repository without the new modules policy is a legacy revision: retain its existing qualification and report contract. The active root obtains the new policy in the same commit that removes the aggregate check. No historical snapshot is edited.
 
-| Workflow | Responsibility |
+## 4. Python design
+
+### 4.1 Selection and dependencies
+
+~~~mermaid
+classDiagram
+    class RunSelection {
+        steps
+        strategy
+        strategy_source
+        mode
+        scope
+        library_tests
+        module_names
+        module_mode
+        pages_preview
+    }
+    class Module {
+        id
+        impact
+        watch
+        dependencies
+        pytest
+    }
+    class selection {
+        select()
+        resolve_library_tests()
+    }
+    class module_selection {
+        load_modules()
+        select_modules()
+        manual_selection()
+        dependency_closure()
+        execution_matrix()
+        resolve_module_request()
+    }
+    class build_request {
+        read_build_request()
+        read_module_policy()
+    }
+    selection --> RunSelection
+    selection --> build_request
+    selection --> module_selection
+    module_selection --> Module
+~~~
+
+The diagram names actual existing classes/functions or the explicitly proposed additions below. It does not introduce another orchestration object.
+
+| File / symbol | Exact modification |
 | --- | --- |
-| .github/workflows/ci.yml | Product software execution and existing required PR check identity. No archive, agent, website or permanent publication work. |
-| .github/workflows/module-tests.yml | Execute only the module work selected by the common plan, using the existing independent matrix. A direct module-only request and a combined request use the same execution code. |
-| Existing trusted completion listener | Start selected follow-up work without polling; verify exact parent and plan, enforce required outcomes before publication. No separate selection or second scheduler. |
-| publish-results.yml | Publish verified permanent evidence using the existing publisher. |
-| archive.yml | Create the required immutable accepted snapshot; same validated implementation for manual recovery. |
-| publish-agent.yml | Generate and publish the existing agent reading surface after the required evidence/archive boundary. |
-| Existing pages.yml, extended-models.yml, history.yml | Keep their own independent work and existing input contracts. |
+| modules/build/src/forge_dev_tools/selection.py: RunSelection | Append module_names: tuple[str, ...] = (), module_mode: str = "source", pages_preview: bool = False. Append fields to preserve existing positional callers such as maintenance_workflow.py. |
+| selection.py: select() | Use a shared read_build_request() for the existing branch-local validation. For an explicit request resolve its modules value; for automatic Draft resolve the draft policy; for Ready/permanent resolve the appropriate mandatory policy. Permit steps={} only for a valid module-only focused request. Preserve _library_paths(), resolve_library_tests(), layer order, strategy and legacy selection. Full product Draft may be eligible for product evidence reuse; module source results never satisfy installed Ready checks. |
+| modules/common/src/forge_dev_tools/build_request.py (new) | Move the existing YAML read, schema/branch validation and inherited-override check from selection.py here. Expose read_build_request(root, branch, *, ignore_inherited=False) -> dict or None and read_module_policy(root, mode) -> dict. Validate module syntax once; product layer/path validation remains in selection.select(). This is a shared parser extracted from existing code, not another request parser. |
+| modules/common/src/forge_dev_tools/module_selection.py (move) | Move Module, load_modules(), select_modules(), manual_selection(), dependency_closure() and execution_matrix() from modules/ci/src/forge_dev_ci/module_selection.py. Add resolve_module_request(modules, request, paths) -> tuple[str, ...]: exact list/all, auto from changed paths, or required plus affected union. Exclude build.yml from automatic impact paths, not from explicit config validation. |
+| modules/ci/src/forge_dev_ci/module_selection.py | Remove the duplicated owner registry/selection implementation and existing event-specific selection in main(). Keep the CLI as a thin adapter: resolve the shared manual request or read the validated parent plan and emit the existing matrix output. Never recompute another affected-owner set for a parent request. |
+| modules/ci/src/forge_dev_ci/classify.py | Extract existing changed_paths(), _diff_paths(), _valid_sha() to modules/common/src/forge_dev_tools/change_paths.py; needs_build() and CLI remain in CI. Both product and package selection use the same verified comparison. Ready uses full PR diff; ordinary Draft software-change detection retains its incremental Markdown-only behavior. |
+| modules/ci/pyproject.toml and modules/merge-policy/pyproject.toml | Declare existing common package dependency for shared request/owner selection and trusted verification; CI no longer needs its own separate direct PyYAML declaration unless a remaining import requires it. Common already owns pinned PyYAML. Build already depends on Common. No Build dependency on CI or merge-policy. |
+| .github/actions/software-changes/action.yml | Add common/src to the existing direct source PYTHONPATH. change_paths remains standard-library-only; no package installation for classification. |
+| modules/*/ci.yml | Move workflow watch entries to their actual owners: ci watches module-tests/pr-follow-up; build watches publish-results and qualify; archive watches archive; verification watches publish-agent; merge-policy watches its workflow and the software acceptance path. Keep existing API/specification watches and conservative unknown-path behavior. Remove build.yml from the Build watch list. |
 
-These are proposed filenames, not additional implementations of the underlying operations. Reuse existing dedicated equivalents if present. Preserve the required PR check identity Step qualification / qualify-read-only and its protected acceptance semantics. Review and migrate all merge-policy and reuse consumers before changing their contract. No global collection job waits for publication or other delivery runs.
+Trusted listeners and merge policy import these helpers from trusted MAIN code, not from the candidate. Prepare common source dependencies using the existing source_setup.py and pinned PyYAML. The candidate tree is read as data for config, package metadata and verified diffs, never executed by a privileged listener.
 
-A product-only or module-only request must show only its applicable software jobs. A mixed request can have separate execution runs but has one authoritative test plan. The exact interface for routing a module-only request from the normal developer entry point must be demonstrated in C01; do not introduce a second developer configuration to make routing easier.
+### 4.2 Product checks and package checks
 
-### 3.4 Publication and trust
+| Existing code | New behavior |
+| --- | --- |
+| runner.main() | Resolve selection once. Write build/test-plan.json before executing checks. Log selected steps/layers, packages, mode and preview. If selection.steps is empty, do not call run(); validate request and finish successfully. |
+| runner.run_step() | Remove the modern-root aggregate_tooling heuristic. Pass the selected product layers to build_checks(). Retain the old aggregate path only for legacy revisions/maintenance evidence. |
+| qualification_plan.build_checks() | For the new policy, remove the general tooling_tests invocation from static. Do not remove lint, format, typing, architecture, _api_checks(), composition, source integration, product or CAD tests. Product static lint/type checks cover product sources; infrastructure static checks remain available for the selected package owners. |
+| qualification_plan._tool_packages(), _tool_tests(), _api_test_path(), _api_checks() | Preserve the legacy owner helpers for historical checks. For the new policy, do not run the four owner pytest suites through the product planner. Keep the active API-contract node as a product prerequisite; the independently selected Documentation suite still checks its package contract. Its active-mode product assertions are distinct; compare the exact case and mode before eliminating any overlapping invocation. |
+| qualification_plan runtime_health dependencies | Remove tooling_tests from the new product plan's prerequisites. Keep all existing product source/API/setup prerequisites before CAD. Package suite failure now prevents complete software acceptance/publication, but does not prevent CAD already started by a successful product-source plan. This is the explicit ordering trade-off of software-first feedback with separate package runs. |
+| .github/workflows/ci.yml: Verify repository merge governance | Move the general unconditional unittest suite to the merge-policy package matrix; keep Validate PR branch roles and Verify live merge-policy metadata for governance changes. Ready includes merge-policy in the mandatory set. |
+| modules/ci/src/forge_dev_ci/workflow.py: run_module_tests() | Keep isolated venv, installed/source setup, pip check, pytest/unittest and Pages import isolation. Receive exact module name, closure and mode from the common plan. Run that owner's tests once. Apply selected-owner lint/format (using the existing Ruff pin) and package-owned static checks, so moving product static paths does not silently drop coverage. Do not run CAD. |
+| qualification_report.py | Replace modern aggregate_tooling message with separate product/package result description. Historical manifest rendering remains supported. |
+
+Installed package tests must pass the same test inventory as the replaced source aggregate tests; if an installed test does not provide equivalent assertions or genuinely checks a different environment, retain the distinct requirement and record the reason. Do not retain a second invocation of an entire suite merely to run a different import setup. Compare node IDs and outcomes on the same checkout; keep package import and dependency isolation explicitly.
+
+## 5. Workflow design
+
+### 5.1 Software workflow — .github/workflows/ci.yml
+
+Keep workflow name **Step qualification** and required job ID/name **qualify-read-only**. Use that single software job for PR, manual software requests and MAIN/DEV integration. Remove qualify-and-publish, archive-accepted, publish-agent, request-dev-pages, module-select and module-tests from this workflow. The former permanent job becomes read-only software steps in the same job. No job in this workflow writes a Git branch or dispatches delivery.
+
+Retain pull_request opened/synchronize/reopened/ready_for_review/converted_to_draft, push main/dev and workflow_dispatch. Keep mode (focused/qualification), step, layer, run_strategy and adoption_artifact_id inputs. Remove module, parent_run, archive mode, source_sha and evidence_sha inputs. The job has contents: read, actions: read, pull-requests: read; no contents/actions write. Checkout exact tested revision with persist-credentials:false. Preserve existing required branch and software-change checks, Draft auto-focus, Ready active-step and permanent adoption paths. Conditional work is within the one software job, not unrelated graph jobs.
 
 ~~~mermaid
 flowchart TD
-    S["Exact accepted software results"] -.-> P["publish-results.yml"]
-    P -. "DEV archive required" .-> A["archive.yml"]
-    P -. "DEV no archive required" .-> G["publish-agent.yml"]
-    A -.-> G
-    G -. "Completion; existing failure policy" .-> W["pages.yml — DEV"]
-    P -.-> X["Applicable Extended / MAIN Pages / history"]
+    E["PR / manual / permanent"] --> C
+    subgraph SW["ci.yml — Step qualification"]
+        C["qualify-read-only: validate request and source"] --> S["Resolve request and retain test plan"]
+        S --> P["Execute selected product checks, if any"]
+        P --> R["Retain existing step-evidence and finish"]
+    end
+    R -. "Completed successfully" .-> L["Trusted follow-up listener"]
+    L -. "Selected package owners" .-> M
+    subgraph MOD["module-tests.yml — Package tests"]
+        M["module-select: validate parent plan"] --> T["module-tests: parallel owner matrix"]
+    end
+    T -. "Completed successfully" .-> L
+    L -. "All required permanent results available" .-> D["publish-results.yml"]
+    L -. "Applicable PR preview" .-> W["pages.yml"]
 ~~~
 
-Arrows between workflows represent events or dispatch requests, not a waiting job. The software execution retains the evidence needed by the existing publisher in a run-scoped artifact. Validate exact source/tree, run ID and attempt, plan and scope, and evidence identity before publication. Do not rely on machine-local files or a moving branch in downstream jobs. A failed, stale, incomplete or untrusted result cannot publish or grant write authority. Preserve the existing durable evidence format, exact reuse checks, archive concurrency and immutable snapshot barrier, Pages lane isolation and agent/Pages failure policy. Publication failure remains independently visible and blocks dependent acceptance where required.
+For an automatic PR with only a module request, the required PR job validates and records the request, but runs no CBPF build, product suite or CAD checks; this short PR job is necessary to retain the protected check identity. A manually requested module-only run starts module-tests.yml directly and does not start ci.yml at all. No empty software build is created just to start a manual package test.
 
-## 4. Ordered work and affected files
+### 5.2 Package workflow — .github/workflows/module-tests.yml (new)
 
-| Step | Work and intended owners |
+Workflow name **Package tests**. Trigger workflow_dispatch only, optional parent_run string in id:attempt format. Without parent_run read the branch-owned module-only build.yml from the exact dispatch SHA (manual module tests); reject a mixed/product request and use ci.yml instead. No independent module/all input; the developer changes build.yml. Automatic dispatch passes only parent_run.
+
+Move existing module-select and module-tests jobs from ci.yml into this file. Keep names Select affected modules and matrix.module, separate runners, fail-fast:false, existing packages/runner/mode matrix and artifact uploads. The selector checks the branch and exact source; for parent requests downloads and validates the parent plan and checks out its exact tested merge or permanent source SHA. The matrix consumes that source and emits per-owner reports. Both jobs have read-only permissions. There are exactly two job definitions, no software, archive or publication job.
+
+Manual example:
+
+~~~sh
+gh workflow run module-tests.yml --ref issue/1140-ci-workflow-separation
+~~~
+
+A combined or product-only request uses the normal PR event or the existing focused ci.yml dispatch. A manual module-only result does not satisfy Ready/permanent acceptance.
+
+### 5.3 Trusted completion — .github/workflows/pr-follow-up.yml
+
+Retain filename and trusted MAIN completion listener; extend workflows from ["Step qualification"] to ["Step qualification", "Package tests"]. Trigger completed only. One dispatch job using trusted workflow source, contents/actions read as necessary plus actions:write. Do not execute candidate files on this runner. Keep existing pr_followup.resolve() same-repository, open PR, exact head/base, latest run, successful job and merge-parent checks; factor service run/job/artifact validation into shared functions. Keep explicit legacy opt-in marker and current compatibility paths until activation.
+
+| Completed event | Dispatch decision |
 | --- | --- |
-| C01 — Establish current contract | Inventory exact test identities and overlaps (including API checks and merge governance), required checks, artifact contents, caller references and manual routes. Verify current DEV/MAIN trust and package dependencies. Establish the migration and module-only routing contract before changing code. |
-| C02 — Unify test selection | Extend root build.yml/ci.yml schema and modules/build/src/forge_dev_tools/selection.py; reuse modules/ci/src/forge_dev_ci/module_selection.py helpers. Update runner.py and qualification_plan.py to consume the plan and retire redundant suite execution after equivalent coverage is established. Preserve legacy historical configuration and mandatory acceptance. |
-| C03 — Separate execution | Extract module matrix to module-tests.yml; update .github/workflows/ci.yml, pr-follow-up.yml and modules/ci/src/forge_dev_ci/{pr_followup,workflow}.py. Route only the resolved work. Verify source/installed modes, fail-fast behavior and exact acceptance. |
-| C04 — Separate permanent delivery | Extract existing evidence publication, archive and agent work to dedicated workflows. Adapt existing build and archive helpers only for validated cross-run transport. Preserve existing Pages, Extended, history and recovery contracts. |
-| C05 — Trusted migration and verification | Inventory/migrate all merge-policy, Pages and required-check consumers. Default-branch activation requires a bounded MAIN PR with explicit maintainer approval; keep old routes functional until new routes are available. Prevent duplicate dispatch and preserve in-flight compatibility. Coordinate with S186 #1133; no product promotion or active-step change. |
+| Failed/cancelled software | None. |
+| Successful current PR software, selected modules | Dispatch module-tests.yml on exact current head ref with parent_run. |
+| Successful current PR, no modules | Dispatch applicable preview if requested/automatic; otherwise none. |
+| Successful current PR module run | Validate parent identity; dispatch applicable preview only after the selected software tests pass. No permanent publication. |
+| Successful permanent software with selected modules | Dispatch module-tests.yml on the same exact permanent ref and bind parent_run. |
+| Successful permanent software with no selected modules | Dispatch publish-results.yml with exact software parent. |
+| Successful permanent module run | Validate all expected owner outcomes; dispatch publish-results.yml with software parent and module run. |
+| Markdown-only PR | No automatic module or preview work; explicit valid build request changes are software-relevant. |
+| Markdown-only permanent integration | No product/package suite; retain existing MAIN Pages or DEV agent/Pages documentation delivery route without publishing fresh test evidence. |
 
-Update existing selection, runner, CI workflow, module selection, follow-up, evidence and Pages contract tests for the changed ownership. Update development.md and development-policy.md with the accepted design. Record implementation evidence, run timings and failures in the PR rather than in this request. No new service, scheduler, duplicate selector, product code or external repository change.
+The completion listener exits after dispatch. It does not poll a downstream run. module-tests.yml completion carries its parent identity through its retained module-plan artifact. Keep dispatch idempotent for a parent attempt: use a stable run name "Packages after <id:attempt>", concurrency group per parent and an authenticated lookup of previous matching completed/running requests. A stale parent/source or duplicate already-successful request does not start a second matrix. A failed or expired run is retried using a fresh explicit request bound to the exact original parent; no stale results accepted.
 
-## 5. Acceptance
+Legacy MAIN-target and other supported PR routes must receive the same plan semantics after the trusted migration; the old direct module path is removed only after those routes are covered.
 
-| Case | Expected behavior |
+## 6. Run and evidence interfaces
+
+### 6.1 Test plan
+
+Add build/test-plan.json to the software run, uploaded separately as test-plan-a<run_attempt> (not inside step-evidence). runner.main() writes the resolved request before checks. For a Markdown-only run the workflow writes a no-work plan through the same shared request interface. Example for a focused PR (illustrative run ID and SHAs):
+
+~~~json
+{
+  "schema": 1,
+  "repository": "brainboxemb/lib.py.cad.cbpf",
+  "run_id": 123,
+  "run_attempt": 1,
+  "event": "pull_request",
+  "source_sha": "<tested merge SHA>",
+  "tree_sha": "<tested tree SHA>",
+  "head_sha": "<PR head SHA>",
+  "base_sha": "<PR base SHA>",
+  "ref": "issue/1140-ci-workflow-separation",
+  "pr": 1141,
+  "draft": true,
+  "steps": {"step0185": ["static", "unit"]},
+  "library_tests": [],
+  "strategy": "fail-fast",
+  "module_names": ["documentation", "verification"],
+  "module_mode": "source",
+  "pages_preview": true,
+  "request_source": "build.yml"
+}
+~~~
+
+For permanent runs source_sha is the exact MAIN/DEV commit, ref is the lane, head_sha is source_sha, base_sha is its first parent, pr is null and draft false. Store the request's actual resolved steps, not requested but omitted cases. The workflow service, not the file, establishes success. Canonical JSON digest is SHA-256 of sorted-key compact UTF-8 JSON. Use existing Git/API SHA validation and safe evidence extraction; reject unknown schema, unexpected paths, missing artifact, multiple matches or mismatched digest/source/attempt.
+
+Keep the existing product step-evidence archive layout: build/summary.json and build/stepNNNN/**, with the original manifest and test report bytes. First attempt retains the existing name step-evidence for Pages and reuse compatibility; subsequent attempts use step-evidence-a<attempt>. Do not reuse a rerun artifact as an ordinary first-attempt Ready/adoption source. For publication the selected attempt's artifact must match its exact service run/job identity. Existing qualification-reuse and permanent-qualification-binding contracts retain their names.
+
+### 6.2 Package results
+
+Selector uploads module-plan-a<attempt>: parent_run, parent plan digest, exact source/tree, module run/attempt, selected owners and mode. Each existing matrix job uploads module-<owner>-a<attempt> containing its JUnit or unittest log plus result.json:
+
+~~~json
+{
+  "schema": 1,
+  "parent_run": "123:1",
+  "plan_digest": "sha256:<digest>",
+  "source_sha": "<tested source SHA>",
+  "module_run_id": 124,
+  "module_run_attempt": 1,
+  "owner": "build",
+  "mode": "installed",
+  "result": "passed"
+}
+~~~
+
+The result field reflects actual command exit status; upload failure fails the job. The trusted verifier checks service path .github/workflows/module-tests.yml, run/attempt, successful selection and every exact expected owner job and report. It checks matching parent and plan, not just a green overall conclusion. Unknown extra owner, missing owner, stale/failed parent, wrong mode, report mismatch or inconsistent source means incomplete acceptance. Existing installed setup checks remain in the job log. Use a single shared read-only verify_module_results(repo, parent_plan, module_run) function in CI trusted helper code, called by both merge policy and publication listener.
+
+### 6.3 Merge and product reuse
+
+The existing protected check proves the product result (or a validated focused module-only request); it is not sufficient by itself for Ready acceptance under the new policy.
+
+| Existing caller | Exact change |
 | --- | --- |
-| Explicit product-only request | Exactly the requested product scope; no independent module suite or unrelated workflow. |
-| Explicit module-only request | Only the named owner suites; dependencies available but not automatically tested; no product or CAD work. |
-| Combined request | One plan, selected product checks followed by selected parallel owner suites; no additional suites independently inferred. |
-| Automatic Draft | Existing affected-owner and product policy applies once; unrelated product or module tests are not added. |
-| Unknown/empty request | Clear validation failure, no broad fallback. |
-| Failed selected product tests | Product result fails; no later module dispatch or delivery for that plan. |
-| Failed required module tests | Software acceptance remains incomplete/failed; no permanent publication based on partial success. |
-| Ready and permanent | Existing mandatory coverage, installed-package requirements, exact reuse and protected check identity preserved; temporary configuration cannot bypass them. |
-| Duplicate execution | Inventory comparison proves redundant source-suite execution removed; genuinely distinct checks remain documented and tested. |
-| Manual module/software/archive | Same selection and execution contracts as automated routes; no competing test selector. |
-| Workflow graph | Only relevant work visible for a focused request; no software job contains publication or archive work; module graph contains selection/execution only. |
-| Evidence and trust | Reject stale/failed/mismatched/unauthorized input; exact artifacts and mandatory results bound to source and attempt; safe retry and deduplication. |
-| Permanent delivery | Software result finishes independently of publication; required archive and downstream ordering retained. Exact snapshot and durable output verified. |
-| Performance | Compare elapsed, queue, runner time and exact collected test inventory with CR 0456; retain the 120-second full PR objective without deleting required tests. |
+| modules/merge-policy/src/forge_dev_merge_policy/merge.py: qualify(), primary_evidence(), require_primary_job() | Keep path and required job identity. After current successful Ready product result and exact merge-parent verification, resolve mandatory module owners from trusted common policy against the exact PR tree/diff. Require successful matching installed module results for that parent attempt before /merge. Do not wait or poll inside a merge command: reject incomplete evidence and allow the owner to retry. |
+| merge.py: adoption_binding(), capture_adoption_binding(), record_adoption_binding(), verify_adopted_execution(), prepare_permanent_reuse() | Preserve existing source/tree/parent/environment guards and first-attempt restriction. The adoption binding remains about product evidence; record validated Ready module run/attempt and plan digest separately in the trusted binding if present. Permanent module results must still satisfy the current permanent plan. No reuse of an old source-mode module run for installed checks. |
+| merge.py: prepare_reuse(), qualification_artifact() | Preserve exact product reuse eligibility and artifact names for first attempt. Reject old/new product check-plan mismatches and fall back to fresh product execution. |
+| modules/build/src/forge_dev_tools/runner.py: _reuse_primary(), _reuse_permanent() | Retain runtime/environment and exact source gates. Validate new product check plan with no aggregate suite. Do not copy previous module results into a new plan. |
+| modules/build/src/forge_dev_tools/migration_audit.py: _REQUIRED_REPORTS, validate_primary_receipt(), validate_adoption_receipt() | Legacy reports still require tooling.xml and aggregate_tooling=true. New product plans require the actual new product report set, exact checks and plan, no synthetic tooling.xml. A new complete acceptance additionally requires the separate verified module receipts. Product reuse validates product reports only; merge/publication validate the complete result. |
+| modules/pages/src/forge_dev_tools/pages/inputs/test_evidence.py: ClaimEvidenceSource.collect(); pages/workflow/preview.py: _candidate_evidence() | Preserve ci.yml product artifact source. Select exact run/attempt artifact name; no product evidence for module-only request. Display product result as product evidence, not as proof that package tests passed. Keep existing TEST claim isolation and stale evidence guards. |
 
-Complete only after live focused, automatic Draft, Ready, manual and permanent cases demonstrate the contracts. CR 0456 and all frozen snapshots remain unchanged.
+Do not weaken the existing live governance check. Changes to required configuration/workflow behavior still need review under the current merge policy. During migration, compatibility is determined by trusted accepted base revision support, not by a missing artifact supplied by a candidate. Once DEV has the new contract, a missing plan cannot fall back to the old gate.
+
+## 7. Permanent delivery workflows
+
+Use the existing publisher and archive implementations. The new workflows are independent of software execution. Dispatch with explicit identities, never job outputs from a different run or machine-local files.
+
+~~~mermaid
+flowchart TD
+    S["Exact accepted product and package results"] -.-> P
+    subgraph PUB["publish-results.yml"]
+        P["publish-results: validate and publish evidence"]
+    end
+    P -. "DEV newly accepted step" .-> A
+    P -. "DEV ordinary integration" .-> G
+    P -. "MAIN Pages/history and applicable Extended" .-> W["Existing independent workflows"]
+    subgraph ARC["archive.yml"]
+        A["archive-accepted: exact source/evidence"]
+    end
+    A -. "Successful automatic archive" .-> G
+    subgraph AG["publish-agent.yml"]
+        G["publish-agent: exact DEV source"]
+    end
+    G -. "Existing Pages failure rule" .-> D["pages.yml — DEV"]
+~~~
+
+| File / job | Trigger, inputs, work |
+| --- | --- |
+| .github/workflows/publish-results.yml / publish-results | workflow_dispatch on trusted MAIN; parent_run (required), module_run (empty only when no modules). One job validates current successful permanent ci.yml run, plan and installed module results; checks out exact reviewed MAIN/DEV source, downloads product evidence by artifact ID/digest, runs existing publisher, requests downstream workflows without waiting. contents:write, actions:write, read inputs only from authenticated service. |
+| .github/workflows/archive.yml / archive-accepted | workflow_dispatch on trusted MAIN; source_sha, evidence_sha, mode (automatic/archive), parent_run for automatic. Move the current archive-accepted steps, retain concurrency group archive-steps with cancel-in-progress:false, exact archive checks, fetch ancestry and history request. Automatic successful archive requests agent delivery. Explicit recovery retains existing history-only behavior. |
+| .github/workflows/publish-agent.yml / publish-agent | workflow_dispatch on trusted MAIN; source_sha, evidence_sha (empty for documented no-new-evidence route), parent_run, software (boolean from verified plan). Validate current DEV and evidence/required archive; check out exact accepted source and call existing publish_agent(). After the agent attempt, request DEV Pages if software=true or agent passed; retain existing rule that an agent failure does not block software-triggered Pages delivery. No agent or Pages work on MAIN. |
+
+The trusted completion listener handles the permanent Markdown-only route without creating a fake successful product receipt. All write-authorized jobs independently validate the originating permanent service identity and source. Reviewed accepted permanent code may be executed only after that validation; candidate PR checkout is never executed in a write-authorized publication job.
+
+### 7.1 Existing publisher interfaces
+
+- modules/build/src/forge_dev_tools/publish_evidence.py: change publish_integrated(repo) to accept explicit verified lane/source and publication origin, instead of using the new delivery workflow's GITHUB_REF_NAME/GITHUB_SHA. Preserve revision_step(HEAD), revision_step(HEAD^1), synchronized DEV snapshot guard and accept_step calculation.
+- publish() and _evidence_steps(): accept the verified product origin (repository, source, event, run ID and attempt) and validated module receipts. In adoption checks use the originating software run's authenticated identity, not the delivery runner's environment. Keep all existing adoption.json, manifest, tree, parent, required snapshot, setup and artifact inventory checks. Never overwrite GITHUB_* to impersonate the originating run.
+- Download step-evidence into an empty build directory using existing bounded evidence_archive.extract_evidence(); validate exact manifest/source before any write. Preserve original product bytes, including adoption receipts. Retain the existing Git tree construction, source/target ref leases and immutable snapshot protections.
+- Persist the new package plan, receipt and per-owner reports in the same build branch under module-evidence/current/ for ordinary integration or module-evidence/stepNNNN/ for newly accepted steps. Write that subtree in the same publication index/commit as existing evidence; never add files to or rewrite the original product manifest. Frozen package evidence is immutable like the corresponding step. No additional storage branch.
+- modules/archive/src/forge_dev_tools/archive_workflow.py: keep resolve_identity(), fetch_ancestry(), archive_checkout(); map explicit workflow inputs to its existing source/evidence/mode contract. Validate automatic archive origin before using it. Recovery continues to use trusted current archive code for historical source.
+- modules/verification/src/forge_dev_tools/publish_agent.py: keep publish_agent(repo, source); CLI accepts explicit validated source for delivery instead of inferring it from a MAIN workflow checkout. Preserve current DEV ref and clean checkout guards.
+- modules/ci/src/forge_dev_ci/workflow.py: retain request_workflow() and existing Pages/history/Extended dispatch; supply the validated source/lane/evidence instead of the delivery workflow's own ref/SHA when requesting Extended. Add archive and agent dispatch calls to the existing helper, no second dispatch implementation. Preserve exact request logging and retry inputs.
+- modules/merge-policy/src/forge_dev_merge_policy/workflow.py: qualification dispatch remains ci.yml --ref target -f mode=qualification with existing optional adoption binding. Change parse-dispatch for /build dev archive <source> <evidence> to archive.yml --ref main -f mode=archive with the same exact SHAs. Retain owner authorization. During migration select old/new route based on trusted accepted source support.
+
+## 8. Implementation changes, in order
+
+These are implementation packages, not investigation tasks. The design above defines the required behavior before code changes.
+
+| Step | Exact implementation | Acceptance before next step |
+| --- | --- | --- |
+| C01 — Shared request | Extract existing request/owner/diff functions to the three Common paths in §4.1; update imports, dependency metadata, selectors, configuration and module watch files. Extend RunSelection and add plan output; do not activate the new root policy yet. | Existing selection behavior retained for legacy inputs; new focused examples and mandatory policy resolve exact plans. No duplicate parser. |
+| C02 — Package execution | Add module-tests.yml with existing matrix; change ci.module_selection.main and workflow.run_module_tests to consume the plan; add exact receipt fields. Add trusted result validation and merge gate; move aggregate and governance suite into selected package owners when new root policy is enabled. Update product report/reuse validators and static-check ownership. | Same-source node-ID comparison of old and new suite paths; no loss of test assertions, installed isolation or mandatory gate. Product-only/module-only/mixed requests pass. |
+| C03 — Software workflow | Replace seven-job ci.yml graph with single read-only software job, retain required name; remove old module inputs and legacy combined publication steps on activated revisions. Extend pr-follow-up listener to dispatch exact module/preview requests and validate their completion. | Actual software and package runs show only relevant jobs; failed/stale parent produces no follow-up. No product job for direct manual module-only execution. |
+| C04 — Permanent delivery | Add publish-results.yml, archive.yml, publish-agent.yml with the exact contracts in §7. Update publisher origin and module evidence tree, archive/agent CLI and merge-policy archive request. Migrate Pages artifact attempt lookup. | Real-Git publisher/lease, exact origin/adoption, frozen/archive, agent failure/Pages and manual recovery tests pass. No publication from PR/partial result. |
+| C05 — Activate and integrate | Activate trusted MAIN receiver files and helpers first under a separate approved MAIN-only infrastructure PR, retain the old event route for old accepted sources. Enable new DEV config/workflow together in CR 0457 once receivers and trusted merge gate exist; remove obsolete DEV routes. Coordinate #1133 and archive barrier. | Live Draft/Ready/manual/permanent run cases below, exact DEV evidence, unchanged historical tags. Remove transitional fallback once accepted bases use new contract. MAIN product promotion remains separate. |
+
+The separate MAIN activation includes the new dispatchable workflow definitions (GitHub requires the workflow to exist on the default branch), pr-follow-up.yml, the trusted shared Common/CI/merge-policy helpers, their dependency setup and tests. Do not switch MAIN product/runtime config or promote S186. The old MAIN ci.yml remains compatible until its normal governed promotion. No dual active dispatch for one parent; schema/accepted-base detection controls the route. For in-flight old runs keep legacy caller behavior until completion.
+
+## 9. Required tests and evidence
+
+Extend existing tests rather than introducing a second framework.
+
+| Existing test file | Add or change these cases |
+| --- | --- |
+| modules/build/tests/test_selection.py | Product-only, module-only and mixed YAML; omitted/empty/all/auto modules; unknown and duplicate owners; invalid product pair; inherited request; Ready/permanent ignore build.yml; full backend path selection unchanged. |
+| modules/ci/tests/test_module_selection.py (pure selection tests move to Common) | Exact list does not test dependencies, auto reverse closure, build.yml alone does not select Build, mandatory union, deterministic matrix, source/installed policy, reject stale source and parent plan mismatch. |
+| modules/ci/tests/test_pr_followup.py | Software failure, no work, empty module set, mixed selected set, module completion, old/new route, missing/duplicate/stale plan, parent attempt/digest mismatch, duplicate dispatch, invalid permanent/PR origin. |
+| modules/ci/tests/test_workflow.py | Assert ci.yml job set equals {qualify-read-only}; module-tests.yml job set equals {module-select,module-tests}; delivery jobs not in software YAML; permissions and exact dispatch targets; independent matrix and source/installed test commands, package isolation and failure propagation. |
+| modules/build/tests/test_checks.py, test_test_layout.py, test_workflow.py | Modern product static omits general tooling_tests, legacy retains; active product API check retained; product static/type and CAD prerequisites; exact plan emitted and module-only avoids run(); unchanged required check name. |
+| modules/build/tests/test_migration_audit.py, test_publish_evidence.py | Legacy/new report contracts; exact product plan and reuse; validated separate package receipt; adoption origin differs from delivery workflow; reject wrong source/run/attempt/tree/artifact, missing module result and stale refs; no rewrite of frozen evidence; new module evidence subtree atomic with product evidence. |
+| modules/merge-policy/tests/test_merge.py and existing workflow tests | Ready success only when required installed owner results match exact parent; missing, failed, stale, source-mode and mismatched module result reject; legacy merge route; explicit archive dispatch; preserve adoption and merge authorization. |
+| modules/pages/tests/test_claim_workflows.py, test_test_evidence.py | Stable ci.yml completion identity, attempt-specific artifact lookup, no model evidence for module-only, preview routing and independent DEV publication after agent failure. |
+| Existing archive/verification tests | Automatic and explicit archive use exact accepted source/evidence; snapshot/tag immutability, current-policy recovery, agent exact DEV source and clean checkout. |
+
+Live acceptance cases:
+
+| Request | Expected jobs and side effects |
+| --- | --- |
+| Draft product-only build.yml | One software job; exact requested layers/files; zero package jobs and no implicit preview. |
+| Draft module-only build.yml | Required PR plan validation only, then selected package matrix; direct manual workflow shows only selection and matrix; no CBPF or CAD. |
+| Draft mixed explicit request | Product result first; exact requested owners, no independent expansion; optional preview as requested. |
+| Automatic Draft / Markdown-only update | Existing cheap product default and affected package policy once; Markdown-only starts no supplementary tests. |
+| Failed product / failed package | No dependent delivery; failed required package prevents Ready merge/permanent publication. |
+| Ready PR | Full product checks or valid product reuse; exact installed mandatory/affected package union; protected check identity unchanged. |
+| Ordinary permanent DEV | Product run ends; required package matrix completes; separate publish-results publishes current evidence; agent/Pages independent. |
+| New accepted DEV step | Same exact source/tree/archive/tag and frozen evidence requirements; archive finishes before dependent agent delivery; no duplicate archive. |
+| MAIN integration and docs-only permanent | Correct existing stable Pages/history/Extended routes; no DEV agent; docs-only delivery creates no fake test result. |
+| Manual archive and invalid origin | Exact source/evidence recovery works; stale or forged publication request rejected. |
+
+Compare CR 0456's actual elapsed and queue times against the new product and package runs; preserve the 120-second full PR objective without deleting required tests. Report individual product response time separately from the time until all mandatory software results are available. Record measured results and actual commits in PR #1141, not in this Change Request.
+
+## 10. Scope boundaries
+
+CR 0456 remains unchanged. No modeling/API change, new CAD test scope, new milestone, new scheduler or service. The new explicit module selection, installed acceptance policy, merge gate for required package results, evidence layout and removal of the aggregate tooling prerequisite before CAD are deliberate design changes subject to review. The exact case-by-case equivalence and GitHub default-branch activation have not yet been executed; they are acceptance tests of this design, not unresolved design decisions.
