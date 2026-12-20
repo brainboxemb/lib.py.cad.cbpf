@@ -246,9 +246,9 @@ class Shape2D {
     +to_ir()
 }
 class SketchIR
-class SketchChain
-class OpenSketchChain
-class OpenChainIR
+class PathBuilder
+class Path2D
+class PathIR
 class SketchPattern
 class SketchProfileSelection
 class Shape2DIR
@@ -257,11 +257,12 @@ Sketch --> "0..1" SketchBuilder : during construction
 Sketch --> "0..1" SketchIR : completed value
 SketchBuilder --> "0..*" Shape2DIR : current expressions
 SketchBuilder --> "0..*" SketchOperationIR : ordered patterns
-SketchBuilder --> "0..1" SketchChain : unfinished or completed chain
-SketchChain --> Sketch : exact owner
-SketchChain ..> OpenSketchChain : finish creates
-OpenSketchChain --> Sketch : exact owner
-OpenSketchChain --> OpenChainIR : completed chain
+SketchBuilder --> "0..1" PathBuilder : temporary open path
+PathBuilder --> Sketch : exact owner
+PathBuilder ..> Path2D : finish creates owner/index handle
+Shape2D <|-- Path2D
+Shape2DIR <|-- PathIR
+Path2D ..> PathIR : resolves through owner or own IR
 Shape2D --> "0..1" Sketch : owner and index
 SketchPattern --> Sketch : owner and operation index
 SketchPattern ..> SketchProfileSelection : select or exclude
@@ -290,13 +291,14 @@ flowchart TD
     X --> S
 ```
 
-All public sketch-domain classes remain together in
-`frontend/sketches/sketch.py` until the separate path and selection
-changes in [CR 0455](../changes/0455-sketch-package-ownership.md).
-Other frontend objects query the active scope through the construction
-module's accessor. The construction module imports its public owner types
-only for type checking; there is no runtime reverse dependency or old
-forwarding module. The compiler and solid operations consume the completed
+[PathBuilder](../../../src/cbpf/frontend/construction/path.py) converts
+declarative and incremental path inputs to one PathIR. An unfinished open
+path is temporary builder state; finishing transfers the original path to
+SketchBuilder's entity list. Path2D holds the exact owner and index, not a
+second path definition. The other frontend objects query the active scope
+through the construction module's accessor. The pattern and selection
+handles remain in the Sketch module pending A07 of
+[CR 0455](../changes/0455-sketch-package-ownership.md). The compiler and solid operations consume the completed
 SketchIR, not the builder.
 
 ## 3. Model intent, identity and history
@@ -1580,17 +1582,18 @@ omitted grid. The SolidCraft translator explicitly refuses a neutral
 subtype without a supported command mapping. The existing public API
 and serialized sketch pattern sequence are unchanged.
 
-The closed entity contract is an abstract subtype of Shape2DIR, not an
-operation. All nine existing closed entity classes implement it.
-SketchIR stores current Shape2DIR expressions at stable local indices.
-It accepts expressions that calculate one closed entity and rejects
-Boolean results and open paths in this collection. The separate open
-chain contract is unchanged.
+The planar entity contract is an abstract subtype of Shape2DIR, not an
+operation. SketchIR stores current Shape2DIR expressions at stable local
+indices, including one open PathIR for a standalone open sketch. Open and
+closed paths have the same vertices and segments; only closed paths are
+material profiles. Boolean expressions and moved open paths are rejected
+from this collection. The open_path property derives the existing open
+role without maintaining a separate stored path.
 
 Move2DIR retains the original source and displacement. It calculates
 coordinates through the entity's typed with_position method. Copy2DIR
 and Mirror2DIR retain their source contour and use the shared reflection
-calculation in ContourIR. The same operations are used inside and outside
+calculation in PathIR. The same operations are used inside and outside
 a sketch. Copy allocates a separate owner slot; in-place Mirror and
 Move update the current expression in the existing slot. Each expression
 has its own history. SketchIR.operations contains only sketch-level
@@ -1602,10 +1605,12 @@ needed by relationship validation or a CAD translator. No second stored
 geometry collection is maintained. Named references use the exact contour,
 copy or mirror operation as their owner and obtain names from its
 original contour definition. Move preserves that named-reference identity.
-The current frontend still holds the expression on its handle; A05
-addresses that duplicate reference. OpenChainIR is a Shape2DIR whose
-is_profile_expression() returns false, so it remains ineligible for
-Boolean and extrusion material operations.
+Sketch-owned handles store only their owner and index. PathIR returns false
+from is_profile_expression() when open, so it remains ineligible for Boolean
+and extrusion material operations. Open path references and driving seeds use
+entity index zero, not a special open-chain address. SolidCraft dispatches both
+connectivities through PathTranslator, with separate closed and open command
+branches preserving the existing command sequences.
 
 ```mermaid
 classDiagram
@@ -1613,7 +1618,6 @@ direction LR
 ShapeIR <|-- Shape2DIR
 ShapeIR <|-- Shape3DIR
 Shape2DIR <|-- Entity2DIR
-Shape2DIR <|-- OpenChainIR
 OperationIR <|-- Boolean2DIR
 OperationIR <|-- Copy2DIR
 OperationIR <|-- Mirror2DIR
@@ -1625,15 +1629,18 @@ Shape2DIR <|-- Boolean2DIR
 Shape2DIR <|-- Move2DIR
 Entity2DIR <|-- Rectangle2DIR
 Entity2DIR <|-- Circle2DIR
-Entity2DIR <|-- ContourIR
+Entity2DIR <|-- PathIR
+PathIR *-- PathVertexIR
+PathIR *-- LineSegmentIR
+PathIR *-- ArcThroughSegmentIR
+PathIR *-- TangentArcSegmentIR
 Entity2DIR <|-- RoundedRectangle2DIR
 Entity2DIR <|-- Ellipse2DIR
 Entity2DIR <|-- RegularPolygon2DIR
 Entity2DIR <|-- StraightSlot2DIR
 Entity2DIR <|-- CurvedSlot2DIR
 Entity2DIR <|-- Text2DIR
-SketchIR --> "0..*" Shape2DIR : current closed entity expressions
-SketchIR --> "0..1" OpenChainIR : separate path
+SketchIR --> "0..*" Shape2DIR : current entity expressions
 Boolean2DIR --> "2" Shape2DIR : original operands
 Move2DIR --> "1" Shape2DIR : original source
 Copy2DIR --> "1" Shape2DIR : original source
@@ -1820,7 +1827,8 @@ The current architecture separates the major layers, but physical module
 ownership is not yet consistent within them. The frontend Shape3D
 implementation in shapes/shape3d.py still has multiple responsibilities. The Sketch
 module now separates its construction scope and mutable entity storage;
-path and selection handles remain pending their existing planned changes.
+open and closed paths share one definition; selection handles remain pending
+their existing planned changes.
 See [Sketch ownership](#24-sketch-ownership-current-implementation).
 The ir/shape.py module still combines body, operation, placement and
 reference responsibilities. These are known structural debts, not evidence

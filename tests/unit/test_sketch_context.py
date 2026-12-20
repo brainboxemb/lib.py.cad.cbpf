@@ -2,11 +2,11 @@ from pathlib import Path
 
 import pytest
 
-from cbpf import Circle2D, ForgeError, Plane, Rectangle2D, Sketch
+from cbpf import Circle2D, ForgeError, Path2D, Plane, Rectangle2D, Sketch
 from cbpf.forge import Forge
 from cbpf.frontend.authoring import collect_roots
 from cbpf.frontend.construction.sketch import active_sketch
-from cbpf.ir import Circle2DIR, Rectangle2DIR, SketchIR
+from cbpf.ir import Circle2DIR, PathIR, Rectangle2DIR, SketchIR
 from cbpf.ir.operations.profile import Move2DIR
 
 
@@ -112,3 +112,29 @@ def test_unfinished_chain_releases_builder() -> None:
         assert active_sketch() is None
         with pytest.raises(ForgeError, match="Complete"):
             unfinished.to_ir()
+
+
+def test_finished_open_path_uses_one_owner_index() -> None:
+    """An open path is an entity, not a second sketch or standalone root."""
+    with collect_roots() as roots:
+        with Sketch("Guide") as sketch:
+            builder = sketch.chain(start=(0, 0)).line_to((10, 0))
+            path = builder.finish()
+            assert type(path) is Path2D
+            assert path._owner is sketch
+            assert path._index == 0
+            assert "_entity" not in vars(path)
+            assert not roots
+            with pytest.raises(ForgeError):
+                path.move(x=1)
+            with pytest.raises(ForgeError):
+                path.copy()
+            with pytest.raises(ForgeError):
+                builder.finish()
+        assert tuple(roots.values()) == (sketch,)
+        ir = sketch.to_ir()
+        assert isinstance(path.to_ir(), PathIR)
+        assert ir.entities == (path.to_ir(),)
+        assert ir.open_path is path.to_ir()
+        assert ir.to_dict()["entities"] == [path.to_ir().to_dict()]
+        assert "open_chain" not in ir.to_dict()
