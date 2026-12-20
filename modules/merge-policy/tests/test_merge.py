@@ -307,6 +307,8 @@ class ModuleAcceptanceTests(unittest.TestCase):
             "steps": {"step0185": ["static", "unit", "docs", "integration", "backend"]},
         }
         self.plan = {
+            "repository": REPO, "head_repository": REPO,
+            "event": "pull_request", "ref": self.pr["head"]["ref"], "head_sha": HEAD,
             "source_sha": TEST_MERGE, "tree_sha": TREE,
             "draft": False, "module_mode": "installed",
             "request_source": "ci.yml", "module_names": ["build", "ci"],

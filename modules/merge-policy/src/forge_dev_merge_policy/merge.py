@@ -723,7 +723,9 @@ def primary_evidence(repo, pr):
     ):
         from forge_dev_ci.pr_followup import fork_run_matches, load_parent_plan
 
-        matching = [run for run in runs if fork_run_matches(repo, pr, run)]
+        matching = [
+            run for run in runs if fork_run_matches(repo, pr, run, current_base=False)
+        ]
         if not matching:
             raise Refused("Missing software verification for the exact fork head.")
         run = max(matching, key=lambda item: item["run_number"])

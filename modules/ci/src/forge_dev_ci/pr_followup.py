@@ -68,7 +68,7 @@ def successful_software_job(repo, run):
     return route
 
 
-def fork_run_matches(repo, pr, run):
+def fork_run_matches(repo, pr, run, *, current_base=True):
     """Match the authenticated fork head, with an optional service PR record."""
     head = pr["head"]
     origin = head.get("repo") or {}
@@ -90,6 +90,7 @@ def fork_run_matches(repo, pr, run):
                 and all(
                     item.get(side, {}).get(key) == pr[side][key]
                     for side in ("base", "head") for key in ("sha", "ref")
+                    if current_base or side == "head"
                 )
                 for item in recorded
             )
@@ -105,6 +106,8 @@ def unique_fork_pr(repo, run):
         not isinstance(name, str) or name == repo
         or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", name)
         or type(origin.get("id")) is not int or origin["id"] < 1
+        or type((run.get("repository") or {}).get("id")) is not int
+        or run["repository"]["id"] < 1
         or not isinstance(branch, str) or not re.fullmatch(r"[A-Za-z0-9._/-]+", branch)
     ):
         raise NotEligible("Invalid fork source identity")
@@ -122,6 +125,8 @@ def unique_fork_pr(repo, run):
         and pr["head"].get("sha") == run["head_sha"]
         and pr.get("base", {}).get("ref") in {"main", "dev"}
         and (pr["base"].get("repo") or {}).get("full_name") == repo
+        and (pr["base"].get("repo") or {}).get("id") == (run.get("repository") or {}).get("id")
+        and type(pr.get("number")) is int and pr["number"] > 0
     ]
     if len(candidates) != 1 or not fork_run_matches(repo, candidates[0], run):
         raise NotEligible("No unique current fork PR at the software source")
@@ -173,7 +178,7 @@ def resolve(repo, parent, *, allow_fork=False):
     runs = [
         item for page in pages for item in page["workflow_runs"]
         if (
-            fork_run_matches(repo, pr, item) if foreign else (
+            fork_run_matches(repo, pr, item, current_base=False) if foreign else (
                 item.get("head_sha") == run["head_sha"]
                 and any(p.get("number") == number for p in item.get("pull_requests", []))
             )
@@ -253,8 +258,10 @@ def parent_context(repo, parent):
         or run.get("path") != CI_PATH or run.get("status") != "completed"
         or run.get("conclusion") != "success"
         or (run.get("repository") or {}).get("full_name") != repo
-        or (run.get("head_repository") or {}).get("full_name") != repo
-        and run.get("event") != "pull_request"
+        or (
+            (run.get("head_repository") or {}).get("full_name") != repo
+            and run.get("event") != "pull_request"
+        )
     ):
         raise NotEligible("Parent is not a successful repository software run")
     if run["event"] == "pull_request":

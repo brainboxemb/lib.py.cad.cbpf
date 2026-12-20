@@ -39,6 +39,7 @@ def test_permanent_no_work_plan_has_no_product_or_package_evidence(
     assert plan["base_sha"] == git(checkout, "rev-parse", "HEAD^1")
     assert plan["tree_sha"] == git(checkout, "rev-parse", "HEAD^{tree}")
     assert plan["ref"] == "dev"
+    assert plan["head_repository"] == "owner/repo"
     assert plan["run_id"] == 123 and plan["run_attempt"] == 2
     assert plan["module_mode"] == "installed"
     assert not plan["steps"] and not plan["module_names"]
@@ -59,7 +60,10 @@ def test_draft_no_work_keeps_pr_head_base_and_draft(checkout: Path, monkeypatch)
                 "number": 7,
                 "pull_request": {
                     "draft": True,
-                    "head": {"sha": "a" * 40},
+                    "head": {
+                        "sha": "a" * 40,
+                        "repo": {"full_name": "contributor/repo"},
+                    },
                     "base": {"sha": base},
                 },
             }
@@ -70,6 +74,7 @@ def test_draft_no_work_keeps_pr_head_base_and_draft(checkout: Path, monkeypatch)
     monkeypatch.setenv("GITHUB_HEAD_REF", "issue/7")
     plan = no_work_plan(checkout)
     assert plan["source_sha"] == source
+    assert plan["head_repository"] == "contributor/repo"
     assert plan["head_sha"] == "a" * 40
     assert plan["base_sha"] == base
     assert plan["pr"] == 7 and plan["draft"] is True
