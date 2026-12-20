@@ -6,6 +6,7 @@ CAD CI dependency and no execution of code from the proposed PR.
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import io
 import json
@@ -540,6 +541,130 @@ def merge(repo, number, command):
     raise Refused("Expected /merge or reviewed /merge-resolved.")
 
 
+def repository_text(repo, path, sha):
+    """Read only bounded configuration data at an exact reviewed revision."""
+    row = request(repo, f"contents/{path}?ref={exact_sha(sha)}")
+    if (
+        row.get("type") != "file" or row.get("encoding") != "base64"
+        or not 0 < row.get("size", 0) <= 64 * 1024
+    ):
+        raise Refused(f"Invalid configuration file: {path}")
+    data = base64.b64decode("".join(row["content"].split()), validate=True)
+    if len(data) != row["size"]:
+        raise Refused(f"Incomplete configuration file: {path}")
+    return data.decode("utf-8")
+
+
+def ci_config(repo, sha):
+    """Read the repository's CI policy as data, never import candidate code."""
+    import yaml
+
+    value = yaml.safe_load(repository_text(repo, "ci.yml", sha))
+    if not isinstance(value, dict) or value.get("schema") != 1:
+        raise Refused("Invalid CI policy.")
+    return value
+
+
+def pr_paths(repo, pr):
+    """Read both sides of renames; use conservative selection at the API limit."""
+    pages = request(repo, f"pulls/{pr['number']}/files?per_page=100", paginate=True)
+    files = [row for page in pages for row in page]
+    if len(files) >= 3000 or len(files) != pr.get("changed_files"):
+        return None
+    return tuple(
+        row[key] for row in files for key in ("filename", "previous_filename")
+        if row.get(key)
+    )
+
+
+def expected_module_owners(repo, source, paths, base_config, candidate_config):
+    """Resolve required scope from metadata only, preserving the accepted minimum."""
+    from forge_dev_tools.module_selection import load_modules, resolve_policy_modules
+
+    folders = request(repo, f"contents/modules?ref={exact_sha(source)}")
+    if not isinstance(folders, list) or not 0 < len(folders) < 1000:
+        raise Refused("Incomplete package owner inventory.")
+    with tempfile.TemporaryDirectory(prefix="forge-module-policy-") as directory:
+        root = Path(directory)
+        for folder in folders:
+            if folder.get("type") != "dir":
+                continue
+            name = folder.get("name")
+            if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", name):
+                raise Refused("Invalid package owner directory.")
+            target = root / "modules" / name
+            target.mkdir(parents=True)
+            for filename in ("ci.yml", "pyproject.toml"):
+                (target / filename).write_text(
+                    repository_text(repo, f"modules/{name}/{filename}", source),
+                    encoding="utf-8",
+                )
+        modules = load_modules(root)
+        selected = set(resolve_policy_modules(modules, candidate_config, "ready", paths))
+        if "modules" in base_config:
+            selected.update(resolve_policy_modules(modules, base_config, "ready", paths))
+        else:
+            # First activation must not weaken the existing Ready gate.
+            selected.update(("common", "verification", "documentation", "build", "merge-policy"))
+            selected.update(resolve_policy_modules(
+                modules,
+                {"modules": {"draft": "auto",
+                             "ready": {"required": [], "affected": True},
+                             "permanent": {"required": [], "affected": False}}},
+                "ready", paths,
+            ))
+        if not selected <= modules.keys():
+            raise Refused("An accepted required package owner is missing.")
+        return tuple(sorted(selected))
+
+
+def require_module_acceptance(repo, pr, run, commit):
+    """Require the exact installed package results for an activated Ready plan."""
+    base_config = ci_config(repo, pr["base"]["sha"])
+    source = exact_sha(pr["merge_commit_sha"])
+    candidate_config = ci_config(repo, source)
+    if "modules" not in candidate_config:
+        if "modules" in base_config:
+            raise Refused("The candidate removed the accepted package policy.")
+        return
+    paths = pr_paths(repo, pr)
+    if paths is not None and all(path.endswith(".md") for path in paths):
+        return
+    from forge_dev_ci.pr_followup import load_parent_plan, verify_module_results
+
+    parent = f"{run['id']}:{run['run_attempt']}"
+    expected = expected_module_owners(repo, source, paths, base_config, candidate_config)
+    try:
+        plan = load_parent_plan(repo, parent)
+        if (
+            plan["source_sha"] != source or plan["tree_sha"] != exact_sha(commit["tree"]["sha"])
+            or plan["draft"] is not False or plan["module_mode"] != "installed"
+            or plan["request_source"] != "ci.yml"
+            or tuple(plan["module_names"]) != expected
+        ):
+            raise Refused("Ready package plan differs from the mandatory scope.")
+        if not expected:
+            return
+        query = urlencode({
+            "event": "workflow_dispatch", "head_sha": pr["head"]["sha"], "per_page": 100,
+        })
+        runs = collection(
+            repo, f"actions/workflows/module-tests.yml/runs?{query}", "workflow_runs",
+        )
+        matching = [
+            item for item in runs
+            if item.get("display_title") == f"Packages after {parent}"
+            and item.get("head_branch") == pr["head"]["ref"]
+            and item.get("head_sha") == pr["head"]["sha"]
+        ]
+        if not matching:
+            raise Refused("Required package tests have not completed for this Ready run.")
+        latest = max(matching, key=lambda item: item["run_number"])
+        verify_module_results(repo, plan, f"{latest['id']}:{latest['run_attempt']}")
+    except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+        raise Refused(f"Required package evidence is incomplete or invalid: {error}") from error
+
+
 def qualify(repo, pr, *, adoption=None):
     """Use only the repository's ci.yml PR workflow and primary job."""
     run, jobs = primary_evidence(repo, pr)
@@ -551,6 +676,7 @@ def qualify(repo, pr, *, adoption=None):
     ]:
         raise Refused("Current PR test merge commit has different parents.")
     tree = exact_sha(commit["tree"]["sha"])
+    require_module_acceptance(repo, pr, run, commit)
     if adoption is not None:
         adoption.update(capture_adoption_binding(repo, pr, run, jobs, commit))
     return tree
@@ -648,6 +774,10 @@ def verify_changed_policy() -> None:
             "git", "diff", "--quiet", "HEAD^1", "HEAD", "--",
             ".github/merge-policy", "modules/merge-policy",
             ".github/workflows/merge-policy.yml", ".github/workflows/ci.yml",
+            ".github/workflows/module-tests.yml", ".github/workflows/pr-follow-up.yml",
+            "modules/common/src/forge_dev_tools/module_selection.py",
+            "modules/common/src/forge_dev_tools/build_request.py",
+            "modules/ci/src/forge_dev_ci/pr_followup.py", "ci.yml",
         ],
         check=False,
     )

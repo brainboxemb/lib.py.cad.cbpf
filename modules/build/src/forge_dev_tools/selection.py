@@ -11,11 +11,14 @@ import yaml
 from forge_dev_tools.build_request import (
     inherited_override,
     read_build_request,
-    read_module_policy,
 )
 from forge_dev_tools.change_paths import changed_paths, preview_paths_changed
 from forge_dev_tools.layout import active_step_name, discover_steps
-from forge_dev_tools.module_selection import load_modules, resolve_module_request
+from forge_dev_tools.module_selection import (
+    load_modules,
+    resolve_module_request,
+    resolve_policy_modules,
+)
 from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.test_layout import native_modules
 
@@ -253,22 +256,14 @@ def select(
             )
             pages_preview = request.get("pages_preview", False)
         elif auto_focus:
-            read_module_policy(config, "draft")
-            module_names = resolve_module_request(modules, "auto", paths)
+            module_names = resolve_policy_modules(modules, config, "draft", paths)
             pages_preview = event_name == "pull_request" and preview_paths_changed(
                 paths
             )
         elif not (focus or explicit or all_steps):
-            policy = read_module_policy(
-                config, "ready" if event_name == "pull_request" else "permanent"
+            module_names = resolve_policy_modules(
+                modules, config, "ready" if event_name == "pull_request" else "permanent", paths
             )
-            required = resolve_module_request(modules, policy["required"])
-            affected = (
-                resolve_module_request(modules, "auto", paths)
-                if policy["affected"]
-                else ()
-            )
-            module_names = tuple(sorted(set(required) | set(affected)))
             module_mode = "installed"
             pages_preview = event_name == "pull_request" and preview_paths_changed(
                 paths

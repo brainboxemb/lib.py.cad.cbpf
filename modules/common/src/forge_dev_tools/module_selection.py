@@ -9,7 +9,7 @@ from typing import Any
 
 import yaml
 
-from forge_dev_tools.build_request import validate_module_request
+from forge_dev_tools.build_request import read_module_policy, validate_module_request
 
 
 @dataclass(frozen=True)
@@ -183,3 +183,16 @@ def resolve_module_request(
     if any(name not in modules for name in request):
         raise ValueError("Unknown requested module")
     return tuple(sorted(request))
+
+
+def resolve_policy_modules(
+    modules: dict[str, Module],
+    config: dict[str, Any],
+    mode: str,
+    paths: tuple[str, ...] | None = None,
+) -> tuple[str, ...]:
+    """Resolve mandatory and affected owners with the common selection rules."""
+    policy = read_module_policy(config, mode)
+    required = resolve_module_request(modules, policy["required"])
+    affected = resolve_module_request(modules, "auto", paths) if policy["affected"] else ()
+    return tuple(sorted(set(required) | set(affected)))

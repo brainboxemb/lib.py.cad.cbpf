@@ -15,6 +15,7 @@ from forge_dev_tools.module_selection import (
     load_modules,
     manual_selection,
     resolve_module_request,
+    resolve_policy_modules,
     select_modules,
 )
 
@@ -66,6 +67,21 @@ class ModuleSelectionTests(unittest.TestCase):
         for request in ("pages", ["pages", "pages"], ["missing"], [1], None):
             with self.subTest(request=request), self.assertRaises(ValueError):
                 resolve_module_request(modules, request)
+
+    def test_mandatory_and_affected_owners_share_one_policy(self):
+        modules = load_modules(self.root)
+        config = {"modules": {
+            "draft": "auto",
+            "ready": {"required": ["ci", "build"], "affected": True},
+            "permanent": {"required": ["build"], "affected": False},
+        }}
+        paths = ("modules/pages/src/a.py", "build.yml")
+        self.assertEqual(resolve_policy_modules(modules, config, "draft", paths), ("pages",))
+        self.assertEqual(
+            resolve_policy_modules(modules, config, "ready", paths),
+            ("build", "ci", "pages"),
+        )
+        self.assertEqual(resolve_policy_modules(modules, config, "permanent", paths), ("build",))
 
     def test_self_and_watch_include_reverse_dependency_closure(self):
         modules = load_modules(self.root)
