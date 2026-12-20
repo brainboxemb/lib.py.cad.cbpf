@@ -66,6 +66,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: workflow-source/modules/common/src:workflow-source/modules/ci/src
         run: python3 -m forge_dev_ci.delivery archive
+      - name: Verify explicit recovery ancestry
+        if: inputs.mode == 'archive'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: workflow-source/modules/common/src:workflow-source/modules/ci/src
+        run: python3 -m forge_dev_ci.delivery recovery
       - uses: actions/checkout@v4
         with:
           ref: ${{ steps.identity.outputs.source }}

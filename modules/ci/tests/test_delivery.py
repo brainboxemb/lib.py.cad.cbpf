@@ -78,6 +78,26 @@ class DeliveryTests(unittest.TestCase):
                 verify.assert_not_called()
             return result
 
+    def test_manual_recovery_checks_accepted_ancestry_before_checkout(self):
+        source, evidence = "a" * 40, "d" * 40
+        with patch.object(delivery, "require_ancestor") as ancestry:
+            delivery.validate_recovery(self.repo, "", source, evidence)
+            self.assertEqual(
+                [call.args for call in ancestry.call_args_list],
+                [
+                    (self.repo, source, "heads/dev"),
+                    (self.repo, evidence, "heads/build/dev"),
+                ],
+            )
+            ancestry.reset_mock()
+            with self.assertRaisesRegex(pr_followup.NotEligible, "no automatic parent"):
+                delivery.validate_recovery(self.repo, "123:2", source, evidence)
+            ancestry.assert_not_called()
+            ancestry.side_effect = pr_followup.NotEligible("Candidate source")
+            with self.assertRaisesRegex(pr_followup.NotEligible, "Candidate"):
+                delivery.validate_recovery(self.repo, "", source, evidence)
+            ancestry.assert_called_once_with(self.repo, source, "heads/dev")
+
     def test_published_evidence_requires_exact_parent_and_build_ancestry(self):
         evidence, tip = "d" * 40, "e" * 40
         published = dict(self.plan)

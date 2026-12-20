@@ -135,16 +135,28 @@ def read_published_plan(repo: str, evidence: str, path: str) -> dict:
     return result
 
 
+def require_ancestor(repo: str, sha: str, ref: str) -> None:
+    """Require the immutable commit to belong to an accepted repository ref."""
+    sha = pr_followup.exact_sha(sha)
+    tip = pr_followup.exact_sha(pr_followup.api(repo, f"git/ref/{ref}")["object"]["sha"])
+    if sha != tip and pr_followup.api(
+        repo, f"compare/{sha}...{tip}"
+    ).get("status") != "ahead":
+        raise pr_followup.NotEligible(f"Commit is not retained on {ref.removeprefix('heads/')}")
+
+
+def validate_recovery(repo: str, parent: str, source: str, evidence: str) -> None:
+    """Reject candidate source/evidence before a manual recovery checkout."""
+    if parent:
+        raise pr_followup.NotEligible("Explicit archive recovery has no automatic parent")
+    require_ancestor(repo, source, "heads/dev")
+    require_ancestor(repo, evidence, "heads/build/dev")
+
+
 def require_published(repo: str, plan: dict, evidence: str) -> str:
     """Bind the build commit and its unique package plan to the producer."""
     evidence = pr_followup.exact_sha(evidence)
-    tip = pr_followup.exact_sha(
-        pr_followup.api(repo, "git/ref/heads/build/dev")["object"]["sha"]
-    )
-    if evidence != tip and pr_followup.api(
-        repo, f"compare/{evidence}...{tip}"
-    ).get("status") != "ahead":
-        raise pr_followup.NotEligible("Evidence is not retained on build/dev")
+    require_ancestor(repo, evidence, "heads/build/dev")
     if len(plan["steps"]) != 1:
         raise pr_followup.NotEligible("Expected one accepted active step")
     step = next(iter(plan["steps"]))
@@ -209,11 +221,7 @@ def validate_delivery(
             != f"Archive {folder}\n\nAccepted source {source}\nEvidence {evidence}"
         ):
             raise pr_followup.NotEligible("Required archive does not match publication")
-        archive_tip = pr_followup.api(repo, "git/ref/heads/archive/steps")["object"]["sha"]
-        if tag["sha"] != archive_tip and pr_followup.api(
-            repo, f"compare/{tag['sha']}...{archive_tip}"
-        ).get("status") != "ahead":
-            raise pr_followup.NotEligible("Snapshot is not retained in archive history")
+        require_ancestor(repo, tag["sha"], "heads/archive/steps")
 
 
 def install_staging(repo: str, parent: str, staging: Path, checkout: Path) -> None:
@@ -279,7 +287,7 @@ def request_agent(repo: str, parent: str, source: str, evidence: str) -> None:
 def main() -> None:
     """Execute one trusted receiver operation."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("prepare", "install", "dispatch", "archive", "agent", "after-archive"))
+    parser.add_argument("operation", choices=("prepare", "install", "dispatch", "archive", "recovery", "agent", "after-archive"))
     operation = parser.parse_args().operation
     repo = os.environ["GITHUB_REPOSITORY"]
     parent = os.environ["PARENT_RUN"]
@@ -298,6 +306,8 @@ def main() -> None:
         if accept not in {"true", "false"}:
             raise ValueError("Invalid publication acceptance intent")
         request_delivery(repo, plan, os.environ["EVIDENCE"], accept == "true", checkout)
+    elif operation == "recovery":
+        validate_recovery(repo, parent, os.environ["SOURCE"], os.environ["EVIDENCE"])
     else:
         source, evidence = os.environ["SOURCE"], os.environ["EVIDENCE"]
         software = os.environ.get("SOFTWARE", "true")
