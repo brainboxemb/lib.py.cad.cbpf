@@ -16,8 +16,8 @@ from urllib.parse import urlsplit
 
 from forge_dev_tools.pages.verification.search import (
     audit_combined_site,
-    audit_independent_lane,
     audit_google_indexing,
+    audit_independent_lane,
 )
 
 
