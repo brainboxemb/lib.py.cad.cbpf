@@ -1,0 +1,2811 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3582,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3582,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"94f4b991bd4342ad879d4473fdfd051a-342\",\n  \"revision\": 744959832827144\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3583,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3583,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3584,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3584,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"94f4b991bd4342ad879d4473fdfd051a-343\",\n  \"revision\": 744959832827146\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3585,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3585,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3586,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3586,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3587,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3587,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3588,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3588,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3589,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3589,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 6,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3590,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3590,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          71.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          69.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          21.02433083063816,\n          10.589608498391996,\n          6.996006229313659\n        ],\n        \"min\": [\n          6.975669169361846,\n          -0.5896084983919966,\n          -7.996006229313659\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 3,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 763.4070148223201\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 771.4070148223201\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3591,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3591,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"first_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      0.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d9\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"first_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3592,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3592,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"factor_n\",\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"factor_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d13\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3593,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3593,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(2 mm + ((position_mm + -2 mm) * factor_n))\",\n      \"(-1 mm + (4 mm * factor_n))\",\n      \"(1 mm + (-1 mm * factor_n))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3594,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3594,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Cylinder1\",\n        \"Move1\",\n        \"Move2\",\n        \"Scale1\",\n        \"Move3\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3595,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "first_deg",
+            "expression": 65
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3595,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 65.0,\n  \"errors\": [],\n  \"expression\": \"65\",\n  \"name\": \"first_deg\",\n  \"recomputed\": 3,\n  \"restored\": 0,\n  \"value\": 65.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3596,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3596,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          71.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          69.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          21.46839825971781,\n          11.138203538559704,\n          6.114094612109121\n        ],\n        \"min\": [\n          6.5316017402821975,\n          -1.1382035385597065,\n          -7.11409461210912\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 3,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 763.4070148223199\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 771.4070148223199\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3597,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3597,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"first_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      0.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d9\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"first_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3598,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3598,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"factor_n\",\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"factor_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d13\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3599,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3599,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(2 mm + ((position_mm + -2 mm) * factor_n))\",\n      \"(-1 mm + (4 mm * factor_n))\",\n      \"(1 mm + (-1 mm * factor_n))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3600,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3600,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Cylinder1\",\n        \"Move1\",\n        \"Move2\",\n        \"Scale1\",\n        \"Move3\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3601,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "size_mm",
+            "expression": 8
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3601,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 8.0,\n  \"errors\": [],\n  \"expression\": \"8\",\n  \"name\": \"size_mm\",\n  \"recomputed\": 5,\n  \"restored\": 0,\n  \"value\": 8.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3602,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3602,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          71.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          69.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          22.254562867012112,\n          12.564320346307383,\n          7.473556292664098\n        ],\n        \"min\": [\n          5.745437132987892,\n          -2.5643203463073845,\n          -8.473556292664096\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 3,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 1357.1680263507908\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 1365.1680263507908\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3603,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3603,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"first_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      0.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d9\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"first_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3604,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3604,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"factor_n\",\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"factor_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d13\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3605,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3605,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(2 mm + ((position_mm + -2 mm) * factor_n))\",\n      \"(-1 mm + (4 mm * factor_n))\",\n      \"(1 mm + (-1 mm * factor_n))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3606,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3606,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Cylinder1\",\n        \"Move1\",\n        \"Move2\",\n        \"Scale1\",\n        \"Move3\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3607,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3607,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 27097,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3608,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3608,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 6,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3609,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3609,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          71.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          69.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          22.254562867012112,\n          12.564320346307383,\n          7.473556292664098\n        ],\n        \"min\": [\n          5.745437132987892,\n          -2.5643203463073845,\n          -8.473556292664096\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 3,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 1357.1680263507908\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 1365.1680263507908\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3610,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3610,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"first_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      0.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d9\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"first_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3611,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3611,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"factor_n\",\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"factor_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d13\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3612,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3612,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(2 mm + ((position_mm + -2 mm) * factor_n))\",\n      \"(-1 mm + (4 mm * factor_n))\",\n      \"(1 mm + (-1 mm * factor_n))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3613,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3613,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Cylinder1\",\n        \"Move1\",\n        \"Move2\",\n        \"Scale1\",\n        \"Move3\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3614,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "factor_n",
+            "expression": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3614,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"errors\": [],\n  \"expression\": \"2\",\n  \"name\": \"factor_n\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3615,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3615,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          71.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          69.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          29.00608382268281,\n          17.08576046174318,\n          9.631408390218796\n        ],\n        \"min\": [\n          6.993916177317185,\n          -3.085760461743177,\n          -11.631408390218795\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 3,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 3216.9908772759486\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 3224.9908772759486\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3616,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3616,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"first_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      0.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d9\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"first_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3617,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3617,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"factor_n\",\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"factor_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d13\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3618,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3618,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(2 mm + ((position_mm + -2 mm) * factor_n))\",\n      \"(-1 mm + (4 mm * factor_n))\",\n      \"(1 mm + (-1 mm * factor_n))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3619,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3619,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Cylinder1\",\n        \"Move1\",\n        \"Move2\",\n        \"Scale1\",\n        \"Move3\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3620,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "last_deg",
+            "expression": 80
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3620,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 80.0,\n  \"errors\": [],\n  \"expression\": \"80\",\n  \"name\": \"last_deg\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 80.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3621,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3621,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          71.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          69.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          27.15933617641563,\n          17.748074215026236,\n          9.631408390218796\n        ],\n        \"min\": [\n          8.840663823584364,\n          -3.748074215026238,\n          -11.631408390218795\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 3,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 3216.9908772759486\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 3224.9908772759486\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3622,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3622,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"first_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      0.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d9\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"first_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3623,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3623,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"factor_n\",\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"factor_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d13\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3624,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3624,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(2 mm + ((position_mm + -2 mm) * factor_n))\",\n      \"(-1 mm + (4 mm * factor_n))\",\n      \"(1 mm + (-1 mm * factor_n))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3625,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3625,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Cylinder1\",\n        \"Move1\",\n        \"Move2\",\n        \"Scale1\",\n        \"Move3\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3626,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "position_mm",
+            "expression": 15
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3626,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 15.0,\n  \"errors\": [],\n  \"expression\": \"15\",\n  \"name\": \"position_mm\",\n  \"recomputed\": 4,\n  \"restored\": 0,\n  \"value\": 15.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3627,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3627,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          71.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          69.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          37.159336176415636,\n          17.748074215026236,\n          9.631408390218796\n        ],\n        \"min\": [\n          18.840663823584364,\n          -3.7480742150262367,\n          -11.631408390218795\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 3,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 3216.990877275947\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 3224.990877275947\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3628,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3628,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"first_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      0.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d9\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"first_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3629,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3629,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"factor_n\",\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"factor_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d13\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3630,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3630,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(2 mm + ((position_mm + -2 mm) * factor_n))\",\n      \"(-1 mm + (4 mm * factor_n))\",\n      \"(1 mm + (-1 mm * factor_n))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3631,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3631,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Cylinder1\",\n        \"Move1\",\n        \"Move2\",\n        \"Scale1\",\n        \"Move3\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3632,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3632,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 66560,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3633,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3633,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 6,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3634,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3634,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          71.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          69.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          37.159336176415636,\n          17.748074215026236,\n          9.631408390218796\n        ],\n        \"min\": [\n          18.840663823584364,\n          -3.7480742150262367,\n          -11.631408390218795\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 3,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 3216.990877275947\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 3224.990877275947\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3635,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3635,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"first_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      0.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d9\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"first_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3636,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3636,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"factor_n\",\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"factor_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d13\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3637,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3637,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(2 mm + ((position_mm + -2 mm) * factor_n))\",\n      \"(-1 mm + (4 mm * factor_n))\",\n      \"(1 mm + (-1 mm * factor_n))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3638,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3638,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Cylinder1\",\n        \"Move1\",\n        \"Move2\",\n        \"Scale1\",\n        \"Move3\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3639,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "first_deg",
+            "expression": -35
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3639,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": -35.0,\n  \"errors\": [],\n  \"expression\": \"-35\",\n  \"name\": \"first_deg\",\n  \"recomputed\": 3,\n  \"restored\": 0,\n  \"value\": -35.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3640,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3640,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          71.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          69.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          36.75702407992479,\n          18.120380402545738,\n          10.141827845120305\n        ],\n        \"min\": [\n          19.242975920075214,\n          -4.120380402545742,\n          -12.141827845120302\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 3,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 3216.9908772759472\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 3224.9908772759472\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3641,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3641,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"first_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      0.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d9\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"first_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3642,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3642,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"factor_n\",\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"factor_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d13\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3643,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3643,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(2 mm + ((position_mm + -2 mm) * factor_n))\",\n      \"(-1 mm + (4 mm * factor_n))\",\n      \"(1 mm + (-1 mm * factor_n))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3644,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3644,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Cylinder1\",\n        \"Move1\",\n        \"Move2\",\n        \"Scale1\",\n        \"Move3\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3645,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "factor_n",
+            "expression": 0.75
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3645,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 0.75,\n  \"errors\": [],\n  \"expression\": \"0.75\",\n  \"name\": \"factor_n\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 0.75\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3646,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3646,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          71.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          69.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          15.033884029971794,\n          6.170142650954654,\n          4.428185441920114\n        ],\n        \"min\": [\n          8.466115970028204,\n          -2.1701426509546535,\n          -3.928185441920113\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 3,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 169.64600329384876\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 177.64600329384876\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3647,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3647,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"first_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      0.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d9\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"first_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3648,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3648,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"factor_n\",\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"factor_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d13\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3649,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3649,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(2 mm + ((position_mm + -2 mm) * factor_n))\",\n      \"(-1 mm + (4 mm * factor_n))\",\n      \"(1 mm + (-1 mm * factor_n))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3650,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3650,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Cylinder1\",\n        \"Move1\",\n        \"Move2\",\n        \"Scale1\",\n        \"Move3\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3651,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3651,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 20975,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3652,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3652,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 6,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3653,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3653,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          71.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          69.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          15.033884029971794,\n          6.170142650954654,\n          4.428185441920114\n        ],\n        \"min\": [\n          8.466115970028204,\n          -2.1701426509546535,\n          -3.928185441920113\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 3,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 169.64600329384876\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 177.64600329384876\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3654,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3654,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"first_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      0.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d9\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"first_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3655,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3655,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"factor_n\",\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"factor_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d13\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3656,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3656,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(2 mm + ((position_mm + -2 mm) * factor_n))\",\n      \"(-1 mm + (4 mm * factor_n))\",\n      \"(1 mm + (-1 mm * factor_n))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3657,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3657,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Cylinder1\",\n        \"Move1\",\n        \"Move2\",\n        \"Scale1\",\n        \"Move3\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3658,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "size_mm",
+            "expression": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3658,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 4.0,\n  \"errors\": [],\n  \"expression\": \"4\",\n  \"name\": \"size_mm\",\n  \"recomputed\": 5,\n  \"restored\": 0,\n  \"value\": 4.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3659,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3659,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          71.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          69.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          13.541342769373475,\n          4.932365107672761,\n          3.5678207873935452\n        ],\n        \"min\": [\n          9.958657230626525,\n          -0.9323651076727609,\n          -3.0678207873935444\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 3,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 42.4115008234622\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 50.4115008234622\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3660,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3660,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"first_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      0.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d9\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"first_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3661,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3661,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"factor_n\",\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"factor_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d13\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3662,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3662,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(2 mm + ((position_mm + -2 mm) * factor_n))\",\n      \"(-1 mm + (4 mm * factor_n))\",\n      \"(1 mm + (-1 mm * factor_n))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3663,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3663,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Cylinder1\",\n        \"Move1\",\n        \"Move2\",\n        \"Scale1\",\n        \"Move3\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3664,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "last_deg",
+            "expression": -20
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3664,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": -20.0,\n  \"errors\": [],\n  \"expression\": \"-20\",\n  \"name\": \"last_deg\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": -20.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3665,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3665,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          71.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          69.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          14.630429154908477,\n          4.059377527766344,\n          3.5678207873935452\n        ],\n        \"min\": [\n          8.869570845091525,\n          -0.05937752776634264,\n          -3.0678207873935444\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 3,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 42.41150082346221\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 50.41150082346221\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3666,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3666,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"first_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      0.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d9\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"first_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3667,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3667,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"factor_n\",\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"factor_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d13\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3668,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3668,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(2 mm + ((position_mm + -2 mm) * factor_n))\",\n      \"(-1 mm + (4 mm * factor_n))\",\n      \"(1 mm + (-1 mm * factor_n))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3669,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3669,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Cylinder1\",\n        \"Move1\",\n        \"Move2\",\n        \"Scale1\",\n        \"Move3\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3670,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3670,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 19057,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3671,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3671,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 6,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0185/native-workers/worker-2/examples/curved_oblique_cylinder_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3672,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3672,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          71.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          69.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          14.630429154908477,\n          4.059377527766344,\n          3.5678207873935452\n        ],\n        \"min\": [\n          8.869570845091525,\n          -0.05937752776634264,\n          -3.0678207873935444\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 3,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 42.41150082346221\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 50.41150082346221\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3673,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3673,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"first_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      0.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d9\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"first_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d12\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3674,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3674,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"factor_n\",\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"factor_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d13\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3675,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3675,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(2 mm + ((position_mm + -2 mm) * factor_n))\",\n      \"(-1 mm + (4 mm * factor_n))\",\n      \"(1 mm + (-1 mm * factor_n))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3676,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3676,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Cylinder1\",\n        \"Move1\",\n        \"Move2\",\n        \"Scale1\",\n        \"Move3\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "join",
+        "left": {
+          "geometry": {
+            "type": "position3d",
+            "source": {
+              "geometry": {
+                "type": "box",
+                "length": 60.0,
+                "width": 40.0,
+                "height": 10.0
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "anchor": "bottom"
+            },
+            "target": [
+              3.0,
+              4.0,
+              0.0
+            ]
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "right": {
+          "geometry": {
+            "type": "attachment",
+            "target": {
+              "owner": {
+                "geometry": {
+                  "type": "position3d",
+                  "source": {
+                    "geometry": {
+                      "type": "box",
+                      "length": 60.0,
+                      "width": 40.0,
+                      "height": 10.0
+                    },
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "anchor": "bottom"
+                  },
+                  "target": [
+                    3.0,
+                    4.0,
+                    0.0
+                  ]
+                },
+                "position": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "name": "top"
+            },
+            "child": {
+              "owner": {
+                "geometry": {
+                  "type": "cylinder",
+                  "diameter": 10.0,
+                  "height": 20.0,
+                  "axis": "X"
+                },
+                "position": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "name": "bottom"
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
