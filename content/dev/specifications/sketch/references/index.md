@@ -23,9 +23,9 @@ with Sketch(plane=plate.face(Faces.TOP)) as sketch:
 model = plate - sketch.extrude(through_all=True)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/examples/face_through/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/examples/face_through/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/examples/face_through/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/examples/face_through/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/examples/face_through/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/examples/face_through/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/examples/face_through/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/examples/face_through/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/examples/face_through/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/examples/face_through/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/examples/face_through/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/examples/face_through/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/examples/face_through/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/examples/face_through/preview.png)
 
 ## Expected behavior
 
@@ -143,13 +143,13 @@ model = sketch.extrude(4, name="Prism")
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/examples/sketch_plate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/examples/sketch_plate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/examples/sketch_plate/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/examples/stub_sketch_plate/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/api-examples/sketch.sketch/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/api-examples/sketch.sketch/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/api-examples/sketch.sketch/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/examples/sketch_plate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/examples/sketch_plate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/examples/sketch_plate/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/examples/stub_sketch_plate/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/api-examples/sketch.sketch/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/api-examples/sketch.sketch/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/api-examples/sketch.sketch/3.json)
 
 
 {{< /forge-details >}}
@@ -186,20 +186,20 @@ Test: **[TEST-SKREF-IDENTITY](https://github.com/brainboxemb/lib.py.cad.cbpf/blo
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_reference.py::test_independent_equal_entities | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_independent_equal_entities | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
 
 Test: **[TEST-SKREF-FOREIGN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/unit/ir/test_sketch_reference.py#L70)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_reference.py::test_foreign_and_ambiguous_sources | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_foreign_and_ambiguous_sources | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
 
 Test: **[TEST-SKREF-ROUND](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/unit/ir/test_sketch_reference.py#L153)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_reference.py::test_whole_round_curve_and_center&#91;source0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_whole_round_curve_and_center&#91;source1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_whole_round_curve_and_center&#91;source0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_whole_round_curve_and_center&#91;source1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -221,16 +221,16 @@ Test: **[TEST-SKREF-CLOSED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_reference.py::test_closed_endpoints_share_vertex&#91;0-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_closed_endpoints_share_vertex&#91;1-2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_closed_endpoints_share_vertex&#91;2-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_closed_endpoints_share_vertex&#91;3-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_closed_endpoints_share_vertex&#91;0-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_closed_endpoints_share_vertex&#91;1-2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_closed_endpoints_share_vertex&#91;2-3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_closed_endpoints_share_vertex&#91;3-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
 
 Test: **[TEST-SKREF-OPEN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/unit/ir/test_sketch_reference.py#L106)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_reference.py::test_open_chain_terminal_and_arc_center | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_open_chain_terminal_and_arc_center | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -252,9 +252,9 @@ Test: **[TEST-SKREF-DATUM](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_reference.py::test_sketch_local_datums&#91;axis_x&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_sketch_local_datums&#91;axis_y&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_sketch_local_datums&#91;origin&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_sketch_local_datums&#91;axis_x&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_sketch_local_datums&#91;axis_y&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_sketch_local_datums&#91;origin&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -276,33 +276,33 @@ Test: **[TEST-SKREF-ROUNDED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_reference.py::test_generated_fillet_is_not_an_authored_segment | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_generated_fillet_is_not_an_authored_segment | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
 
 Test: **[TEST-SKREF-MALFORMED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/unit/ir/test_sketch_reference.py#L205)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_reference.py::test_malformed_reference&#91;axis_x-0-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_malformed_reference&#91;curve--1-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_malformed_reference&#91;curve-0--1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_malformed_reference&#91;curve-0-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_malformed_reference&#91;curve-True-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_malformed_reference&#91;origin-None-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_malformed_reference&#91;other-0-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_malformed_reference&#91;axis_x-0-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_malformed_reference&#91;curve--1-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_malformed_reference&#91;curve-0--1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_malformed_reference&#91;curve-0-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_malformed_reference&#91;curve-True-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_malformed_reference&#91;origin-None-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_malformed_reference&#91;other-0-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
 
 Test: **[TEST-SKREF-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/unit/ir/test_sketch_reference.py#L230)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
-| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner&#91;reference8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -324,7 +324,7 @@ Test: **[TEST-SKREF-COMPAT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/ir/test_sketch_reference.py::test_reference_does_not_change_existing_sketch_wire | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d38965e6f69df258b2589ffa2c5c612c5f34fa09/current/step0185/tests/unit.xml) |
+| tests/unit/ir/test_sketch_reference.py::test_reference_does_not_change_existing_sketch_wire | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8532fddbc7b3104abfe2d8ac85e283c339c6a2bc/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
