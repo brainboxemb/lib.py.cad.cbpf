@@ -1,0 +1,20 @@
+from cbpf import Box, Circle2D, Faces, Sketch, cadmath
+
+width_cm = 70
+margin_mm = 40
+pitch_mm = 76
+ny_count = 7
+nx_count = cadmath.floor((width_cm - 2 * margin_mm) / pitch_mm) + 1
+hole_mm = 20
+
+plate = Box(width_cm, 540, 15)
+with Sketch("Hole grid", plane=plate.face(Faces.TOP)) as sketch:
+    seed = Circle2D(d=hole_mm)
+    sketch.rectangular_pattern(
+        seed,
+        count=(nx_count, ny_count),
+        spacing=pitch_mm,
+        alignment="center", suppress=[(2, 1), (6, 5)],
+    )
+
+model = plate - sketch.extrude(through_all=True)
