@@ -1,6 +1,6 @@
 # Change Request 0455 — Shape, Sketch and model construction
 
-**Status:** Approved work plan under implementation; see PR #1133 for progress and evidence.  
+**Status:** Implemented and accepted on DEV and MAIN; see PR #1133, promotion PR #1149 and the [completion review](../history/reviews/change0455-model-construction.md).  
 **Category:** Architecture  
 **Reference:** [#842](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/842), [#809](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/809)  
 **Baseline:** S185, DEV `30a6a1adaadf0ffcb2e3631d14471dc7f5be15f4`  
