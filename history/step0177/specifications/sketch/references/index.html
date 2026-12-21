@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/lib.py.cad.cbpf/history/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/lib.py.cad.cbpf/history/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/lib.py.cad.cbpf/history/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/lib.py.cad.cbpf/history/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/lib.py.cad.cbpf/history/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/lib.py.cad.cbpf/history/site.webmanifest" rel="manifest" />
+<title>Sketch entity and reference contract – CBPF history</title>
+  <meta name="description" content="Define planar geometry on a sketch plane or body reference.
+Snapshot step0177 · passed
+API reference · Expected behavior · Verification evidence
+Face-attached through cut from cbpf import Box, Circle2D, Faces, Sketch plate = Box(60, 40, 10) with Sketch(plane=plate.face(Faces.TOP)) as sketch: Circle2D(d=8).move(x=10, y=5) model = plate - sketch.extrude(through_all=True) Native model · Geometry verification · Saved-edit trace" /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/history/step0177/specifications/sketch/references/" itemprop="url" />
+
+<meta property="og:title" content="Sketch entity and reference contract">
+<meta
+  property="og:description"
+  content="
+    
+      Define planar geometry on a sketch plane or body reference.
+Snapshot step0177 · passed
+API reference · Expected behavior · Verification evidence
+Face-attached through cut
+    
+
+from cbpf import Box, Circle2D, Faces, Sketch
+
+plate = Box(60, 40, 10)
+with Sketch(plane=plate.face(Faces.TOP)) as sketch:
+    Circle2D(d=8).move(x=10, y=5)
+
+model = plate - sketch.extrude(through_all=True)
+  
+    
+
+  
+
+
+Native model · Geometry verification · Saved-edit trace
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/lib.py.cad.cbpf/history/step0177/specifications/sketch/references/"><meta property="article:section" content="step0177">
+
+
+
+
+	<meta itemprop="name" content="Sketch entity and reference contract">
+	<meta itemprop="description" content="Define planar geometry on a sketch plane or body reference.
+Snapshot step0177 · passed
+API reference · Expected behavior · Verification evidence
+Face-attached through cut from cbpf import Box, Circle2D, Faces, Sketch plate = Box(60, 40, 10) with Sketch(plane=plate.face(Faces.TOP)) as sketch: Circle2D(d=8).move(x=10, y=5) model = plate - sketch.extrude(through_all=True) Native model · Geometry verification · Saved-edit trace">
+	<meta itemprop="wordCount" content="1137">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Sketch entity and reference contract">
+	<meta name="twitter:description" content="Define planar geometry on a sketch plane or body reference.
+Snapshot step0177 · passed
+API reference · Expected behavior · Verification evidence
+Face-attached through cut from cbpf import Box, Circle2D, Faces, Sketch plate = Box(60, 40, 10) with Sketch(plane=plate.face(Faces.TOP)) as sketch: Circle2D(d=8).move(x=10, y=5) model = plate - sketch.extrude(through_all=True) Native model · Geometry verification · Saved-edit trace">
+
+    <link rel="preload" href="/lib.py.cad.cbpf/history/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
+    <link href="/lib.py.cad.cbpf/history/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
+
+  
+
+
+
+
+
+
+<script src="/lib.py.cad.cbpf/history/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/lib.py.cad.cbpf/history/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CBPF history</span>
+</a>
+<a
+  title=""
+  href="/lib.py.cad.cbpf/history/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">History overview</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current stable documentation</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current development documentation</span>
+</a><button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    <aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-[var(--hextra-navbar-height)] hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] hx:md:hidden hx:xl:block">
+  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--hextra-navbar-height)-var(--menu-height))]">
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      
+      
+              <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/history/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">History overview</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="true"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current stable documentation</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current development documentation</span>
+    </a>
+  </div></li>
+    </ul>
+
+    <div class="hx:max-xl:hidden hx:h-0 hx:w-64 hx:shrink-0"></div></div>
+  
+  
+    <div class="hx:md:hidden  hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:shadow-[0_-12px_16px_#fff] hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:dark:shadow-[0_-12px_16px_#111] hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:shadow-none hx:border-t" data-toggle-animation="show"><div class="hx:flex hx:grow hx:flex-col"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div></div></aside>
+    
+<nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
+    <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#face-attached-through-cut">Face-attached through cut
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#expected-behavior">Expected behavior
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#verification-evidence">Verification evidence
+        </a>
+      </li></ul>
+      <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
+        <button id="backToTop" tabindex="-1" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
+          <span>Scroll to top</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:inline hx:ltr:ml-1 hx:rtl:mr-1 hx:h-3.5 hx:w-3.5 hx:rounded-full hx:border hx:border-gray-500 hx:hover:border-gray-900 hx:dark:border-gray-400 hx:dark:hover:border-gray-100 hx:contrast-more:border-gray-800 hx:contrast-more:dark:border-gray-50">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--hextra-navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8 hx:pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+      <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-4 hx:md:px-12">
+        
+        
+        <br class="hx:mt-1.5 hx:text-sm" />
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Sketch entity and reference contract</h1>
+        <div class="hx:mb-16"></div>
+        <div class="content">
+          <nav class="forge-history-nav" aria-label="Step documentation">
+      <a href="/lib.py.cad.cbpf/history/">History overview</a>
+      <a href="/lib.py.cad.cbpf/history/step0177/">step0177 overview</a>
+        <a href="/lib.py.cad.cbpf/history/step0177/api/">API Reference</a>
+        <a href="/lib.py.cad.cbpf/history/step0177/cheatsheet/">Cheatsheet</a>
+        <a href="/lib.py.cad.cbpf/history/step0177/concepts/">Developer Concepts</a>
+        <a href="/lib.py.cad.cbpf/history/step0177/reference/">Developer Reference</a>
+        <a href="/lib.py.cad.cbpf/history/step0177/model-authoring/">Model Authoring Guide</a>
+        <a href="/lib.py.cad.cbpf/history/step0177/modeling-guide/">Modeling Guide</a>
+        <a href="/lib.py.cad.cbpf/history/step0177/specifications/">Specifications</a>
+    </nav>
+          <p>Define planar geometry on a sketch plane or body reference.</p>
+<p>Snapshot <strong>step0177</strong> · passed</p>
+<p><a href="../../../api/">API reference</a> · <a href="#expected-behavior">Expected behavior</a> · <a href="#verification-evidence">Verification evidence</a></p>
+<h2 data-hextra-search-id="face-attached-through-cut">Face-attached through cut<span class="hx:absolute hx:-mt-20" id="face-attached-through-cut"></span>
+    <a href="#face-attached-through-cut" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="n">plane</span><span class="o">=</span><span class="n">plate</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">))</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">-</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">through_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/examples/face_through/model.sc" target="_blank" rel="noopener">Native model</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/examples/face_through/verification.json" target="_blank" rel="noopener">Geometry verification</a> · <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/examples/face_through/reopen-session.json" target="_blank" rel="noopener">Saved-edit trace</a></p>
+<p><img src="https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/examples/face_through/preview.png" alt="Native model preview"  loading="lazy" /></p>
+<h2 data-hextra-search-id="expected-behavior">Expected behavior<span class="hx:absolute hx:-mt-20" id="expected-behavior"></span>
+    <a href="#expected-behavior" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><table>
+	<thead>
+			<tr>
+					<th>Behavior</th>
+					<th>What Forge must do</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span id="spec-skref-identity" class="forge-contract-anchor">Identity</span></td>
+					<td>Bind an exact authored sketch entity or open chain to a relative curve, vertex or center address. Reject a foreign or ambiguously reused source. Names resolve to original authored member indices, not generated boundary names, coordinates or backend IDs.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skref-connectivity" class="forge-contract-anchor">Connectivity</span></td>
+					<td>Adjacent connected endpoints resolve to one authored vertex. Closed contours wrap; open chains do not. Arc centers are distinct from endpoints.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skref-datum" class="forge-contract-anchor">Datum</span></td>
+					<td>A sketch origin and its two local principal axes have no entity or member index and are relative to the containing sketch.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skref-invalid" class="forge-contract-anchor">Invalid</span></td>
+					<td>Reject missing, malformed or incompatible addresses, generated fillet members, rounded theoretical vertices and unsupported entity families.</td>
+			</tr>
+			<tr>
+					<td><span id="spec-skref-compat" class="forge-contract-anchor">Compat</span></td>
+					<td>The internal reference contract changes no existing sketch serialization, public modeling signature, geometry or backend command contract.</td>
+			</tr>
+	</tbody>
+</table>
+<details class="forge-details">
+  <summary>API definition — signatures, parameters and examples</summary>
+  <div class="forge-details-body">
+    <p><a href="../../../api/">Standalone API Reference</a></p>
+<h2 data-hextra-search-id="api-definition">API definition<span class="hx:absolute hx:-mt-20" id="api-definition"></span>
+    <a href="#api-definition" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Snapshot: <strong>step0177</strong></p>
+<p>Qualified source: <code>b60fcbd565082b2517f9cd24e05136a0691533b5</code></p>
+<p>Qualification: <strong>passed</strong></p>
+<h3 data-hextra-search-id="sketch">Sketch<span class="hx:absolute hx:-mt-20" id="sketch"></span>
+    <a href="#sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><h4 data-hextra-search-id="sketch-sketch">Sketch<span class="hx:absolute hx:-mt-20" id="sketch-sketch"></span>
+    <a href="#sketch-sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h4><p>Use Sketch with a Python with statement to collect planar curves in a local coordinate system. The sketch may contain profiles, lines or supported pattern operations. It does not create a solid or modify another body until a modeling operation is applied.</p>
+<p><strong>Sketch lifetime.</strong> Create and change the entities inside the with block. Leaving the block successfully completes the sketch. A completed sketch cannot be modified or opened again. Do not nest sketch contexts.</p>
+<p><strong>Plane.</strong> Use Plane.XY, Plane.XZ or Plane.YZ, a ConstructionPlane, a named body reference or a Face. All curve coordinates are local to the selected plane. A standard-plane offset moves the sketch along its positive normal; for XZ this is the negative Y direction. A body reference supplies its coordinate system, whereas a Face attaches the sketch to an actual planar face in SolidCraft.</p>
+<p><strong>Extruded body references.</strong> For finite standard-plane extrusions, the original extent determines the cap references: top and bottom for XY, front and back for XZ, and right and left for YZ. A reference taken from an earlier extrusion retains its original extent and orientation after a later finite join or cut on the same body. It does not automatically select a new exterior face.</p>
+<p>Single unpatterned rectangle, rounded rectangle and circle extrusions also support exact side references. Fixed rotations carry the reference coordinate system with the body. For supported joined extrusions with matching support normals, the current outer reference follows the outer extent of both operands. Arbitrary contour-side references, parameter-dependent angular reference frames and general extreme points after cuts are not supported.</p>
+<p><strong>Custom planes.</strong> A reusable ConstructionPlane retains its translations and rotations, including parameter dependencies. Do not combine it with offset, origin or rotation. Alternatively, specify an explicit origin in owning XYZ coordinates and a fixed rotation tuple in degrees, applied X then Y then Z about that origin. These keywords require a standard plane and zero offset.</p>
+<p>Explicit coordinate systems support sketching, finite extrusion and revolution around a coplanar axis with fixed rotation. Loft and path patterns remain outside this supported scope.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Sketch</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Sketch&#39;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">Plane</span><span class="o">.</span><span class="n">XY</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Usage</strong></p>
+<p>Draw a rectangular plate with two circular holes.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Plate&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">Plane</span><span class="o">.</span><span class="n">XY</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=-</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">sketch</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th>Type</th>
+					<th>Unit</th>
+					<th>Default</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>name</td>
+					<td>str</td>
+					<td>—</td>
+					<td>Sketch</td>
+					<td>User-facing name.</td>
+			</tr>
+			<tr>
+					<td>plane</td>
+					<td><a href="../../../api/geometry/#geometry-plane">Plane</a> | <a href="../../../api/geometry/#geometry-constructionplane">ConstructionPlane</a> | <a href="../../../api/geometry/#geometry-reference">Reference</a> | Face</td>
+					<td>—</td>
+					<td>Plane.XY</td>
+					<td>Standard plane, construction plane, body reference or planar face.</td>
+			</tr>
+			<tr>
+					<td>offset</td>
+					<td>Scalar</td>
+					<td>mm</td>
+					<td>0</td>
+					<td>Signed standard-plane normal displacement.</td>
+			</tr>
+			<tr>
+					<td>origin</td>
+					<td>tuple[Scalar, Scalar, Scalar] | None</td>
+					<td>mm</td>
+					<td>None</td>
+					<td>Explicit XYZ coordinates in the owning coordinate system.</td>
+			</tr>
+			<tr>
+					<td>rotation</td>
+					<td>tuple[float, float, float] | None</td>
+					<td>deg</td>
+					<td>None</td>
+					<td>Fixed XYZ angles about the owning axes.</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Returns:</strong> Sketch. A completed planar sketch.</p>
+<p><strong>Complete examples</strong></p>
+<p><strong>Face-attached through cut</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Faces</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="n">plane</span><span class="o">=</span><span class="n">plate</span><span class="o">.</span><span class="n">face</span><span class="p">(</span><span class="n">Faces</span><span class="o">.</span><span class="n">TOP</span><span class="p">))</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">-</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">through_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Plate sketch</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&#34;Plate&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">Plane</span><span class="o">.</span><span class="n">XY</span><span class="p">)</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=-</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">sketch</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Explicit oblique sketch frame</strong></p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Tilted&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">Plane</span><span class="o">.</span><span class="n">XY</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">rotation</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="k">as</span> <span class="n">sketch</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">sketch</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&#34;Prism&#34;</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p><strong>Support</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Frontend</td>
+					<td>available</td>
+			</tr>
+			<tr>
+					<td>SolidCraft</td>
+					<td>observed</td>
+			</tr>
+			<tr>
+					<td>Stub</td>
+					<td>simulated</td>
+			</tr>
+	</tbody>
+</table>
+<ul>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/examples/sketch_plate/ir.json" target="_blank" rel="noopener">Ir Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/examples/sketch_plate/execution.json" target="_blank" rel="noopener">Execution Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/examples/sketch_plate/verification.json" target="_blank" rel="noopener">Verification Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/examples/stub_sketch_plate/execution.json" target="_blank" rel="noopener">Stub Evidence</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/api-examples/sketch.sketch/1.json" target="_blank" rel="noopener">Example 1 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/api-examples/sketch.sketch/2.json" target="_blank" rel="noopener">Example 2 Ir</a></li>
+<li><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/api-examples/sketch.sketch/3.json" target="_blank" rel="noopener">Example 3 Ir</a></li>
+</ul>
+
+  </div>
+</details>
+
+<h2 data-hextra-search-id="verification-evidence">Verification evidence<span class="hx:absolute hx:-mt-20" id="verification-evidence"></span>
+    <a href="#verification-evidence" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><strong>5 verification obligations</strong> · 5 functional specifications · 0 backend specifications</p>
+<p>Snapshot: <strong>step0177</strong> · Qualification: <strong>passed</strong></p>
+<p>Qualified source: <code>b60fcbd565082b2517f9cd24e05136a0691533b5</code></p>
+<p>Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.</p>
+<p>Native runtime: solidcraft-cli 0.61.0.</p>
+<p><a href="../../verification-matrix/">Full verification matrix</a></p>
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Identity</span>
+    <span class="forge-record-owner">IR unit</span>
+    <span class="forge-status forge-status-ok">4 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skref-identity">
+    <p>Resolve exact original members of independent equal contours, round curves and foreign or ambiguously reused sources.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Relative addresses identify their exact source and normalize original names without coordinate or backend identity.</li>
+</ul>
+<p>Verification ID: <code>VER-SKREF-IDENTITY</code></p>
+<p>Verifies: <a href="#spec-skref-identity"><code>SPEC-SKREF-IDENTITY</code></a></p>
+<p>Owner: unit.ir</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b60fcbd565082b2517f9cd24e05136a0691533b5/tests/unit/ir/test_sketch_reference.py#L46" target="_blank" rel="noopener">TEST-SKREF-IDENTITY</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_independent_equal_entities</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b60fcbd565082b2517f9cd24e05136a0691533b5/tests/unit/ir/test_sketch_reference.py#L66" target="_blank" rel="noopener">TEST-SKREF-FOREIGN</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_foreign_and_ambiguous_sources</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b60fcbd565082b2517f9cd24e05136a0691533b5/tests/unit/ir/test_sketch_reference.py#L143" target="_blank" rel="noopener">TEST-SKREF-ROUND</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_whole_round_curve_and_center[source0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_whole_round_curve_and_center[source1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Connectivity</span>
+    <span class="forge-record-owner">IR unit</span>
+    <span class="forge-status forge-status-ok">5 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skref-connectivity">
+    <p>Compare adjacent endpoint references of closed mixed contours and an open tangent chain.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Connected endpoints share one index; closed wrap, open terminal and arc center remain distinct.</li>
+</ul>
+<p>Verification ID: <code>VER-SKREF-CONNECTIVITY</code></p>
+<p>Verifies: <a href="#spec-skref-connectivity"><code>SPEC-SKREF-CONNECTIVITY</code></a></p>
+<p>Owner: unit.ir</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b60fcbd565082b2517f9cd24e05136a0691533b5/tests/unit/ir/test_sketch_reference.py#L84" target="_blank" rel="noopener">TEST-SKREF-CLOSED</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_closed_endpoints_share_vertex[0-1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_closed_endpoints_share_vertex[1-2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_closed_endpoints_share_vertex[2-3]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_closed_endpoints_share_vertex[3-0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b60fcbd565082b2517f9cd24e05136a0691533b5/tests/unit/ir/test_sketch_reference.py#L102" target="_blank" rel="noopener">TEST-SKREF-OPEN</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_open_chain_terminal_and_arc_center</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Datum</span>
+    <span class="forge-record-owner">IR unit</span>
+    <span class="forge-status forge-status-ok">3 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skref-datum">
+    <p>Reference the origin and local axes of a positioned sketch.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>The address contains no entity, member or world coordinates.</li>
+</ul>
+<p>Verification ID: <code>VER-SKREF-DATUM</code></p>
+<p>Verifies: <a href="#spec-skref-datum"><code>SPEC-SKREF-DATUM</code></a></p>
+<p>Owner: unit.ir</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b60fcbd565082b2517f9cd24e05136a0691533b5/tests/unit/ir/test_sketch_reference.py#L130" target="_blank" rel="noopener">TEST-SKREF-DATUM</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_sketch_local_datums[axis_x]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_sketch_local_datums[axis_y]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_sketch_local_datums[origin]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Invalid</span>
+    <span class="forge-record-owner">IR unit</span>
+    <span class="forge-status forge-status-ok">17 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skref-invalid">
+    <p>Construct malformed references and resolve invalid members, types and rounded corners.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>INVALID_SKETCH_REFERENCE is returned; generated names and missing members are not substituted.</li>
+</ul>
+<p>Verification ID: <code>VER-SKREF-INVALID</code></p>
+<p>Verifies: <a href="#spec-skref-invalid"><code>SPEC-SKREF-INVALID</code></a></p>
+<p>Owner: unit.ir</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b60fcbd565082b2517f9cd24e05136a0691533b5/tests/unit/ir/test_sketch_reference.py#L161" target="_blank" rel="noopener">TEST-SKREF-ROUNDED</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_generated_fillet_is_not_an_authored_segment</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b60fcbd565082b2517f9cd24e05136a0691533b5/tests/unit/ir/test_sketch_reference.py#L195" target="_blank" rel="noopener">TEST-SKREF-MALFORMED</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_malformed_reference[axis_x-0-None]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_malformed_reference[curve&ndash;1-0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_malformed_reference[curve-0&ndash;1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_malformed_reference[curve-0-False]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_malformed_reference[curve-True-0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_malformed_reference[origin-None-0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_malformed_reference[other-0-0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b60fcbd565082b2517f9cd24e05136a0691533b5/tests/unit/ir/test_sketch_reference.py#L220" target="_blank" rel="noopener">TEST-SKREF-INVALID</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner[reference0]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner[reference1]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner[reference2]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner[reference3]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner[reference4]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner[reference5]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner[reference6]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner[reference7]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_invalid_reference_in_owner[reference8]</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-record">
+  <summary>
+    <span class="forge-record-title">Compat</span>
+    <span class="forge-record-owner">IR unit</span>
+    <span class="forge-status forge-status-ok">1 passed</span>
+  </summary>
+  <div class="forge-record-body" id="ver-skref-compat">
+    <p>Compare existing sketch serialization before and after reference resolution.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li>Existing sketch wire data remains exactly unchanged.</li>
+</ul>
+<p>Verification ID: <code>VER-SKREF-COMPAT</code></p>
+<p>Verifies: <a href="#spec-skref-compat"><code>SPEC-SKREF-COMPAT</code></a></p>
+<p>Owner: unit.ir</p>
+<p>Test: <strong><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b60fcbd565082b2517f9cd24e05136a0691533b5/tests/unit/ir/test_sketch_reference.py#L234" target="_blank" rel="noopener">TEST-SKREF-COMPAT</a></strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Exact pytest case</th>
+					<th>Outcome</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>tests/unit/ir/test_sketch_reference.py::test_reference_does_not_change_existing_sketch_wire</td>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3b822b5eca9774f10e50dc64e14a1e47c18f10cc/step0177/tests/unit.xml" target="_blank" rel="noopener">passed</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+<details class="forge-details">
+  <summary>Controlled specification references</summary>
+  <div class="forge-details-body">
+    <table>
+	<thead>
+			<tr>
+					<th>Identity</th>
+					<th>Contract</th>
+					<th>Refines / realizes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="#spec-skref-identity"><code>SPEC-SKREF-IDENTITY</code></a></td>
+					<td>Identity</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skref-connectivity"><code>SPEC-SKREF-CONNECTIVITY</code></a></td>
+					<td>Connectivity</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skref-datum"><code>SPEC-SKREF-DATUM</code></a></td>
+					<td>Datum</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skref-invalid"><code>SPEC-SKREF-INVALID</code></a></td>
+					<td>Invalid</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td><a href="#spec-skref-compat"><code>SPEC-SKREF-COMPAT</code></a></td>
+					<td>Compat</td>
+					<td>—</td>
+			</tr>
+	</tbody>
+</table>
+
+  </div>
+</details>
+
+
+          
+        </div>
+        <div class="hx:mt-16"></div>
+        
+        
+      </main>
+    </article>
+  </div>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hx:mx-auto hx:flex hx:gap-2 hx:py-2 hx:px-4 hextra-max-footer-width"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div><hr class="hx:border-gray-200 hx:dark:border-neutral-800" /><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/lib.py.cad.cbpf/history/js/main.min.86087c77503435467d5b19a369cf15386d088cb3b24b4524dec3373f384ae2da.js" integrity="sha256-hgh8d1A0NUZ9Wxmjac8VOG0IjLOyS0Uk3sM3PzhK4to="></script>
+
+  </body>
+</html>
