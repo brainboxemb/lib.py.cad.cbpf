@@ -19,3 +19,9 @@ I050 is an independent draft from the same accepted baseline as I049; the two ch
 ## Draft checkpoint
 
 I048 accepted JUnit confirms 9 cases in basic_2d and 117 in basic_3d. Draft 48520254796 passed on the original baseline: 1,447 unit cases collected and passed. DEV subsequently integrated the reader update #869 and I049 #875, neither of which changes these five test paths. Synchronize the issue branch to the accepted DEV revision `003e37e3` before Ready. The intended full counts after both ownership packages are 1,430 unit and 438 source integration, with no case removed. Await I049 permanent evidence before acceptance.
+
+## Acceptance evidence
+
+PR #879 integrated at `9e4e116c`. I050 [manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3467b9ad27a94a2a7e8352628e9a5757bfb0c78/current/step0136/manifest.json) and [adoption receipt](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e3467b9ad27a94a2a7e8352628e9a5757bfb0c78/current/step0136/adoption.json) bind Ready 48522727314 to accepted DEV `9e4e116c`. Permanent 48523504569 passed with 29.559 s validation and zero test executions; Extended 48523778887 passed. Full primary took 192.891 s, including 122.128 s SolidCraft, with 770 CLI launches. Earlier Ready 48521829982 passed but #876 advanced DEV; reconcile the disjoint changes and repeat exact-tree qualification. All eight JUnit sets match the preceding accepted #876 build `26d63320` after twelve within-unit and 114 unit-to-integration mappings: 1,430 unit, 438 integration, 2,934 total. All 360 logical tests, 826 linked outcomes, 253 diagnostic outcomes, model selection, 26 composition records and runtime identities match after source SHA normalization. Unit-only coverage is 81.13%.
+
+Inventory: 725 documented and 345 legacy-pending functions in 93 files. No case removed, no product, gate, archive or CAD scope changes. The 120 s target is not met.
