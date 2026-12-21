@@ -1,6 +1,7 @@
 """Test preprocessing and editable parameter publication through source collaboration."""
 
 import ast
+import json
 import re
 from pathlib import Path
 
@@ -123,46 +124,42 @@ def test_dimensioned_constant_alias_is_not_an_input():
 
 
 def test_authoring_guide_examples_are_executable():
-    """Given: The Python examples in the model authoring guide and their expected parameter sets.
-    When: Load every example through Forge.
-    Then: Each has the stated parameter names and exactly one model object.
-    """
+    """Load every current model example and check its exact parameter set and root."""
     path = Path(__file__).resolve().parents[3] / "docs/dhf/model-authoring.md"
-    examples = re.findall(r"```python\n(.*?)```", path.read_text(), re.DOTALL)
-    expected = [
-        {"size_mm"},
-        {"width_mm", "thickness_mm"},
-        {"width_mm", "thickness_mm"},
-        {
-            "length_mm",
-            "width_mm",
-            "thickness_mm",
-            "hole_diameter_mm",
-            "hole_spacing_x_mm",
-            "hole_spacing_y_mm",
-        },
-        set(),
-        {
-            "flange_diameter_mm",
-            "flange_thickness_mm",
-            "hub_diameter_mm",
-            "hub_height_mm",
-            "bore_diameter_mm",
-            "bolt_diameter_mm",
-            "bolt_circle_mm",
-            "bolt_count",
-        },
-        {"inner_corner_size_mm"},
-        set(),  # Revolved named-ring selection uses literal dimensions.
-        set(),  # Reusable hole composition uses only literal dimensions.
-        {"depth_mm"},  # Historical datum follows the original extrusion input.
-        {"wall_mm", "boss_height_mm"},  # Native Boss dimensions and shell support.
-        {"size_mm", "installed"},  # Configuration uses exact editable parameters.
-        {"width_mm"},  # Compensation leaves the original standalone input.
-        {"diameter_mm"},  # Profile selection does not publish policy fields.
-    ]
+    guide = path.read_text(encoding="utf-8")
+    examples = re.findall(
+        r"<!-- model-example: ([a-z0-9-]+) -->\n"
+        r"```python\n(.*?)```",
+        guide,
+        re.DOTALL,
+    )
+    expected = {
+        "basic-plate": {"length_mm", "width_mm", "thickness_mm", "bore_diameter_mm"},
+        "component-plate": {"width_mm", "thickness_mm"},
+        "radial-section": set(),
+        "profile-selection": set(),
+        "hole-pattern": set(),
+    }
+    # Every model fence must be identified, with no duplicate example IDs.
+    assert len(examples) == len(re.findall(r"```python\n(.*?)```", guide, re.DOTALL))
     assert len(examples) == len(expected)
-    for source, names in zip(examples, expected, strict=True):
+    assert {name for name, _ in examples} == expected.keys()
+    for name, source in examples:
         model = Forge().load_model(source)
-        assert {p.name for p in model.parameters} == names
-        assert len(model.objects) == 1
+        assert {p.name for p in model.parameters} == expected[name], name
+        assert len(model.objects) == 1, name
+
+
+def test_previous_authoring_examples_preserve_model_contracts():
+    """Retain the original fourteen parameter and root checks after the rewrite."""
+    path = (
+        Path(__file__).resolve().parents[2]
+        / "fixtures/model_authoring_regressions.json"
+    )
+    cases = json.loads(path.read_text(encoding="utf-8"))
+    assert len(cases) == 14
+    assert len({case["name"] for case in cases}) == 14
+    for case in cases:
+        model = Forge().load_model(case["source"])
+        assert {p.name for p in model.parameters} == set(case["parameters"]), case["name"]
+        assert len(model.objects) == 1, case["name"]
