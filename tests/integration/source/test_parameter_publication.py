@@ -152,14 +152,13 @@ def test_authoring_guide_examples_are_executable():
 
 def test_previous_authoring_examples_preserve_model_contracts():
     """Retain the original fourteen parameter and root checks after the rewrite."""
-    path = (
-        Path(__file__).resolve().parents[2]
-        / "fixtures/model_authoring_regressions.json"
-    )
+    root = Path(__file__).resolve().parents[2]
+    path = root / "fixtures/model_authoring_regressions.json"
     cases = json.loads(path.read_text(encoding="utf-8"))
     assert len(cases) == 14
     assert len({case["name"] for case in cases}) == 14
     for case in cases:
         model = Forge().load_model(case["source"])
-        assert {p.name for p in model.parameters} == set(case["parameters"]), case["name"]
+        expected = set(case["parameters"])
+        assert {p.name for p in model.parameters} == expected, case["name"]
         assert len(model.objects) == 1, case["name"]
