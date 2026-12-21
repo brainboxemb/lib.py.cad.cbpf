@@ -85,7 +85,7 @@ Avoidable failures in the implementation included retired imports,
 formatter and test-description errors, and early-bound registration
 imports that bypassed the existing rollback observer. Those were
 corrected rather than relaxing gates. The PR's most recent Actions
-page contained 31 primary attempts (20 failures and 11 successes);
+page contained 32 primary attempts (20 failures and 12 successes);
 earlier attempts are not included in that partial inventory. Exact
 work intervals and avoidable interruption counts are unavailable.
 Future work should use repository-wide consumer checks and local
@@ -96,10 +96,13 @@ build override; the normal Ready path verified the unchanged tree.
 ## Delivery follow-up
 
 Both permanent product and package checks are complete. Current
-evidence publication on the synchronized revision is being performed
-by [MAIN delivery](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50744379574)
+evidence publication on the synchronized revision passed in [MAIN delivery](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50744379574)
 and [DEV delivery](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50744232528).
 Stable history previously contained 137 pages and DEV contained 185.
-Check the published exact source and fill the 48 missing Stable history
-pages using the existing history receiver after stable evidence is
-available. No new history snapshot, software changes or CI gate.
+The existing [history receiver](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50744551338)
+rendered and published all 48 missing pages; both lanes contain 185 step
+index pages in the deployed Git tree. Both Extended runs
+[MAIN](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50744553902) and
+[DEV](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50744547703) passed. The
+immutable S185 snapshot is unchanged. No new history snapshot, software
+changes or CI gate.
