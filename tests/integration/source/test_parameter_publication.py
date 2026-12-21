@@ -124,7 +124,12 @@ def test_dimensioned_constant_alias_is_not_an_input():
 
 
 def test_authoring_guide_examples_are_executable():
-    """Load every current model example and check its exact parameter set and root."""
+    """Check current handbook model examples.
+
+    Given: The handbook model fences and independently expected parameter sets.
+    When: Load each identified source through Forge.
+    Then: Every model fence has a unique identity, the expected inputs and one root.
+    """
     path = Path(__file__).resolve().parents[3] / "docs/dhf/model-authoring.md"
     guide = path.read_text(encoding="utf-8")
     examples = re.findall(
@@ -151,7 +156,12 @@ def test_authoring_guide_examples_are_executable():
 
 
 def test_previous_authoring_examples_preserve_model_contracts():
-    """Retain the original fourteen parameter and root checks after the rewrite."""
+    """Preserve the original handbook model regressions.
+
+    Given: The fourteen previous model sources and original expected parameters.
+    When: Load each retained source through Forge.
+    Then: Each publishes exactly its expected parameters and one model root.
+    """
     root = Path(__file__).resolve().parents[2]
     path = root / "fixtures/model_authoring_regressions.json"
     cases = json.loads(path.read_text(encoding="utf-8"))
