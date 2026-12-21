@@ -12,6 +12,7 @@ from cbpf.ir.primitives3d.box import BoxIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import Shape3DIR
 from cbpf.ir.sketch import SketchIR
+from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Plane
 
 
@@ -114,3 +115,61 @@ def _verify_mirror(backend):
     assert bodies["Seed"].maximum == pytest.approx((12, 3, 4))
     assert bodies["Reflected"].minimum == pytest.approx((1, 8, -2))
     assert bodies["Reflected"].maximum == pytest.approx((3, 12, 4))
+
+
+
+def test_direct_symbolic_sketch_direction_probe(
+    native_case, native_session, native_query
+):
+    """Distinguish editable origins from rejected direction expressions."""
+    output, command = native_case("direct_symbolic_sketch_direction")
+    with native_session(output, command) as backend:
+        native_query(
+            backend,
+            "parameters.add",
+            {"name": "angle_deg", "expression": 30, "unit": "deg"},
+        )
+        native_query(
+            backend,
+            "parameters.add",
+            {"name": "station_mm", "expression": 8, "unit": "mm"},
+        )
+        origin = [2, "station_mm", 0]
+        fixed = native_query(
+            backend,
+            "sketch.create",
+            {
+                "name": "Fixed basis",
+                "plane": {
+                    "origin": origin,
+                    "x_dir": [-0.5, math.sqrt(3) / 2, 0],
+                    "y_dir": [0, 0, 1],
+                },
+                "frame": "component",
+            },
+        )["sketch"]
+        native_query(
+            backend,
+            "sketch.line",
+            {"points": [[0, 0], [4, 0], [4, 2], [0, 2]], "closed": True},
+        )
+        native_query(backend, "sketch.finish", {})
+        frame = native_query(
+            backend, "sketch.inspect", {"sketch": fixed}
+        )["world_plane"]
+        assert frame["origin"] == pytest.approx((2, 8, 0))
+        assert frame["x_dir"] == pytest.approx((-0.5, math.sqrt(3) / 2, 0))
+        with pytest.raises(ForgeError, match="x_dir"):
+            native_query(
+                backend,
+                "sketch.create",
+                {
+                    "name": "Symbolic basis",
+                    "plane": {
+                        "origin": origin,
+                        "x_dir": ["-sin(angle_deg)", "cos(angle_deg)", 0],
+                        "y_dir": [0, 0, 1],
+                    },
+                    "frame": "component",
+                },
+            )
