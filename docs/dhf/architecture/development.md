@@ -276,7 +276,7 @@ routes are unchanged.
 
 ### CI implementation and ownership
 
-The existing [SCPF project configuration](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/main/ci.yml)
+The existing [SCPF project configuration](https://github.com/brainboxemb/lib.py.cad.scpf/blob/main/ci.yml)
 and its [qualified library template](https://github.com/brainboxemb/template.cad.library/tree/e9fb95cd22cb574d615d0bf9a8115c30bbac7ddf)
 are the reference for separating permanent CI configuration from branch-local
 build selection. The SolidCraft image, expected CLI version and repository
