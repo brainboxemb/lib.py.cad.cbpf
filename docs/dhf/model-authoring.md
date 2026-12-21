@@ -26,7 +26,7 @@ that every combination is supported by a particular backend.
 
 ## 2. Modeling principles
 
-### 2.1 Design before coding
+### Design before coding
 
 1. Identify the physical part, its function and manufacturing process.
 2. Choose functional datums, contact surfaces and independent dimensions.
@@ -41,7 +41,7 @@ corner. Derive corner coordinates from the plate dimensions and place
 holes from the mating datum. A change to the width should not require
 editing several unrelated coordinates.
 
-### 2.2 Express intent, not the CAD command stream
+### Express intent, not the CAD command stream
 
 Use a primitive for a simple block or cylinder, a sketch for a
 dimensioned section, a feature for a manufacturing operation, and a
@@ -63,7 +63,7 @@ the part.
 
 ## 3. Model structure
 
-### 3.1 A small standalone model
+### A small standalone model
 
 Declare independent dimensions first, derive dependent values next, and
 then construct the part. Keep composing the same body as material is
@@ -90,7 +90,7 @@ decisions. Use parentheses for nontrivial Boolean expressions.
 Forge collects the final unconsumed geometry roots. Use an explicit
 `model = ...` when selecting a particular function or component root.
 
-### 3.2 Functions, classes and reuse
+### Functions, classes and reuse
 
 Use functions for small parameterized constructions. An explicitly
 selected function call supports automatic binding of its reachable
@@ -117,7 +117,7 @@ names for physical parts; helper names should describe a construction
 step. Reuse an existing model only when it represents the same physical
 design, not merely because the shapes resemble each other.
 
-### 3.3 Reusable files and host setup
+### Reusable files and host setup
 
 Separate reusable parts and assemblies into ordinary Python modules.
 A flat model library can use a single file per component without a
@@ -140,7 +140,7 @@ access. For installation and CLI usage, see the [repository README](../../README
 
 ## 4. Parameters and units
 
-### 4.1 Independent inputs and derived values
+### Independent inputs and derived values
 
 Expose dimensions a designer genuinely needs to change. Derive other
 values rather than making them independent CAD parameters.
@@ -167,7 +167,7 @@ Explicit Parameter inputs can expose independent child dimensions.
 Imported plain numbers have ordinary Python semantics, not automatic
 suffix-based conversion in the selected source.
 
-### 4.2 Keep saved edits associative
+### Keep saved edits associative
 
 A saved CAD parameter change does not rerun Python control flow.
 Do not use float, int or num to make a geometric dependency fit a
@@ -213,7 +213,7 @@ from the absolute placement of [at](../../api/modeling/transformations/at.yml).
 Rotation uses the authored origin as its pivot, not an arbitrary
 geometric center.
 
-### 5.2 References and placement
+### References and placement
 
 Choose the reference that represents the intended physical relationship.
 
@@ -283,7 +283,7 @@ offset arguments.
 
 ## 6. Sketch modeling
 
-### 6.1 Choose a profile
+### Choose a profile
 
 A sketch is a work area for planar geometry; it is not material.
 Use rectangles, circles and slots where they describe the section
@@ -294,12 +294,13 @@ segments and vertices when later operations depend on them.
 ```python
 from cbpf import Circle2D, Rectangle2D, Sketch
 
-with Sketch("Flange section") as section:
+with Sketch("Plate section") as section:
     Rectangle2D(60, 40)
     Circle2D(d=8)
-body = section.extrude(10)
+body = section.extrude(10, profiles=[(-20, 0)])
 ```
 
+The point (-20, 0) identifies the plate material outside the bore.
 For nested regions, check which material region is selected; do not
 assume that every arrangement of closed curves is supported. Use
 [profile selection](../../api/modeling/sketch/select.yml) and the
@@ -307,7 +308,7 @@ assume that every arrangement of closed curves is supported. Use
 Complete a sketch before applying an operation; do not nest or reopen
 sketch contexts.
 
-### 6.2 Curves, dimensions and repetition
+### Curves, dimensions and repetition
 
 Keep relationships in symbolic dimensions rather than expanding every
 vertex by hand. A connected contour should be understandable from its
@@ -322,7 +323,7 @@ supported merely because an equivalent SolidCraft UI operation exists.
 
 ## 7. Solid modeling
 
-### 7.1 Choose the material-producing operation
+### Choose the material-producing operation
 
 | Design | Construction |
 | --- | --- |
@@ -337,7 +338,7 @@ See [solid primitives](../../api/modeling/primitives3d/) and
 OvalTube for their intended hollow sections rather than manually
 approximating the wall. OvalTube uses a true ellipse and constant wall.
 
-### 7.2 Extrusion direction and extent
+### Extrusion direction and extent
 
 Measure extrusion distances along the sketch normal. Direction.BOTH
 means total thickness, divided equally about the sketch. For example,
@@ -351,7 +352,7 @@ where a through cut expresses the intent. See the full
 [extent and region contract](../../api/modeling/features/extrude-sketch.yml)
 for start offsets, ToObject, To Next, profile selection and taper.
 
-### 7.3 Revolution and composition
+### Revolution and composition
 
 Use a principal axis when it lies in the profile plane and represents
 the intended turning axis. Use an AxisLine for a genuinely offset
@@ -365,7 +366,7 @@ operation determines which. See the [Boolean contracts](../../api/modeling/boole
 
 ## 8. Feature modeling
 
-### 8.1 Manufacturing features
+### Manufacturing features
 
 Select Hole for a hole feature, Shell for a hollow wall, Draft for
 inclined faces and fillet or chamfer for an edge treatment. Prefer
@@ -381,7 +382,7 @@ then position or copy the group before application. The first entry
 is the pivot. A group is not an independent body or a single pattern
 source. See [hole composition](../../api/modeling/primitives3d/hole-compose.yml).
 
-### 8.2 Edge selection and finishing order
+### Edge selection and finishing order
 
 Select the geometry that represents the functional edge. Prefer
 semantic face/axis selectors, original named profile segments or
@@ -450,7 +451,7 @@ an arbitrary feature from a successful body pattern.
 
 ## 10. Components and assemblies
 
-### 10.1 Physical identity
+### Physical identity
 
 A component defines a reusable part; an occurrence places that
 definition in an assembly. Independent factory calls create
@@ -475,7 +476,7 @@ A supported revolute joint is a mechanical relationship, not simply
 a convenient way to locate another part. Use on or align if no
 joint is intended.
 
-### 10.2 Appearance, drawings and exploded views
+### Appearance, drawings and exploded views
 
 Select material and appearance through the supported component or
 shape properties. Keep drawing views and annotations distinct from
@@ -512,16 +513,16 @@ for threshold direction and combination limits.
 
 ## 12. Specialized modeling
 
-### 12.1 Sheet metal
+### Sheet metal
 
-Construct sheet metal from a suitable completed planar sketch and
-define thickness and bend radius before flanges, folds or hems.
+Construct the initial sheet blank from a completed, unshifted and
+unrotated XY sketch containing one closed profile. Define thickness and bend radius before flanges, folds or hems.
 A sheet blank and an ordinary extrusion have different intent.
 Preserve the manufacturing features needed for a flat pattern.
 See [sheet metal](../../api/modeling/features/sheet-metal.yml) and
 the related [features](../../api/modeling/features/).
 
-### 12.2 Plastic parts
+### Plastic parts
 
 Establish wall thickness, support surfaces, assembly clearance and
 manufacturing direction first. Use Boss, Lip, Rest or SnapFit for
@@ -531,7 +532,7 @@ face-local placement or symbolic coordinates. See
 [plastic placement](../../api/modeling/features/plastic-on.yml) and
 the individual feature contracts.
 
-### 12.3 Manufacturing compensation
+### Manufacturing compensation
 
 Keep nominal dimensions, design clearance and process correction
 separate. grow and shrink adjust scalar dimensions per affected side,
@@ -550,7 +551,7 @@ and [dovetail](../../examples/compensated_dovetail/model.py) examples.
 
 ## 13. Model verification
 
-### 13.1 Establish independent expectations
+### Establish independent expectations
 
 Verify the physical design, not just successful execution.
 
