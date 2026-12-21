@@ -7,7 +7,7 @@ title: "Drawing"
 
 Step: **step0185** · Qualification: **passed**
 
-Source revision: `7e9606cf5c1e4c99a0b569aba72eeab2a15fa560`
+Source revision: `da04c1bc35ba09093ea570179e8b3f57b850e9c5`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -119,10 +119,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/components.drawing-dimension/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/api-examples/components.drawing-dimension/1.json)
 
 {{< /forge-details >}}
 
@@ -220,10 +220,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/components.drawing-note/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/api-examples/components.drawing-note/1.json)
 
 {{< /forge-details >}}
 
@@ -321,10 +321,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/components.drawing-revision/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/api-examples/components.drawing-revision/1.json)
 
 {{< /forge-details >}}
 
@@ -425,10 +425,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/components.drawing-view/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/api-examples/components.drawing-view/1.json)
 
 {{< /forge-details >}}
 
@@ -537,10 +537,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/components.drawing-faces/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/api-examples/components.drawing-faces/1.json)
 
 {{< /forge-details >}}
 
@@ -647,10 +647,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/components.drawing-linear/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/api-examples/components.drawing-linear/1.json)
 
 {{< /forge-details >}}
 
@@ -754,10 +754,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/components.drawing-radial/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/api-examples/components.drawing-radial/1.json)
 
 {{< /forge-details >}}
 
@@ -873,11 +873,11 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/component_context/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/component_context/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/component_context/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/examples/stub_component_context/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/bcfba468eaf89b33a11b9c7a1a535b068154f167/current/step0185/api-examples/components.with-drawing/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/component_context/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/component_context/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/component_context/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/examples/stub_component_context/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2f3d2d77d8c9c253d7a2dc646e7546f19a6bccd3/current/step0185/api-examples/components.with-drawing/1.json)
 
 {{< /forge-details >}}
 
