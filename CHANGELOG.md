@@ -14,8 +14,35 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-21
+
+Second packaged release, based on the accepted Stable S0185 milestone and
+subsequent reviewed changes. The individual S0138–S0185 entries below
+retain the detailed feature history and limitations.
+
 ### Public API and behavior
 
+- **Added:** Parametric extrusion intervals, reference-plane start and end
+  limits, open-ended support cuts and To Next. Use the supported
+  `Sketch.extrude(...)`, `Shape2D.extrude(...)` and `ToObject` contracts.
+- **Added:** Linear and rectangular pattern distance modes, including
+  count/extent, cyclic spacing lists and supported end-station placement.
+  Feature repeats, mirrors and supported omission retain their authored
+  identities through saved edits.
+- **Added:** Selected-face Draft, named straight-profile flank selection,
+  linked component linear patterns, multi-body cutting, supported Scale
+  and Split compositions, independent lettering and blind hole drill points.
+- **Fixed:** Editable slot dimensions and polygon positions, selected
+  hole/cut rim and revolution edge treatments, and drawing view behavior.
+  SolidCraft now determines direction for supported `Hole.at(...)` calls
+  without an explicit direction, including supported boundary entries.
+
+### Compatibility
+
+- **Changed:** Common shape, sketch and component construction contracts
+  preserve authored object and operation identity. Ordinary existing
+  modeling calls retain their documented behavior; consumers using
+  explicit imports or serialized IR must review the changes below.
 - **Changed:** Sketch path construction now uses `PathBuilder` and `Path2D`
   for both open and closed paths. The existing `Sketch.chain(...)` modeling
   method remains available. Replace explicit imports of `SketchChain` and
@@ -68,6 +95,26 @@ and API of the step in which they appear.
   0.62.0 return viewport observations for the exact ray request, which
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
+
+### Dependencies and delivery
+
+- **Changed:** Qualified SolidCraft CLI 0.61.0, supplied separately
+  (repository runtime image v0.3.14). Existing saved models and drawings
+  are not guaranteed compatible with older SolidCraft versions.
+- Python 3.12 or later; no mandatory Python dependencies. MIT license.
+  MitCAD remains experimental. General public sketch constraint authoring,
+  arbitrary operation combinations and complete production Forge parity
+  are not established.
+- Wheel and source distribution, verified in separate clean environments,
+  with SHA-256 checksums.
+
+### Documentation
+
+- **Changed:** The model authoring guide now follows design intent,
+  parameters, coordinate frames, sketches, solid features, assemblies
+  and verification in thirteen chapters. Detailed API contracts and
+  executable examples remain separate.
+- Current API reference and Stable milestone history through S0185.
 
 ## [Step 0185] - 2026-12-19
 
