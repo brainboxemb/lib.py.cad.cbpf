@@ -402,6 +402,28 @@ Left and Down reverse the local directions. They never mean global 3D translatio
 
 **Migration of older XZ models (S65 or earlier):** for a geometry-preserving XZ conversion, negate local v (including arc through/end and profile-pick v coordinates), swap Up/Down, and negate signed extrusion or swap explicit positive/negative direction. For a signed interval (lo, hi), use (-hi, -lo). Direction.BOTH is unchanged. Do not negate world coordinates, or remap attached or reference sketch frames. XY/YZ remain unchanged. Review geometry and saved parameter-edit behavior; do not silently repin old models.
 
+### Positioning a single sketch
+
+Use `Sketch(plane=Plane.XZ, origin=(x, y, z))` when you only need to
+position one sketch. Add `rotation=(rx, ry, rz)` for fixed angles in
+degrees about the owner axes. The origin can retain parameter
+expressions. These arguments define the sketch frame directly; the
+SolidCraft backend does not need a separate construction-plane feature.
+
+```python
+from cbpf import Axis, Plane, Rectangle2D, Sketch
+
+with Sketch("Radial section", plane=Plane.XZ, origin=(12, 8, 0)) as section:
+    Rectangle2D(4, 10).move(x=2, y=5)
+body = section.revolve(axis=Axis.Z)
+```
+
+The revolution axis passes through the positioned sketch origin.
+Use a reusable `ConstructionPlane` when several features share that
+reference, when a mirror or extrusion uses it separately, or when
+the plane must follow a parameter-dependent rotation. Do not replace
+those references merely to reduce the number of features.
+
 ## Tangent edge propagation
 
 By default fillet and chamfer modify exactly the selected edges. Add `tangent_chain=True` to request CAD edge propagation along smooth continuations, e.g. around a pre-existing inside-corner fillet. This is separate from composing explicit selections with +. Sharp joins stop the tangent chain. Feasibility depends on geometry; MitCAD does not yet support the opt-in. Production Forge relied on the CAD default of true, so opt in when migrating that behavior.

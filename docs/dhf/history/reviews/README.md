@@ -146,6 +146,10 @@ records the accepted permanent comparison and the open 180 s objective.
 | [S184 — blind hole drill points](step0184-blind-hole-drill-points.md) | 368.9 | 292.4 | 964 | +55.3 | 1.18 |
 | [S185 — semantic revolved edges](step0185-semantic-revolved-edges.md) | 360.8 | 280.6 | 971 | -8.1 | 1.03 |
 
+## Ordinary architecture integrations
+
+- [Change 0455 — Shape, Sketch and model construction](change0455-model-construction.md): accepted without advancing or replacing S185.
+
 ## Infrastructure reviews
 
 These reports distinguish actual workload reduction, prevented redundant

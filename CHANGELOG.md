@@ -16,6 +16,17 @@ and API of the step in which they appear.
 
 ### Public API and behavior
 
+- **Changed:** Sketch path construction now uses `PathBuilder` and `Path2D`
+  for both open and closed paths. The existing `Sketch.chain(...)` modeling
+  method remains available. Replace explicit imports of `SketchChain` and
+  `OpenSketchChain` with the applicable new types.
+- **Changed:** Sketch patterns return `OperationReference`; selected or
+  excluded profiles are represented by `ProfileSelection`. Existing
+  `select(...)` and `exclude(...)` modeling calls remain available. Replace
+  explicit imports of `SketchPattern` and `SketchProfileSelection`.
+  Direct consumers of serialized IR must account for open paths in the
+  entity list and operation-index references with `kind: operation`.
+
 - **Changed:** `Hole.at(x, y, z)` with omitted `direction` delegates
   drilling direction and entry validity to SolidCraft in both Desktop and
   headless execution. The same applies to CounterboreHole, CountersinkHole
@@ -40,6 +51,15 @@ and API of the step in which they appear.
   The unchanged catalog Bracket runs on Windows and Linux Desktop,
   including saved parameter edits. A recess or threaded hole at a boundary also
   depends on whether SolidCraft can build that particular geometry.
+
+### Internal implementation
+
+- **Changed:** Common 2D and 3D geometry contracts retain authored
+  operations and object identity. Sketch and Component construction have
+  temporary scopes separate from completed definitions. Solid operations
+  share typed construction and registration functions; linked occurrences
+  retain their original definitions. Retired internal modules are not
+  compatibility aliases. No new CAD capability or runtime upgrade.
 
 ### Known limitations
 
