@@ -30,9 +30,9 @@ title: "Development"
 
 Lane: **Development**
 
-Source revision: `c2ed817eb0546ad54f677dcaccca1d9f979dae20`
+Source revision: `8232f98f104b6b650027e090c28d8ecc22ec2d96`
 
-Evidence revision: `8532fddbc7b3104abfe2d8ac85e283c339c6a2bc`
+Evidence revision: `c5014d612cd1384338ee9d0d1e4f78b79b539eaf`
 
 Only published qualification evidence is shown here. Failed candidate runs remain in GitHub Actions.
 
