@@ -69,6 +69,7 @@ Declare independent dimensions first, derive dependent values next, and
 then construct the part. Keep composing the same body as material is
 added or removed.
 
+<!-- model-example: basic-plate -->
 ```python
 from cbpf import Anchor, Box, Hole
 
@@ -97,6 +98,7 @@ selected function call supports automatic binding of its reachable
 numeric inputs. Use a component class when the part has a physical
 identity, reusable construction and a meaningful set of parameters.
 
+<!-- model-example: component-plate -->
 ```python
 from cbpf import Box, component
 
@@ -123,13 +125,13 @@ Separate reusable parts and assemblies into ordinary Python modules.
 A flat model library can use a single file per component without a
 package installation. Configure the host's import paths before loading:
 
-```python
+~~~python
 from cbpf.forge import Forge
 
 forge = Forge()
 forge.set_import_paths(["models/**/cbpf"])
 model = forge.load_file_model("model.py")
-```
+~~~
 
 Use distinct module names. Search follows the configured order; avoid
 collisions and do not depend on accidental import paths. Host paths are
@@ -259,6 +261,7 @@ ConstructionPlane only when the design requires a separate datum.
 
 For a radial section away from the origin:
 
+<!-- model-example: radial-section -->
 ```python
 from cbpf import Axis, Plane, Rectangle2D, Sketch
 
@@ -291,6 +294,7 @@ directly. Use Path2D for connected dimension-driven profiles, and
 Polygon2D for genuinely point-defined contours. Name significant
 segments and vertices when later operations depend on them.
 
+<!-- model-example: profile-selection -->
 ```python
 from cbpf import Circle2D, Rectangle2D, Sketch
 
@@ -420,6 +424,7 @@ Decide what repeats before selecting a pattern.
 For four mounting holes, define and apply one hole, then repeat
 that exact source:
 
+<!-- model-example: hole-pattern -->
 ```python
 from cbpf import Anchor, Box, Hole
 
