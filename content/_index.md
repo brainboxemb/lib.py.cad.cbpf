@@ -28,7 +28,7 @@ title: "Stable"
 
 Lane: **Stable**
 
-Source revision: `c2ed817eb0546ad54f677dcaccca1d9f979dae20`
+Source revision: `8232f98f104b6b650027e090c28d8ecc22ec2d96`
 
 Evidence revision: `af2318a999e565c45e4f9190abe5bd2ee3e28178`
 
