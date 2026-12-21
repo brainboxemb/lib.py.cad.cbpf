@@ -37,11 +37,17 @@ from cbpf.backend.solidcraft.results import result_bodies
 from cbpf.backend.solidcraft.session import SolidCraftSession
 from cbpf.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
 from cbpf.backend.solidcraft.translators.datum import plan_extrusion_datum
-from cbpf.ir.component import ComponentIR, JointIR, OccurrenceIR, PlacementIR
+from cbpf.ir.component import (
+    ComponentIR,
+    JointIR,
+    OccurrenceIR,
+    OccurrencePatternIR,
+    PlacementIR,
+)
 from cbpf.ir.model import ModelIR
 from cbpf.ir.presentation import MaterialIR
 from cbpf.ir.shape import Face, Reference
-from cbpf.ir.sketch import ProfileIR, SketchIR
+from cbpf.ir.sketch import Shape2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.logging import Logger, get_logger
 
@@ -161,6 +167,16 @@ class SolidCraftBackend(Backend):
         parameters = ParameterExecutor(context)
         self._logger.info("SolidCraft execution %s", execution_id)
         try:
+            if (
+                len(model.objects) == 1
+                and isinstance(model.objects[0], SketchIR)
+                and model.objects[0].projections
+            ):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Projection requires an earlier independent extrusion root.",
+                    "backend_translation",
+                )
             self._shape_translator.validate_sheet_scope(model)
             self._validate_materials(model, assembly, context)
             if model.parameters:
@@ -173,7 +189,7 @@ class SolidCraftBackend(Backend):
                         model.objects[0], execution_id, solids, sketches
                     ),
                 )
-            if len(model.objects) == 1 and isinstance(model.objects[0], ProfileIR):
+            if len(model.objects) == 1 and isinstance(model.objects[0], Shape2DIR):
                 raise ForgeError(
                     "BACKEND_UNSUPPORTED_OPERATION",
                     "Extrude an independent planar profile or use a named Sketch.",
@@ -181,7 +197,16 @@ class SolidCraftBackend(Backend):
                 )
             names: dict[int, tuple[int, str]] = {}
             if any(
-                isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR, JointIR))
+                isinstance(
+                    obj,
+                    (
+                        ComponentIR,
+                        OccurrenceIR,
+                        OccurrencePatternIR,
+                        PlacementIR,
+                        JointIR,
+                    ),
+                )
                 for obj in model.objects
             ):
                 result = assembly.execute(
@@ -502,15 +527,31 @@ class SolidCraftBackend(Backend):
     def _validate_materials(
         self, model: ModelIR, assembly: AssemblyExecutor, context: ExecutionContext
     ) -> None:
-        """Reject conflicting authored material definitions before native edits."""
+        """Reject conflicts between material assignments before CAD edits."""
         annotated = tuple(presentation_owners(model))
         if not annotated:
             return
+        if len(model.objects) == 1 and isinstance(model.objects[0], SketchIR):
+            plane = model.objects[0].plane
+            if not isinstance(plane, Face):
+                raise ForgeError(
+                    "BACKEND_UNSUPPORTED_OPERATION",
+                    "Presentation requires an exact observed body.",
+                    "backend_translation",
+                )
+            commands, _ = self._shape_translator.plan_model(ModelIR((plane.owner,)))
+            materials = tuple(
+                step.material for step in commands if step.material is not None
+            )
+        else:
+            materials = assembly.validate_plans(model)
+        declarations = (
+            shape.material
+            for shape in annotated
+            if isinstance(shape, ComponentIR) and shape.material is not None
+        )
         definitions: dict[str, MaterialIR] = {}
-        for shape in annotated:
-            material = shape.material
-            if material is None:
-                continue
+        for material in (*declarations, *materials):
             key = material.name.casefold()
             old = definitions.get(key)
             if old is not None and (
@@ -521,18 +562,6 @@ class SolidCraftBackend(Backend):
                     "MATERIAL_CONFLICT", material.name, "backend_translation"
                 )
             definitions[key] = material
-        if len(model.objects) == 1 and isinstance(model.objects[0], SketchIR):
-            plane = model.objects[0].plane
-            if isinstance(plane, Face):
-                self._shape_translator.plan_model(ModelIR((plane.owner,)))
-            else:
-                raise ForgeError(
-                    "BACKEND_UNSUPPORTED_OPERATION",
-                    "Presentation requires an exact observed body.",
-                    "backend_translation",
-                )
-        else:
-            assembly.validate_plans(model)
         for material in definitions.values():
             validate_existing_material(context.execute, material)
 
@@ -540,7 +569,10 @@ class SolidCraftBackend(Backend):
         self, model: ModelIR, assembly: AssemblyExecutor
     ) -> None:
         if any(
-            isinstance(obj, (ComponentIR, OccurrenceIR, PlacementIR, JointIR))
+            isinstance(
+                obj,
+                (ComponentIR, OccurrenceIR, OccurrencePatternIR, PlacementIR, JointIR),
+            )
             for obj in model.objects
         ):
             assembly.validate_plans(model)

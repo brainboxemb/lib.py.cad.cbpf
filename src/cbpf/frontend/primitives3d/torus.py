@@ -1,12 +1,12 @@
 """Public ring torus primitive."""
 
-from cbpf.frontend.bodies.shape import Shape
-from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.ir import ShapeIR, TorusIR
+from cbpf.frontend.construction.primitives3d import torus
+from cbpf.frontend.parameters import Scalar
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.shared.geometry import Anchor
 
 
-class Torus(Shape):
+class Torus(Shape3D):
     """A native ring torus around Z with an oriented bounds anchor."""
 
     def __init__(
@@ -25,10 +25,4 @@ class Torus(Shape):
             anchor: Bounds datum at the local origin.
             name: Optional authored body name.
         """
-        super().__init__(
-            ShapeIR(
-                TorusIR(dimension_value(major), dimension_value(minor)),
-                anchor=anchor,
-                name=name,
-            )
-        )
+        super().__init__(torus(major=major, minor=minor, anchor=anchor, name=name))

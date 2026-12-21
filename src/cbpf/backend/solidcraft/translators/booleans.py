@@ -5,57 +5,88 @@ from dataclasses import replace
 
 from cbpf.backend.solidcraft.commands import CombineCommand
 from cbpf.backend.solidcraft.translators.extrude import ExtrudePlan
-from cbpf.backend.solidcraft.translators.loft import translate_loft
+from cbpf.backend.solidcraft.translators.patterns import emit_pattern
 from cbpf.backend.solidcraft.translators.plan import (
     PlanContext,
     PlannedCommand,
     planning_error,
 )
-from cbpf.backend.solidcraft.translators.revolve import translate_revolve
+from cbpf.backend.solidcraft.translators.sketch_features import SectionFeaturePlanner
+from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.extrude import ExtrudeIR
-from cbpf.ir.loft import LoftIR
-from cbpf.ir.primitives3d import ConeIR, CylinderIR
-from cbpf.ir.revolve import RevolveIR
-from cbpf.ir.scalar import add_scalar
+from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR
+from cbpf.ir.scalar import ScalarIR, add_scalar
 from cbpf.ir.shape import (
-    AlignmentIR,
     AttachmentIR,
-    BodyMoveIR,
     BodyPatternIR,
     BodyRenameIR,
     BooleanIR,
     EdgeModifierIR,
     Face,
     HoleIR,
+    JointCutIR,
     PlasticIR,
-    PrimitiveIR,
     Reference,
     ScalarXYZ,
-    ShapeIR,
+    Shape3DIR,
     ShellIR,
+    Translation3DIR,
 )
 from cbpf.ir.sheet_metal import is_direct_sheet_cut, valid_sheet_history
-from cbpf.ir.sketch import SketchIR
+from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Plane
+from cbpf.shared.geometry import Axis, Direction, Plane
 
 
 def plan_boolean(
-    shape: ShapeIR,
+    shape: Shape3DIR,
     geometry: BooleanIR,
     position: tuple[float, float, float],
     context: PlanContext,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
+    *,
+    sections: SectionFeaturePlanner,
+    moved_cylinder: tuple[Shape3DIR, ...] | None = None,
+    pattern_tool_chain: tuple[Shape3DIR, ...] | None = None,
 ) -> int:
     """Preserve direct applied features and exact composite tool dependencies."""
+    if moved_cylinder is not None:
+        if (
+            position != (0, 0, 0)
+            or shape.feature_name is not None
+            or any(context.is_copy_dependency(node) for node in moved_cylinder)
+        ):
+            raise planning_error(
+                "Moved cylinder repeat requires an exclusive local join."
+            )
+        seed, center = _moved_cylinder_center(moved_cylinder, position)
+        target = context.realize(geometry.left, position)
+        return context.apply_primitive(seed, position, "join", target, center=center)
     right_geometry = geometry.right.geometry
-    if geometry.operation == "cut" and context.is_direct_pattern_source(shape):
+    if (
+        isinstance(right_geometry, BodyPatternIR)
+        and not right_geometry.has_feature_source
+    ):
+        return _plan_pattern_tool(
+            shape,
+            geometry,
+            right_geometry,
+            position,
+            context,
+            translate,
+            pattern_tool_chain,
+        )
+    if (
+        geometry.operation == "cut"
+        and shape.feature_name is None
+        and context.is_pattern_source(shape)
+    ):
         tool = geometry.right
-        while isinstance(tool.geometry, BodyMoveIR):
+        while isinstance(tool.geometry, Translation3DIR):
             tool = tool.geometry.source
         if isinstance(tool.geometry, BooleanIR):
             leaves = _composed_cut_leaves(geometry.right, position, context)
-            if leaves is None or len(leaves) < 2 or shape.feature_name is not None:
+            if leaves is None or len(leaves) < 2:
                 raise planning_error(
                     "Patterned composite cuts require an unnamed union of "
                     "placed cylinder or cone tools."
@@ -69,54 +100,9 @@ def plan_boolean(
                 indices.append(target)
             context.record_feature_indices(shape, tuple(indices))
             return target
-    if isinstance(right_geometry, RevolveIR):
-        if (
-            geometry.operation not in {"join", "cut"}
-            or position != (0, 0, 0)
-            or geometry.right.position != (0, 0, 0)
-            or geometry.right.name is not None
-            or context.is_copy_dependency(geometry.right)
-        ):
-            raise ForgeError(
-                "BACKEND_UNSUPPORTED_OPERATION",
-                "Direct revolve requires an unshifted unnamed join or cut tool.",
-                "backend_translation",
-            )
-        left = context.realize(geometry.left, position)
-        revolution = translate_revolve(right_geometry)
-        revolve_command = replace(revolution.command, operation=geometry.operation)
-        return context.emit(
-            PlannedCommand(
-                revolve_command,
-                left,
-                revolution=revolution,
-                expected_name=shape.name,
-            )
-        )
-    if isinstance(right_geometry, LoftIR):
-        if (
-            geometry.operation not in {"join", "cut"}
-            or position != (0, 0, 0)
-            or geometry.right.position != (0, 0, 0)
-            or geometry.right.name is not None
-            or context.is_copy_dependency(geometry.right)
-        ):
-            raise ForgeError(
-                "BACKEND_UNSUPPORTED_OPERATION",
-                "Direct loft requires an unshifted unnamed join or cut tool.",
-                "backend_translation",
-            )
-        left = context.realize(geometry.left, position)
-        loft = translate_loft(right_geometry)
-        loft_command = replace(loft.command, operation=geometry.operation)
-        return context.emit(
-            PlannedCommand(
-                loft_command,
-                left,
-                loft=loft,
-                expected_name=shape.name,
-            )
-        )
+    direct = sections.direct(shape, geometry, position, context)
+    if direct is not None:
+        return direct
     if (
         isinstance(right_geometry, AttachmentIR)
         and right_geometry.requires_observed_support
@@ -137,7 +123,7 @@ def plan_boolean(
         and isinstance(right_geometry.source, SketchIR)
         and isinstance(right_geometry.source.plane, (Face, Reference))
         and (
-            right_geometry.through_all
+            right_geometry.is_unbounded
             or isinstance(right_geometry.source.plane, Face)
             or right_geometry.source.plane.is_extrusion_datum
         )
@@ -146,7 +132,7 @@ def plan_boolean(
         historical_cap = (
             isinstance(plane, Reference)
             and plane.is_extrusion_datum
-            and not right_geometry.through_all
+            and not right_geometry.is_unbounded
             and _has_material_owner(geometry.left, plane.owner)
         )
         if (
@@ -163,10 +149,34 @@ def plan_boolean(
                 "backend_translation",
             )
         left = context.realize(geometry.left, position)
-        extrusion = translate(right_geometry)
-        command = replace(extrusion.command, operation=geometry.operation)
-        return context.emit(
-            PlannedCommand(command, left, extrusion=extrusion, expected_name=shape.name)
+        return _emit_face_extrusion(
+            right_geometry, geometry.operation, left, shape.name, context, translate
+        )
+    if (
+        isinstance(right_geometry, ExtrudeIR)
+        and right_geometry.has_reference_extent
+        and not right_geometry.is_unbounded
+        and isinstance(right_geometry.source, SketchIR)
+        and isinstance(right_geometry.source.plane, (Plane, ConstructionPlaneIR))
+        and geometry.operation in {"join", "cut"}
+    ):
+        if (
+            position != (0, 0, 0)
+            or geometry.right.position != (0, 0, 0)
+            or geometry.right.name is not None
+            or geometry.right.feature_name is not None
+            or geometry.right.operation_name is not None
+            or geometry.right.material is not None
+            or geometry.right.appearance is not None
+            or context.is_copy_dependency(geometry.right)
+            or (right_geometry.to_next and geometry.operation != "cut")
+        ):
+            raise planning_error(
+                "Reference extent requires an exact unshifted receiver."
+            )
+        left = context.realize(geometry.left, position)
+        return _emit_face_extrusion(
+            right_geometry, geometry.operation, left, shape.name, context, translate
         )
     if (
         geometry.operation == "cut"
@@ -181,7 +191,7 @@ def plan_boolean(
             not right_geometry.source.patterns
             or (is_direct_sheet_cut(geometry) and valid_sheet_history(geometry.left))
         )
-        and not right_geometry.through_all
+        and not right_geometry.is_unbounded
         and position == (0, 0, 0)
         and geometry.right.position == (0, 0, 0)
         and geometry.right.name is None
@@ -204,8 +214,7 @@ def plan_boolean(
     if (
         geometry.operation == "join"
         and shape.name is None
-        and not context.is_copy_dependency(geometry.left)
-        and isinstance(geometry.left.geometry, (PrimitiveIR, AttachmentIR, AlignmentIR))
+        and context.can_apply_primitive(geometry.left)
         and isinstance(geometry.right.geometry, BooleanIR)
     ):
         right = context.realize(geometry.right, position)
@@ -214,8 +223,254 @@ def plan_boolean(
     return _apply(geometry.right, position, geometry.operation, left, context)
 
 
+def plan_joint_cut(
+    shape: Shape3DIR,
+    geometry: JointCutIR,
+    parent: tuple[float, float, float],
+    context: PlanContext,
+    translate: Callable[[ExtrudeIR], ExtrudePlan],
+) -> int:
+    """Lower the measured fixed-scalar finite-cut family without tool bodies."""
+    tool = geometry.tool
+    intent = tool.geometry
+    if (
+        parent != (0, 0, 0)
+        or shape.position != (0, 0, 0)
+        or shape.name is not None
+        or shape.material is not None
+        or shape.appearance is not None
+        or tool.position != (0, 0, 0)
+        or tool.name is not None
+        or tool.feature_name is not None
+        or tool.operation_name is not None
+        or tool.material is not None
+        or tool.appearance is not None
+        or context.is_copy_dependency(tool)
+        or not isinstance(intent, ExtrudeIR)
+        or intent.through_all
+        or intent.has_extended_extent
+        or intent.direction not in (None, Direction.POSITIVE)
+        or isinstance(intent.distance, tuple)
+        or intent.bounds()[0] != 0
+        or intent.taper_deg != 0
+        or intent.profiles is not None
+        or not isinstance(intent.source, SketchIR)
+        or intent.source.plane is not Plane.XY
+        or intent.source.origin is not None
+        or intent.source.rotation is not None
+        or intent.source.offset != 0
+        or intent.source.patterns
+        or intent.source.projections
+        or intent.source.dimensions is not None
+        or not all(
+            isinstance(entity, (Rectangle2DIR, Circle2DIR))
+            for entity in intent.source.entity_geometries()
+        )
+        or not all(_stable_joint_target(target) for target in geometry.targets)
+    ):
+        raise planning_error(
+            "Joint cut requires stable independent Box or axial Cylinder results and a finite XY sketch."
+        )
+    targets = tuple(context.realize(target, parent) for target in geometry.targets)
+    extrusion = translate(intent)
+    command = replace(extrusion.command, operation="cut")
+    return context.emit(
+        PlannedCommand(command, extrusion=extrusion, fixed_targets=targets)
+    )
+
+
+def _stable_joint_target(node: Shape3DIR) -> bool:
+    """Recognize only the measured stable scalar source history."""
+    if (
+        node.material is not None
+        or node.appearance is not None
+        or node.feature_name is not None
+        or node.operation_name is not None
+    ):
+        return False
+    if isinstance(node.geometry, Translation3DIR):
+        return _stable_joint_target(node.geometry.source)
+    return isinstance(node.geometry, BoxIR) or (
+        isinstance(node.geometry, CylinderIR) and node.geometry.axis is Axis.Z
+    )
+
+
+def _plan_pattern_tool(
+    shape: Shape3DIR,
+    boolean: BooleanIR,
+    pattern: BodyPatternIR,
+    position: tuple[float, float, float],
+    context: PlanContext,
+    translate: Callable[[ExtrudeIR], ExtrudePlan],
+    chain: tuple[Shape3DIR, ...] | None,
+) -> int:
+    """Apply one eligible ordinary seed and repeat its observed material feature."""
+    seed = pattern.source
+    attached = isinstance(seed.geometry, ExtrudeIR) and _attached_pattern_seed(
+        boolean, pattern, seed.geometry
+    )
+    if (
+        boolean.operation not in {"join", "cut"}
+        or position != (0, 0, 0)
+        or boolean.right.position != (0, 0, 0)
+        or shape.feature_name is not None
+        or pattern.kind != "rectangular"
+        or pattern.alignment != ("start", "start")
+        or pattern.reversed != (False, False)
+        or pattern.suppress
+        or (
+            not isinstance(seed.geometry, CylinderIR) and not attached and chain is None
+        )
+        or (
+            chain is not None
+            and seed.literal_primitive_geometry() is None
+            and (pattern.direction != (1, 0, 0) or pattern.direction2 != (0, 1, 0))
+        )
+        or any(
+            node.name is not None
+            or node.feature_name is not None
+            or node.operation_name is not None
+            or node.material is not None
+            or node.appearance is not None
+            or context.is_copy_dependency(node)
+            for node in (boolean.right, *(chain or (seed,)))
+        )
+    ):
+        raise planning_error(
+            "Body pattern results are terminal outside the supported material tools."
+        )
+    target = context.realize(boolean.left, position)
+    if isinstance(seed.geometry, ExtrudeIR):
+        index = _emit_face_extrusion(
+            seed.geometry,
+            "join",
+            target,
+            shape.name,
+            context,
+            translate,
+            pattern_source=True,
+        )
+    elif chain is not None:
+        primitive, center = _moved_cylinder_center(chain, position)
+        index = context.apply_primitive(
+            primitive,
+            position,
+            boolean.operation,
+            target,
+            center=center,
+            pattern_source=True,
+        )
+    else:
+        index = context.apply_primitive(
+            seed, position, boolean.operation, target, pattern_source=True
+        )
+    return emit_pattern(pattern, index, (index,), context)
+
+
+def _moved_cylinder_center(
+    chain: tuple[Shape3DIR, ...], position: tuple[float, float, float]
+) -> tuple[Shape3DIR, ScalarXYZ]:
+    """Compose relative offsets without evaluating the cylinder parameters."""
+    offset: ScalarXYZ = position
+    for node in chain[:-1]:
+        move = node.geometry
+        assert isinstance(move, Translation3DIR)
+        x, y, z = offset
+        px, py, pz = node.position
+        dx, dy, dz = move.displacement()
+        offset = (
+            add_scalar(add_scalar(x, px), dx),
+            add_scalar(add_scalar(y, py), dy),
+            add_scalar(add_scalar(z, pz), dz),
+        )
+    seed = chain[-1]
+    x, y, z = offset
+    cx, cy, cz = seed.primitive_center_coordinates()
+    center = (add_scalar(x, cx), add_scalar(y, cy), add_scalar(z, cz))
+    return seed, center
+
+
+def _attached_pattern_seed(
+    boolean: BooleanIR, pattern: BodyPatternIR, extrusion: ExtrudeIR
+) -> bool:
+    """Recognize the bounded exact face-attached rectangle or annulus."""
+    sketch = extrusion.source
+    if (
+        boolean.operation != "join"
+        or pattern.source.position != (0, 0, 0)
+        or pattern.direction != (1, 0, 0)
+        or pattern.direction2 != (0, 1, 0)
+        or extrusion.through_all
+        or extrusion.has_extended_extent
+        or extrusion.distance is None
+        or isinstance(extrusion.distance, tuple)
+        or extrusion.direction not in (None, Direction.POSITIVE)
+        or extrusion.bounds()[0] != 0
+        or extrusion.taper_deg != 0
+        or extrusion.profiles is not None
+        or not isinstance(sketch, SketchIR)
+        or not isinstance(sketch.plane, Face)
+        or sketch.plane.owner is not boolean.left
+        or sketch.patterns
+        or sketch.projections
+        or sketch.dimensions is not None
+        or sketch.origin is not None
+        or sketch.rotation is not None
+        or sketch.offset != 0
+    ):
+        return False
+    entities = sketch.entity_geometries()
+    if len(entities) == 1 and isinstance(entities[0], Rectangle2DIR):
+        rectangle = entities[0]
+        return not any(
+            isinstance(value, ScalarIR)
+            for value in (rectangle.length, rectangle.width, *rectangle.position)
+        )
+    if len(entities) == 2:
+        first, second = entities
+        if isinstance(first, Circle2DIR) and isinstance(second, Circle2DIR):
+            return (
+                not any(
+                    isinstance(value, ScalarIR)
+                    for value in (
+                        first.diameter,
+                        second.diameter,
+                        *first.position,
+                        *second.position,
+                    )
+                )
+                and first.position == second.position
+                and first.diameter != second.diameter
+            )
+    return False
+
+
+def _emit_face_extrusion(
+    intent: ExtrudeIR,
+    operation: str,
+    target: int,
+    expected_name: str | None,
+    context: PlanContext,
+    translate: Callable[[ExtrudeIR], ExtrudePlan],
+    *,
+    pattern_source: bool = False,
+) -> int:
+    """Emit the existing receiver-bound extrusion with its authored sketch."""
+    extrusion = translate(intent)
+    command = replace(extrusion.command, operation=operation)
+    return context.emit(
+        PlannedCommand(
+            command,
+            target,
+            extrusion=extrusion,
+            expected_name=expected_name,
+            pattern_source=pattern_source,
+        )
+    )
+
+
 def _apply(
-    shape: ShapeIR,
+    shape: Shape3DIR,
     parent: tuple[float, float, float],
     operation: str,
     target: int,
@@ -224,17 +479,15 @@ def _apply(
     geometry = shape.geometry
     if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
         raise planning_error("Composite attachment needs its exact live support.")
-    if not context.is_copy_dependency(shape) and isinstance(
-        geometry, (PrimitiveIR, AttachmentIR, AlignmentIR)
-    ):
+    if context.can_apply_primitive(shape):
         return context.apply_primitive(shape, parent, operation, target)
     tool = context.realize(shape, parent)
     return context.emit(PlannedCommand(CombineCommand(operation), target, tool))
 
 
 def _composed_cut_leaves(
-    shape: ShapeIR, offset: ScalarXYZ, context: PlanContext
-) -> list[tuple[ShapeIR, ScalarXYZ]] | None:
+    shape: Shape3DIR, offset: ScalarXYZ, context: PlanContext
+) -> list[tuple[Shape3DIR, ScalarXYZ]] | None:
     """Distribute relative moves over an unnamed primitive union only."""
     if (
         context.is_copy_dependency(shape)
@@ -252,8 +505,8 @@ def _composed_cut_leaves(
         return [(shape, (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz)))]
     px, py, pz = shape.position
     offset = (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
-    if isinstance(geometry, BodyMoveIR):
-        dx, dy, dz = geometry.offset
+    if isinstance(geometry, Translation3DIR):
+        dx, dy, dz = geometry.displacement()
         x, y, z = offset
         return _composed_cut_leaves(
             geometry.source,
@@ -268,7 +521,7 @@ def _composed_cut_leaves(
     return None
 
 
-def _has_material_owner(current: ShapeIR, owner: ShapeIR) -> bool:
+def _has_material_owner(current: Shape3DIR, owner: Shape3DIR) -> bool:
     """Find an exact historical receiver before any later rigid transformation."""
     while current is not owner:
         if current.position != (0, 0, 0):

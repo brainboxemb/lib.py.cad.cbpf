@@ -2,28 +2,27 @@
 
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
 from collections.abc import Callable, Iterable
 from contextlib import AbstractContextManager
 from dataclasses import dataclass, replace
 from functools import wraps
 from inspect import getattr_static, signature
 from types import TracebackType
-from typing import Protocol, TypeVar, cast, overload
+from typing import Protocol, Self, TypeVar, cast, overload
 
 from cbpf.frontend.authoring import (
     active_owner_roots,
     atomic_registration,
-    collect_component,
     find_definition,
     register,
-    register_placement,
     remember_definition,
     require_copy_source,
     require_final_configuration,
     require_final_drawing,
     require_final_exploded,
+    require_root_occurrence_pattern,
 )
-from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.components.parameters import (
     Declaration,
     instance_arguments,
@@ -33,20 +32,32 @@ from cbpf.frontend.components.parameters import (
 )
 from cbpf.frontend.components.properties import ComponentProperties
 from cbpf.frontend.configuration import configuration
+from cbpf.frontend.construction.component import (
+    component_scope,
+    copy_occurrence,
+    finish_component,
+    register_occurrence,
+)
+from cbpf.frontend.construction.sketch import active_sketch
 from cbpf.frontend.features.feature import Feature, feature_reference
+from cbpf.frontend.operations.placement import (
+    attach_occurrence,
+    occurrence_datum,
+    place_occurrence,
+    relative_place,
+)
 from cbpf.frontend.parameters import Parameter, Scalar, dimension_value
 from cbpf.frontend.parameters.compensation import Compensation
 from cbpf.frontend.parameters.edits import parameter_edit
-from cbpf.frontend.sketch import active_sketch
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.frontend.transformations.rotation import rotation_arguments
-from cbpf.ir.assembly_placement import resolve_relative
 from cbpf.ir.component import (
     ComponentIR,
     JointIR,
     OccurrenceDatum,
     OccurrenceIR,
+    OccurrencePatternIR,
     PlacementIR,
-    RelativePlacementIR,
     definition_of,
     label_of,
     occurrence_label,
@@ -70,14 +81,131 @@ from cbpf.ir.exploded_view import (
 )
 from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.presentation import MaterialIR, rgb_color
-from cbpf.ir.shape import ShapeIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis
 from cbpf.shared.geometry.anchor_frame import AnchorFrame, invalid_joint
 from cbpf.shared.geometry.vector import Vector
 
 
-class Component:
+class _Placement(ABC):
+    """Common behavior of a completed component's exact physical placement."""
+
+    @abstractmethod
+    def to_ir(self) -> ComponentIR | OccurrenceIR:
+        """Return the concrete receiver's immutable placement identity."""
+
+    def copy(self, *, name: str | None = None) -> Occurrence:
+        """Create a linked occurrence with an optional new semantic name."""
+        return copy_occurrence(self, self.to_ir(), name)
+
+    def child(self, name: str) -> ChildReference:
+        """Find a named direct child in this exact occurrence path."""
+        return ChildReference((self.to_ir(),)).child(name)
+
+    def datum(self, anchor: Anchor, *, body: str | None = None) -> OccurrenceDatum:
+        """Select an authored cardinal datum on one exact local final body."""
+        return occurrence_datum((self.to_ir(),), anchor, body)
+
+    def attach(
+        self,
+        target: Component | Occurrence,
+        *,
+        parent: str | AnchorFrame,
+        child: str | AnchorFrame,
+        kind: str,
+        value: float = 0,
+        limits: tuple[float, float] | None = None,
+        flip: bool = False,
+        name: str = "Revolute",
+    ) -> Self:
+        """Attach this moving occurrence with a persistent revolute joint.
+
+        Args:
+            target: Stationary sibling occurrence.
+            parent: Named or explicit component-local target frame.
+            child: Named or explicit component-local moving frame.
+            kind: Currently only "revolute" is supported.
+            value: Initial angle in degrees.
+            limits: Optional minimum and maximum angles in degrees.
+            flip: Mating orientation override.
+            name: Unique joint name within the owner.
+
+        Returns:
+            This physical occurrence, with its relationship authored.
+        """
+        attach_occurrence(self, target, parent, child, kind, value, limits, flip, name)
+        return self
+
+    def align(self, target: OccurrenceDatum, child: OccurrenceDatum) -> Self:
+        """Align parallel datum planes without rotating or joining occurrences."""
+        relative_place(self, "align", target, child)
+        return self
+
+    def on(
+        self,
+        target: OccurrenceDatum,
+        *,
+        x: Scalar = 0,
+        y: Scalar = 0,
+        child: OccurrenceDatum | None = None,
+    ) -> Self:
+        """Place a local bottom datum on another occurrence, without a joint."""
+        relative_place(self, "on", target, child, x, y)
+        return self
+
+    def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Self:
+        """Translate this placement in parent axes, in mm."""
+        place_occurrence(self, "move", (x, y, z))
+        return self
+
+    @overload
+    def rotate(self, axis: Axis, angle: float) -> Self: ...
+
+    @overload
+    def rotate(self, *, x: float = 0, y: float = 0, z: float = 0) -> Self: ...
+
+    def rotate(
+        self,
+        axis: Axis | None = None,
+        angle: float | None = None,
+        *,
+        x: float | None = None,
+        y: float | None = None,
+        z: float | None = None,
+    ) -> Self:
+        """Rotate about this origin in parent axes using degrees.
+
+        Args:
+            axis: Principal parent axis, together with angle.
+            angle: Degrees about axis.
+            x: Rotation about parent X; omitted means zero.
+            y: Rotation about parent Y; omitted means zero.
+            z: Rotation about parent Z; omitted means zero.
+
+        Returns:
+            The same placement handle, without changing its definition.
+
+        Raises:
+            ForgeError: Invalid or mixed rotation forms, or invalid angles.
+        """
+        angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
+        place_occurrence(self, "rotate", angles)
+        return self
+
+    def at(
+        self,
+        x: Scalar = 0,
+        y: Scalar = 0,
+        z: Scalar = 0,
+        *,
+        rotation: tuple[float, float, float] | None = None,
+    ) -> Self:
+        """Set absolute origin and optionally absolute XYZ orientation."""
+        place_occurrence(self, "at", (x, y, z), rotation)
+        return self
+
+
+class Component(_Placement):
     """Own independently authored solid shapes, not a Boolean shape."""
 
     def __init__(
@@ -128,7 +256,7 @@ class Component:
                 "Cannot reuse a component or open one in a Sketch.",
                 "model_definition",
             )
-        scope = collect_component()
+        scope = component_scope(self)
         self._roots = scope.__enter__()
         self._scope = scope
         self._used = True
@@ -141,50 +269,26 @@ class Component:
         traceback: TracebackType | None,
     ) -> None:
         """Freeze only successful solid roots and restore the parent scope."""
-        assert self._scope is not None
+        scope = self._scope
+        assert scope is not None
+        previous_configuration = self._configuration
         try:
             if exc_type is None:
-                objects = tuple(self._roots.values())
-                self._validate_roots(objects)
-                switches = [
-                    obj._configuration
-                    for obj in objects
-                    if isinstance(obj, (Shape, Component))
-                    and obj._configuration is not None
-                ]
-                if switches:
-                    if (
-                        any(not config.switches for config in switches)
-                        or self._configuration is not None
-                    ):
-                        raise invalid_configuration(
-                            "Cannot combine automatic switches and manual configurations."
-                        )
-                    self._configuration = ConfigurationIR.automatic(
-                        tuple(
-                            switch for config in switches for switch in config.switches
-                        )
+                try:
+                    self._intent, self._configuration = finish_component(
+                        self, tuple(self._roots.values())
                     )
-                self._intent = ComponentIR(
-                    self._name,
-                    tuple(
-                        obj if isinstance(obj, (PlacementIR, JointIR)) else obj.to_ir()
-                        for obj in objects
-                        if isinstance(
-                            obj, (Shape, Component, Occurrence, PlacementIR, JointIR)
-                        )
-                    ),
-                    self._occurrence_name,
-                    self._material,
-                    self._appearance,
-                    assembly=isinstance(self, Assembly),
-                    anchors=self._anchors,
-                )
+                except BaseException as error:
+                    scope.__exit__(type(error), error, error.__traceback__)
+                    raise
+            scope.__exit__(exc_type, exc, traceback)
+        except BaseException:
+            self._intent = None
+            self._configuration = previous_configuration
+            raise
         finally:
-            self._scope.__exit__(exc_type, exc, traceback)
             self._scope = None
-        if exc_type is None:
-            register(self)
+            self._roots = {}
 
     def __add__(self, other: Component | Occurrence) -> Assembly:
         """Compose independent sibling instances without fusing material."""
@@ -328,115 +432,54 @@ class Component:
         """Resolve one exact local named feature in this component definition."""
         return feature_reference(self.to_ir().objects, name)
 
-    def copy(self, *, name: str | None = None) -> Occurrence:
-        """Create a linked occurrence with an optional new semantic name."""
-        return _copy_occurrence(self, self.to_ir(), name)
-
-    def child(self, name: str) -> ChildReference:
-        """Find a named direct child without changing its placement."""
-        return ChildReference((self.to_ir(),)).child(name)
-
-    def datum(self, anchor: Anchor, *, body: str | None = None) -> OccurrenceDatum:
-        """Select an authored cardinal datum on one exact local final body."""
-        return _datum((self.to_ir(),), anchor, body)
-
-    def attach(
+    def linear_pattern(
         self,
-        target: Component | Occurrence,
         *,
-        parent: str | AnchorFrame,
-        child: str | AnchorFrame,
-        kind: str,
-        value: float = 0,
-        limits: tuple[float, float] | None = None,
-        flip: bool = False,
-        name: str = "Revolute",
-    ) -> Component:
-        """Attach this moving occurrence with one native revolute joint.
+        count: Scalar,
+        spacing: Scalar,
+        direction: Axis | Vector = Axis.X,
+    ) -> OccurrencePattern:
+        """Repeat this root occurrence, retaining its shared definition.
 
         Args:
-            target: Stationary sibling occurrence.
-            parent: Named or explicit component-local target frame.
-            child: Named or explicit component-local moving frame.
-            kind: Currently only "revolute" is supported.
-            value: Initial angle in degrees.
-            limits: Optional minimum and maximum angles in degrees.
-            flip: Native mating orientation override.
-            name: Unique joint name within the owner.
+            count: Original-inclusive positive integer or expression.
+            spacing: Signed nonzero pitch between consecutive occurrences.
+            direction: Direction in the parent coordinate frame.
 
         Returns:
-            This physical occurrence, with its relationship authored.
+            Terminal occurrence pattern identifying the complete producer.
         """
-        _attach(self, target, parent, child, kind, value, limits, flip, name)
-        return self
-
-    def align(self, target: OccurrenceDatum, child: OccurrenceDatum) -> Component:
-        """Align parallel datum planes without rotating or joining occurrences."""
-        _relative_place(self, "align", target, child)
-        return self
-
-    def on(
-        self,
-        target: OccurrenceDatum,
-        *,
-        x: Scalar = 0,
-        y: Scalar = 0,
-        child: OccurrenceDatum | None = None,
-    ) -> Component:
-        """Place a local bottom datum on another occurrence, without a joint."""
-        _relative_place(self, "on", target, child, x, y)
-        return self
-
-    def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Component:
-        """Translate this placement in parent axes, in mm."""
-        _place(self, "move", (x, y, z))
-        return self
-
-    @overload
-    def rotate(self, axis: Axis, angle: float) -> Component: ...
-
-    @overload
-    def rotate(self, *, x: float = 0, y: float = 0, z: float = 0) -> Component: ...
-
-    def rotate(
-        self,
-        axis: Axis | None = None,
-        angle: float | None = None,
-        *,
-        x: float | None = None,
-        y: float | None = None,
-        z: float | None = None,
-    ) -> Component:
-        """Rotate about this origin in parent axes using degrees.
-
-        Args:
-            axis: Principal parent axis, together with angle.
-            angle: Degrees about axis.
-            x: Rotation about parent X; omitted means zero.
-            y: Rotation about parent Y; omitted means zero.
-            z: Rotation about parent Z; omitted means zero.
-
-        Returns:
-            The same placement handle, without changing its definition.
-
-        Raises:
-            ForgeError: Invalid or mixed rotation forms, or invalid angles.
-        """
-        angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
-        _place(self, "rotate", angles)
-        return self
-
-    def at(
-        self,
-        x: Scalar = 0,
-        y: Scalar = 0,
-        z: Scalar = 0,
-        *,
-        rotation: tuple[float, float, float] | None = None,
-    ) -> Component:
-        """Set absolute origin and optionally absolute XYZ orientation."""
-        _place(self, "at", (x, y, z), rotation)
-        return self
+        require_root_occurrence_pattern(self)
+        if active_sketch() is not None or not isinstance(direction, (Axis, Vector)):
+            raise ForgeError(
+                "INVALID_OCCURRENCE_PATTERN",
+                "Pattern a component outside a Sketch along an Axis or Vector.",
+                "model_definition",
+            )
+        require_copy_source(self)
+        assert self._intent is not None
+        intent = OccurrencePatternIR(
+            self._intent,
+            dimension_value(count),
+            dimension_value(spacing),
+            direction.unit_vector(),
+        )
+        roots = active_owner_roots()
+        prefix = ordered_occurrence_roots(roots)
+        previous = tuple(
+            obj.to_ir() for obj in roots if isinstance(obj, OccurrencePattern)
+        )
+        if previous:
+            raise ForgeError(
+                "INVALID_OCCURRENCE_PATTERN",
+                "Only one terminal occurrence pattern is supported.",
+                "model_definition",
+            )
+        validate_owner((*prefix, intent))
+        result = OccurrencePattern(intent)
+        self._sealed = True
+        register(result)
+        return result
 
     def to_ir(self) -> ComponentIR:
         """Return the completed immutable component definition."""
@@ -451,7 +494,7 @@ class Component:
 
     def _validate_roots(self, objects: tuple[object, ...]) -> None:
         if not all(
-            isinstance(obj, (Shape, Component, Occurrence, PlacementIR, JointIR))
+            isinstance(obj, (Shape3D, Component, Occurrence, PlacementIR, JointIR))
             for obj in objects
         ):
             raise ForgeError(
@@ -462,13 +505,13 @@ class Component:
 
     def _validate_build_result(self, result: object) -> None:
         if result is not None and (
-            not isinstance(result, Shape)
+            not isinstance(result, Shape3D)
             or len(self._roots) != 1
             or self._roots.get(id(result)) is not result
         ):
             raise ForgeError(
                 "INVALID_COMPONENT_BUILD",
-                "Return None or the single locally authored final Shape.",
+                "Return None or the single locally authored final Shape3D.",
                 "model_definition",
             )
 
@@ -482,7 +525,18 @@ class Component:
         return self._intent
 
 
-class Occurrence:
+@dataclass(frozen=True, eq=False)
+class OccurrencePattern:
+    """Terminal producer of linked occurrences, not an individual component."""
+
+    _intent: OccurrencePatternIR
+
+    def to_ir(self) -> OccurrencePatternIR:
+        """Return the immutable occurrence-pattern intent."""
+        return self._intent
+
+
+class Occurrence(_Placement):
     """A distinct placement of an existing component definition."""
 
     def __init__(
@@ -500,119 +554,9 @@ class Occurrence:
         """Compose independent sibling instances without fusing material."""
         return _compose_assembly(self, other)
 
-    def copy(self, *, name: str | None = None) -> Occurrence:
-        """Create a linked occurrence with an optional new semantic name."""
-        return _copy_occurrence(self, self._intent, name)
-
     def feature(self, name: str) -> Feature:
         """Resolve a named feature in the shared component definition."""
         return feature_reference(definition_of(self._intent).objects, name)
-
-    def child(self, name: str) -> ChildReference:
-        """Find a named direct child in this occurrence path."""
-        return ChildReference((self._intent,)).child(name)
-
-    def datum(self, anchor: Anchor, *, body: str | None = None) -> OccurrenceDatum:
-        """Select an authored cardinal datum on one exact local final body."""
-        return _datum((self.to_ir(),), anchor, body)
-
-    def attach(
-        self,
-        target: Component | Occurrence,
-        *,
-        parent: str | AnchorFrame,
-        child: str | AnchorFrame,
-        kind: str,
-        value: float = 0,
-        limits: tuple[float, float] | None = None,
-        flip: bool = False,
-        name: str = "Revolute",
-    ) -> Occurrence:
-        """Attach this moving occurrence with one native revolute joint.
-
-        Args:
-            target: Stationary sibling occurrence.
-            parent: Named or explicit component-local target frame.
-            child: Named or explicit component-local moving frame.
-            kind: Currently only "revolute" is supported.
-            value: Initial angle in degrees.
-            limits: Optional minimum and maximum angles in degrees.
-            flip: Native mating orientation override.
-            name: Unique joint name within the owner.
-
-        Returns:
-            This physical occurrence, with its relationship authored.
-        """
-        _attach(self, target, parent, child, kind, value, limits, flip, name)
-        return self
-
-    def align(self, target: OccurrenceDatum, child: OccurrenceDatum) -> Occurrence:
-        """Align parallel datum planes without rotating or joining occurrences."""
-        _relative_place(self, "align", target, child)
-        return self
-
-    def on(
-        self,
-        target: OccurrenceDatum,
-        *,
-        x: Scalar = 0,
-        y: Scalar = 0,
-        child: OccurrenceDatum | None = None,
-    ) -> Occurrence:
-        """Place a local bottom datum on another occurrence, without a joint."""
-        _relative_place(self, "on", target, child, x, y)
-        return self
-
-    def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Occurrence:
-        """Translate this placement in parent axes, in mm."""
-        _place(self, "move", (x, y, z))
-        return self
-
-    @overload
-    def rotate(self, axis: Axis, angle: float) -> Occurrence: ...
-
-    @overload
-    def rotate(self, *, x: float = 0, y: float = 0, z: float = 0) -> Occurrence: ...
-
-    def rotate(
-        self,
-        axis: Axis | None = None,
-        angle: float | None = None,
-        *,
-        x: float | None = None,
-        y: float | None = None,
-        z: float | None = None,
-    ) -> Occurrence:
-        """Rotate about this origin in parent axes using degrees.
-
-        Args:
-            axis: Principal parent axis, together with angle.
-            angle: Degrees about axis.
-            x: Rotation about parent X; omitted means zero.
-            y: Rotation about parent Y; omitted means zero.
-            z: Rotation about parent Z; omitted means zero.
-
-        Returns:
-            The same placement handle, without changing its definition.
-
-        Raises:
-            ForgeError: Invalid or mixed rotation forms, or invalid angles.
-        """
-        angles = rotation_arguments(axis, angle, x=x, y=y, z=z)
-        _place(self, "rotate", angles)
-        return self
-
-    def at(
-        self,
-        x: Scalar = 0,
-        y: Scalar = 0,
-        z: Scalar = 0,
-        *,
-        rotation: tuple[float, float, float] | None = None,
-    ) -> Occurrence:
-        """Set absolute origin and optionally absolute XYZ orientation."""
-        _place(self, "at", (x, y, z), rotation)
-        return self
 
     def to_ir(self) -> OccurrenceIR:
         """Return the neutral linked occurrence intent."""
@@ -760,7 +704,7 @@ class ChildReference:
 
     def datum(self, anchor: Anchor, *, body: str | None = None) -> OccurrenceDatum:
         """Select a cardinal datum through this exact semantic occurrence path."""
-        return _datum(self.path, anchor, body)
+        return occurrence_datum(self.path, anchor, body)
 
     def child(self, name: str) -> ChildReference:
         """Select exactly one direct child by semantic name."""
@@ -1022,9 +966,7 @@ def _definition_variant(
         if source is not None:
             assert isinstance(source, Component)
             require_copy_source(source)
-            result = Occurrence(source.to_ir(), name, inherit_pose=False)
-            register(result)
-            return result
+            return register_occurrence(source.to_ir(), name, inherit_pose=False)
         with atomic_registration():
             part = build(args, kwargs, name, declare)
             part.to_ir()
@@ -1082,80 +1024,6 @@ def _definition_variant(
     return cast(ComponentFactory[_ComponentT], factory)
 
 
-def _attach(
-    moving: Component | Occurrence,
-    target: Component | Occurrence,
-    parent: str | AnchorFrame,
-    child: str | AnchorFrame,
-    kind: str,
-    value: float,
-    limits: tuple[float, float] | None,
-    flip: bool,
-    name: str,
-) -> None:
-    if active_sketch() is not None or not isinstance(target, (Component, Occurrence)):
-        raise invalid_joint("Attach completed sibling occurrences outside a Sketch.")
-    if kind != "revolute":
-        raise invalid_joint("Only explicit revolute attachment is currently supported.")
-    require_copy_source(target)
-    require_copy_source(moving)
-    joint = JointIR(
-        target.to_ir(), moving.to_ir(), parent, child, name, value, limits, flip
-    )
-    validate_owner((*ordered_occurrence_roots(active_owner_roots()), joint))
-    register(joint)
-
-
-def _datum(
-    path: tuple[ComponentIR | OccurrenceIR, ...], anchor: Anchor, body: str | None
-) -> OccurrenceDatum:
-    candidates = [
-        item
-        for item in definition_of(path[-1]).objects
-        if isinstance(item, ShapeIR) and (body is None or item.name == body)
-    ]
-    if len(candidates) != 1:
-        raise ForgeError(
-            "INVALID_OCCURRENCE_DATUM",
-            f"Expected one final body for the datum; found {len(candidates)}.",
-            "model_definition",
-        )
-    return OccurrenceDatum(path, candidates[0], anchor)
-
-
-def _relative_place(
-    receiver: Component | Occurrence,
-    mode: str,
-    support: OccurrenceDatum,
-    child: OccurrenceDatum | None,
-    x: Scalar = 0,
-    y: Scalar = 0,
-) -> None:
-    if mode == "on" and child is None:
-        child = receiver.datum(Anchor.BOTTOM)
-    if active_sketch() is not None:
-        raise ForgeError(
-            "INVALID_PLACEMENT_TARGET",
-            "Place occurrences outside a Sketch.",
-            "model_definition",
-        )
-    require_copy_source(receiver)
-    relative = RelativePlacementIR(
-        mode,
-        support,
-        cast(OccurrenceDatum, child),
-        (dimension_value(x), dimension_value(y)),
-    )
-    if relative.child.path[0] is not receiver.to_ir():
-        raise ForgeError(
-            "INVALID_OCCURRENCE_DATUM",
-            "Child datum must belong to the receiving occurrence.",
-            "model_definition",
-        )
-    action = resolve_relative(relative, ordered_occurrence_roots(active_owner_roots()))
-    register_placement(receiver, action)
-
-
 def _compose_assembly(left: Component | Occurrence, right: object) -> Assembly:
     if not isinstance(right, (Component, Occurrence)):
         raise ForgeError(
@@ -1186,47 +1054,3 @@ def _assembly_members(
     if isinstance(operand, Assembly) and operand._members is not None:
         return operand._members
     return (operand,)
-
-
-def _copy_occurrence(
-    source: Component | Occurrence,
-    intent: ComponentIR | OccurrenceIR,
-    name: str | None,
-) -> Occurrence:
-    if active_sketch() is not None:
-        raise ForgeError(
-            "INVALID_OCCURRENCE_SOURCE",
-            "Copy occurrences outside a Sketch.",
-            "model_definition",
-        )
-    require_copy_source(source)
-    result = Occurrence(intent, name)
-    register(result)
-    return result
-
-
-def _place(
-    target: Component | Occurrence,
-    operation: str,
-    xyz: tuple[Scalar, Scalar, Scalar],
-    rotation: tuple[float, float, float] | None = None,
-) -> None:
-    if active_sketch() is not None:
-        raise ForgeError(
-            "INVALID_PLACEMENT_TARGET",
-            "Place occurrences outside a Sketch.",
-            "model_definition",
-        )
-    x, y, z = (dimension_value(value) for value in xyz)
-    orientation = None
-    if rotation is not None:
-        if not isinstance(rotation, tuple) or len(rotation) != 3:
-            raise ForgeError(
-                "INVALID_PLACEMENT",
-                "Rotation must be an XYZ degree tuple.",
-                "model_definition",
-            )
-        vector = Vector(*rotation)
-        orientation = (vector.x, vector.y, vector.z)
-    action = PlacementIR(target.to_ir(), operation, (x, y, z), orientation)
-    register_placement(target, action)

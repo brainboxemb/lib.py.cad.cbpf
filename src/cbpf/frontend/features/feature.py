@@ -8,7 +8,7 @@ from types import TracebackType
 
 from cbpf.ir.configuration import local_features
 from cbpf.ir.operations.history import can_name
-from cbpf.ir.shape import ShapeIR, body_label
+from cbpf.ir.shape import Shape3DIR, body_label
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -24,7 +24,7 @@ class Feature:
             raise _invalid("Suppressed must be bool.")
         self._suppressed = suppressed
         self._name = label
-        self._intent: ShapeIR | None = None
+        self._intent: Shape3DIR | None = None
         self._token: Token[Feature | None] | None = None
 
     def __enter__(self) -> Feature:
@@ -49,18 +49,11 @@ class Feature:
                 "Feature context must contain one Box, cut or native revolve join."
             )
 
-    def _configuration_target(self) -> ShapeIR:
+    def _configuration_target(self) -> Shape3DIR:
         """Return the exact completed history operation for internal authoring."""
         if self._intent is None or self._token is not None:
-            raise _invalid("Complete the feature context before configuring it.")
+            raise _invalid("Complete the feature context before using it.")
         return self._intent
-
-    def _reference(self, source: ShapeIR) -> str:
-        """Resolve this exact authored operation on the source's left history."""
-        if self._intent is not None and self._token is None:
-            if any(operation is self._intent for operation in source.pattern_history()):
-                return self._name
-        raise _invalid("Feature must be a completed operation in this body history.")
 
 
 _ACTIVE: ContextVar[Feature | None] = ContextVar("feature", default=None)
@@ -87,17 +80,9 @@ def feature_reference(objects: tuple[object, ...], name: str) -> Feature:
     return result
 
 
-def capture_feature(intent: ShapeIR) -> ShapeIR:
-    """Attach the active semantic label to the exact authored operation."""
-    (prepared,), scope = prepare_capture((intent,))
-    if scope is not None:
-        scope._intent = prepared
-    return prepared
-
-
 def prepare_capture(
-    intents: tuple[ShapeIR, ...],
-) -> tuple[tuple[ShapeIR, ...], Feature | None]:
+    intents: tuple[Shape3DIR, ...],
+) -> tuple[tuple[Shape3DIR, ...], Feature | None]:
     """Validate a complete application without mutating the active Feature."""
     scope = _ACTIVE.get()
     if scope is None:

@@ -13,7 +13,9 @@ from cbpf import (
     ThreadedHole,
 )
 from cbpf.ir.model import ModelIR
+from cbpf.ir.primitives3d.hole import HoleIR
 from cbpf.ir.scalar import scalar_value
+from cbpf.ir.shape import HoleIR as LegacyHoleIR
 
 
 @pytest.mark.parametrize("d", [0, -1, True])
@@ -139,3 +141,16 @@ def test_extent_contract_across_hole_family(constructor, options):
     ):
         with pytest.raises(ForgeError):
             constructor(**options, **invalid)
+
+
+def test_target_dependent_primitive_keeps_receiver_and_type_identity():
+    """Given: A plate and an applied Hole on its top face.
+    When: Inspect the receiver-dependent operation.
+    Then: Retain the exact source, type identity and serialized face.
+    """
+    plate = Box(20, 20, 5)
+    hole = (plate + Hole(d=4).on(plate.top)).to_ir().geometry
+    assert HoleIR is LegacyHoleIR
+    assert isinstance(hole, HoleIR)
+    assert hole.source is plate.to_ir()
+    assert hole.to_dict()["face"] == "top"

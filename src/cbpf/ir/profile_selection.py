@@ -1,11 +1,14 @@
 """Native-independent exact region and initial grid selection intent."""
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass
 
-from cbpf.ir.scalar import scalar_value
-from cbpf.ir.sketch import Circle2DIR, SketchIR
-from cbpf.ir.sketch_pattern import RectangularPatternIR, validate_grid_indices
+from cbpf.ir.pattern_quantities import validate_grid_indices
+from cbpf.ir.primitives2d.circle import Circle2DIR
+from cbpf.ir.primitives2d.profile import Entity2DIR
+from cbpf.ir.sketch import SketchIR
+from cbpf.ir.sketch_pattern import RectangularPatternIR, SketchOperationIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -46,21 +49,14 @@ class PatternProfileSelectionIR:
     def selected_indices(self, sketch: SketchIR) -> tuple[tuple[int, int], ...]:
         """Validate ownership and resolve the initial normal grid positions."""
         if type(self.pattern) is not int or not 0 <= self.pattern < len(
-            sketch.patterns
+            sketch.operations
         ):
             raise _invalid("Expected a pattern in the extrusion sketch.")
-        operation = sketch.patterns[self.pattern]
-        if (
-            not isinstance(operation, RectangularPatternIR)
-            or operation.source.pattern
-            or not isinstance(sketch.entities[operation.source.index], Circle2DIR)
-        ):
-            raise _invalid("Selection requires a rectangular single-circle grid.")
-        shape = (
-            int(scalar_value(operation.count)),
-            int(scalar_value(operation.count2)),
+        operation = selectable_grid(
+            sketch.operations[self.pattern], sketch.entity_geometry
         )
-        validate_grid_indices(self.indices, shape)
+        shape = operation.initial_shape
+        validate_grid_indices(self.indices, shape, code="INVALID_SKETCH_PATTERN")
         if not self.indices:
             raise _invalid("Expected nonempty grid selection.")
         active = {(i, j) for i in range(shape[0]) for j in range(shape[1])} - set(
@@ -82,6 +78,20 @@ class PatternProfileSelectionIR:
             "indices": [list(index) for index in self.indices],
             "exclude": self.exclude,
         }
+
+
+def selectable_grid(
+    operation: SketchOperationIR,
+    entity_geometry: Callable[[int], Entity2DIR | None],
+) -> RectangularPatternIR:
+    """Resolve the one supported grid source for a profile selection."""
+    if (
+        not isinstance(operation, RectangularPatternIR)
+        or operation.source.kind != "entity"
+        or not isinstance(entity_geometry(operation.source.index), Circle2DIR)
+    ):
+        raise _invalid("Selection requires a rectangular single-circle grid.")
+    return operation
 
 
 ProfileSelectionIR = PointProfileSelectionIR | PatternProfileSelectionIR

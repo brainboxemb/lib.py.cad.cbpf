@@ -36,6 +36,8 @@ def test_public_api_source_contract() -> None:
         in reference
     )
     assert "Vector(1, 1, 0)" in reference
+    assert "ScalePivot.center()" in reference
+    assert "ScalePivot.vertex(Anchor.BACK_TOP_RIGHT)" in reference
     assert (
         "Sphere(radius=None, *, r=None, d=None, anchor=Anchor.CENTER, name=None)"
         in reference
@@ -58,19 +60,24 @@ def test_public_api_source_contract() -> None:
         "Direction",
         "Faces",
         "Edges",
+        "Keep",
         "Plane",
         "Reference",
+        "ScalePivot",
+        "ToObject",
         "Vector",
     }
     assert "profile.extrude(distance, *, dir=None, name=None, taper_deg=0)" in reference
     assert (
         "sketch.extrude(distance=None, *, through_all=False, dir=None, "
-        "name=None, profiles=None, taper_deg=0)" in reference
+        "name=None, profiles=None, taper_deg=0, start_offset=0, "
+        "from_object=None, to_next=False)" in reference
     )
     assert "entity.move(x=0, y=0)" in reference
     assert "shape.face(selector)" in reference
     assert "shape.set(**changes)" in reference
     assert "shape.feature_suppress_when(source, parameter, *, below)" in reference
+    assert "cut(*, targets, tool)" in reference
     assert "shape.copy(*, name=None)" in reference
     assert "shape.rename(name)" in reference
     assert "shape.with_material(name, *, density_g_cm3, color=None)" in reference
@@ -104,6 +111,7 @@ def test_public_api_source_contract() -> None:
     assert "BooleanIR" not in reference
     assert "component(cls=None, *, name=None)" in reference
     assert "component.copy(*, name=None)" in reference
+    assert "component.linear_pattern(*, count, spacing, direction=Axis.X)" in reference
     assert "occurrence.copy(*, name=None)" in reference
 
     geometry = {item["name"]: item for item in data["geometry_types"]}
@@ -122,6 +130,11 @@ def test_public_api_source_contract() -> None:
                 member["name"],
             )
     assert [item["name"] for item in geometry["Plane"]["values"]] == ["XY", "XZ", "YZ"]
+    assert {item["name"]: item["value"] for item in geometry["Keep"]["values"]} == {
+        "POSITIVE": "positive",
+        "NEGATIVE": "negative",
+        "BOTH": "both",
+    }
     cardinals = {"TOP", "BOTTOM", "LEFT", "RIGHT", "FRONT", "BACK"}
     expected_faces = cardinals | {
         f"{role}_{face}" for role in ("INNER", "OUTER", "RIM") for face in cardinals

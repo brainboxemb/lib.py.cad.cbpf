@@ -1,8 +1,12 @@
 """Public production-compatible straight slot constructors."""
 
-from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.primitives2d.shape import Shape2D
-from cbpf.ir.sketch import CurvedSlot2DIR, StraightSlot2DIR
+from cbpf.frontend.construction.primitives2d import (
+    center_slot,
+    straight_slot,
+    three_point_slot,
+)
+from cbpf.frontend.parameters import Scalar
+from cbpf.frontend.shapes.shape2d import Shape2D
 
 
 class SlotCenterToCenter2D(Shape2D):
@@ -12,14 +16,7 @@ class SlotCenterToCenter2D(Shape2D):
         self, p0: tuple[Scalar, Scalar], p1: tuple[Scalar, Scalar], width: Scalar
     ) -> None:
         """Use two cap centers and the full slot width."""
-        super().__init__(
-            StraightSlot2DIR(
-                "center_to_center",
-                (dimension_value(p0[0]), dimension_value(p0[1])),
-                (dimension_value(p1[0]), dimension_value(p1[1])),
-                dimension_value(width),
-            )
-        )
+        super().__init__(straight_slot("center_to_center", p0, p1, width))
 
 
 class SlotOverall2D(Shape2D):
@@ -29,14 +26,7 @@ class SlotOverall2D(Shape2D):
         self, p0: tuple[Scalar, Scalar], p1: tuple[Scalar, Scalar], width: Scalar
     ) -> None:
         """Use overall axial ends and the full slot width."""
-        super().__init__(
-            StraightSlot2DIR(
-                "overall",
-                (dimension_value(p0[0]), dimension_value(p0[1])),
-                (dimension_value(p1[0]), dimension_value(p1[1])),
-                dimension_value(width),
-            )
-        )
+        super().__init__(straight_slot("overall", p0, p1, width))
 
 
 class SlotCenterPoint2D(Shape2D):
@@ -46,14 +36,7 @@ class SlotCenterPoint2D(Shape2D):
         self, center: tuple[Scalar, Scalar], end: tuple[Scalar, Scalar], width: Scalar
     ) -> None:
         """Use the midpoint, one semicircle center and full slot width."""
-        super().__init__(
-            StraightSlot2DIR(
-                "center_point",
-                (dimension_value(center[0]), dimension_value(center[1])),
-                (dimension_value(end[0]), dimension_value(end[1])),
-                dimension_value(width),
-            )
-        )
+        super().__init__(straight_slot("center_point", center, end, width))
 
 
 class SlotArcThreePoint2D(Shape2D):
@@ -67,15 +50,7 @@ class SlotArcThreePoint2D(Shape2D):
         width: Scalar,
     ) -> None:
         """Use three centreline points and the full slot width."""
-        super().__init__(
-            CurvedSlot2DIR(
-                "arc_three_point",
-                (dimension_value(start[0]), dimension_value(start[1])),
-                dimension_value(width),
-                through=(dimension_value(through[0]), dimension_value(through[1])),
-                end=(dimension_value(end[0]), dimension_value(end[1])),
-            )
-        )
+        super().__init__(three_point_slot(start, through, end, width))
 
 
 class SlotArcCenter2D(Shape2D):
@@ -91,15 +66,4 @@ class SlotArcCenter2D(Shape2D):
         sweep: Scalar | None = None,
     ) -> None:
         """Use exactly one end direction or positive counter-clockwise sweep."""
-        super().__init__(
-            CurvedSlot2DIR(
-                "arc_center",
-                (dimension_value(start[0]), dimension_value(start[1])),
-                dimension_value(width),
-                center=(dimension_value(center[0]), dimension_value(center[1])),
-                end=(dimension_value(end[0]), dimension_value(end[1]))
-                if end is not None
-                else None,
-                sweep=dimension_value(sweep) if sweep is not None else None,
-            )
-        )
+        super().__init__(center_slot(center, start, width, end=end, sweep=sweep))

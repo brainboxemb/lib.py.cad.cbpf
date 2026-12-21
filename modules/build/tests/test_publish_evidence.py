@@ -9,6 +9,7 @@ import pytest
 
 from forge_dev_tools import publish_evidence
 from forge_dev_tools.evidence import qualification_document_digest
+from forge_dev_tools.evidence_archive import plan_digest
 from forge_dev_tools.publish_evidence import publish
 
 
@@ -29,7 +30,11 @@ def test_integrated_publication_reports_acceptance_intent(
     )
     calls = []
 
-    def publish_stub(repo, branch, revision, *, accept_step):
+    monkeypatch.setattr(publish_evidence, "_git", lambda *args: "c" * 40)
+
+    def publish_stub(repo, branch, revision, *, accept_step, required_snapshot, origin):
+        assert origin is None
+        assert required_snapshot is None
         calls.append((repo, branch, revision, accept_step))
         return evidence
 
@@ -255,6 +260,109 @@ def test_ordinary_integration_preserves_accepted_step(checkout):
             publish(repo, "dev", source, accept_step=True)
 
 
+@pytest.mark.parametrize("archived", [True, False])
+def test_synchronized_promotion_publishes_current_without_reaccepting(
+    checkout, monkeypatch, archived
+):
+    origin, seed, repo, previous = checkout
+    shutil.rmtree(seed / "step0001")
+    shutil.rmtree(seed / "step0002")
+    (seed / "pyproject.toml").touch()
+    gates = dict.fromkeys(
+        ("static", "unit", "integration", "docs", "backend"), "passed"
+    )
+    for step in ("step0001", "step0002"):
+        (seed / "ci.yml").write_text(
+            json.dumps(
+                {
+                    "schema": 1,
+                    "active_step": step,
+                    "steps": {step: list(gates)},
+                }
+            )
+        )
+        _git(seed, "add", ".")
+        _git(seed, "commit", "-m", step)
+        if step == "step0001":
+            old_main = _git(seed, "rev-parse", "HEAD")
+    accepted = _git(seed, "rev-parse", "HEAD")
+    _git(seed, "push", "origin", "dev")
+    _git(repo, "pull", "--ff-only")
+
+    def prepare(source):
+        _prepare(repo, source)
+        summary_path = repo / "build/summary.json"
+        summary = json.loads(summary_path.read_text())
+        row = summary["steps"][0]
+        row.update(gates=gates, native_scope="primary")
+        summary_path.write_text(json.dumps(summary))
+        (repo / "build/step0002/manifest.json").write_text(json.dumps(row))
+
+    prepare(accepted)
+    evidence = publish(repo, "dev", accepted, accept_step=True)
+    frozen_tree = _git(origin, "rev-parse", f"{evidence}:step0002")
+    snapshot = _git(
+        seed,
+        "commit-tree",
+        f"{accepted}^{{tree}}",
+        "-p",
+        previous,
+        "-p",
+        accepted,
+        "-m",
+        "Archive step0002",
+    )
+    if archived:
+        _git(seed, "tag", "snapshot/step0002", snapshot)
+        _git(seed, "push", "origin", "refs/tags/snapshot/step0002")
+    promotion = _git(
+        seed,
+        "commit-tree",
+        f"{accepted}^{{tree}}",
+        "-p",
+        old_main,
+        "-p",
+        accepted,
+        "-m",
+        "Promote accepted DEV to MAIN",
+    )
+    _git(
+        seed,
+        "push",
+        "origin",
+        f"{promotion}:refs/heads/main",
+        f"{promotion}:refs/heads/dev",
+    )
+    _git(repo, "fetch", "--depth=2", "origin", "dev")
+    _git(repo, "merge", "--ff-only", "FETCH_HEAD")
+    prepare(promotion)
+    output = repo / "github-output"
+    monkeypatch.setenv("GITHUB_REF_NAME", "dev")
+    monkeypatch.setenv("GITHUB_SHA", promotion)
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
+    if not archived:
+        with pytest.raises(ValueError, match="no archived snapshot"):
+            publish_evidence.publish_integrated(repo)
+        assert _git(origin, "rev-parse", "build/dev") == evidence
+        assert not output.exists()
+        return
+
+    publish_evidence.publish_integrated(repo)
+    current = _git(origin, "rev-parse", "build/dev")
+    assert _git(origin, "rev-parse", f"{current}:step0002") == frozen_tree
+    assert _git(origin, "rev-parse", "snapshot/step0002") == snapshot
+    manifest = json.loads(
+        _git(origin, "show", f"{current}:current/step0002/manifest.json")
+    )
+    assert manifest["source_sha"] == promotion
+    assert output.read_text() == (
+        f"evidence_sha={current}\naccept_step=false\nstep=step0002\n"
+    )
+    with pytest.raises(ValueError, match="Required archived snapshot differs"):
+        publish(repo, "dev", promotion, accept_step=False, required_snapshot="a" * 40)
+    assert _git(origin, "rev-parse", "build/dev") == current
+
+
 def test_main_ordinary_integration_preserves_historical_evidence(checkout):
     origin, seed, repo, _ = checkout
     shutil.rmtree(seed / "step0001")
@@ -452,4 +560,141 @@ def test_adoption_publishes_only_current_and_preserves_original_execution(
     monkeypatch.setenv("GITHUB_RUN_ID", "401")
     with pytest.raises(ValueError, match="publication source"):
         publish(repo, "dev", accepted, accept_step=False)
+    producer = {
+        "schema": 1,
+        "repository": "owner/repo",
+        "event": "workflow_dispatch",
+        "run_id": 400,
+        "run_attempt": 1,
+        "ref": "dev",
+        "source_sha": accepted,
+        "head_sha": accepted,
+        "base_sha": base,
+        "tree_sha": tree,
+        "pr": None,
+        "draft": False,
+    }
+    monkeypatch.setenv("GITHUB_REF_NAME", "main")
+    monkeypatch.setenv("GITHUB_SHA", "f" * 40)
+    assert publish(repo, "dev", accepted, accept_step=False, origin=producer) == result
+    with pytest.raises(ValueError, match="publication source"):
+        publish(
+            repo,
+            "dev",
+            accepted,
+            accept_step=False,
+            origin={**producer, "run_id": 401},
+        )
     assert _git(origin, "rev-parse", "build/dev") == result
+
+
+def test_package_reports_publish_atomically_without_rewriting_step(
+    checkout, monkeypatch
+):
+    # The publisher runs after permanent qualification, not in the PR that
+    # may be executing this test against its temporary local Git repository.
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    origin, seed, repo, _ = checkout
+    for name in ("step0001", "step0002"):
+        shutil.rmtree(seed / name)
+    (seed / "pyproject.toml").touch()
+    config = {
+        "schema": 1,
+        "active_step": "step0002",
+        "steps": {"step0002": ["static"]},
+        "modules": {
+            "draft": "auto",
+            "static": ["common"],
+            "ready": {"required": ["common"], "affected": True},
+            "permanent": {"required": ["common"], "affected": False},
+        },
+    }
+    (seed / "ci.yml").write_text(json.dumps(config))
+    common = seed / "modules/common"
+    common.mkdir(parents=True)
+    (common / "ci.yml").write_text(
+        json.dumps({"schema": 1, "id": "common", "kind": "python", "impact": "self"})
+    )
+    (common / "pyproject.toml").write_text('[project]\nname = "forge-dev-common"\n')
+    _git(seed, "add", ".")
+    _git(seed, "commit", "-m", "separate package policy")
+    _git(seed, "push", "origin", "dev")
+    _git(repo, "pull", "--ff-only")
+
+    def prepare(run_id):
+        source = _git(repo, "rev-parse", "HEAD")
+        _prepare(repo, source)
+        plan = {
+            "schema": 1,
+            "repository": "owner/repo",
+            "event": "workflow_dispatch",
+            "run_id": run_id,
+            "run_attempt": 1,
+            "source_sha": source,
+            "head_sha": source,
+            "base_sha": _git(repo, "rev-parse", "HEAD^1"),
+            "tree_sha": _git(repo, "rev-parse", "HEAD^{tree}"),
+            "ref": "dev",
+            "pr": None,
+            "draft": False,
+            "steps": config["steps"],
+            "module_names": ["common"],
+            "module_static_names": ["common"],
+            "module_mode": "installed",
+            "request_source": "ci.yml",
+            "library_tests": [],
+        }
+        directory = repo / "build/module-evidence"
+        owner = directory / "owners/common"
+        owner.mkdir(parents=True, exist_ok=True)
+        (directory / "test-plan.json").write_text(json.dumps(plan))
+        (directory / "module-plan.json").write_text(
+            json.dumps(
+                {
+                    "parent_run": f"{run_id}:1",
+                    "plan_digest": plan_digest(plan),
+                    "source_sha": source,
+                    "tree_sha": plan["tree_sha"],
+                    "module_names": ["common"],
+                    "module_static_names": ["common"],
+                    "module_mode": "installed",
+                }
+            )
+        )
+        (directory / "artifacts.json").write_text("{}")
+        (owner / "result.json").write_text('{"result": "passed"}')
+        (owner / "common.xml").write_text("<testsuite/>")
+        (owner / "static.log").write_text("Static checks passed")
+        return source, plan
+
+    source, first = prepare(100)
+    with pytest.raises(ValueError, match="verified publication origin"):
+        publish(repo, "dev", source, accept_step=True)
+    accepted = publish(repo, "dev", source, accept_step=True, origin=first)
+    product = _git(origin, "rev-parse", f"{accepted}:step0002")
+    packages = _git(origin, "rev-parse", f"{accepted}:module-evidence/step0002")
+    assert (
+        json.loads(
+            _git(origin, "show", f"{accepted}:module-evidence/step0002/test-plan.json")
+        )
+        == first
+    )
+    (seed / "source.txt").write_text("ordinary integration")
+    _git(seed, "commit", "-am", "ordinary")
+    _git(seed, "push", "origin", "dev")
+    _git(repo, "pull", "--ff-only")
+    source, second = prepare(200)
+    current = publish(repo, "dev", source, accept_step=False, origin=second)
+    assert _git(origin, "rev-parse", f"{current}:step0002") == product
+    assert _git(origin, "rev-parse", f"{current}:module-evidence/step0002") == packages
+    assert (
+        json.loads(
+            _git(origin, "show", f"{current}:module-evidence/current/test-plan.json")
+        )
+        == second
+    )
+    assert publish(repo, "dev", source, accept_step=False, origin=second) == current
+    (repo / "build/module-evidence/owners/common/static.log").unlink()
+    with pytest.raises(ValueError, match="file inventory differs"):
+        publish(repo, "dev", source, accept_step=False, origin=second)
+    assert _git(origin, "rev-parse", "build/dev") == current

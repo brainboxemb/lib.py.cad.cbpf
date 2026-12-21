@@ -6,7 +6,7 @@ from time import perf_counter
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.exploded_view import ExplodedMoveIR, ExplodedViewIR
 
@@ -18,7 +18,7 @@ def test_native_exploded_views(native_case, native_session, native_query):
     Then: Display changes; physical properties, BOM and STEP remain assembled.
     """
     output, command = native_case("exploded_views")
-    first = ComponentIR("Cube", (ShapeIR(BoxIR(10, 10, 10)),))
+    first = ComponentIR("Cube", (Shape3DIR(BoxIR(10, 10, 10)),))
     second = OccurrenceIR(first, "Second")
     third = OccurrenceIR(first, "Third")
     model = ModelIR(
@@ -163,9 +163,9 @@ def test_native_nested_exploded_view(native_case, native_session, native_query):
     Then: The pin moves along world X and the frame remains unchanged.
     """
     output, command = native_case("exploded_nested")
-    pin = ComponentIR("Pin", (ShapeIR(BoxIR(10, 10, 30), position=(30, 10, 25)),))
+    pin = ComponentIR("Pin", (Shape3DIR(BoxIR(10, 10, 30), position=(30, 10, 25)),))
     frame = ComponentIR(
-        "Frame", (ShapeIR(BoxIR(60, 20, 10), position=(30, 10, 5)), pin)
+        "Frame", (Shape3DIR(BoxIR(60, 20, 10), position=(30, 10, 5)), pin)
     )
     model = ModelIR(
         (frame, PlacementIR(frame, "rotate", (0, 0, 90))),

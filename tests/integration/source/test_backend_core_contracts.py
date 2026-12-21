@@ -1,15 +1,12 @@
 """Stable backend contract identities after separating shared services."""
 
 from cbpf import backend
-from cbpf.backend import execution, mcp_session, references, stub_connector, transport
+from cbpf.backend import transport
 from cbpf.backend.core import contracts
-from cbpf.backend.core import execution as core_execution
-from cbpf.backend.core import mcp_session as core_session
-from cbpf.backend.core import references as core_references
 from cbpf.backend.core import stub_connector as core_stub
 from cbpf.backend.core import transport as core_transport
 from cbpf.backend.mitcad import MitcadBackend
-from cbpf.backend.solidcraft import SolidCraftBackend
+from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
 
 
 def test_backend_contract_identity() -> None:
@@ -28,14 +25,10 @@ def test_backend_contract_identity() -> None:
 
 
 def test_backend_service_import_identity() -> None:
-    """Given: Old service paths and explicit core owners.
-    When: Import shared classes and functions from either path.
-    Then: Compatibility aliases expose the original objects, not wrappers.
+    """Given: Retained public transport and SolidCraft package exports.
+    When: Import the shared classes through their supported public paths.
+    Then: Both packages expose the original core objects, not wrappers.
     """
-    assert execution.BodyExecution is core_execution.BodyExecution
-    assert references.ObservedFace is core_references.ObservedFace
-    assert references.select_planar_face is core_references.select_planar_face
-    assert mcp_session.McpSession is core_session.McpSession
-    assert stub_connector.StubConnector is core_stub.StubConnector
+    assert StubConnector is core_stub.StubConnector
     assert transport.Connector is core_transport.Connector
     assert transport.ProcessConnector is core_transport.ProcessConnector

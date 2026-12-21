@@ -182,6 +182,12 @@ def record_suppressed_extrusion(
         or command.distance is None
         or command.distance2 is not None
         or command.through_all
+        or command.through_all2
+        or command.to_next
+        or command.to_plane is not None
+        or command.to_plane2 is not None
+        or command.from_plane is not None
+        or command.start_offset != 0
         or command.taper != 0
         or command.points
         or command.profiles

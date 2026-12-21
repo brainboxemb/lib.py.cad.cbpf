@@ -51,6 +51,17 @@ class OccurrenceResult:
 
 
 @dataclass(frozen=True)
+class OccurrencePatternResult:
+    """Observed producer identity and initial linked occurrence additions."""
+
+    feature: int
+    component: int
+    source: int
+    parent: int
+    generated_occurrences: tuple[int, ...]
+
+
+@dataclass(frozen=True)
 class PlacementResult:
     """Observed captured occurrence pose in row-major convention."""
 
@@ -71,6 +82,7 @@ class Design:
     created_components: tuple[ComponentResult, ...] = ()
     created_occurrences: tuple[OccurrenceResult, ...] = ()
     placements: tuple[PlacementResult, ...] = ()
+    occurrence_patterns: tuple[OccurrencePatternResult, ...] = ()
 
 
 @dataclass(frozen=True)

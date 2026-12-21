@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_edits import ParameterEditIR
 from cbpf.ir.scalar import LiteralIR
@@ -20,4 +20,4 @@ def test_cyclic_batch_rejected_before_backend():
     width = ParameterIR("width_mm", LiteralIR(27), "mm")
     edit = ParameterEditIR((("length_mm", width), ("width_mm", length)))
     with pytest.raises(ForgeError, match="Cyclic parameter edit"):
-        ModelIR((ShapeIR(BoxIR(length, width, 4)),), parameter_edits=(edit,))
+        ModelIR((Shape3DIR(BoxIR(length, width, 4)),), parameter_edits=(edit,))

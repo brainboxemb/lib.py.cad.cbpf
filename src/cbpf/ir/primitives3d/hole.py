@@ -8,7 +8,12 @@ from typing import TYPE_CHECKING, Literal
 
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.operations.history import Lineage, Relation
+from cbpf.ir.operations.history import (
+    Lineage,
+    OperandReference,
+    Relation,
+    SourceContinuity,
+)
 from cbpf.ir.operations.origin import SourceOperationIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.shared.diagnostics import ForgeError
@@ -16,7 +21,7 @@ from cbpf.shared.geometry import Vector
 from cbpf.shared.geometry.frame import XYZ
 
 if TYPE_CHECKING:
-    from cbpf.ir.shape import Face, ShapeIR
+    from cbpf.ir.shape import Face, Shape3DIR
 
 
 class Depth(Enum):
@@ -177,7 +182,17 @@ class HoleThreadIR:
 class HoleIR(SourceOperationIR):
     """Ordered drilling operation on exactly one source body."""
 
-    source: ShapeIR
+    def provides_named_feature_faces(self) -> bool:
+        """A named hole supplies its qualified generated face references."""
+        return True
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the exact placement reference when one was authored."""
+        if self.face is None:
+            return ()
+        return (OperandReference("support_face", self.face),)
+
+    source: Shape3DIR
     diameter: ScalarValue | None
     depth: ScalarValue | Depth
     entry: ScalarXYZ
@@ -185,17 +200,25 @@ class HoleIR(SourceOperationIR):
     options: CounterboreIR | CountersinkIR | HoleThreadIR | None = None
     face: Face | None = None
     authored_source: object | None = field(default=None, compare=False, repr=False)
+    tip_angle_deg: ScalarValue | None = field(
+        default=None, metadata={"unit_role": "deg"}
+    )
 
     def lineage(self) -> Lineage:
         """Preserve the applied native operand's exact authored identity."""
         keys = () if self.authored_source is None else (self.authored_source,)
-        return Lineage(self.source, source_keys=keys, relation=Relation.CUT)
+        return Lineage(
+            self.source,
+            source_keys=keys,
+            relation=Relation.CUT,
+            source_continuity=SourceContinuity.RETAIN,
+        )
 
     def __post_init__(self) -> None:
         """Validate initial dimensions and retain symbolic entry coordinates."""
-        from cbpf.ir.shape import Face, ShapeIR
+        from cbpf.ir.shape import Face, Shape3DIR
 
-        if not isinstance(self.source, ShapeIR):
+        if not isinstance(self.source, Shape3DIR):
             raise ForgeError(
                 "INVALID_HOLE", "Expected one receiver body.", "model_definition"
             )
@@ -211,6 +234,9 @@ class HoleIR(SourceOperationIR):
             object.__setattr__(
                 self, "depth", positive_scalar_dimension(self.depth, "depth")
             )
+        object.__setattr__(
+            self, "tip_angle_deg", validate_tip_angle(self.tip_angle_deg, self.depth)
+        )
         object.__setattr__(self, "entry", scalar_coordinates(*self.entry))
         if self.face is not None and (
             not isinstance(self.face, Face) or self.face.owner is not self.source
@@ -245,11 +271,33 @@ class HoleIR(SourceOperationIR):
             "direction": None if self.direction is None else list(self.direction),
             "options": None if self.options is None else self.options.to_dict(),
         }
+        if self.tip_angle_deg is not None:
+            result["tip_angle_deg"] = dimension_dict(self.tip_angle_deg)
         if self.face is not None:
             result["face"] = self.face.selector.value
             if self.face.local:
                 result["face_frame"] = "local"
         return result
+
+
+def validate_tip_angle(
+    angle: ScalarValue | None, depth: ScalarValue | Depth
+) -> ScalarValue | None:
+    """Validate an included drill point angle without freezing its expression."""
+    if angle is None:
+        return None
+    if isinstance(depth, Depth):
+        raise ForgeError(
+            "INVALID_HOLE", "A drill point requires a blind depth.", "model_definition"
+        )
+    angle = positive_scalar_dimension(angle, "tip_angle_deg")
+    if not 0.115 < scalar_value(angle) <= 180:
+        raise ForgeError(
+            "INVALID_HOLE",
+            "Drill point angle must be greater than 0.115 and at most 180 degrees.",
+            "model_definition",
+        )
+    return angle
 
 
 def _validate_recess(recess: ScalarValue, diameter: ScalarValue | None) -> None:

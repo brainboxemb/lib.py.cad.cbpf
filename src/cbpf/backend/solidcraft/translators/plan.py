@@ -1,16 +1,24 @@
 """Immutable native command plans and exact dependency metadata."""
 
-from dataclasses import dataclass
+from collections.abc import Callable, Iterator
+from dataclasses import dataclass, field
 from typing import Protocol
 
-from cbpf.backend.solidcraft.commands import Command
+from cbpf.backend.core.execution import (
+    ResultKey,
+    ResultRef,
+    result_producer,
+    valid_result_key,
+)
+from cbpf.backend.solidcraft.commands.command import Command, ResultRole, TargetDemand
+from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
+from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.named_edges import NamedPick
 from cbpf.backend.solidcraft.translators.extrude import ExtrudePlan
-from cbpf.backend.solidcraft.translators.loft import LoftPlan
-from cbpf.backend.solidcraft.translators.revolve import RevolvePlan
+from cbpf.backend.solidcraft.translators.section_feature import SectionFeaturePlan
 from cbpf.backend.solidcraft.translators.sheet_metal import SheetPlan
 from cbpf.ir.presentation import MaterialIR
-from cbpf.ir.shape import Face, ScalarXYZ, ShapeIR, ShellIR
+from cbpf.ir.shape import Face, ScalarXYZ, Shape3DIR, ShellIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Faces
@@ -37,16 +45,16 @@ class JoinEdgePlan:
 
 @dataclass(frozen=True)
 class PlannedCommand:
-    """One native command with indices of prior observed body results."""
+    """One SolidCraft command with keys of prior observed material results."""
 
     command: Command
-    target: int | None = None
-    tool: int | None = None
+    target: ResultKey | None = None
+    tool: ResultKey | None = None
     extrusion: ExtrudePlan | None = None
     expected_name: str | None = None
     named_feature: str | None = None
     feature_suppressed: bool = False
-    feature_target: ShapeIR | None = None
+    feature_target: Shape3DIR | None = None
     operation_sources: tuple[int | None, ...] = ()
     face_pairs: tuple[tuple[int | str, int | str] | None, ...] = ()
     pattern_source: bool = False
@@ -60,36 +68,129 @@ class PlannedCommand:
     attachment: AttachmentPlan | None = None
     material: MaterialIR | None = None
     appearance: str | None = None
-    presentation_owner: int | None = None
-    revolution: RevolvePlan | None = None
-    loft: LoftPlan | None = None
+    presentation_sources: tuple[int, ...] = ()
+    section_feature: SectionFeaturePlan | None = None
     shell: ShellIR | None = None
-    edge_owner: ShapeIR | None = None
+    edge_owner: Shape3DIR | None = None
     join_edges: tuple[JoinEdgePlan | None, ...] = ()
     sheet: SheetPlan | None = None
     sheet_receiver: bool = False
     initially_suppressed: bool = False
     sheet_continuation_sketch: SketchIR | None = None
+    projection_sources: tuple[int, ...] = ()
+    fixed_targets: tuple[ResultKey, ...] = ()
+    authored_result: Shape3DIR | None = field(default=None, compare=False, repr=False)
+
+    def __post_init__(self) -> None:
+        """Keep fixed participation distinct from a single material input."""
+        if self.fixed_targets and (
+            self.target is not None
+            or self.tool is not None
+            or not isinstance(self.command, ExtrudeCommand)
+            or self.command.operation != "cut"
+            or self.command.target is not None
+            or self.command.targets
+            or self.extrusion is None
+            or len(self.fixed_targets) < 2
+            or any(not valid_result_key(index) for index in self.fixed_targets)
+            or len(set(self.fixed_targets)) != len(self.fixed_targets)
+        ):
+            raise planning_error("Invalid fixed-participant command plan.")
+
+    @property
+    def target_index(self) -> int | None:
+        """Return the producer command index for metadata, not material binding."""
+        return None if self.target is None else result_producer(self.target)
+
+    @property
+    def tool_index(self) -> int | None:
+        """Return the tool producer for metadata only."""
+        return None if self.tool is None else result_producer(self.tool)
+
+    @property
+    def target_demand(self) -> TargetDemand:
+        """Distinguish scalar, complete-set and fixed material operands."""
+        if self.fixed_targets:
+            return "fixed"
+        return self.command.target_demand
+
+    @property
+    def result_role(self) -> ResultRole:
+        """Describe the planned material result, not an observed body count."""
+        if self.fixed_targets:
+            return "terminal_joint"
+        if self.extrusion is not None and self.extrusion.independent_text:
+            return "terminal_text"
+        return self.command.result_role
+
+    def bind_material(
+        self,
+        operand: Callable[[ResultKey | None], str | None],
+        operands: Callable[[ResultKey], tuple[str, ...]] | None,
+        fixed_operands: Callable[[tuple[ResultKey, ...]], tuple[str, ...]],
+    ) -> tuple[Command, str | None, str | None]:
+        """Bind the exact material demand with one scalar/set/fixed resolver path."""
+        command = self.command
+        if self.target_demand == "fixed":
+            if (
+                not isinstance(command, ExtrudeCommand)
+                or self.target is not None
+                or self.tool is not None
+            ):
+                raise ForgeError(
+                    "BACKEND_INVALID_RESPONSE",
+                    "Invalid fixed participant command.",
+                    "backend_execution",
+                )
+            return command.bind_targets(fixed_operands(self.fixed_targets)), None, None
+        if self.target_demand == "complete_set":
+            if (
+                not isinstance(command, PatternCommand)
+                or self.target is None
+                or self.tool is not None
+                or command.feature_sources != (self.target,)
+            ):
+                raise ForgeError(
+                    "BACKEND_INVALID_RESPONSE",
+                    "Missing exact complete-set producer.",
+                    "backend_execution",
+                )
+            if operands is None:
+                raise ValueError("Expected one source body.")
+            return command.bind_set(operands(self.target)), None, None
+        target, tool = operand(self.target), operand(self.tool)
+        return command.bind(target, tool), target, tool
 
     def bind(self, results: list[str]) -> Command:
-        """Resolve dependency indices against preceding observed body results.
+        """Inspect scalar-index binding without pretending a list is a live ledger."""
+        if any(
+            isinstance(key, ResultRef)
+            for key in (self.target, self.tool, *self.fixed_targets)
+        ):
+            raise planning_error("Bind a material role through the execution ledger.")
 
-        Args:
-            results: Actual native body identities in command order.
+        def operand(key: ResultKey | None) -> str | None:
+            return None if key is None else results[result_producer(key)]
 
-        Returns:
-            The command with its required native inputs bound.
-        """
-        target = results[self.target] if self.target is not None else None
-        tool = results[self.tool] if self.tool is not None else None
-        return self.command.bind(target, tool)
+        command, _, _ = self.bind_material(
+            operand,
+            None,
+            lambda keys: tuple(results[result_producer(key)] for key in keys),
+        )
+        return command
 
 
 class PlanContext(Protocol):
     """Only the current plan dependencies needed by operation lowering."""
 
-    def realize(self, shape: ShapeIR, parent: tuple[float, float, float]) -> int:
-        """Realize the exact earlier operand using the shared copy scheduler."""
+    def realize(self, shape: Shape3DIR, parent: tuple[float, float, float]) -> int:
+        """Resolve an operand whose command index is required by the planner."""
+        ...
+
+    def realize_material(
+        self, shape: Shape3DIR, parent: tuple[float, float, float]
+    ) -> ResultKey:
+        """Resolve the exact material result, including a selected output role."""
         ...
 
     def next_index(self) -> int:
@@ -104,7 +205,7 @@ class PlanContext(Protocol):
         """Inspect the immutable plan at an existing operation index."""
         ...
 
-    def feature_indices(self, node: ShapeIR) -> tuple[int, ...]:
+    def feature_indices(self, node: Shape3DIR) -> tuple[int, ...]:
         """Get the demanded ordered native feature span of an applied operation."""
         ...
 
@@ -112,35 +213,104 @@ class PlanContext(Protocol):
         """Reserve a deterministic temporary mirror source name."""
         ...
 
-    def is_copy_dependency(self, node: ShapeIR) -> bool:
+    def is_copy_dependency(self, node: Shape3DIR) -> bool:
         """Whether the exact operand must remain independently realizable."""
         ...
 
-    def is_direct_pattern_source(self, node: ShapeIR) -> bool:
+    def is_pattern_source(self, node: Shape3DIR) -> bool:
         """Whether an authored applied operation demands an exact native span."""
         ...
 
-    def record_feature_indices(self, node: ShapeIR, indices: tuple[int, ...]) -> None:
+    def can_apply_primitive(self, shape: Shape3DIR) -> bool:
+        """Whether the primitive can be emitted directly without losing a dependency."""
+        ...
+
+    def record_feature_indices(self, node: Shape3DIR, indices: tuple[int, ...]) -> None:
         """Record the existing ordered native feature span for an applied node."""
         ...
 
-    def attach(self, shape: ShapeIR, support: int) -> int:
+    def attach(self, shape: Shape3DIR, support: int) -> int:
         """Realize the existing observed-support attachment."""
         ...
 
     def apply_primitive(
         self,
-        shape: ShapeIR,
+        shape: Shape3DIR,
         parent: tuple[float, float, float],
         operation: str,
         target: int,
         *,
         center: ScalarXYZ | None = None,
+        pattern_source: bool = False,
     ) -> int:
         """Emit one registered native primitive tool on its exact receiver."""
         ...
 
 
+def authored_source_path(
+    context: PlanContext, source: int, origin: Shape3DIR
+) -> tuple[int, ...]:
+    """Map one resolved authored origin to its exact planned receiver path."""
+    path: list[int] = []
+    for index, step in _receiver_history(context, source):
+        path.append(index)
+        if step.authored_result is origin:
+            return tuple(path)
+    raise ForgeError(
+        "BACKEND_UNSUPPORTED_OPERATION",
+        "Missing exact authored source in planned receiver history.",
+        "backend_translation",
+    )
+
+
+def resolve_feature_spans(
+    context: PlanContext,
+    receiver: int,
+    sources: tuple[Shape3DIR, ...],
+) -> tuple[tuple[tuple[int, ...], ...], tuple[int, ...]]:
+    """Resolve exact applied spans on a single planned receiver history."""
+    spans = tuple(context.feature_indices(node) for node in sources)
+    indices = tuple(sorted(index for span in spans for index in span))
+    history = tuple(_receiver_history(context, receiver))
+    ancestors = {index for index, _ in history}
+    if (
+        isinstance(history[-1][1].target, int)
+        or any(not span for span in spans)
+        or len(set(indices)) != len(indices)
+        or not set(indices) <= ancestors
+    ):
+        raise planning_error("Missing exact applied operation in planned history.")
+    return spans, indices
+
+
+def has_applied_feature_targets(
+    context: PlanContext,
+    indices: tuple[int, ...],
+    *,
+    consuming_index: int | None = None,
+) -> bool:
+    """Require a bound target and no tool except the validated consuming source."""
+    for index in indices:
+        step = context.step(index)
+        if step.target is None or (step.tool is not None and index != consuming_index):
+            return False
+    return True
+
+
 def planning_error(message: str) -> ForgeError:
     """Preserve the existing owner/copy planning diagnostic."""
     return ForgeError("INVALID_BODY_COPY", message, "backend_translation")
+
+
+def _receiver_history(
+    context: PlanContext, source: int
+) -> Iterator[tuple[int, PlannedCommand]]:
+    """Visit scalar receiver steps in reverse order without flattening roles."""
+    seen: set[int] = set()
+    while source not in seen:
+        seen.add(source)
+        step = context.step(source)
+        yield source, step
+        if not isinstance(step.target, int):
+            return
+        source = step.target

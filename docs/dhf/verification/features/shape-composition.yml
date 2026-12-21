@@ -10,7 +10,7 @@ verifications:
   - id: VER-SHAPE-JOIN-INTENT
     title: Preserve operands and authored join grouping
     verifies: [SPEC-SHAPE-JOIN]
-    owner: unit.legacy
+    owner: unit.frontend
     method: Compose three Boxes with both join operators and two grouping orders.
     criteria:
       - The original first operand is unchanged.
@@ -18,7 +18,7 @@ verifications:
   - id: VER-SHAPE-CUT-INTERSECT-INTENT
     title: Preserve cut and intersection order
     verifies: [SPEC-SHAPE-CUT-INTERSECT]
-    owner: unit.legacy
+    owner: unit.frontend
     method: Construct ordered cut and intersection expressions with three Boxes.
     criteria:
       - The IR records the respective operators, exact operand order and grouping.
@@ -43,7 +43,7 @@ verifications:
   - id: VER-SHAPE-TOP-PROJECTION
     title: Distinguish local top and explicit directional face
     verifies: [SPEC-SHAPE-COMPOSITE-TOP, BKS-SC-SHAPE-TOP-SELECTION]
-    owner: unit.legacy
+    owner: integration.source
     method: Supply a rotated owner's local top with observed matching planes at X 5 and X 12 mm.
     criteria:
       - Select the plane at X 12, irrespective of its Z coordinate.
@@ -81,3 +81,522 @@ verifications:
     criteria:
       - Two closed solids each have volume 10000 mm³.
       - Bounds are (-30, -20, -5) to (-5, 20, 5) and (5, -20, -5) to (30, 20, 5) mm and persist after reopening.
+  - id: VER-SHAPE-PATTERN-TOOL-PLAN
+    verifies: [SPEC-SHAPE-PATTERN-TOOL, BKS-SC-SHAPE-PATTERN-TOOL]
+    owner: unit.backend
+    method: Plan ordinary join and cut of direct rectangular cylinder patterns and compare to their explicit applied equivalents.
+    criteria:
+      - The exact authored operand identities and serialization are unchanged; one receiver-bound seed and one repeat bind the same feature indices, including initial count one.
+      - Terminal standalone patterns and later material operations preserve their established result roles.
+  - id: VER-SHAPE-PATTERN-TOOL-SCOPE
+    verifies: [BKS-SC-SHAPE-PATTERN-TOOL]
+    owner: unit.backend
+    method: Plan unsupported modes, annotations, feature demands and independent or shared tool uses across material roots, ancestors and owners.
+    criteria:
+      - Refuse before executing CAD; equal distinct tools and linked occurrences do not count as shared independent construction.
+  - id: VER-SHAPE-PATTERN-TOOL-GEOMETRY
+    verifies: [SPEC-SHAPE-PATTERN-TOOL, BKS-SC-SHAPE-PATTERN-TOOL]
+    owner: integration.backend.solidcraft
+    method: Execute neutral ordinary cylinder pattern joins and cuts, including overlapping rows and an outside original cut, through count, pitch, size edits and reopening.
+    criteria:
+      - One closed receiver, exact observed seed feature, independent volumes, bounds and surface positions agree in all tested saved states.
+  - id: VER-SHAPE-PATTERN-TOOL-PUBLIC
+    verifies: [SPEC-SHAPE-PATTERN-TOOL, BKS-SC-SHAPE-PATTERN-TOOL]
+    owner: integration.forge
+    method: Use the public ordinary pattern as a Boolean operand in a component, then edit the grid and dimensions after reopening.
+    criteria:
+      - The component owns only the measured receiver; the original Boolean and ordinary pattern intent and editable geometry agree with independent expectations.
+  - id: VER-SHAPE-ATTACHED-PATTERN-PLAN
+    verifies: [SPEC-SHAPE-ATTACHED-PATTERN-TOOL, BKS-SC-SHAPE-ATTACHED-PATTERN-TOOL]
+    owner: unit.backend
+    method: Compare ordinary and explicitly applied attached extrusion plans and reject unsupported tools.
+    criteria:
+      - Exact original sketch and receiver, one applied extrusion and one repeat with matching feature index; unsupported scope is rejected.
+  - id: VER-SHAPE-ATTACHED-PATTERN-GEOMETRY
+    verifies: [SPEC-SHAPE-ATTACHED-PATTERN-TOOL, BKS-SC-SHAPE-ATTACHED-PATTERN-TOOL]
+    owner: integration.backend.solidcraft
+    method: Measure neutral rectangular and annular tool grids and their edited saved geometry.
+    criteria:
+      - One closed receiver, exact feature repeat, independent volume, bounds and surface stations after edits and reopening.
+  - id: VER-SHAPE-ATTACHED-PATTERN-PUBLIC
+    verifies: [SPEC-SHAPE-ATTACHED-PATTERN-TOOL, BKS-SC-SHAPE-ATTACHED-PATTERN-TOOL]
+    owner: integration.forge
+    method: Join an ordinary annular grid to a rounded shell, then cut front ports and edit grid, wall and height.
+    criteria:
+      - The exact authored Boolean and sketch owner remain intact; independent volume, post and port stations match throughout saved edits.
+  - id: VER-SHAPE-SYMBOLIC-CYLINDER-PLAN
+    verifies: [SPEC-SHAPE-SYMBOLIC-CYLINDER-REPEAT, BKS-SC-SHAPE-SYMBOLIC-CYLINDER-REPEAT]
+    owner: unit.backend
+    method: Plan a singular immediate moved-cylinder join repeat with signed axes, one or several moves, and independent or unsupported source uses.
+    criteria:
+      - Original intent is unchanged; exactly one receiver-bound cylinder preserves the coordinate expression and seed identity.
+      - Shared chain nodes, unsupported source selection and copies are refused before CAD; linked occurrences and unrelated ordinary joins retain existing behavior.
+  - id: VER-SHAPE-SYMBOLIC-CYLINDER-GEOMETRY
+    verifies: [SPEC-SHAPE-SYMBOLIC-CYLINDER-REPEAT, BKS-SC-SHAPE-SYMBOLIC-CYLINDER-REPEAT]
+    owner: integration.backend.solidcraft
+    method: Execute neutral moved-cylinder grids along both signed Z axes and measure saved count, pitch, plate and cylinder edits.
+    criteria:
+      - One closed receiver and one observed cylinder feature followed by its repeat; independent bounds, volume and surface stations agree throughout count growth, shrink and reopening.
+  - id: VER-SHAPE-SYMBOLIC-CYLINDER-PUBLIC
+    verifies: [SPEC-SHAPE-SYMBOLIC-CYLINDER-REPEAT, BKS-SC-SHAPE-SYMBOLIC-CYLINDER-REPEAT]
+    owner: integration.forge
+    method: Generate a component with successive public spacer patterns and six later through bores; edit PCB length and spacer height and reopen.
+    criteria:
+      - Preserve one component-owned receiver and distinct applied pattern sources; measured volume, bounds, station tops and bore walls agree after edits and reopening.
+  - id: VER-SHAPE-SYMBOLIC-CYLINDER-BUSPRINT
+    verifies: [SPEC-SHAPE-SYMBOLIC-CYLINDER-REPEAT, BKS-SC-SHAPE-SYMBOLIC-CYLINDER-REPEAT]
+    owner: integration.forge
+    method: Use the pinned catalog BusPrint base and dimensions with only spacer construction replaced by two cylinder joins and their applied rectangular patterns; retain the connector openings, notch, six bores and appearance. Edit PCB length from 64 to 68 and back, saving and reopening each state.
+    criteria:
+      - Two cylinder joins and four distinct feature repeats produce one closed receiver with independent catalog volume and bounds; all six cylindrical walls and through-bore rays match the independently derived stations; appearance is preserved.
+  - id: VER-SHAPE-SYMBOLIC-PATTERN-PLAN
+    verifies: [SPEC-SHAPE-SYMBOLIC-PATTERN-TOOL, BKS-SC-SHAPE-SYMBOLIC-PATTERN-TOOL]
+    owner: unit.backend
+    method: Plan ordinary moved-cylinder pattern joins and cuts, signed axes and multiple moves, independent references and unsupported grids.
+    criteria:
+      - Preserve exact authored identities and serialization, symbolic center and receiver-bound seed and repeat; compare the established explicit join.
+      - Reject independently used tool and move nodes, copies, unsupported grids and composite feature selection; retain independent terminal and linked occurrence behavior.
+  - id: VER-SHAPE-SYMBOLIC-PATTERN-GEOMETRY
+    verifies: [SPEC-SHAPE-SYMBOLIC-PATTERN-TOOL, BKS-SC-SHAPE-SYMBOLIC-PATTERN-TOOL]
+    owner: integration.backend.solidcraft
+    method: Execute neutral ordinary cylinder pattern joins and cuts, signed axes, overlap and outside original cuts; measure saved parameter edits.
+    criteria:
+      - The exact observed cylinder feature and pattern leave one closed receiver with independently predicted volume, bounds and surface stations through count, pitch, position and dimension edits and reopening.
+  - id: VER-SHAPE-SYMBOLIC-PATTERN-PUBLIC
+    verifies: [SPEC-SHAPE-SYMBOLIC-PATTERN-TOOL, BKS-SC-SHAPE-SYMBOLIC-PATTERN-TOOL]
+    owner: integration.forge
+    method: Generate a component using ordinary public patterned cylinder operands with symbolic position and edit the saved geometry.
+    criteria:
+      - Preserve original Boolean and ordinary pattern intent, component receiver, feature binding, independent volumes and surface stations after edits and reopening.
+  - id: VER-SHAPE-SYMBOLIC-PATTERN-BUSPRINT
+    verifies: [SPEC-SHAPE-SYMBOLIC-PATTERN-TOOL, BKS-SC-SHAPE-SYMBOLIC-PATTERN-TOOL]
+    owner: integration.forge
+    method: Replace only the spacer construction of the pinned BusPrint base with two ordinary cylinder pattern tools. Reuse the independent S160 geometric oracle and preserve the original applied-spacer test separately.
+    criteria:
+      - Two cylinder joins and four distinct feature patterns leave the same closed base, six through bores, appearance, volume and bounds at PCB lengths 64 and 68 mm and after reopening.
+  - id: VER-SHAPE-JOINT-CUT-INTENT
+    verifies: [SPEC-SHAPE-JOINT-CUT, booleans.joint_cut]
+    owner: unit.frontend
+    method: Construct a joint cut with reverse-authored target order, independent witness and equal-valued distinct targets.
+    criteria:
+      - Retain the exact ordered target and tool identities, consume only selected roots, and discover the cutting parameter.
+      - Equal geometry authored separately retains distinct target identities.
+  - id: VER-SHAPE-JOINT-CUT-REJECTION
+    verifies: [SPEC-SHAPE-JOINT-CUT, booleans.joint_cut]
+    owner: unit.frontend
+    method: Attempt invalid selections, stale roots, cross-owner and shared dependencies, metadata, named capture and scalar continuation.
+    criteria:
+      - Reject the invalid operation without changing collected roots, existing metadata or named feature capture.
+      - Reject scalar use of a terminal result without choosing a body or changing its intent.
+  - id: VER-SHAPE-JOINT-CUT-IR
+    verifies: [SPEC-SHAPE-JOINT-CUT]
+    owner: unit.backend
+    method: Construct the neutral joint operation directly and inspect exact ordered dependencies and references.
+    criteria:
+      - Preserve all target and tool identities, parameters and neutral serialization without a privileged receiver or scalar datum.
+      - Reject repeated operands or independent reuse of consumed material dependencies.
+  - id: VER-SC-SHAPE-JOINT-CUT-PLAN
+    verifies: [SPEC-SHAPE-JOINT-CUT, BKS-SC-SHAPE-JOINT-CUT]
+    owner: unit.backend
+    method: Translate neutral fixed participants and bind an independent witness and actual ordered target names.
+    criteria:
+      - Plan a single finite cut with exact fixed indices and the ordinary sketch dependency, no scalar target or temporary tool.
+      - The same terminal result demand applies inside a component.
+  - id: VER-SC-SHAPE-JOINT-CUT-SCOPE
+    verifies: [BKS-SC-SHAPE-JOINT-CUT]
+    owner: unit.backend
+    method: Plan unsupported target histories, cutter variants and scalar continuation.
+    criteria:
+      - Reject the unsupported operation during translation without changing authored neutral serialization.
+  - id: VER-SC-SHAPE-JOINT-CUT-EFFECT
+    verifies: [BKS-SC-SHAPE-JOINT-CUT]
+    owner: unit.backend
+    method: Validate synthetic exact cut responses including removed, unchanged and created bodies, foreign effects and invalid definition membership.
+    criteria:
+      - Preserve ordered surviving and created members, unrelated material and historical features; consume both exact old results.
+      - Refuse malformed inventory and unexpected effects or owner changes, including empty definitions.
+  - id: VER-SC-SHAPE-JOINT-CUT-REPLAY
+    verifies: [BKS-SC-SHAPE-JOINT-CUT]
+    owner: integration.backend.solidcraft
+    method: Execute neutral fixed cuts and measure geometry and saved dimension, depth and placement edits across root and component ownership.
+    criteria:
+      - Measure independent expected volumes, bounds and selected membership after edits and reopening; preserve unaffected bodies and the exact operation identity.
+      - Verify the applicable split, removal, restoration, initially missed material, mixed primitives, profile and owner controls in their separate cases.
+  - id: VER-SHAPE-JOINT-CUT-SOURCE
+    verifies: [SPEC-SHAPE-JOINT-CUT, booleans.joint_cut]
+    owner: integration.source
+    method: Compile public joint-cut models from memory and file with implicit, explicit and linked roots; reject a stale operand.
+    criteria:
+      - Preserve the selected owner, root order, exact target order and both editable parameters in equivalent neutral models.
+      - A rejected source reports the original error and the next model has fresh root collection.
+  - id: VER-SHAPE-JOINT-CUT-AUTHORING
+    verifies: [SPEC-SHAPE-JOINT-CUT, BKS-SC-SHAPE-JOINT-CUT, booleans.joint_cut]
+    owner: integration.forge
+    method: Execute the public joint cut over two 5 by 5 mm blocks at X -10 and 10 mm, with a 2 mm cube witness, at root and in a linked component. Edit positive depth d and height h and reopen.
+    criteria:
+      - For d less than h, each block has volume 25(h-d) mm³ and Z bounds from d to h; for d at least h the selected material is empty. The witness stays at 8 mm³.
+      - Preserve the exact cut binding, selected owner, occurrence poses, feature identity, restored material and neutral serialization across saved edits.
+  - id: VER-SHAPE-JOINT-CUT-EXAMPLE
+    verifies: [SPEC-SHAPE-JOINT-CUT, BKS-SC-SHAPE-JOINT-CUT, booleans.joint_cut]
+    owner: integration.forge
+    method: Execute the exact public joint-cut example in SolidCraft and retain the measured evidence.
+    criteria:
+      - Two closed 200 mm³ bodies remain, centered at X -10 and 10 mm, with XY sizes of 5 mm and Z bounds from 2 to 10 mm.
+      - One explicit finite extrusion cut binds exactly the two bodies; no Combine or independent cutting body is produced.
+  - id: VER-SHAPE-JOINT-CUT-UNSUPPORTED-BACKEND
+    verifies: [SPEC-SHAPE-JOINT-CUT]
+    owner: unit.backend
+    method: Plan the valid neutral operation with the MitCAD adapter.
+    criteria:
+      - Refuse unsupported operation without selecting a scalar receiver or changing neutral serialization.
+  - id: VER-SHAPE-JOINT-CUT-LINKED-IR
+    verifies: [SPEC-SHAPE-JOINT-CUT]
+    owner: unit.backend
+    method: Validate a joint-cut definition and two linked occurrences, then request a scalar occurrence datum.
+    criteria:
+      - Retain one material definition and exact linked source identities; refuse a single-body datum for the joint result.
+  - id: VER-SC-SHAPE-JOINT-CUT-EXTERNAL-REFERENCE
+    verifies: [SPEC-SHAPE-JOINT-CUT, BKS-SC-SHAPE-JOINT-CUT]
+    owner: unit.backend
+    method: Plan a separate sketch extrusion referencing a face of a consumed joint operand.
+    criteria:
+      - Refuse the unresolved external dependency before any CAD commands.
+  - id: VER-SHAPE-PLANE-PARTITION-INTENT
+    verifies: [SPEC-SHAPE-PLANE-PARTITION, transformations.split]
+    owner: unit.frontend
+    method: Author an exact partition with an unrelated root and an editable plane.
+    criteria:
+      - Consume only the exact source and preserve the plane and its parameter unit.
+  - id: VER-SHAPE-PLANE-PARTITION-REJECTION
+    verifies: [SPEC-SHAPE-PLANE-PARTITION]
+    owner: unit.frontend
+    method: Attempt stale and cross-owner sources, invalid planes and scalar continuation.
+    criteria:
+      - Refuse invalid intent without changing authored roots or selecting one result member.
+  - id: VER-SC-SHAPE-PLANE-PARTITION-PLAN
+    verifies: [BKS-SC-SHAPE-PLANE-PARTITION]
+    owner: unit.backend
+    method: Translate neutral stock and witness with a standard plane.
+    criteria:
+      - Emit one exact managed partition command with a terminal complete result.
+  - id: VER-SHAPE-PLANE-PARTITION-UNSUPPORTED-BACKEND
+    verifies: [SPEC-SHAPE-PLANE-PARTITION]
+    owner: unit.backend
+    method: Plan the same neutral partition with MitCAD.
+    criteria:
+      - Refuse unsupported lowering without altering neutral serialization.
+  - id: VER-SC-SHAPE-PLANE-PARTITION-EFFECT
+    verifies: [BKS-SC-SHAPE-PLANE-PARTITION]
+    owner: unit.backend
+    method: Validate retained and created identities, malformed effects and foreign membership.
+    criteria:
+      - Preserve all observed pieces and exact feature identity; reject unexpected effects.
+  - id: VER-SC-SHAPE-PLANE-PARTITION-REPLAY
+    verifies: [BKS-SC-SHAPE-PLANE-PARTITION]
+    owner: integration.backend.solidcraft
+    method: Execute a neutral 20 by 8 by h mm box and split at X x; edit h and x and reopen.
+    criteria:
+      - Volumes are 8hx and 8h(20-x) mm³, with exact bounds, unchanged witness and feature identity.
+  - id: VER-SHAPE-PLANE-PARTITION-EXAMPLE
+    verifies: [SPEC-SHAPE-PLANE-PARTITION, BKS-SC-SHAPE-PLANE-PARTITION, transformations.split]
+    owner: integration.forge
+    method: Execute the exact documented public example and retain measured evidence.
+    criteria:
+      - Two closed 480 mm³ bodies occupy the expected adjacent bounds, with one managed split.
+  - id: VER-SHAPE-PLANE-PARTITION-SOURCE
+    verifies: [SPEC-SHAPE-PLANE-PARTITION, transformations.split]
+    owner: integration.source
+    method: Compile equivalent file and memory sources, select a complete result, and compile a linked component and an invalid stale source.
+    criteria:
+      - Preserve exact neutral intent, parameter units, selected roots and shared definition ownership.
+      - Reject consumed source reuse and keep the next compilation independent.
+  - id: VER-SHAPE-SCALE-INTENT
+    verifies: [SPEC-SHAPE-SCALE, transformations.scale]
+    owner: unit.frontend
+    method: Author anisotropic scale on exact stock with a symbolic factor and witness.
+    criteria:
+      - Preserve the same-receiver lineage, source name, fixed pivot and unitless factor.
+  - id: VER-SHAPE-SCALE-REJECTION
+    verifies: [SPEC-SHAPE-SCALE]
+    owner: unit.frontend
+    method: Supply invalid factors and pivots, wrong units, stale or foreign sources and deferred continuation.
+    criteria:
+      - Reject invalid intent and unit roles; preserve the owner collection for rejected authoring operations.
+  - id: VER-SC-SHAPE-SCALE-PLAN
+    verifies: [BKS-SC-SHAPE-SCALE]
+    owner: unit.backend
+    method: Plan exact uniform and XYZ scaling, unsupported source histories and numeric limits.
+    criteria:
+      - Emit one managed scale on a stable scalar source with preserved factor expressions; reject unsupported planning.
+  - id: VER-SHAPE-SCALE-UNSUPPORTED-BACKEND
+    verifies: [SPEC-SHAPE-SCALE]
+    owner: unit.backend
+    method: Request a MitCAD plan of the valid neutral scale.
+    criteria:
+      - Refuse unsupported execution without changing neutral intent.
+  - id: VER-SC-SHAPE-SCALE-EFFECT
+    verifies: [BKS-SC-SHAPE-SCALE]
+    owner: unit.backend
+    method: Validate exact receiver and feature effects, malformed responses and wrong definition membership.
+    criteria:
+      - Retain the same receiver and feature; permit unchanged response only for identity and reject unexpected effects.
+  - id: VER-SC-SHAPE-SCALE-REPLAY
+    verifies: [BKS-SC-SHAPE-SCALE]
+    owner: integration.backend.solidcraft
+    method: Scale asymmetric stock, edit factors, position, dimensions and linked occurrence pose; reopen and recover invalid edits.
+    criteria:
+      - Exact affine bounds and determinant-scaled volume, unchanged witness and occurrence ownership, same managed feature.
+  - id: VER-SHAPE-SCALE-EXAMPLE
+    verifies: [SPEC-SHAPE-SCALE, BKS-SC-SHAPE-SCALE, transformations.scale]
+    owner: integration.forge
+    method: Execute the documented anisotropic 20 by 10 by 4 mm box example.
+    criteria:
+      - One closed 40 by 5 by 4 mm body of 800 mm³, one managed scale and exact neutral intent.
+  - id: VER-SHAPE-SCALE-SOURCE
+    verifies: [SPEC-SHAPE-SCALE, transformations.scale]
+    owner: integration.source
+    method: Compile equivalent file and memory source, select the scaled result and reject stale reuse.
+    criteria:
+      - Exact neutral serialization and independent length and unitless parameter roles; fresh root collection after rejection.
+  - id: VER-SHAPE-SCALE-COMPOSITION-INTENT
+    verifies: [SPEC-SHAPE-SCALE-COMPOSITION, transformations.scale]
+    owner: unit.frontend
+    method: Author a symbolic scale, move, repeated scale and rotate chain.
+    criteria:
+      - Retain the exact source identities, inferred or explicit units and affine authored origin.
+  - id: VER-SHAPE-SCALE-COMPOSITION-REJECTION
+    verifies: [SPEC-SHAPE-SCALE-COMPOSITION]
+    owner: unit.frontend
+    method: Request unverified downstream consumers or datums after a rigid continuation.
+    criteria:
+      - Refuse without changing the owner collection or losing the original guard.
+  - id: VER-SC-SHAPE-SCALE-COMPOSITION-PLAN
+    verifies: [BKS-SC-SHAPE-SCALE-COMPOSITION]
+    owner: unit.backend
+    method: Plan exact affine origin expressions with independently inferred units.
+    criteria:
+      - Preserve the ordered receiver and exact pivot, including explicit derived operand roles.
+  - id: VER-SHAPE-SCALE-COMPOSITION-UNSUPPORTED-BACKEND
+    verifies: [SPEC-SHAPE-SCALE-COMPOSITION]
+    owner: unit.backend
+    method: Request the scaled and moved shape on MitCAD.
+    criteria:
+      - Refuse unsupported lowering without changing the authored geometry.
+  - id: VER-SC-SHAPE-SCALE-COMPOSITION-REPLAY
+    verifies: [BKS-SC-SHAPE-SCALE-COMPOSITION]
+    owner: integration.backend.solidcraft
+    method: Execute and edit scale/move/rotate, repeated scale and rotation before scale.
+    criteria:
+      - Independent affine corner bounds and determinant volume, unchanged witness and saved feature identities.
+  - id: VER-SHAPE-SCALE-COMPOSITION-EXAMPLE
+    verifies: [SPEC-SHAPE-SCALE-COMPOSITION, BKS-SC-SHAPE-SCALE-COMPOSITION, transformations.scale]
+    owner: integration.forge
+    method: Execute the documented scaled, translated and rotated box example.
+    criteria:
+      - One closed body with bounds (21,-5,-4) to (23,7,4) mm and volume 192 mm³.
+  - id: VER-SHAPE-SCALE-COMPOSITION-SOURCE
+    verifies: [SPEC-SHAPE-SCALE-COMPOSITION, transformations.scale]
+    owner: integration.source
+    method: Compile equivalent file and memory source with inferred parameters.
+    criteria:
+      - Identical neutral serialization, correct units and exact transformed authored origin.
+  - id: VER-SC-SHAPE-PRIMITIVE-SCALE-PLAN
+    verifies: [BKS-SC-SHAPE-PRIMITIVE-SCALE]
+    owner: unit.backend
+    method: Plan all five supported primitive sources.
+    criteria:
+      - Preserve the primitive and exact scalar scale operation.
+  - id: VER-SC-SHAPE-PRIMITIVE-SCALE-REPLAY
+    verifies: [BKS-SC-SHAPE-PRIMITIVE-SCALE]
+    owner: integration.backend.solidcraft
+    method: Execute direct and rotated curved primitive scale and oriented anchored axial primitives with saved edits.
+    criteria:
+      - Analytic affine support bounds, determinant volume, unchanged witness and managed feature identity.
+  - id: VER-SHAPE-PRIMITIVE-SCALE-EXAMPLE
+    verifies: [SPEC-SHAPE-PRIMITIVE-SCALE, BKS-SC-SHAPE-PRIMITIVE-SCALE, transformations.scale]
+    owner: integration.forge
+    method: Execute the documented scaled sphere.
+    criteria:
+      - Closed ellipsoid of dimensions 24 by 6 by 12 mm and volume 288 pi mm³.
+  - id: VER-SHAPE-PRIMITIVE-SCALE-SOURCE
+    verifies: [SPEC-SHAPE-PRIMITIVE-SCALE, transformations.scale]
+    owner: integration.source
+    method: Compile equivalent file and memory sources with symbolic sphere radius and factor.
+    criteria:
+      - Exact neutral primitive and scale serialization, independent length and unitless roles.
+  - id: VER-SHAPE-ASSOCIATIVE-SCALE-INTENT
+    verifies: [SPEC-SHAPE-ASSOCIATIVE-SCALE, transformations.scale, geometry.scalepivot]
+    owner: unit.frontend
+    method: Author center and vertex selectors and reject unsupported or incomplete selections.
+    criteria:
+      - Retain exact source, point intent, origin expressions and parameter roles without consuming rejected sources.
+  - id: VER-SC-SHAPE-ASSOCIATIVE-SCALE-PLAN
+    verifies: [BKS-SC-SHAPE-ASSOCIATIVE-SCALE]
+    owner: unit.backend
+    method: Plan typed point selectors, validate incident edges and reject overlength rotation expressions.
+    criteria:
+      - Preserve exact receiver, refuse invalid topology and emit no unqualified vertex selector.
+  - id: VER-SC-SHAPE-ASSOCIATIVE-SCALE-REPLAY
+    verifies: [BKS-SC-SHAPE-ASSOCIATIVE-SCALE]
+    owner: integration.backend.solidcraft
+    method: Replay all original Box corners, repeated pivots and anchored symmetric primitives.
+    criteria:
+      - Measure independent bounds, volume, exact Box edges, unchanged witness and saved feature identities.
+  - id: VER-SHAPE-ASSOCIATIVE-SCALE-EXAMPLE
+    verifies: [SPEC-SHAPE-ASSOCIATIVE-SCALE, BKS-SC-SHAPE-ASSOCIATIVE-SCALE, transformations.scale]
+    owner: integration.forge
+    method: Execute the documented Box corner and center scale example.
+    criteria:
+      - One closed body with bounds (5,5,2) to (25,10,4) mm and volume 200 mm³.
+  - id: VER-SHAPE-ASSOCIATIVE-SCALE-SOURCE
+    verifies: [SPEC-SHAPE-ASSOCIATIVE-SCALE, transformations.scale]
+    owner: integration.source
+    method: Compile equivalent file and memory sources with two associated pivots.
+    criteria:
+      - Preserve exact neutral selectors, inferred parameter roles and transformed authored origin.
+  - id: VER-SHAPE-SPLIT-RETENTION-INTENT
+    verifies: [SPEC-SHAPE-SPLIT-RETENTION, transformations.split]
+    owner: unit.frontend
+    method: Author explicit retention, default BOTH and invalid modes.
+    criteria:
+      - Preserve exact source, default serialization and atomic rejection.
+  - id: VER-SC-SHAPE-SPLIT-RETENTION-EFFECT
+    verifies: [BKS-SC-SHAPE-SPLIT-RETENTION]
+    owner: unit.backend
+    method: Validate retained and discarded members and exact removal effects.
+    criteria:
+      - Reject invalid membership, effects or feature identities.
+  - id: VER-SC-SHAPE-SPLIT-RETENTION-REPLAY
+    verifies: [BKS-SC-SHAPE-SPLIT-RETENTION]
+    owner: integration.backend.solidcraft
+    method: Measure both retained sides with editable angle, offset and moved stock.
+    criteria:
+      - Preserve independent oriented bounds and volumes, witness and feature identities through reopening.
+  - id: VER-SC-SHAPE-SPLIT-RETENTION-PLAN
+    verifies: [BKS-SC-SHAPE-SPLIT-RETENTION]
+    owner: unit.backend
+    method: Plan each retention mode and reject unqualified SolidCraft source geometry.
+    criteria:
+      - Preserve exact terminal binding, mode and wire command without executing unsupported geometry.
+  - id: VER-SHAPE-SPLIT-RETENTION-SOURCE
+    verifies: [SPEC-SHAPE-SPLIT-RETENTION, transformations.split]
+    owner: integration.source
+    method: Compile equivalent file and memory source for every retention mode.
+    criteria:
+      - Preserve exact source, explicit mode, default serialization and parameter units.
+  - id: VER-SHAPE-SPLIT-RETENTION-EXAMPLE
+    verifies: [SPEC-SHAPE-SPLIT-RETENTION, BKS-SC-SHAPE-SPLIT-RETENTION, transformations.split]
+    owner: integration.forge
+    method: Execute the documented positive-side partition of a box.
+    criteria:
+      - One closed body with bounds (0,-4,0) to (10,4,6) mm and volume 480 mm³.
+  - id: VER-SHAPE-SPLIT-MOVE-INTENT
+    verifies: [SPEC-SHAPE-SPLIT-MOVE, transformations.split, transformations.move]
+    owner: unit.frontend
+    method: Author retained Move chains and reject stale, foreign or restricted use.
+    criteria:
+      - Preserve exact ordered source ownership and reject unsupported operations atomically.
+  - id: VER-SC-SHAPE-SPLIT-MOVE-PLAN
+    verifies: [BKS-SC-SHAPE-SPLIT-MOVE]
+    owner: unit.backend
+    method: Plan relative Move on both retained modes and reject other consumers.
+    criteria:
+      - Bind exact prior result indices and preserve the neutral model.
+  - id: VER-SHAPE-SPLIT-MOVE-SOURCE
+    verifies: [SPEC-SHAPE-SPLIT-MOVE, transformations.split, transformations.move]
+    owner: integration.source
+    method: Compile equivalent retained Move source from file and memory.
+    criteria:
+      - Preserve both partition and Move dependencies and parameter units.
+  - id: VER-SC-SHAPE-SPLIT-MOVE-REPLAY
+    verifies: [BKS-SC-SHAPE-SPLIT-MOVE]
+    owner: integration.backend.solidcraft
+    method: Measure both retained sides after successive symbolic and literal moves.
+    criteria:
+      - Preserve independent volumes, translated bounds and feature identities through saved edits.
+  - id: VER-SHAPE-SPLIT-MOVE-EXAMPLE
+    verifies: [SPEC-SHAPE-SPLIT-MOVE, BKS-SC-SHAPE-SPLIT-MOVE, transformations.split, transformations.move]
+    owner: integration.forge
+    method: Execute the documented relative Move after retaining one side.
+    criteria:
+      - One closed 480 mm³ body with bounds (0,11,0) to (10,19,6) mm.
+  - id: VER-SHAPE-SPLIT-ROLES-IR
+    verifies: [SPEC-SHAPE-SPLIT-ROLES]
+    owner: unit.ir
+    method: Construct exact producer and side references, validate owner accounting and serialize independent partitions.
+    criteria:
+      - Preserve one producer declaration per identity and both oriented roles.
+      - Reject partial, duplicate, foreign, overlapping or unsupported material use.
+  - id: VER-SHAPE-SPLIT-ROLES-INTENT
+    verifies: [SPEC-SHAPE-SPLIT-ROLES, transformations.split, transformations.move]
+    owner: unit.frontend
+    method: Read stable semantic side views and consume them through ordered Move.
+    criteria:
+      - Preserve both current roots, refuse stale or foreign use and roll back failed authoring.
+  - id: VER-SHAPE-SPLIT-ROLES-SOURCE
+    verifies: [SPEC-SHAPE-SPLIT-ROLES, transformations.split]
+    owner: integration.source
+    method: Compile equivalent file and memory source and reject incomplete selection.
+    criteria:
+      - Preserve deterministic shared producer identity, independent side moves and parameter units.
+  - id: VER-SC-SHAPE-SPLIT-ROLES-PLAN
+    verifies: [BKS-SC-SHAPE-SPLIT-ROLES]
+    owner: unit.backend
+    method: Plan exact producer roles and ordered Move without issuing CAD commands.
+    criteria:
+      - One split per producer; correct target roles and final roots, with no arbitrary body selection.
+      - Reject malformed role transitions and unsupported source families.
+  - id: VER-SC-SHAPE-SPLIT-ROLES-REPLAY
+    verifies: [BKS-SC-SHAPE-SPLIT-ROLES]
+    owner: integration.backend.solidcraft
+    method: Measure independent side moves with editable plane, source and distances in root and shared definitions.
+    criteria:
+      - One split per producer; both sides and unrelated material survive with exact oriented geometry and saved feature identities.
+  - id: VER-SHAPE-SPLIT-ROLES-EXAMPLE
+    verifies: [SPEC-SHAPE-SPLIT-ROLES, BKS-SC-SHAPE-SPLIT-ROLES, transformations.split, transformations.move]
+    owner: integration.forge
+    method: Execute the documented independent side moves.
+    criteria:
+      - Two closed 480 mm³ bodies, one partition and two independent moves without removal.
+  - id: VER-SHAPE-OPERATION-OBJECTS
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: unit.ir
+    method: Inspect one primitive through cut, Hole, applied repeat, Chamfer and Move.
+    criteria:
+      - Original operation identities, receiver order, tool isolation, exact operands and copy boundary agree without serialized duplicate history.
+  - id: VER-SHAPE-OPERATION-ROLES
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: unit.ir
+    method: Inspect an equal-status joint cut and the two roles of a separate partition.
+    criteria:
+      - Target identities and order remain distinct; both partition roles reference the same producing operation.
+  - id: VER-SHAPE-PROFILE-ORIGIN
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: unit.frontend
+    method: Inspect Extrude, Revolve and Loft through Hole, applied repeat, named modifier and copy using the common source collection.
+    criteria:
+      - Exact ordered profile sources and receiver path survive; definition discovery is separate from binding across the copy boundary.
+  - id: VER-SHAPE-PROFILE-AMBIGUITY
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: unit.frontend
+    method: Inspect distinct Loft sections sharing local names and request a bare named modifier.
+    criteria:
+      - The exact sections remain separate and the ambiguous name is rejected.
+  - id: VER-SHAPE-PROFILE-REPLAY
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: integration.forge
+    method: Chamfer the original vertical edge of a named extrusion after an applied blind-hole repeat, save and edit height, bevel and bore dimensions.
+    criteria:
+      - One closed receiver has independently calculated volume and bounds after each edit and reopening.
+  - id: VER-SHAPE-GENERIC-PRODUCER
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: unit.ir
+    method: Construct an otherwise independent producer implementing the common operation contract, inspect its ShapeIR and apply a relative Move.
+    criteria:
+      - No list of concrete geometry types is needed for construction, history, inspection or ordered Move; unsupported orientation and non-operation input are rejected.
+  - id: VER-SHAPE-SHEET-ROLES
+    verifies: [SPEC-SHAPE-OPERATION-MODEL]
+    owner: unit.ir
+    method: Inspect one sheet blank through fold, flange, hem and perforation with the common operation collection.
+    criteria:
+      - Exact original profile, sheet rule, receiver and selection identities agree with the authored operations; the collection preserves their order without an independent sheet history.

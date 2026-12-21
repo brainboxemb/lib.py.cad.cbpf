@@ -18,9 +18,10 @@ from cbpf.ir.primitives3d.hole import (
     Depth,
     HoleIR,
     HoleThreadIR,
+    validate_tip_angle,
 )
 from cbpf.ir.scalar import add_scalar, scalar_value, scale_scalar
-from cbpf.ir.shape import Face, Reference, ShapeIR
+from cbpf.ir.shape import Face, Reference, Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Axis, Faces, Vector
 from cbpf.shared.geometry.frame import XYZ
@@ -35,6 +36,7 @@ class Hole:
     depth: ScalarValue | Depth
     direction: XYZ | None
     options: CounterboreIR | CountersinkIR | HoleThreadIR | None
+    tip_angle_deg: ScalarValue | None
 
     def __init__(
         self,
@@ -44,17 +46,27 @@ class Hole:
         depth: Scalar | None = None,
         through_all: bool | None = None,
         direction: Axis | Vector | None = None,
+        tip_angle_deg: Scalar | None = None,
     ) -> None:
         """Create a through-all or blind hole.
 
         Args:
             d: Positive diameter in mm; alternative to r.
             r: Positive radius in mm; alternative to d.
-            depth: Positive blind drill depth in mm.
+            depth: Positive blind cylindrical depth in mm, excluding the tip.
+            tip_angle_deg: Optional included drill point angle in degrees.
             through_all: True for through-all; omit both extent arguments for through-all.
             direction: Optional drilling direction; otherwise resolve at execution.
         """
-        _initialize(self, round_dimension(r, d), depth, through_all, direction, None)
+        _initialize(
+            self,
+            round_dimension(r, d),
+            depth,
+            through_all,
+            direction,
+            None,
+            tip_angle_deg,
+        )
 
     def at(self, x: Scalar, y: Scalar, z: Scalar) -> PlacedHole:
         """Set the actual entry point in owner coordinates.
@@ -118,7 +130,7 @@ class Hole:
             raise _invalid("Apply placed holes using +, not -.")
         return False
 
-    def _apply_to(self, receiver: ShapeIR, relation: Relation) -> Application:
+    def _apply_to(self, receiver: Shape3DIR, relation: Relation) -> Application:
         raise _invalid("Place the hole first.")
 
     def _source_key(self) -> object:
@@ -140,6 +152,7 @@ class CounterboreHole(Hole):
         depth: Scalar | None = None,
         through_all: bool | None = None,
         direction: Axis | Vector | None = None,
+        tip_angle_deg: Scalar | None = None,
     ) -> None:
         """Create a counterbored hole with independent drill and recess depths."""
         _initialize(
@@ -152,6 +165,7 @@ class CounterboreHole(Hole):
                 round_dimension(counterbore_r, counterbore_d),
                 dimension_value(counterbore_depth),
             ),
+            tip_angle_deg,
         )
 
 
@@ -170,6 +184,7 @@ class CountersinkHole(Hole):
         depth: Scalar | None = None,
         through_all: bool | None = None,
         direction: Axis | Vector | None = None,
+        tip_angle_deg: Scalar | None = None,
     ) -> None:
         """Create a countersunk hole; the angle is included degrees."""
         _initialize(
@@ -182,6 +197,7 @@ class CountersinkHole(Hole):
                 round_dimension(countersink_r, countersink_d),
                 dimension_value(countersink_angle),
             ),
+            tip_angle_deg,
         )
 
 
@@ -198,6 +214,7 @@ class ThreadedHole(Hole):
         depth: Scalar | None = None,
         through_all: bool | None = None,
         direction: Axis | Vector | None = None,
+        tip_angle_deg: Scalar | None = None,
         hand: Literal["right", "left"] = "right",
         thread_depth: Scalar | None = None,
         modeled: bool = False,
@@ -219,6 +236,7 @@ class ThreadedHole(Hole):
                 if isinstance(ease_out, str) or ease_out is None
                 else dimension_value(ease_out),
             ),
+            tip_angle_deg,
         )
 
 
@@ -308,7 +326,7 @@ class PlacedHole:
             )
         return _compose(tuple(members))
 
-    def to_ir(self, source: ShapeIR) -> HoleIR:
+    def to_ir(self, source: Shape3DIR) -> HoleIR:
         """Bind one operation to the exact authored receiver."""
         if self._following:
             raise _invalid("Apply a composition to a Shape, not one HoleIR.")
@@ -321,6 +339,7 @@ class PlacedHole:
             self.hole.options,
             self.face,
             self._identity,
+            tip_angle_deg=self.hole.tip_angle_deg,
         )
 
     def _accepts_relation(self, relation: Relation) -> bool:
@@ -337,7 +356,7 @@ class PlacedHole:
             )
         return self._identity
 
-    def _apply_to(self, receiver: ShapeIR, relation: Relation) -> Application:
+    def _apply_to(self, receiver: Shape3DIR, relation: Relation) -> Application:
         assert relation is Relation.JOIN
         members = self._members()
         require_owned(*(member._identity for member in members))
@@ -346,7 +365,7 @@ class PlacedHole:
                 require_owned(member.face.owner)
         steps = []
         for member in self._application_members():
-            receiver = ShapeIR(member.to_ir(receiver), name=receiver.name)
+            receiver = Shape3DIR(member.to_ir(receiver), name=receiver.name)
             steps.append(receiver)
         return Application(tuple(steps))
 
@@ -436,6 +455,7 @@ def _initialize(
     through_all: bool | None,
     direction: Axis | Vector | None,
     options: CounterboreIR | CountersinkIR | HoleThreadIR | None,
+    tip_angle_deg: Scalar | None,
 ) -> None:
     if d is None and not isinstance(options, HoleThreadIR):
         raise ForgeError(
@@ -470,3 +490,11 @@ def _initialize(
         hole, "direction", None if direction is None else direction.unit_vector()
     )
     object.__setattr__(hole, "options", options)
+    object.__setattr__(
+        hole,
+        "tip_angle_deg",
+        validate_tip_angle(
+            None if tip_angle_deg is None else dimension_value(tip_angle_deg),
+            hole.depth,
+        ),
+    )

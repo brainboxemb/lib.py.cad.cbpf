@@ -13,7 +13,9 @@ from cbpf import (
     component,
 )
 from cbpf.frontend.authoring import collect_roots
+from cbpf.frontend.components.component import ordered_occurrence_roots
 from cbpf.ir.component import ComponentIR, OccurrenceIR
+from cbpf.ir.pose import OwnerPoses
 
 
 @pytest.mark.verifies(
@@ -172,8 +174,10 @@ def test_fresh_instance_datum_alignment_ignores_first_rotation():
         second = Part.instance()
         second.align(support.datum(Anchor.RIGHT), second.datum(Anchor.LEFT))
         action = tuple(roots.values())[-1]
+        poses = OwnerPoses.from_objects(ordered_occurrence_roots(roots.values()))
     assert action.target is second.to_ir()
-    assert action.xyz == (15, 0, 0)
+    assert action.xyz is None
+    assert poses.pose_of(second.to_ir()).position == (15, 0, 0)
     assert first.to_ir() is second.to_ir().source
 
 

@@ -1,23 +1,33 @@
 """Neutral revolve intent, owner-local offsets and applied source identity."""
 
+import math
+
 import pytest
 
 from cbpf import (
     Axis,
     AxisLine,
     Box,
+    Edges,
     ForgeError,
     Parameter,
     Plane,
+    Polygon2D,
     Rectangle2D,
     Sketch,
     Vector,
 )
 from cbpf.backend.solidcraft.commands.revolve import RevolveCommand
+from cbpf.backend.solidcraft.named_edges import (
+    CircularVertexPick,
+    bind_named_edges,
+    observe_named_edges,
+)
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.frontend.authoring import collect_roots
 from cbpf.ir.model import ModelIR
 from cbpf.ir.revolve import RevolveIR
+from cbpf.shared.geometry.frame import Frame
 
 
 @pytest.mark.verifies("VER-REVOLVE-INTENT", id="TEST-REVOLVE-INTENT")
@@ -40,8 +50,11 @@ def test_shifted_symbolic_revolve_preserves_units_and_roots():
     }
     plan = ShapeTranslator().translate(model)
     assert len(plan) == 1
-    assert plan[0].revolution is not None
-    command = plan[0].revolution.command.bind_sketch(7).to_dict()
+    feature = plan[0].section_feature
+    assert feature is not None
+    assert isinstance(plan[0].command, RevolveCommand)
+    assert feature.sketch_dependencies()[0] is intent.source
+    command = feature.bind_sketches(plan[0].command, (7,)).to_dict()
     assert command["command"] == "solid.revolve"
     assert command["params"]["angle"] == "angle_deg"
 
@@ -74,7 +87,9 @@ def test_direct_revolve_pattern_plans_one_applied_feature(join):
     model = result.linear_pattern(count=2, spacing=20, source=tool)
     plan = ShapeTranslator().translate(ModelIR((model.to_ir(),)))
     assert len(plan) == 3
-    assert plan[1].revolution is not None
+    feature = plan[1].section_feature
+    assert feature is not None
+    assert feature.sketch_dependencies()[0] is tool.to_ir().geometry.source
     assert plan[1].pattern_source
     assert plan[1].target == 0
     assert isinstance(plan[1].command, RevolveCommand)
@@ -82,10 +97,10 @@ def test_direct_revolve_pattern_plans_one_applied_feature(join):
     assert plan[2].target == 1
 
 
-def test_legacy_revolve_history_indices_follow_cuts_before_joins():
+def test_revolve_and_cut_patterns_use_exact_receiver_offsets():
     """Given: A direct authored revolve join after an earlier Boolean cut.
     When: Select either exact applied operation for a pattern.
-    Then: Preserve the legacy cuts-first indices, not chronological offsets.
+    Then: Use the same newest-first receiver offsets for cuts and joins.
     """
     base = Box(80, 10, 80)
     cutter = Box(6, 20, 6).move(x=-20)
@@ -98,15 +113,15 @@ def test_legacy_revolve_history_indices_follow_cuts_before_joins():
     assert intent.geometry.is_direct_revolve_join()
     assert not (cut + tool.move(x=1)).to_ir().geometry.is_direct_revolve_join()
     assert not (cut + tool.rename("Tool")).to_ir().geometry.is_direct_revolve_join()
-    history = intent.pattern_history()
+    history = tuple(intent.operations.snapshots(include_creation=False))
     assert len(history) == 2
-    assert history[0] is cut.to_ir()
-    assert history[1] is intent
-    for source, expected, target in ((cutter, 0, cut), (tool, 1, joined)):
+    assert history[0] is intent
+    assert history[1] is cut.to_ir()
+    for source, expected, target in ((cutter, 1, cut), (tool, 0, joined)):
         pattern = joined.linear_pattern(source, count=2, spacing=20).to_ir().geometry
-        assert pattern.source_step == expected
+        assert pattern.operation_refs == (expected,)
         assert pattern.feature_source() is target.to_ir()
-        assert "operation_ref" not in pattern.to_dict()
+        assert pattern.to_dict()["operation_refs"] == [expected]
 
 
 @pytest.mark.parametrize("rotated", [False, True])
@@ -131,8 +146,11 @@ def test_positioned_principal_axis_retains_symbolic_origin(rotated):
     assert intent.axis.origin == intent.source.standard_origin()
     assert intent.axis.direction == axis.unit_vector()
     plan = ShapeTranslator().translate(ModelIR((body.to_ir(),)))
-    assert plan[0].revolution is not None
-    command = plan[0].revolution.command.bind_sketch(7).to_dict()
+    feature = plan[0].section_feature
+    assert feature is not None
+    assert isinstance(plan[0].command, RevolveCommand)
+    assert feature.sketch_dependencies()[0] is intent.source
+    command = feature.bind_sketches(plan[0].command, (7,)).to_dict()
     assert command["params"]["axis"] == {
         "origin": expected,
         "dir": list(axis.unit_vector()),
@@ -167,3 +185,98 @@ def test_positioned_explicit_lines_and_unproven_axes():
         Rectangle2D(4, 10).move(x=2, y=5)
     with pytest.raises(ForgeError, match="fixed sketch rotation"):
         tilted.revolve(axis=Axis.Z)
+
+
+@pytest.mark.verifies("VER-REVOLVE-NAMED-INTENT", id="TEST-REVOLVE-NAMED-INTENT")
+def test_revolved_named_edge_intent():
+    """Given: Named full-turn and partial-turn original profiles.
+    When: Select a surviving vertex, a foreign vertex, or a cap.
+    Then: Only the exact supported full-turn selector reaches the plan.
+    """
+    with Sketch() as sketch:
+        profile = Polygon2D(
+            [("a", (0, 2)), ("b", (10, 2)), ("c", (10, 5)), ("d", (0, 5))]
+        )
+    body = sketch.revolve(axis=Axis.X)
+    assert body.vertices["c"].source is profile.vertices["c"].source
+    result = body.chamfer(1, edges=Edges.from_vertices(body.vertices["c"]))
+    plan = ShapeTranslator().translate(ModelIR((result.to_ir(),)))
+    assert plan[-1].named_source == 0
+    assert plan[-1].named_picks[0].axis_direction == (1, 0, 0)
+    other = Polygon2D([("a", (0, 2)), ("b", (10, 2)), ("c", (10, 5)), ("d", (0, 5))])
+    with pytest.raises(ForgeError):
+        body.fillet(1, edges=Edges.from_vertices(other.vertices["c"]))
+    with pytest.raises(ForgeError):
+        body.fillet(1, edges=Edges.from_vertices("missing"))
+    for selector in (Edges.from_profile("a"), Edges.between("a", "c")):
+        with pytest.raises(ForgeError):
+            invalid = body.fillet(1, edges=selector)
+            ShapeTranslator().translate(ModelIR((invalid.to_ir(),)))
+    partial = sketch.revolve(axis=Axis.X, angle=180)
+    with pytest.raises(ForgeError):
+        invalid = partial.fillet(1, edges=Edges.from_vertices("c"))
+        ShapeTranslator().translate(ModelIR((invalid.to_ir(),)))
+
+
+@pytest.mark.verifies("VER-REVOLVE-RING-REFUSAL", id="TEST-REVOLVE-RING-REFUSAL")
+def test_circular_mapping_requires_a_unique_surviving_ring():
+    """Given: A named vertex and observed inner and outer concentric rings.
+    When: Bind the outer ring and then remove, duplicate or interrupt it.
+    Then: Reject unavailable identity and vertices on the revolution axis.
+    """
+    pick = CircularVertexPick("outer", "vertex", "a", "b", (0, 0, 0), (1, 0, 0))
+    bindings = {"a": "l1", "b": "l2"}
+    sketch = {
+        "plane": {
+            "origin": [0, 0, 0],
+            "x_dir": [1, 0, 0],
+            "y_dir": [0, 1, 0],
+        },
+        "curves": [
+            {
+                "id": "l1",
+                "type": "line",
+                "start": 1,
+                "end": 2,
+                "start_at": [0, 5],
+                "end_at": [10, 5],
+            },
+            {
+                "id": "l2",
+                "type": "line",
+                "start": 3,
+                "end": 1,
+                "start_at": [0, 2],
+                "end_at": [0, 5],
+            },
+        ],
+    }
+    faces = [{"name": name, "exact": True} for name in ("outer", "inner", "cap")]
+    outer = {
+        "name": "outer|cap",
+        "index": 3,
+        "length": 10 * math.pi,
+        "start": [0, 5, 0],
+        "end": [0, 5, 0],
+        "mid": [0, -5, 0],
+    }
+    inner = {
+        "name": "inner|cap",
+        "index": 4,
+        "length": 4 * math.pi,
+        "start": [0, 2, 0],
+        "end": [0, 2, 0],
+        "mid": [0, -2, 0],
+    }
+    picks = (pick,)
+    observed = observe_named_edges(picks, bindings, sketch, [outer, inner], faces)
+    assert bind_named_edges(picks, observed, [inner, outer], faces) == (3,)
+    for edges in (
+        [inner],
+        [inner, outer, {**outer, "index": 7}],
+        [inner, {**outer, "length": 5 * math.pi}],
+    ):
+        with pytest.raises(ForgeError, match="one surviving exact edge"):
+            bind_named_edges(picks, observed, edges, faces)
+    with pytest.raises(ForgeError, match="Axis vertex"):
+        pick.observe(Frame(), {}, [0, 0])

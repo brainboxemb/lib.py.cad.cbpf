@@ -3,43 +3,48 @@
 from collections.abc import Callable
 
 from cbpf.backend.solidcraft.commands import CombineCommand, MoveCommand
+from cbpf.backend.solidcraft.commands.draft import DraftCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
+from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
-from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
-from cbpf.backend.solidcraft.named_edges import plan_named_member
+from cbpf.backend.solidcraft.named_edges import plan_named_edges, plan_named_member
 from cbpf.backend.solidcraft.translators.extrude import ExtrudePlan
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.plan import (
     JoinEdgePlan,
     PlanContext,
     PlannedCommand,
+    authored_source_path,
     planning_error,
 )
 from cbpf.backend.solidcraft.translators.plastic import translate_plastic
 from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.operations.history import MaterialUse, SourceContinuity, lineage_of
 from cbpf.ir.scalar import add_scalar
 from cbpf.ir.shape import (
     CounterboreIR,
     CountersinkIR,
     Depth,
+    DraftIR,
     EdgeModifierIR,
     Face,
     HoleIR,
     HoleThreadIR,
     PlasticIR,
-    ShapeIR,
+    Shape3DIR,
     ShellIR,
 )
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Edges
+from cbpf.shared.geometry import Edges, Plane
+from cbpf.shared.geometry.plane import standard_frame
 from cbpf.shared.geometry.rotation import Matrix4
 
 
 def plan_modifier(
-    shape: ShapeIR,
-    geometry: PlasticIR | HoleIR | ShellIR | EdgeModifierIR,
+    shape: Shape3DIR,
+    geometry: PlasticIR | HoleIR | ShellIR | DraftIR | EdgeModifierIR,
     position: tuple[float, float, float],
     context: PlanContext,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
@@ -85,6 +90,37 @@ def plan_modifier(
                 hole_face=geometry.face,
             )
         )
+    if isinstance(geometry, DraftIR):
+        if position != (0, 0, 0):
+            raise planning_error("Draft requires an unshifted receiver operation.")
+        source = context.realize(geometry.source, position)
+        plane = geometry.neutral_plane
+        base = plane if isinstance(plane, Plane) else plane.base
+        names = tuple(face for face in geometry.faces if isinstance(face, str))
+        picks = (
+            plan_named_edges(
+                geometry.source, Edges.from_profile(*names), position, translate
+            )
+            if names
+            else ()
+        )
+        return context.emit(
+            PlannedCommand(
+                DraftCommand(
+                    native_scalar(geometry.angle_deg, "deg"),
+                    tuple(
+                        face if isinstance(face, str) else Face(geometry.source, face)
+                        for face in geometry.faces
+                    ),
+                    geometry.neutral_plane,
+                    geometry.pull or standard_frame(base).z,
+                ),
+                source,
+                expected_name=shape.name,
+                named_picks=picks,
+                named_source=source if picks else None,
+            )
+        )
     if isinstance(geometry, ShellIR):
         source = context.realize(geometry.source, position)
         return context.emit(
@@ -121,7 +157,9 @@ def plan_modifier(
     groups = tuple(group for group, _ in named_members)
     picks = tuple(dict.fromkeys(pick for group in groups for pick in group))
     source = context.realize(geometry.source, position)
-    provenance, transforms = _named_origin(context, source) if picks else (None, ())
+    provenance, transforms = (
+        _named_origin(context, source, geometry.source) if picks else (None, ())
+    )
     return context.emit(
         PlannedCommand(
             EdgeModifierCommand(
@@ -142,13 +180,15 @@ def plan_modifier(
             named_picks=picks,
             named_groups=groups,
             operation_sources=tuple(
-                _operation_source(context, source, str(member.names[0]))
+                _operation_source(
+                    context, source, geometry.source, str(member.names[0])
+                )
                 if member.kind == "operation"
                 else None
                 for member in members
             ),
             face_pairs=tuple(
-                _face_pair(context, source, member.names, operations)
+                _face_pair(context, source, geometry.source, member.names, operations)
                 if operations
                 else None
                 for member, (_, operations) in zip(members, named_members, strict=True)
@@ -171,7 +211,7 @@ def plan_modifier(
 
 
 def _join_edge_plan(
-    context: PlanContext, source: int, owner: ShapeIR, selection: Edges
+    context: PlanContext, source: int, owner: Shape3DIR, selection: Edges
 ) -> JoinEdgePlan:
     """Map the authored join ordinal to independently realized native bodies."""
     selected = owner.join_edge_index(selection)
@@ -181,7 +221,7 @@ def _join_edge_plan(
         if (
             not isinstance(step.command, CombineCommand)
             or step.command.operation != "join"
-            or step.target is None
+            or not isinstance(step.target, int)
             or step.tool is None
         ):
             raise _named_history_error(
@@ -193,39 +233,51 @@ def _join_edge_plan(
     return JoinEdgePlan(tuple(joins), joins[selected], selection.faces)
 
 
-def _operation_source(context: PlanContext, source: int, name: str) -> int:
-    """Bind the exact earlier operation on this receiver's command history."""
-    matches: list[int] = []
-    while True:
-        step = context.step(source)
-        command = step.command
-        if isinstance(command, EdgeModifierCommand) and command.name == name:
-            matches.append(source)
-        if (
-            not isinstance(
-                command,
-                (
-                    EdgeModifierCommand,
-                    HoleCommand,
-                    MoveCommand,
-                    RotateCommand,
-                    RenameBodyCommand,
-                ),
-            )
-            and getattr(command, "operation", None) != "cut"
-        ):
-            break
-        if step.target is None:
-            break
-        source = step.target
+def _operation_source(
+    context: PlanContext, source: int, receiver: Shape3DIR, name: str
+) -> int:
+    """Bind the exact authored operation, then check its physical lowering."""
+    matches = [node for label, node in receiver.named_operations() if label == name]
     if len(matches) != 1:
         raise _named_history_error("Expected one exact named operation on receiver.")
-    return matches[0]
+    origin = matches[0]
+    for node in receiver.operations.snapshots():
+        if node is origin:
+            break
+        link = lineage_of(node)
+        if (
+            link is None
+            or link.source_continuity is not SourceContinuity.RETAIN
+            or link.use is MaterialUse.SCALE
+        ):
+            raise _named_history_error("Named operation crosses unsupported history.")
+    index = authored_source_path(context, source, origin)[-1]
+    step = context.step(index)
+    command = step.command
+    if isinstance(command, EdgeModifierCommand) and command.name == name:
+        return index
+    if (
+        (
+            isinstance(command, HoleCommand)
+            or (
+                isinstance(command, ExtrudeCommand)
+                and command.operation == "cut"
+                and step.extrusion is not None
+                and step.target is not None
+                and step.tool is None
+            )
+        )
+        and step.named_feature == name
+        and not step.feature_suppressed
+    ):
+        return index
+    raise _named_history_error("Named operation has no qualified physical lowering.")
 
 
 def _face_pair(
     context: PlanContext,
     source: int,
+    receiver: Shape3DIR,
     names: tuple[object, ...],
     operations: tuple[str, ...],
 ) -> tuple[int | str, int | str]:
@@ -234,19 +286,26 @@ def _face_pair(
     if not isinstance(first, str) or not isinstance(second, str):
         raise _named_history_error("Expected exact face provenance names.")
     return (
-        _operation_source(context, source, first) if first in operations else first,
-        _operation_source(context, source, second) if second in operations else second,
+        _operation_source(context, source, receiver, first)
+        if first in operations
+        else first,
+        _operation_source(context, source, receiver, second)
+        if second in operations
+        else second,
     )
 
 
-def _named_origin(context: PlanContext, source: int) -> tuple[int, tuple[Matrix4, ...]]:
-    """Trace exact target history and retain only supported rigid transforms."""
+def _named_origin(
+    context: PlanContext, source: int, receiver: Shape3DIR
+) -> tuple[int, tuple[Matrix4, ...]]:
+    """Bind the resolved authored origin, collecting only rigid wire transforms."""
+    authored = receiver.operations.source_path("profile")
+    if not authored:
+        raise _named_history_error("Missing authored profile source.")
+    path = authored_source_path(context, source, authored[-1])
     transforms: list[Matrix4] = []
-    while True:
-        step = context.step(source)
-        command = step.command
-        if step.extrusion is not None and step.target is None:
-            return source, tuple(reversed(transforms))
+    for index in path[:-1]:
+        command = context.step(index).command
         if isinstance(command, MoveCommand):
             x, y, z = command.offset
             if not all(isinstance(value, (int, float)) for value in (x, y, z)):
@@ -259,13 +318,7 @@ def _named_origin(context: PlanContext, source: int) -> tuple[int, tuple[Matrix4
             if command.matrix is None:
                 raise _named_history_error("Symbolic body rotations are not qualified.")
             transforms.append(command.matrix)
-        elif not isinstance(
-            command, (EdgeModifierCommand, HoleCommand, RenameBodyCommand)
-        ) and (getattr(command, "operation", None) != "cut"):
-            raise _named_history_error("Unsupported named material history.")
-        if step.target is None:
-            raise _named_history_error("Missing observed extrusion source.")
-        source = step.target
+    return path[-1], tuple(reversed(transforms))
 
 
 def _named_history_error(message: str) -> ForgeError:
@@ -297,4 +350,6 @@ def _hole_options(geometry: HoleIR) -> tuple[tuple[str, object], ...]:
                 if isinstance(options.ease_out, str)
                 else native_scalar(options.ease_out)
             )
+    if geometry.tip_angle_deg is not None:
+        params["tip_angle"] = native_scalar(geometry.tip_angle_deg, "deg")
     return tuple(params.items())

@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, replace
 from typing import Any
 
 from cbpf.backend.solidcraft.commands import CombineCommand, Command
+from cbpf.backend.solidcraft.commands.draft import DraftCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
+from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
     SheetHemCommand,
@@ -26,7 +29,11 @@ from cbpf.backend.solidcraft.executors.context import (
     invalid_response,
     native_payload,
 )
-from cbpf.backend.solidcraft.faces import NativeFace, select_face
+from cbpf.backend.solidcraft.faces import (
+    NativeFace,
+    select_face,
+    select_named_planar_face,
+)
 from cbpf.backend.solidcraft.named_edges import (
     NamedPick,
     ObservedPick,
@@ -42,6 +49,7 @@ from cbpf.backend.solidcraft.shell_faces import (
 )
 from cbpf.backend.solidcraft.translators.plan import JoinEdgePlan, PlannedCommand
 from cbpf.ir.shape import Face
+from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges
 from cbpf.shared.geometry.faces import CARDINAL_FACES
 
@@ -138,6 +146,21 @@ class TopologyExecutor:
                     select_tool=index == request.join,
                 )
         return bool(join_requests)
+
+    def bind_scale_vertex(
+        self, command: ScaleCommand, target: str | None
+    ) -> ScaleCommand:
+        """Observe the three incident edges of the exact live receiver."""
+        if target is None or command.body_name != target or command.origin is None:
+            raise invalid_response("Missing exact Scale vertex receiver.")
+        edges = native_payload(
+            self._context.session.call(
+                "execute", {"command": "model.edges", "params": {"body": target}}
+            )
+        )
+        return replace(
+            command, vertex_edges=scale_vertex_edges(edges, target, command.origin)
+        )
 
     def bind_edges(
         self, step: PlannedCommand, command: EdgeModifierCommand, target: str | None
@@ -296,6 +319,39 @@ class TopologyExecutor:
             if not opening.exact or not opening.name:
                 raise invalid_response("Shell requires exact native face names.")
             names.append(opening.name)
+        return command.bind_faces(tuple(names)), response
+
+    def bind_draft(
+        self, command: DraftCommand, target: str | None, step: PlannedCommand
+    ) -> tuple[DraftCommand, dict[str, Any]]:
+        """Resolve the actual distinct selected planar faces on one body."""
+        if target is None:
+            raise invalid_response("Missing Draft target.")
+        response = native_payload(
+            self._context.session.call(
+                "execute",
+                {"command": "model.faces", "params": {"body": target}},
+            )
+        )
+        names: list[str] = []
+        for reference in command.selection:
+            if isinstance(reference, str):
+                if step.named_source is None or step.named_source != step.target:
+                    raise invalid_response("Missing exact Draft extrusion provenance.")
+                observed = self._named_observed.get(step.named_source, {})
+                (name,) = profile_faces(reference, observed)
+                selected = select_named_planar_face(name, target, response)
+            else:
+                selected = select_face(reference, target, response)
+            if not selected.exact or not selected.name:
+                raise invalid_response("Draft requires exact observed face names.")
+            if selected.name in names:
+                raise ForgeError(
+                    "INVALID_DRAFT",
+                    "Draft selections resolve to the same actual face.",
+                    "backend_execution",
+                )
+            names.append(selected.name)
         return command.bind_faces(tuple(names)), response
 
     def before_operation(
@@ -466,3 +522,47 @@ class TopologyExecutor:
             else shell_face_name(reference, self.shell_faces)
         )
         return select_face(reference, body, response, exact_name=name)
+
+
+def scale_vertex_edges(
+    response: dict[str, Any], target: str, point: tuple[float, float, float]
+) -> tuple[str, ...]:
+    """Bind a unique material vertex without falling back to XYZ selection."""
+    if (
+        response.get("body") != target
+        or not isinstance(response.get("edges"), list)
+        or not all(math.isfinite(value) for value in point)
+    ):
+        raise invalid_response("Invalid Scale vertex topology.")
+    names: set[str] = set()
+    incident = []
+    for edge in response["edges"]:
+        if not isinstance(edge, dict):
+            raise invalid_response("Invalid Scale vertex edge.")
+        name = edge.get("name")
+        if not isinstance(name, str) or not name or name in names:
+            raise invalid_response("Missing or repeated Scale vertex edge name.")
+        names.add(name)
+        matches = 0
+        for key in ("start", "end"):
+            endpoint = edge.get(key)
+            if (
+                not isinstance(endpoint, (list, tuple))
+                or len(endpoint) != 3
+                or not all(
+                    isinstance(value, (int, float))
+                    and not isinstance(value, bool)
+                    and math.isfinite(value)
+                    for value in endpoint
+                )
+            ):
+                raise invalid_response("Invalid Scale vertex edge endpoint.")
+            if math.dist(endpoint, point) <= 1e-5:
+                matches += 1
+        if matches > 1:
+            raise invalid_response("Ambiguous Scale vertex edge endpoints.")
+        if matches:
+            incident.append(name)
+    if len(incident) != 3:
+        raise invalid_response("Scale vertex requires exactly three incident edges.")
+    return tuple(incident)

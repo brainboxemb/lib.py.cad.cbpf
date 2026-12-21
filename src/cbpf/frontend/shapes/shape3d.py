@@ -1,0 +1,1121 @@
+"""User-facing geometry operations over one immutable intent."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from fnmatch import fnmatchcase
+from typing import TYPE_CHECKING, Sequence, overload
+
+from cbpf.frontend.authoring import (
+    active_owner_roots,
+    atomic_registration,
+    register,
+    require_final_configuration,
+    require_material_roots,
+    require_owned,
+    track_owned,
+)
+from cbpf.frontend.configuration import configuration, suppression_configuration
+from cbpf.frontend.features.feature import Feature, prepare_capture
+from cbpf.frontend.named_references import (
+    NamedReferences,
+    SegmentReference,
+    VertexReference,
+    segments,
+    vertices,
+)
+from cbpf.frontend.operations import Application, Operand
+from cbpf.frontend.operations.application import (
+    apply_operand,
+    joint_cut,
+    prepare_boolean,
+)
+from cbpf.frontend.parameters import Parameter, Scalar
+from cbpf.frontend.parameters.edits import parameter_edit
+from cbpf.frontend.provenance import contours
+from cbpf.frontend.shapes.shape import Shape
+from cbpf.ir.component import validate_owner
+from cbpf.ir.configuration import Cell, ConfigurationIR, invalid_configuration
+from cbpf.ir.operations.history import (
+    MaterialUse,
+    Relation,
+    RestrictedMaterial,
+    Shape3DOperationIR,
+    is_pattern_source,
+    resolve_applied,
+    restricted_material,
+)
+from cbpf.ir.parameter_edits import ParameterEditIR
+from cbpf.ir.presentation import MaterialIR, rgb_color
+from cbpf.ir.shape import (
+    BodyRenameIR,
+    Face,
+    Reference,
+    Shape3DIR,
+    SplitIR,
+    SplitSideIR,
+    body_label,
+)
+from cbpf.ir.sheet_metal import (
+    FixedPoint,
+    is_optional_sheet_cut,
+    valid_sheet_history,
+)
+from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry import Anchor, Axis, Edges, Faces, Keep, Plane, Vector
+from cbpf.shared.geometry.frame import XYZ
+from cbpf.shared.geometry.plane import ConstructionPlane
+from cbpf.shared.geometry.scale_pivot import ScalePivot
+
+if TYPE_CHECKING:
+    from cbpf.frontend.primitives2d.path import Path2D
+    from cbpf.frontend.primitives3d.hole import Hole, PlacedHole
+    from cbpf.frontend.primitives3d.plastic import PlacedPlasticFeature, PlasticFeature
+    from cbpf.frontend.sketches.sketch import Sketch
+
+
+__all__ = ["Shape3D"]
+
+
+def cut(*, targets: tuple[Shape3D, ...], tool: Shape3D) -> Shape3D:
+    """Remove material from several distinct shapes with one cutting tool.
+
+    Args:
+        targets: Two or more distinct current shapes in the same owner.
+        tool: Separate finite cutting extrusion.
+
+    Returns:
+        The terminal remaining material, which may contain zero or more bodies.
+
+    Raises:
+        ForgeError: Invalid ownership, operand identity or final metadata.
+    """
+    return joint_cut(targets=targets, tool=tool)
+
+
+class Shape3D(Shape):
+    """A geometry object with shared placement and composition operations."""
+
+    _split_views: tuple[Shape3D, Shape3D] | None = None
+    _split_parent: Shape3D | None = None
+    _configuration: ConfigurationIR | None
+    _parameter_edits: tuple[ParameterEditIR, ...]
+    _intent: Shape3DIR
+
+    def __init__(self, intent: Shape3DIR) -> None:
+        """Own one immutable backend-neutral shape definition."""
+        _commit_application((intent,), allocated=self)
+
+    def set(self, **changes: Scalar) -> Shape3D:
+        """Change existing model parameters after native construction.
+
+        Args:
+            **changes: Named numeric or symbolic parameter values.
+
+        Returns:
+            The same completed shape.
+        """
+        self._require_scalar_result()
+        self._parameter_edits += (parameter_edit(self, changes),)
+        return self
+
+    def feature_suppress_when(
+        self,
+        source: Shape3D | PlacedHole,
+        parameter: Scalar,
+        *,
+        below: float,
+    ) -> Shape3D:
+        """Switch the final applied cut below an existing parameter threshold.
+
+        Args:
+            source: Exact previously applied cutter or placed Hole.
+            parameter: Editable input or parameter-free fixed sheet length.
+            below: Threshold in the declared input unit, or mm for fixed lengths.
+
+        Returns:
+            The same final shape with its automatic native switch.
+        """
+        self._require_scalar_result()
+        if self._configuration is not None:
+            raise invalid_configuration("Final model already has a configuration.")
+        if not isinstance(source, Operand):
+            raise invalid_configuration("Expected an applied cut source.")
+        key = source._source_key()
+        require_owned(self, key)
+        target = resolve_applied(self._intent, key)
+        require_final_configuration(
+            self,
+            allow_local_sheet=(
+                is_optional_sheet_cut(target) and valid_sheet_history(self._intent)
+            ),
+        )
+        self._configuration = suppression_configuration(target, parameter, below)
+        return self
+
+    def configure(
+        self,
+        *,
+        active: str,
+        columns: tuple[Parameter | Feature, ...],
+        rows: dict[str, tuple[Cell, ...]],
+        drives: dict[str, tuple[Parameter, Cell]] | None = None,
+    ) -> Shape3D:
+        """Attach one native-editable configuration to the final body.
+
+        Args:
+            active: Default named row.
+            columns: Editable parameters or completed named history features.
+            rows: Ordered row values; True means a suppressed feature.
+            drives: Independent checkbox overrides of configured parameters.
+
+        Returns:
+            The same final shape, with document configuration metadata.
+        """
+        self._require_scalar_result()
+        require_final_configuration(self)
+        if self._configuration is not None:
+            raise invalid_configuration("Final model already has a configuration.")
+        self._configuration = configuration(active, columns, rows, drives)
+        return self
+
+    @property
+    def vertices(self) -> NamedReferences[VertexReference]:
+        """Return authored extrusion vertices, not current native topology."""
+        self._require_scalar_result()
+        return vertices(contours(self._intent))
+
+    @property
+    def segments(self) -> NamedReferences[SegmentReference]:
+        """Return authored extrusion segments, not current native topology."""
+        self._require_scalar_result()
+        return segments(contours(self._intent))
+
+    def __add__(
+        self, other: Shape3D | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature
+    ) -> Shape3D:
+        """Join a shape or apply a placed native feature."""
+        return self._apply_operand(other, Relation.JOIN)
+
+    def __or__(self, other: Shape3D) -> Shape3D:
+        """Form a Boolean union of two shapes."""
+        if not isinstance(other, Shape3D):
+            return NotImplemented
+        return self._apply_operand(other, Relation.JOIN)
+
+    def __sub__(self, other: Shape3D) -> Shape3D:
+        """Subtract a solid shape; apply native holes using + instead."""
+        return self._apply_operand(other, Relation.CUT)
+
+    def __and__(self, other: Shape3D) -> Shape3D:
+        """Keep the geometry shared by both shapes."""
+        return self._apply_operand(other, Relation.INTERSECT)
+
+    def move(self, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Shape3D:
+        """Return a new Shape3D at a relative XYZ displacement in mm.
+
+        Retain the source and relative displacement. The backend may use
+        the calculated initial placement when no earlier result is required.
+
+        Args:
+            x: Relative displacement along X.
+            y: Relative displacement along Y.
+            z: Relative displacement along Z.
+
+        Returns:
+            A translated shape without modifying the original.
+        """
+        from cbpf.frontend.operations.transforms import move_solid
+
+        return move_solid(self, x=x, y=y, z=z)
+
+    @overload
+    def rotate(self, axis: Axis, angle: Scalar) -> Shape3D: ...
+
+    @overload
+    def rotate(self, *, x: Scalar = 0, y: Scalar = 0, z: Scalar = 0) -> Shape3D: ...
+
+    def rotate(
+        self,
+        axis: Axis | None = None,
+        angle: Scalar | None = None,
+        *,
+        x: Scalar | None = None,
+        y: Scalar | None = None,
+        z: Scalar | None = None,
+    ) -> Shape3D:
+        """Rotate around the authored origin, using axis-angle or keyword XYZ.
+
+        Args:
+            axis: One principal owner axis, together with angle.
+            angle: Degrees about axis.
+            x: Rotation about owner X in degrees; omitted means zero.
+            y: Rotation about owner Y in degrees; omitted means zero.
+            z: Rotation about owner Z in degrees; omitted means zero.
+
+        Returns:
+            A new shape retaining the source origin, name and native history.
+
+        Raises:
+            ForgeError: Invalid or mixed rotation forms, or invalid angles.
+        """
+        from cbpf.frontend.operations.transforms import rotate_solid
+
+        return rotate_solid(self, axis, angle, x=x, y=y, z=z)
+
+    def scale(
+        self,
+        factor: Scalar | tuple[Scalar, Scalar, Scalar],
+        *,
+        origin: XYZ | ScalePivot = (0, 0, 0),
+    ) -> Shape3D:
+        """Scale material uniformly or along owner-local XYZ axes.
+
+        Args:
+            factor: Positive dimensionless scalar or three XYZ factors.
+            origin: Fixed XYZ point in mm or a receiver-relative ScalePivot.
+
+        Returns:
+            The same material receiver, retaining ordered rigid-transform composition.
+        """
+        from cbpf.frontend.operations.transforms import scale_solid
+
+        return scale_solid(self, factor, origin=origin)
+
+    def split(
+        self, plane: Plane | ConstructionPlane, *, keep: Keep = Keep.BOTH
+    ) -> Shape3D:
+        """Partition the current shape with an editable owner-local plane.
+
+        Args:
+            plane: Standard or transformed plane in the material owner.
+            keep: Retain both sides or one oriented side of supported convex stock.
+
+        Returns:
+            The partition; select a side before moving either side independently.
+
+        Raises:
+            ForgeError: Invalid ownership, plane or terminal result use.
+        """
+        from cbpf.frontend.operations.modifiers import split_solid
+
+        return split_solid(self, plane, keep=keep)
+
+    @property
+    def positive(self) -> Shape3D:
+        """Reference the side of a complete split pointed to by the plane normal."""
+        return self._split_side(Keep.POSITIVE)
+
+    @property
+    def negative(self) -> Shape3D:
+        """Reference the opposite oriented side of a complete split."""
+        return self._split_side(Keep.NEGATIVE)
+
+    def mirror(
+        self,
+        plane: Plane | ConstructionPlane,
+        *,
+        source: Shape3D
+        | PlacedHole
+        | PlacedPlasticFeature
+        | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature]
+        | None = None,
+        feature: Feature | None = None,
+    ) -> Shape3D:
+        """Reflect a body or exact applied operations in its owning component.
+
+        Args:
+            plane: Standard or transformed owner-local plane.
+            source: Applied operand, exact result, or distinct source sequence.
+            feature: Completed named feature; mutually exclusive with source.
+
+        Returns:
+            Reflected body, or the same receiver with reflected features.
+        """
+        from cbpf.frontend.operations.transforms import mirror_solid
+
+        return mirror_solid(self, plane, source=source, feature=feature)
+
+    @property
+    def name(self) -> str | None:
+        """Return the authored body name, or None before an explicit name."""
+        return self._intent.name
+
+    def rename(self, name: str) -> Shape3D:
+        """Return an immutable handle with a new authored body name.
+
+        Args:
+            name: Nonempty new body name.
+
+        Returns:
+            A renamed shape replacing the source among authored roots.
+        """
+        self._require_scalar_result()
+        require_owned(self)
+        label = body_label(name)
+        if label is None:
+            raise ForgeError(
+                "INVALID_BODY_NAME", "Expected a body name.", "model_definition"
+            )
+        prepared = Shape3DIR(BodyRenameIR(self._intent, label), name=label)
+        return _commit_application((prepared,), self)
+
+    def with_material(
+        self, name: str, *, density_g_cm3: float, color: str | None = None
+    ) -> Shape3D:
+        """Assign physical material intent to the final body.
+
+        Args:
+            name: Design-owned material name.
+            density_g_cm3: Positive density in grams per cubic centimeter.
+            color: Optional opaque RGB hex default material look.
+
+        Returns:
+            A new shape with unchanged geometry.
+        """
+        self._require_scalar_result()
+        require_owned(self)
+        prepared = replace(
+            self._intent, material=MaterialIR(name, density_g_cm3, color)
+        )
+        return _commit_application((prepared,), self)
+
+    def with_appearance(self, color: str) -> Shape3D:
+        """Override the final body's display color independently of material.
+
+        Args:
+            color: Opaque RGB hex color.
+
+        Returns:
+            A new shape with unchanged geometry and density.
+        """
+        self._require_scalar_result()
+        require_owned(self)
+        prepared = replace(self._intent, appearance=rgb_color(color))
+        return _commit_application((prepared,), self)
+
+    def copy(self, *, name: str | None = None) -> Shape3D:
+        """Return an independent copy without consuming the source body.
+
+        Args:
+            name: Optional authored name for the independent copy.
+
+        Returns:
+            A new shape retaining an explicit source dependency.
+        """
+        from cbpf.frontend.operations.transforms import copy_solid
+
+        return copy_solid(self, name=name)
+
+    def at(
+        self,
+        x: Scalar = 0,
+        y: Scalar = 0,
+        z: Scalar = 0,
+        *,
+        anchor: Anchor | str | None = None,
+    ) -> Shape3D:
+        """Return a shape positioned at absolute XYZ coordinates in mm.
+
+        Args:
+            x: Absolute X coordinate.
+            y: Absolute Y coordinate.
+            z: Absolute Z coordinate.
+            anchor: Primitive bounds datum; None uses the inherited local origin.
+
+        Returns:
+            A new positioned shape, preserving its original local datum.
+
+        Raises:
+            ForgeError: Invalid coordinates or an explicit composite anchor.
+        """
+        from cbpf.frontend.operations.transforms import position_solid
+
+        return position_solid(self, x=x, y=y, z=z, anchor=anchor)
+
+    def attach(self, target: Reference, child: Reference) -> Shape3D:
+        """Mate two object-owned datums, returning a new positioned child.
+
+        Args:
+            target: Reference on the target primitive.
+            child: Reference on this exact immutable shape.
+
+        Returns:
+            A new shape with coincident points and opposed outward normals.
+
+        Raises:
+            ForgeError: Invalid ownership or unsupported attachment.
+        """
+        from cbpf.frontend.operations.transforms import attach_solid
+
+        return attach_solid(self, target, child)
+
+    def on(self, target: Reference, *, x: Scalar = 0, y: Scalar = 0) -> Shape3D:
+        """Place the local bottom on a target datum with local XY offsets.
+
+        Args:
+            target: Cardinal datum on the target body.
+            x: Offset along the target's local X tangent in mm.
+            y: Offset along the target's local Y tangent in mm.
+
+        Returns:
+            A new oriented child, without an implicit Boolean.
+        """
+        from cbpf.frontend.operations.transforms import place_on_solid
+
+        return place_on_solid(self, target, x=x, y=y)
+
+    def align(self, target: Reference, child: Reference) -> Shape3D:
+        """Align parallel datum planes while retaining child orientation.
+
+        Args:
+            target: Cardinal reference on the target primitive.
+            child: Cardinal reference on this exact immutable shape.
+
+        Returns:
+            A new child translated only along the target normal.
+
+        Raises:
+            ForgeError: Invalid ownership or nonparallel datum planes.
+        """
+        from cbpf.frontend.operations.transforms import align_solid
+
+        return align_solid(self, target, child)
+
+    def face(self, selector: Faces) -> Face:
+        """Select a planar cardinal or exact shell-relative face.
+
+        Args:
+            selector: Cardinal or explicit shell-relative Faces value.
+
+        Returns:
+            An immutable unresolved face reference, not a construction datum.
+        """
+        self._require_scalar_result()
+        require_owned(self)
+        return Face(self._intent, selector)
+
+    @property
+    def origin(self) -> Reference:
+        """The authored local origin."""
+        return Reference(self._intent, "origin")
+
+    @property
+    def center(self) -> Reference:
+        """The primitive's local center."""
+        return Reference(self._intent, "center")
+
+    @property
+    def top(self) -> Reference:
+        """The local +Z datum."""
+        return Reference(self._intent, "top")
+
+    @property
+    def bottom(self) -> Reference:
+        """The local -Z datum."""
+        return Reference(self._intent, "bottom")
+
+    @property
+    def left(self) -> Reference:
+        """The local -X datum."""
+        return Reference(self._intent, "left")
+
+    @property
+    def right(self) -> Reference:
+        """The local +X datum."""
+        return Reference(self._intent, "right")
+
+    @property
+    def front(self) -> Reference:
+        """The local -Y datum."""
+        return Reference(self._intent, "front")
+
+    @property
+    def back(self) -> Reference:
+        """The local +Y datum."""
+        return Reference(self._intent, "back")
+
+    def linear_pattern(
+        self,
+        source: Shape3D
+        | PlacedHole
+        | PlacedPlasticFeature
+        | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature]
+        | None = None,
+        *,
+        count: Scalar | None = None,
+        spacing: Scalar | None = None,
+        extent: Scalar | None = None,
+        spacing_list: list[Scalar] | None = None,
+        copy_at_end: bool = False,
+        direction: Axis | Vector = Axis.X,
+        alignment: str = "start",
+        reversed: bool = False,
+        feature: Feature | None = None,
+        suppress: list[int] | None = None,
+    ) -> Shape3D:
+        """Repeat the body or an applied operation along one local direction.
+
+        Specify count and spacing, count and extent, count and a list of gaps,
+        or spacing and extent with an optional final copy at the end.
+        Count includes the original; count one retains an editable pattern.
+        """
+        from cbpf.frontend.operations.pattern import solid_linear_pattern
+
+        return solid_linear_pattern(
+            self,
+            source,
+            count=count,
+            spacing=spacing,
+            extent=extent,
+            spacing_list=spacing_list,
+            copy_at_end=copy_at_end,
+            direction=direction,
+            alignment=alignment,
+            reversed=reversed,
+            feature=feature,
+            suppress=suppress,
+        )
+
+    def rectangular_pattern(
+        self,
+        source: Shape3D
+        | PlacedHole
+        | PlacedPlasticFeature
+        | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature]
+        | None = None,
+        *,
+        count: tuple[Scalar | None, Scalar | None] | None = None,
+        spacing: Scalar | tuple[Scalar | None, Scalar | None] | None = None,
+        extent: tuple[Scalar | None, Scalar | None] | None = None,
+        spacing_list: tuple[list[Scalar] | None, list[Scalar] | None] | None = None,
+        copy_at_end: bool | tuple[bool, bool] = False,
+        plane: Plane = Plane.XY,
+        alignment: str | tuple[str, str] = "start",
+        reversed: bool | tuple[bool, bool] = False,
+        feature: Feature | None = None,
+        suppress: list[tuple[int, int]] | None = None,
+    ) -> Shape3D:
+        """Repeat the body or an applied operation on two local plane axes."""
+        from cbpf.frontend.operations.pattern import solid_rectangular_pattern
+
+        return solid_rectangular_pattern(
+            self,
+            source,
+            count=count,
+            spacing=spacing,
+            extent=extent,
+            spacing_list=spacing_list,
+            copy_at_end=copy_at_end,
+            plane=plane,
+            alignment=alignment,
+            reversed=reversed,
+            feature=feature,
+            suppress=suppress,
+        )
+
+    def circular_pattern(
+        self,
+        source: Shape3D
+        | PlacedHole
+        | PlacedPlasticFeature
+        | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature]
+        | None = None,
+        *,
+        count: Scalar,
+        angle: Scalar = 360,
+        axis: Axis | Vector = Axis.Z,
+        alignment: str = "start",
+        reversed: bool = False,
+        feature: Feature | None = None,
+        suppress: list[int] | None = None,
+    ) -> Shape3D:
+        """Repeat the body or an applied operation around the owner origin."""
+        from cbpf.frontend.operations.pattern import solid_circular_pattern
+
+        return solid_circular_pattern(
+            self,
+            source,
+            count=count,
+            angle=angle,
+            axis=axis,
+            alignment=alignment,
+            reversed=reversed,
+            feature=feature,
+            suppress=suppress,
+        )
+
+    def path_pattern(
+        self,
+        source: Shape3D
+        | PlacedHole
+        | PlacedPlasticFeature
+        | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature]
+        | None = None,
+        *,
+        path: Sketch,
+        count: Scalar,
+        spacing: Scalar,
+        feature: Feature | None = None,
+        suppress: list[int] | None = None,
+    ) -> Shape3D:
+        """Repeat a body or applied operation along one completed contour sketch.
+
+        The original is included. Spacing is measured along the path.
+        The initial contract retains identical orientation and uses a
+        principal-plane, unrounded, closed Polygon2D/Path2D contour.
+        """
+        from cbpf.frontend.operations.pattern import solid_path_pattern
+
+        return solid_path_pattern(
+            self,
+            source,
+            path=path,
+            count=count,
+            spacing=spacing,
+            feature=feature,
+            suppress=suppress,
+        )
+
+    def fillet(
+        self,
+        radius: Scalar,
+        *,
+        edges: Edges | Anchor | list[tuple[float, float, float]] = Edges.VERTICAL,
+        tangent_chain: bool = False,
+        name: str | None = None,
+    ) -> Shape3D:
+        """Round selected edges with one exact radius in mm.
+
+        Combine named or semantic selections with +. Set tangent_chain=True
+        for native tangent propagation; the default selects exact edges only.
+        The optional name labels this operation, not the result body.
+        A list of XYZ points selects
+        fixed locations in the owning component's coordinates.
+        """
+        from cbpf.frontend.operations.modifiers import modify_edges
+
+        return modify_edges(
+            self, "fillet", radius, edges, tangent_chain=tangent_chain, name=name
+        )
+
+    def chamfer(
+        self,
+        distance: Scalar,
+        *,
+        distance2: Scalar | None = None,
+        flip: bool = False,
+        edges: Edges | Anchor | list[tuple[float, float, float]] = Edges.VERTICAL,
+        tangent_chain: bool = False,
+        name: str | None = None,
+    ) -> Shape3D:
+        """Bevel selected edges with equal or two independent setbacks in mm.
+
+        With distance2, flip requests reversed native adjacent-face order.
+        SolidCraft 0.50.0 rejects flip=True until orientation is qualified.
+        The same owner-local selection vocabulary as fillet is used.
+        Set tangent_chain=True to include native tangent continuations.
+        The optional name labels this operation, not the result body.
+        """
+        from cbpf.frontend.operations.modifiers import modify_edges
+
+        return modify_edges(
+            self, "chamfer", distance, edges, distance2, flip, tangent_chain, name
+        )
+
+    def draft(
+        self,
+        angle_deg: Scalar,
+        *,
+        faces: (
+            Faces
+            | SegmentReference
+            | list[Faces | SegmentReference]
+            | tuple[Faces | SegmentReference, ...]
+        ),
+        neutral_plane: Plane | ConstructionPlane,
+        pull: Axis | Vector | None = None,
+    ) -> Shape3D:
+        """Tilt selected planar faces about a neutral plane.
+
+        Args:
+            angle_deg: Signed nonzero draft angle in degrees.
+            faces: Distinct cardinal faces or authored straight profile segments.
+            neutral_plane: Standard or translated plane retaining its section.
+            pull: Direction parallel or opposite to the plane normal.
+                Defaults to the plane normal.
+
+        Returns:
+            The same body history with the Draft operation.
+        """
+        from cbpf.frontend.operations.modifiers import draft_solid
+
+        return draft_solid(
+            self, angle_deg, faces=faces, neutral_plane=neutral_plane, pull=pull
+        )
+
+    def shell(
+        self,
+        thickness: Scalar,
+        *,
+        open: Faces | list[Faces] | tuple[Faces, ...] = Faces.TOP,
+    ) -> Shape3D:
+        """Create a native inward shell with the selected faces removed.
+
+        Args:
+            thickness: Positive wall thickness in mm.
+            open: One or more distinct cardinal faces in component coordinates.
+
+        Returns:
+            The same body history with the native shell operation.
+        """
+        from cbpf.frontend.operations.modifiers import shell_solid
+
+        return shell_solid(self, thickness, open=open)
+
+    def fold(
+        self,
+        *,
+        line: Path2D | tuple[FixedPoint, FixedPoint] | list[FixedPoint],
+        angle: Scalar = 90,
+        fixed: FixedPoint | None = None,
+        position: str = "centerline",
+        flip: bool = False,
+    ) -> Shape3D:
+        """Fold existing sheet material along a straight line.
+
+        Args:
+            line: Completed Sketch.line or two fixed XY/XYZ points.
+            angle: Signed bend angle in degrees.
+            fixed: A fixed point on the side that stays put.
+            position: Bend-zone reference: centerline, start, end or mould.
+            flip: Reverse the bend direction.
+
+        Returns:
+            The same sheet body with its authored fold history.
+        """
+        from cbpf.frontend.operations.sheet_metal import fold_sheet
+
+        return fold_sheet(
+            self,
+            line=line,
+            angle=angle,
+            fixed=fixed,
+            position=position,
+            flip=flip,
+        )
+
+    def flange(
+        self,
+        *,
+        edges: list[XYZ] | tuple[XYZ, ...] | Anchor | Edges,
+        height: Scalar,
+        angle: Scalar = 90,
+        height_from: str | None = None,
+        position: str | None = None,
+        flip: bool = False,
+    ) -> Shape3D:
+        """Add native edge flanges to existing sheet material.
+
+        Args:
+            edges: Fixed XYZ picks or cardinal edge-pair selectors.
+            height: Positive flange height in mm.
+            angle: Signed authored bend angle in degrees.
+            height_from: Optional outer, inner or tangent height origin.
+            position: Optional bend position relative to the selected edge.
+            flip: Reverse the flange direction.
+
+        Returns:
+            The same sheet body with its authored flange history.
+        """
+        from cbpf.frontend.operations.sheet_metal import flange_sheet
+
+        return flange_sheet(
+            self,
+            edges=edges,
+            height=height,
+            angle=angle,
+            height_from=height_from,
+            position=position,
+            flip=flip,
+        )
+
+    def hem(
+        self,
+        *,
+        edges: list[XYZ] | tuple[XYZ, ...] | Anchor | Edges,
+        length: Scalar,
+        gap: Scalar | None = None,
+        flip: bool = False,
+    ) -> Shape3D:
+        """Fold native sheet edges back through 180 degrees.
+
+        Args:
+            edges: Fixed XYZ picks or cardinal edge-pair selectors.
+            length: Positive hem length in mm.
+            gap: Optional positive gap in mm.
+            flip: Reverse the hem direction.
+
+        Returns:
+            The same sheet body with its authored hem history.
+        """
+        from cbpf.frontend.operations.sheet_metal import hem_sheet
+
+        return hem_sheet(self, edges=edges, length=length, gap=gap, flip=flip)
+
+    def path_flange(
+        self,
+        *,
+        edge: XYZ,
+        path: Path2D,
+        radius: Scalar | None = None,
+    ) -> Shape3D:
+        """Add a native flange along a completed straight-segment path.
+
+        Args:
+            edge: Fixed XYZ point on the source sheet edge.
+            path: Completed owned line-only open Sketch chain.
+            radius: Optional positive bend radius in mm.
+
+        Returns:
+            The same sheet body with its authored path flange history.
+        """
+        from cbpf.frontend.operations.sheet_metal import path_flange_sheet
+
+        return path_flange_sheet(self, edge=edge, path=path, radius=radius)
+
+    def perforate(
+        self,
+        *,
+        diameter: Scalar,
+        pitch: Scalar,
+        margin: Scalar | None = None,
+        pattern: str = "staggered",
+    ) -> Shape3D:
+        """Add native sheet manufacturing perforation metadata.
+
+        Args:
+            diameter: Positive perforation diameter in mm.
+            pitch: Positive center spacing in mm.
+            margin: Optional positive edge clearance in mm.
+            pattern: Staggered or square perforation pattern.
+
+        Returns:
+            The same sheet body with authored manufacturing intent, not
+            physical holes in its 3D boundary representation.
+        """
+        from cbpf.frontend.operations.sheet_metal import perforate_sheet
+
+        return perforate_sheet(
+            self, diameter=diameter, pitch=pitch, margin=margin, pattern=pattern
+        )
+
+    def to_ir(self) -> Shape3DIR:
+        """Return the immutable intent; no second tree is built."""
+        return self._intent
+
+    def _split_side(self, keep: Keep) -> Shape3D:
+        """Resolve the same semantic view without registering geometry on read."""
+        require_owned(self)
+        geometry = self._intent.geometry
+        if not isinstance(geometry, SplitIR) or geometry.keep is not Keep.BOTH:
+            raise ForgeError(
+                "INVALID_SPLIT",
+                "Select a side of a complete Split result.",
+                "model_definition",
+            )
+        if self._split_views is None:
+            views = []
+            for role in (Keep.POSITIVE, Keep.NEGATIVE):
+                view = Shape3D.__new__(Shape3D)
+                view._configuration = None
+                view._parameter_edits = ()
+                view._intent = Shape3DIR(SplitSideIR(self._intent, role))
+                view._split_parent = self
+                views.append(view)
+            self._split_views = (views[0], views[1])
+        for view in self._split_views:
+            track_owned(view, support=self)
+            track_owned(view._intent, support=self)
+        return self._split_views[0 if keep is Keep.POSITIVE else 1]
+
+    def _activate_split_side(self) -> None:
+        """Replace the current aggregate with both roles on first consumption."""
+        parent = self._split_parent
+        require_owned(self)
+        if parent is None:
+            return
+        require_owned(parent)
+        if not any(root is parent for root in active_owner_roots(required=False)):
+            return
+        require_material_roots(parent, operation="Split", code="INVALID_SPLIT")
+        views = parent._split_views
+        assert views is not None
+        register(views[0], parent, intent=views[0]._intent)
+        register(views[1], intent=views[1]._intent)
+
+    def _require_scalar_result(self, use: MaterialUse = MaterialUse.OTHER) -> None:
+        """Check the existing continuation demand before authoring a change."""
+        result = restricted_material(self._intent)
+        if result is None or result.accepts(use):
+            return
+        if result is RestrictedMaterial.SCALED:
+            raise ForgeError(
+                "INVALID_SCALE",
+                "Scale history supports only ordered Scale, Move and Rotate operations.",
+                "model_definition",
+            )
+        if result is RestrictedMaterial.JOINT:
+            raise ForgeError(
+                "INVALID_BOOLEAN",
+                "Joint material result is terminal.",
+                "model_definition",
+            )
+        raise ForgeError(
+            "INVALID_SPLIT",
+            "Split material result is terminal.",
+            "model_definition",
+        )
+
+    def _normalize_edges(self, selection: Edges) -> Edges:
+        """Resolve authored names and ownership independently for each member."""
+        if selection.kind == "union":
+            return replace(
+                selection,
+                members=tuple(
+                    self._normalize_edges(member) for member in selection.members
+                ),
+            )
+        if selection.kind in ("vertices", "profile"):
+            collection = (
+                self.vertices if selection.kind == "vertices" else self.segments
+            )
+            names: list[str] = []
+            for item in selection.names:
+                if isinstance(item, str):
+                    if item in collection:
+                        matches = [item]
+                    else:
+                        matches = [
+                            name for name in collection if fnmatchcase(name, item)
+                        ]
+                else:
+                    actual = collection.get(item.name)
+                    matches = (
+                        [item.name]
+                        if actual is not None
+                        and actual.source is item.source
+                        and actual.index == item.index
+                        else []
+                    )
+                if not matches:
+                    raise ForgeError(
+                        "INVALID_EDGE_SELECTION",
+                        "Unknown named edge or reference from another contour.",
+                        "model_definition",
+                    )
+                names.extend(name for name in matches if name not in names)
+            selection = replace(selection, names=tuple(names))
+        return selection
+
+    def _accepts_relation(self, relation: Relation) -> bool:
+        return relation in {Relation.JOIN, Relation.CUT, Relation.INTERSECT}
+
+    def _source_key(self) -> object:
+        return self.to_ir()
+
+    def _apply_to(self, receiver: Shape3DIR, relation: Relation) -> Application:
+        return prepare_boolean(self, receiver, relation)
+
+    def _apply_operand(self, other: object, relation: Relation) -> Shape3D:
+        return apply_operand(self, other, relation)
+
+    def _applied_sources(self, source: object) -> tuple[Shape3DIR, ...]:
+        """Normalize and resolve a nonempty selection for applied repetition."""
+        sources = tuple(source) if isinstance(source, Sequence) else (source,)
+        if not sources:
+            raise ForgeError(
+                "INVALID_FEATURE", "Expected applied sources.", "model_definition"
+            )
+        return tuple(self._resolve_applied_source(item) for item in sources)
+
+    def _resolve_applied_source(self, source: object) -> Shape3DIR:
+        """Resolve one exact authored operand or applied result."""
+        if not isinstance(source, Operand):
+            raise ForgeError(
+                "INVALID_FEATURE", "Expected an applied source.", "model_definition"
+            )
+        key = source._source_key()
+        require_owned(self, key)
+        return resolve_applied(self._intent, key, eligible=is_pattern_source)
+
+
+def create_solid(
+    operation: Shape3DOperationIR, *participants: object, name: str | None = None
+) -> Shape3D:
+    """Retain the prepared producer and consume its exact authored roots."""
+    return _commit_application((Shape3DIR(operation, name=name),), *participants)
+
+
+def _require_exclusive_roots(
+    *operands: Shape3D, operation: str, code: str
+) -> tuple[object, ...]:
+    """Preflight exact roots and metadata even without an active collector."""
+    remaining = require_material_roots(*operands, operation=operation, code=code)
+    if any(operand._configuration is not None for operand in operands):
+        raise invalid_configuration("Configure after geometry is complete.")
+    if any(operand._parameter_edits for operand in operands):
+        raise ForgeError(
+            "INVALID_PARAMETER_EDIT",
+            "Set parameters after geometry is complete.",
+            "model_definition",
+        )
+    return remaining
+
+
+def _commit_exclusive(
+    intent: Shape3DIR, remaining: tuple[object, ...], *operands: Shape3D
+) -> Shape3D:
+    """Check prospective exclusive material ownership before committing."""
+    validate_owner(
+        (
+            *tuple(root.to_ir() for root in remaining if isinstance(root, Shape3D)),
+            intent,
+        )
+    )
+    return _commit_application((intent,), *operands)
+
+
+def _commit_application(
+    steps: tuple[Shape3DIR, ...],
+    *operands: object,
+    allocated: Shape3D | None = None,
+) -> Shape3D:
+    """Commit prepared material intent and feature capture atomically."""
+    intents, scope = prepare_capture(steps)
+    results = []
+    for index, intent in enumerate(intents):
+        result = (
+            allocated
+            if allocated is not None and index == len(intents) - 1
+            else Shape3D.__new__(Shape3D)
+        )
+        result._configuration = None
+        result._parameter_edits = ()
+        result._intent = intent
+        results.append(result)
+    final = results[-1]
+    prior_capture = scope._intent if scope is not None else None
+    try:
+        with atomic_registration():
+            for intermediate in results[:-1]:
+                track_owned(intermediate)
+                track_owned(intermediate.to_ir())
+            register(final, *operands, intent=final.to_ir())
+            if scope is not None:
+                scope._intent = final.to_ir()
+    except BaseException:
+        if scope is not None:
+            scope._intent = prior_capture
+        raise
+    return final

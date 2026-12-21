@@ -1,14 +1,19 @@
 """Authored rounded rectangle profile."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from typing import Self
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.primitives2d.profile import ProfileIR, invalid_contour, validate_position
+from cbpf.ir.primitives2d.profile import (
+    Entity2DIR,
+    invalid_contour,
+    validate_position,
+)
 from cbpf.ir.scalar import ScalarIR, scalar_value
 
 
 @dataclass(frozen=True)
-class RoundedRectangle2DIR(ProfileIR):
+class RoundedRectangle2DIR(Entity2DIR):
     """Centered rectangle with four equal exact corner radii."""
 
     length: float | ScalarIR
@@ -27,6 +32,12 @@ class RoundedRectangle2DIR(ProfileIR):
         ):
             raise invalid_contour("Radius must be less than half the shorter side.")
         validate_position(self.position)
+
+    def with_position(
+        self, position: tuple[float | ScalarIR, float | ScalarIR]
+    ) -> Self:
+        """Reconstruct this entity with its existing validated constructor."""
+        return replace(self, position=position)
 
     def to_dict(self) -> dict[str, object]:
         """Retain the native rounded-rectangle design intent."""

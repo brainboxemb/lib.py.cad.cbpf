@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 from time import monotonic
 
-from forge_dev_tools.layout import runtime_config
+from forge_dev_tools.layout import runtime_config, runtime_digest_matches
 
 
 def main() -> None:
@@ -42,6 +42,10 @@ def prepare(step: Path, output: Path, *, cache: Path | None = None) -> None:
     version = evidence["cli_version"]
     if version != f"solidcraft-cli {expected}":
         raise RuntimeError(f"Expected SolidCraft {expected}, observed {version}")
+    if not runtime_digest_matches(config, evidence):
+        raise RuntimeError(
+            "Observed SolidCraft runtime digest differs from configuration"
+        )
     content = json.dumps(evidence, indent=2) + "\n"
     if entry is not None and not entry.exists():
         entry.write_text(content, encoding="utf-8")

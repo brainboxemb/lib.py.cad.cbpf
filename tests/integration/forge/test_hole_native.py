@@ -84,7 +84,7 @@ def test_native_hole_variants(
         assert body.volume_mm3 == pytest.approx(24000 - expected_removed)
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    write_model_evidence(output, model, result, body, backend)
+    write_model_evidence(output, model, result, (body,), backend)
 
 
 @pytest.mark.verifies("VER-DRILL-FACE-EDIT", id="TEST-DRILL-FACE-EDIT")

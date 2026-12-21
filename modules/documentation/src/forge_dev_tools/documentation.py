@@ -11,6 +11,7 @@ import yaml
 from forge_dev_tools.evidence import valid_native_evidence, valid_stub_evidence
 from forge_dev_tools.layout import package_name, step_name
 from forge_dev_tools.modeling_api import (
+    _effective_method_members,
     api_metadata_path,
     generate_modeling,
     load_geometry_contract,
@@ -40,6 +41,12 @@ def generate(step: Path, output: Path) -> None:
         else {}
     )
     explicit_enums = bindings.get("explicit_enum_values", False)
+    method_owners = {}
+    if bindings.get("effective_method_inventory"):
+        method_owners = {
+            name: package[name.removeprefix(f"{namespace}.")]
+            for name in [bindings["shape"], *bindings.get("method_owners", [])]
+        }
     for symbol, concept in load_geometry_contract(step).items():
         if symbol in concepts:
             raise ValueError(f"Duplicate geometry concept: {symbol}")
@@ -87,9 +94,14 @@ def generate(step: Path, output: Path) -> None:
                     "description": obj.docstring.value,
                 }
             )
+        source_members = (
+            _effective_method_members(obj, method_owners)
+            if name in method_owners
+            else obj.members
+        )
         members = {
             key: member
-            for key, member in obj.members.items()
+            for key, member in source_members.items()
             if not obj.is_module or key in (obj.exports or [])
         }
         for member_name, member in members.items():

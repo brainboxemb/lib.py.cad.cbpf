@@ -24,9 +24,9 @@ usage:
       
       model = plate - sketch.extrude(through_all=True)
 parameters:
-  - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
+  - {name: source, type: "Shape2D | OperationReference", description: Earlier geometry in this Sketch.}
   - {name: axis, type: Axis, description: Local X or Y axis.}
-returns: SketchPattern
+returns: OperationReference
 return_description: The reflected curves for subsequent sketch operations.
 examples:
   - name: Create linked reflected sketch curves.

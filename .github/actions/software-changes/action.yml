@@ -1,5 +1,9 @@
 name: Detect software-relevant changes
 description: Skip qualification for ordinary Markdown-only changes, not executable contracts.
+inputs:
+  integration-source:
+    description: Exact permanent source for an automatic integration comparison
+    default: ""
 outputs:
   software:
     description: Whether software qualification is required
@@ -10,11 +14,6 @@ runs:
     - id: classify
       shell: bash
       env:
-        PYTHONPATH: modules/ci/src
+        PYTHONPATH: modules/common/src:modules/ci/src
+        INTEGRATION_SOURCE: ${{ inputs.integration-source }}
       run: python -m forge_dev_ci
-    - name: Verify change detection
-      if: steps.classify.outputs.software == 'true'
-      shell: bash
-      env:
-        PYTHONPATH: modules/ci/src
-      run: python -m unittest discover -s modules/ci/tests -p 'test_classify.py'

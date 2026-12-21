@@ -236,6 +236,19 @@ def test_native_result_needs_runtime_and_omissions_are_explicit(tmp_path: Path) 
     report = _report(tmp_path, output, tests)
     assert report["tests"][0]["cases"][0]["status"] == "passed"
     assert report["runtime"] == runtime
+    (tmp_path / "runtime.yml").unlink()
+    digest = "example@sha256:" + "a" * 64
+    (tmp_path / "ci.yml").write_text(
+        "schema: 1\nruntimes:\n  solidcraft:\n    image: example:v1\n"
+        f'    version: "1.0"\n    digest: {digest}\n'
+    )
+    report = _report(tmp_path, output, tests)
+    assert report["tests"][0]["cases"][0]["status"] == "runtime_unverified"
+    runtime["repo_digests"] = [digest]
+    (output / "runtime.json").write_text(json.dumps(runtime))
+    report = _report(tmp_path, output, tests)
+    assert report["tests"][0]["cases"][0]["status"] == "passed"
+    assert report["runtime"] == runtime
 
 
 def test_collected_without_junit_is_not_a_pass(tmp_path: Path) -> None:

@@ -4,10 +4,13 @@ import math
 from typing import Any
 
 from cbpf.backend.solidcraft.faces import select_face
-from cbpf.backend.solidcraft.pattern_sources import is_immediate_additive_pattern
+from cbpf.backend.solidcraft.pattern_sources import (
+    is_cut_or_revolve_pattern,
+    is_immediate_additive_pattern,
+)
 from cbpf.ir.operations.history import Continuity, Relation, lineage_of
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.shape import BodyPatternIR, BodyRotateIR, Face, ShapeIR, ShellIR
+from cbpf.ir.shape import BodyPatternIR, BodyRotateIR, Face, Shape3DIR, ShellIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.faces import CARDINAL_FACES, Faces
 from cbpf.shared.geometry.frame import XYZ, dot
@@ -93,21 +96,26 @@ def shell_face_name(reference: Face, observed: dict[int, ShellFaceNames]) -> str
     return matches[0]
 
 
-def _shell_source(owner: ShapeIR) -> ShellIR | None:
+def _shell_source(owner: Shape3DIR) -> ShellIR | None:
     """Follow receiver-preserving history, never a copied or mirrored body."""
-    while True:
-        geometry = owner.geometry
+    for snapshot in owner.operations.snapshots():
+        geometry = snapshot.geometry
         if isinstance(geometry, ShellIR):
             return geometry
-        lineage = lineage_of(owner)
+        lineage = lineage_of(snapshot)
         if lineage is None or lineage.continuity is Continuity.BOUNDARY:
             return None
         # A qualified receiver-preserving join pattern may retain shell lineage.
         # The current native face observation must still prove a unique match.
         if isinstance(geometry, BodyRotateIR) or (
             isinstance(geometry, BodyPatternIR)
-            and geometry.operation_ref is not None
-            and not is_immediate_additive_pattern(geometry)
+            and (
+                len(geometry.operation_refs or ()) != 1
+                or not (
+                    is_cut_or_revolve_pattern(geometry)
+                    or is_immediate_additive_pattern(geometry)
+                )
+            )
         ):
             return None
         if lineage.relation not in (
@@ -118,7 +126,7 @@ def _shell_source(owner: ShapeIR) -> ShellIR | None:
             Relation.TRANSFORM,
         ):
             return None
-        owner = lineage.receiver
+    return None
 
 
 def _on_plane(face: dict[str, Any], normal: XYZ, offset: float) -> bool:

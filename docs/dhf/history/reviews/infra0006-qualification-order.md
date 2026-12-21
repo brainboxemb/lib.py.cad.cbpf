@@ -2,13 +2,19 @@
 
 Accepted on DEV 2026-12-08. Issue [#698](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/698), [PR #699](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/699), Changes 0326 (I005 design) and 0327 (I006 implementation).
 
-## Delivered
+## Result and engineering significance
+
+Moving the existing source-contract barrier ahead of CAD avoided 540 CAD tests in the deliberate invalid-source witness (184.7 to 61.9 s). The 221.4 s full Ready and 33.5 s adoption validation have different purposes. Successful fresh runtime was not demonstrated to improve. The Pages failure was subsequently resolved in [I008](infra0008-native-ray-batching.md).
+
+*Retrospective reading note — 19 December 2026.*
+
+## Implementation and scope
 
 The active-root layer list is the order of independent checks. ci.yml controls acceptance; a branch-owned build.yml may select a different exploratory priority. Setup, mandatory source prerequisites and the final observed-evidence phase retain their dependencies. Invalid backend-before-source order is rejected. Historical runner behavior is retained. No additional workflow, configuration file, scheduler or modeling step.
 
 Split the previous mixed documentation test into a source-contract check (55 assertion statements) and final observed-evidence check (10). All 65 previous assertion statements were retained; the independent raw API inventory check also remains. The exact ordered check plan, dependencies, overlap flags and source documentation report now participate in qualification reuse validation.
 
-## Qualification
+## Verification and release evidence
 
 | Check | Run | Result |
 | --- | --- | --- |

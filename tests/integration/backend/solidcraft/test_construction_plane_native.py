@@ -10,7 +10,7 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.rectangle import Rectangle2DIR
 from cbpf.ir.primitives3d.box import BoxIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import Shape3DIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.geometry import Plane
 
@@ -34,7 +34,7 @@ def test_native_rotated_positioned_sketch(native_case, native_session, native_qu
         origin=(2, 3, elevation),
         rotation=(0, 45, 0),
     )
-    model = ModelIR((ShapeIR(ExtrudeIR(sketch, depth), name="Prism"),))
+    model = ModelIR((Shape3DIR(ExtrudeIR(sketch, depth), name="Prism"),))
     with native_session(output, command, role="build") as backend:
         result = backend.execute(model)
         (sketch_id,) = result.created_sketches
@@ -81,7 +81,7 @@ def test_native_explicit_diagonal_mirror(native_case, native_session, native_que
     Then: The separate mirrored body swaps X and Y coordinates and dimensions.
     """
     output, command = native_case("explicit_diagonal_mirror")
-    seed = ShapeIR(BoxIR(4, 2, 6), position=(10, 2, 1), name="Seed")
+    seed = Shape3DIR(BoxIR(4, 2, 6), position=(10, 2, 1), name="Seed")
     with native_session(output, command, role="build") as backend:
         backend.execute(ModelIR((seed,)))
         result = native_query(

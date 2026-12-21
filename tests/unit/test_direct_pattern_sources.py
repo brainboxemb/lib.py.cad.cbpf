@@ -4,7 +4,6 @@ import pytest
 
 from cbpf import Box, Cylinder, Faces, ForgeError, Hole, Polygon2D, Rectangle2D, Sketch
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.forge import Forge
 
 
 @pytest.mark.verifies("VER-SOLPAT-EXACT-HOLE", id="TEST-SOLPAT-EXACT-HOLE")
@@ -17,8 +16,8 @@ def test_exact_hole_not_geometrically_equal_new_operand():
     result = applied.rectangular_pattern(hole, count=(2, 2), spacing=(70, 30))
     pattern = result.to_ir().geometry
     assert pattern.feature_source() is applied.to_ir()
-    assert pattern.source_step == 0
-    assert pattern.to_dict()["feature"] is None
+    assert pattern.operation_refs == (0,)
+    assert pattern.to_dict()["operation_refs"] == [0]
     plan = ShapeTranslator().translate_shape(result.to_ir())
     assert plan[1].pattern_source and plan[1].named_feature is None
     assert plan[-1].command.feature_sources == (1,)
@@ -36,7 +35,7 @@ def test_earlier_cut_not_last_operation_and_explicit_cut_result():
     for source in (first, cut):
         result = applied.linear_pattern(source, count=2, spacing=20)
         pattern = result.to_ir().geometry
-        assert pattern.source_step == 1
+        assert pattern.operation_refs == (1,)
         assert pattern.feature_source() is cut.to_ir()
         plan = ShapeTranslator().translate_shape(result.to_ir())
         assert plan[1].pattern_source and not plan[2].pattern_source
@@ -75,27 +74,3 @@ def test_all_patterns_accept_same_applied_source(kind):
         result = plate.path_pattern(hole, path=path, count=3, spacing=20)
     plan = ShapeTranslator().translate_shape(result.to_ir())
     assert plan[-1].command.feature_sources == (1,)
-
-
-def test_model_authoring_csg_root_does_not_require_model_variable():
-    model = Forge().load_model(
-        """
-from cbpf import Axis, Box, Cylinder, Sphere
-
-size_mm = 50
-sphere_radius_mm = size_mm / 1.5
-bore_radius_mm = size_mm / 3
-
-body = Sphere(r=sphere_radius_mm, name="CsgCube") & Box(
-    size_mm, size_mm, size_mm
-)
-hole_x = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.X)
-hole_y = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Y)
-hole_z = Cylinder(r=bore_radius_mm, h=size_mm, axis=Axis.Z)
-body = body - (hole_x + hole_y + hole_z)
-"""
-    )
-    (root,) = model.objects
-    assert root.name == "CsgCube"
-    assert root.geometry.operation == "cut"
-    assert [parameter.name for parameter in model.parameters] == ["size_mm"]

@@ -10,6 +10,10 @@ from cbpf import (
     RoundedRectangle2D,
     Sketch,
 )
+from cbpf.frontend.authoring import collect_roots
+from cbpf.frontend.construction.primitives2d import circle, straight_slot
+from cbpf.frontend.construction.primitives3d import box
+from cbpf.shared.geometry import Anchor
 
 
 @pytest.mark.parametrize(
@@ -49,7 +53,7 @@ def test_shape2d_collection_and_validation():
         Ellipse2D(20, 10)
         RegularPolygon2D(sides=6, across_flats=13)
     assert len(sketch.to_ir().entities) == 3
-    assert sketch.to_ir().entities[0].position == (2, 3)
+    assert sketch.to_ir().entity_geometry(0).position == (2, 3)
     contour = Polygon2D([(0, 0), (10, 0), (0, 10)])
     assert contour.segments.names == ("line1", "line2", "line3")
     assert not hasattr(contour, "segment_names")
@@ -96,3 +100,19 @@ def test_mixed_inline_names_and_radii():
         "line3",
         "line4",
     )
+
+
+def test_typed_construction_does_not_register_roots():
+    """Given: An active model owner and prepared planar and solid IR.
+    When: Construct the IR without allocating public handles.
+    Then: Retain dimensions and do not change the root registry.
+    """
+    with collect_roots() as roots:
+        disk = circle(d=20, r=None)
+        slot = straight_slot("center_to_center", (0, 0), (12, 0), 4)
+        solid = box(10, 20, 30, anchor=Anchor.BOTTOM, name="Block")
+        assert not roots
+        assert disk.diameter == 20
+        assert slot.p1 == (12, 0)
+        assert solid.geometry.length == 10
+        assert solid.name == "Block"

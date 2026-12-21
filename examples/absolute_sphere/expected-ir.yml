@@ -3,15 +3,31 @@
   "objects": [
     {
       "geometry": {
-        "type": "sphere",
-        "radius": 10
+        "type": "position3d",
+        "source": {
+          "geometry": {
+            "type": "sphere",
+            "radius": 10
+          },
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "anchor": "bottom"
+        },
+        "target": [
+          5,
+          6,
+          20
+        ],
+        "anchor": "top"
       },
       "position": [
-        5,
-        6,
+        0,
+        0,
         0
-      ],
-      "anchor": "bottom"
+      ]
     }
   ]
 }

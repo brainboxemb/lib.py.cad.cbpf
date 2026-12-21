@@ -8,7 +8,8 @@ from unittest.mock import Mock
 import pytest
 import yaml
 
-from forge_dev_tools import workflow
+from forge_dev_tools import runner, workflow
+from forge_dev_tools.selection import RunSelection
 
 
 @pytest.fixture
@@ -94,6 +95,26 @@ def test_runner_failure_remains_a_workflow_failure(inputs, monkeypatch):
         ],
         check=True,
     )
+
+
+def test_runner_prints_actual_requested_layers(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["forge_dev_tools", "--branch", "issue/773"])
+    selection = RunSelection(
+        {"step0185": ["static", "unit", "docs"]},
+        "fail-fast",
+        "automatic draft default",
+        "focused",
+        "selected",
+    )
+    monkeypatch.setattr(runner, "select", Mock(return_value=selection))
+    monkeypatch.setattr(runner.subprocess, "check_output", Mock(return_value="a" * 40))
+    execute = Mock(return_value=True)
+    monkeypatch.setattr(runner, "run", execute)
+    runner.main()
+    output = capsys.readouterr().out
+    assert "Verification mode: focused; scope: selected" in output
+    assert "Requested checks: step0185: static, unit, docs" in output
+    execute.assert_called_once_with(Path.cwd(), selection, "a" * 40, "issue/773")
 
 
 def test_workflow_wiring_has_no_inline_implementation():

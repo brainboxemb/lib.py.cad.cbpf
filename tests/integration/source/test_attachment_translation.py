@@ -1,9 +1,13 @@
 """Translate public attachment intent into independent body and join commands."""
 
-from cbpf import Anchor, Box, Cylinder, Parameter
+import pytest
+
+from cbpf import Anchor, Axis, Box, Cylinder, ForgeError, Hole, Parameter
 from cbpf.backend.solidcraft.commands.align import AlignCommand
+from cbpf.backend.solidcraft.commands.combine import CombineCommand
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir.model import ModelIR
+from cbpf.ir.shape import AttachmentIR
 
 
 def test_attachment_axis_and_native_binding() -> None:
@@ -57,3 +61,52 @@ def test_native_attachment_keeps_nonconsuming_support_and_symbolic_offset():
         "height_mm",
         "offset_mm",
     }
+
+
+def test_composite_join_preserves_exact_symbolic_support():
+    """Given: A patterned cylinder and a child with symbolic dimensions.
+    When: Attach to the composite top and plan the consuming join.
+    Then: Preserve the exact observed support, offset and all three parameters.
+    """
+    plate = Cylinder(d=100, h=Parameter("thickness_mm", 10))
+    hole = Hole(d=9).on(plate.top, x=35)
+    patterned = (plate + hole).circular_pattern(hole, count=6, axis=Axis.Z)
+    child = Cylinder(d=44, h=Parameter("height_mm", 16))
+    mounted = child.on(patterned.top, x=Parameter("offset_mm", 0))
+    attachment = mounted.to_ir().geometry
+    assert isinstance(attachment, AttachmentIR)
+    assert attachment.requires_observed_support
+    assert attachment.target.owner is patterned.to_ir()
+    model = ModelIR(((patterned + mounted).to_ir(),))
+    plan, roots = ShapeTranslator().plan_model(model)
+    (align_index,) = [
+        index
+        for index, step in enumerate(plan)
+        if isinstance(step.command, AlignCommand)
+    ]
+    align = plan[align_index]
+    assert align.attachment is not None
+    assert align.attachment.target_face.owner is patterned.to_ir()
+    assert align.attachment.target_face.local
+    assert isinstance(plan[roots[0]].command, CombineCommand)
+    assert plan[roots[0]].target == align.attachment.support
+    assert plan[roots[0]].tool == align_index + 1
+    assert plan[align_index + 1].command.offset == ("offset_mm", 0, 0)
+    assert {parameter.name for parameter in model.parameters} == {
+        "thickness_mm",
+        "height_mm",
+        "offset_mm",
+    }
+
+
+def test_composite_attachment_never_falls_back_to_numeric_geometry():
+    """Given: A child on a composite support with an observed face requirement.
+    When: Plan the child alone or with an unrelated join receiver.
+    Then: Reject missing exact support instead of selecting numeric geometry.
+    """
+    target = Box(30, 30, 10) + Box(10, 10, 10)
+    child = Box(5, 5, 5).on(target.top)
+    with pytest.raises(ForgeError, match="exact live support"):
+        ShapeTranslator().translate_shape(child.to_ir())
+    with pytest.raises(ForgeError, match="exact join receiver"):
+        ShapeTranslator().translate_shape((Box(30, 30, 10) + child).to_ir())

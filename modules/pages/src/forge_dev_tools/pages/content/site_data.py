@@ -49,7 +49,8 @@ _READER_CATEGORIES = {
     "materials": (
         "components.material",
         "components.with-material",
-        "body.with-material",
+        "shape3d.with-material",
+        "body.with-material",  # Historical API inventories.
     ),
 }
 

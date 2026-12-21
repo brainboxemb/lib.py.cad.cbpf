@@ -2,15 +2,16 @@
 
 import pytest
 
-from cbpf import FRONT, RIGHT, Box, Edges, Faces, ForgeError, Polygon2D
+from cbpf import FRONT, RIGHT, Box, Edges, Faces, ForgeError, Hole, Polygon2D, feature
 from cbpf.backend.solidcraft.edges import (
     generated_faces,
     select_operation_edges,
     select_provenance_edges,
 )
-from cbpf.backend.solidcraft.named_edges import NamedPick, ObservedPick, profile_faces
+from cbpf.backend.solidcraft.named_edges import ObservedPick, ProfilePick, profile_faces
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 from cbpf.ir.model import ModelIR
+from cbpf.ir.operations.history import is_material_application
 
 
 def test_operation_labels_and_plan_bind_exact_receiver():
@@ -21,13 +22,15 @@ def test_operation_labels_and_plan_bind_exact_receiver():
     assert ir.name == "Plate"
     assert ir.operation_name == "cap"
     assert ir.feature_name is None
-    assert ir.cut_history() == ()
+    assert not any(is_material_application(node) for node in ir.operations.snapshots())
     assert ir.to_dict()["operation_name"] == "cap"
     assert ir.geometry.source.operation_name == "outer"
     plan = ShapeTranslator().translate(ModelIR((ir,)))
     assert plan[-1].operation_sources == (1, 1)
     assert plan[1].command.name == "outer"
     assert plan[1].named_feature is None
+    assert ir.named_operations()[1][1] is body.to_ir()
+    assert plan[1].authored_result is body.to_ir()
 
 
 @pytest.mark.parametrize("name", ["", " ", " padded", 5])
@@ -100,8 +103,8 @@ def test_operation_filter_requires_each_face_and_exact_lineage():
 
 
 def test_profile_face_from_two_exact_cap_observations():
-    a = NamedPick("inner", "profile", "inner", "", -10, 10, -10)
-    b = NamedPick("inner", "profile", "inner", "", -10, 10, 10)
+    a = ProfilePick("inner", "profile", "inner", "", -10)
+    b = ProfilePick("inner", "profile", "inner", "", 10)
     origin = (0, 0, 0)
     observed = {
         a: ObservedPick("inner", origin, origin, adjacency=frozenset({"side", "cap1"})),
@@ -149,3 +152,59 @@ def test_named_profile_single_extent_preserves_solid_contract(sides, expected):
     model = body.chamfer(1, edges=Edges.from_profile("a", sides=sides))
     plan = ShapeTranslator().translate(ModelIR((model.to_ir(),)))
     assert tuple(pick.extent for pick in plan[-1].named_picks) == expected
+
+
+def test_named_hole_cap_binds_the_exact_prior_cut():
+    """Given: A named hole followed by an unrelated hole on one plate.
+    When: Select only the top boundary of the named hole.
+    Then: Bind the first hole's plan index, not the last cut or the plate.
+    """
+    base = Box(80, 60, 10)
+    with feature("Bore"):
+        plate = base + Hole(d=8).on(base.top, x=-15)
+    plate = plate + Hole(d=6).on(plate.top, x=15)
+    model = plate.chamfer(0.5, edges=Edges.from_operation("Bore", faces=(Faces.TOP,)))
+    plan = ShapeTranslator().translate(ModelIR((model.to_ir(),)))
+    assert plan[-1].operation_sources == (1,)
+    assert plan[1].named_feature == "Bore"
+    assert plan[2].named_feature is None
+    assert plate.to_ir().named_operations()[0][1] is plan[1].authored_result
+
+
+def test_suppressed_and_ambiguous_named_holes_are_rejected():
+    """Given: A suppressed hole and a plate with two equally named holes.
+    When: Select a rim by either unavailable or ambiguous name.
+    Then: Reject the selector before backend execution.
+    """
+    base = Box(80, 60, 10)
+    selector = Edges.from_operation("Bore", faces=(Faces.TOP,))
+    with feature("Bore", suppressed=True):
+        suppressed = base + Hole(d=8).on(base.top)
+    with pytest.raises(ForgeError, match="receiver history"):
+        suppressed.chamfer(0.5, edges=selector)
+    with feature("Bore"):
+        first = base + Hole(d=8).on(base.top, x=-15)
+    with feature("Bore"):
+        second = first + Hole(d=6).on(first.top, x=15)
+    with pytest.raises(ForgeError, match="receiver history"):
+        second.chamfer(0.5, edges=selector)
+
+
+def test_named_hole_remains_addressable_across_feature_pattern_only():
+    """Given: A named hole repeated as a feature or copied as a body.
+    When: Select the original hole's top rim after each pattern.
+    Then: Bind the original cut for a feature pattern and reject a body pattern.
+    """
+    base = Box(80, 60, 10)
+    hole = Hole(d=8).on(base.top, x=-15)
+    with feature("Bore"):
+        plate = base + hole
+    selector = Edges.from_operation("Bore", faces=(Faces.TOP,))
+    grid = plate.linear_pattern(hole, count=2, spacing=30)
+    model = grid.chamfer(0.5, edges=selector)
+    plan = ShapeTranslator().translate(ModelIR((model.to_ir(),)))
+    assert plan[-1].operation_sources == (1,)
+    assert plan[1].named_feature == "Bore"
+    body_pattern = plate.linear_pattern(count=2, spacing=100)
+    with pytest.raises(ForgeError, match="receiver history"):
+        body_pattern.chamfer(0.5, edges=selector)

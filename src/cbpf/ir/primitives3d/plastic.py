@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, ClassVar, Literal, cast
 
 from cbpf.ir.coordinates import ScalarValue, coordinate
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
-from cbpf.ir.operations.history import Lineage, Relation
+from cbpf.ir.operations.history import Lineage, OperandReference, Relation
 from cbpf.ir.operations.origin import SourceOperationIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.shared.diagnostics import ForgeError
@@ -17,7 +17,7 @@ from cbpf.shared.geometry.frame import XYZ, dot
 from cbpf.shared.geometry.vector import Vector
 
 if TYPE_CHECKING:
-    from cbpf.ir.shape import Face, ShapeIR
+    from cbpf.ir.shape import Face, Shape3DIR
 
 
 @dataclass(frozen=True)
@@ -113,7 +113,16 @@ PlasticSpec = BossIR | LipIR | RestIR | SnapFitIR
 class PlasticIR(SourceOperationIR):
     """Retain the typed plastic feature, receiver and authored support point."""
 
-    source: ShapeIR
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Expose the authored feature definition and optional support."""
+        result: tuple[OperandReference, ...] = (
+            OperandReference("feature", self.feature),
+        )
+        if self.face is not None:
+            result += (OperandReference("support_face", self.face),)
+        return result
+
+    source: Shape3DIR
     feature: PlasticSpec
     position: XYZ
     face: Face | None = None
@@ -128,9 +137,9 @@ class PlasticIR(SourceOperationIR):
 
     def __post_init__(self) -> None:
         """Validate the authored values without discarding expressions."""
-        from cbpf.ir.shape import Face, ShapeIR
+        from cbpf.ir.shape import Face, Shape3DIR
 
-        if not isinstance(self.source, ShapeIR) or not isinstance(
+        if not isinstance(self.source, Shape3DIR) or not isinstance(
             self.feature, (BossIR, LipIR, RestIR, SnapFitIR)
         ):
             raise _invalid("Expected one receiver and a typed plastic feature.")

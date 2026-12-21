@@ -1,5 +1,6 @@
 """Publish only the generated agent documentation subtree on build/dev."""
 
+import argparse
 import json
 import os
 import re
@@ -16,9 +17,12 @@ _TARGET_REF = "refs/heads/build/dev"
 
 def main() -> None:
     """Publish a clean, exact dev source revision from trusted CI."""
-    if os.environ["GITHUB_REF_NAME"] != "dev":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source")
+    args = parser.parse_args()
+    if args.source is None and os.environ["GITHUB_REF_NAME"] != "dev":
         raise ValueError("Agent publication is restricted to dev")
-    print(publish_agent(Path.cwd(), os.environ["GITHUB_SHA"]))
+    print(publish_agent(Path.cwd(), args.source or os.environ["GITHUB_SHA"]))
 
 
 def publish_agent(repo: Path, source: str) -> str:

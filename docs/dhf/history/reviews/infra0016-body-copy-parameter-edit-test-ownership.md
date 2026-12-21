@@ -2,11 +2,17 @@
 
 Accepted software on DEV on 2026-12-09. [Issue #739](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/739), [PR #740](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/740), Change 0343, parent #374 (T04/T09). No modeling milestone advancement.
 
-## Delivered and verified
+## Result and engineering significance
+
+The 13 migrated cases and 59 assertions remain intact. The focused run took 71.19 s, of which only 6.96 s was CAD testing and 21.60 s runtime health. Reducing its case count cannot establish a fix for startup cost. The full Ready and reuse validation remain separate observations.
+
+*Retrospective reading note — 19 December 2026.*
+
+## Implementation and scope
 
 Three existing public Forge integration modules moved from tests/native_legacy to tests/integration/forge: test_body_copy_native.py, test_parameter_transforms_native.py and test_parameter_sketch_move_native.py. Four functions, 13 primary cases and all 59 original assertions retained. Shared workspace, query and example fixtures replace local or cross-test helpers; explicit Forge sessions, saved-model checks, trace paths and measurement expectations retained. One composition proof path changed. Three legacy inventory entries removed; no change to the primary, Extended or retired selection. No new TEST/VER coverage claimed for the four unmarked functions. No product or API change.
 
-## Qualification
+## Verification and release evidence
 
 | Check | Run | Result |
 | --- | --- | --- |

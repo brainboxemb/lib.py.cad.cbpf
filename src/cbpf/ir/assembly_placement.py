@@ -4,11 +4,7 @@ import math
 from typing import Literal, cast
 
 from cbpf.ir.component import (
-    ComponentIR,
     OccurrenceDatum,
-    OccurrenceIR,
-    OwnerObject,
-    PlacementIR,
     RelativePlacementIR,
     definition_of,
 )
@@ -21,31 +17,24 @@ from cbpf.ir.coordinates import (
     scale_xyz,
     subtract_xyz,
 )
-from cbpf.ir.parameter import same_scalar_expression
-from cbpf.ir.pose import Pose
-from cbpf.ir.shape import BodyMoveIR, BodyRenameIR, BodyRotateIR, Reference
+from cbpf.ir.operations.origin import DatumPreservingOperationIR
+from cbpf.ir.pose import OwnerPoses, Pose
+from cbpf.ir.shape import Reference
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.frame import XYZ, Frame, dot
 from cbpf.shared.geometry.rotation import Matrix3, multiply, rotation_matrix
 
 
-def resolve_relative(
-    relative: RelativePlacementIR, objects: tuple[OwnerObject, ...]
-) -> PlacementIR:
-    """Resolve ordered semantic datums to a typed absolute placement action.
-
-    Preserve the original support and child paths in the IR. The existing
-    backend's first editable placement boundary still applies.
-    """
-    poses = _owner_poses(objects)
+def resolve_relative(relative: RelativePlacementIR, poses: OwnerPoses) -> Pose:
+    """Evaluate the authored datums against the preceding owner poses."""
     support = relative.support
     child = relative.child
     root = child.path[0]
-    if id(root) not in poses or id(support.path[0]) not in poses:
+    if root not in poses or support.path[0] not in poses:
         raise _invalid("Both datum roots must belong to the current assembly owner.")
     target_point, target_basis = _world_datum(support, poses)
     child_point, child_basis = _world_datum(child, poses)
-    root_pose = poses[id(root)]
+    root_pose = poses.pose_of(root)
     if relative.mode == "align":
         if not math.isclose(
             abs(dot(target_basis.z, child_basis.z)), 1, rel_tol=0, abs_tol=1e-9
@@ -53,7 +42,7 @@ def resolve_relative(
             raise _invalid("Alignment requires parallel datum planes.")
         delta = project_xyz(subtract_xyz(target_point, child_point), target_basis.z)
         position = add_xyz(root_pose.position, scale_xyz(delta, target_basis.z))
-        return PlacementIR(root, "at", position, relative=relative)
+        return Pose(position, root_pose.rotation)
 
     if child.anchor.value != "bottom":
         raise _invalid("Surface placement requires a local bottom datum.")
@@ -67,57 +56,14 @@ def resolve_relative(
     rotation = multiply(delta_rotation, root_pose.rotation)
     lever = subtract_xyz(child_point, root_pose.position)
     position = subtract_xyz(desired, rotate_xyz(delta_rotation, lever))
-    return PlacementIR(root, "at", position, _euler(rotation), relative=relative)
+    return Pose(position, rotation_matrix(_euler(rotation)))
 
 
-def validate_relative_snapshot(
-    action: PlacementIR, objects: tuple[OwnerObject, ...]
-) -> None:
-    """Require derived placement to agree with its exact authored datum history."""
-    assert action.relative is not None
-    expected = resolve_relative(action.relative, objects)
-    if action.target is not expected.target or not all(
-        same_scalar_expression(a, b)
-        for a, b in zip(action.xyz, expected.xyz, strict=True)
-    ):
-        raise _invalid("Relative datum snapshot has inconsistent coordinates.")
-    if action.rotation is None or expected.rotation is None:
-        if action.rotation is not expected.rotation:
-            raise _invalid("Relative datum snapshot has inconsistent rotation.")
-    else:
-        actual_matrix = rotation_matrix(action.rotation)
-        expected_matrix = rotation_matrix(expected.rotation)
-        if any(
-            not math.isclose(a, b, rel_tol=0, abs_tol=1e-8)
-            for actual, wanted in zip(actual_matrix, expected_matrix, strict=True)
-            for a, b in zip(actual, wanted, strict=True)
-        ):
-            raise _invalid("Relative datum snapshot has inconsistent rotation.")
-
-
-def _owner_poses(objects: tuple[OwnerObject, ...]) -> dict[int, Pose]:
-    poses: dict[int, Pose] = {}
-    for item in objects:
-        if isinstance(item, ComponentIR):
-            poses[id(item)] = Pose()
-        elif isinstance(item, OccurrenceIR):
-            if id(item.source) not in poses:
-                raise _invalid("Linked datum occurrence must retain its source.")
-            poses[id(item)] = poses[id(item.source)] if item.inherit_pose else Pose()
-        elif isinstance(item, PlacementIR):
-            if id(item.target) not in poses:
-                raise _invalid("Missing earlier occurrence placement.")
-            poses[id(item.target)] = poses[id(item.target)].apply(item)
-    return poses
-
-
-def _world_datum(
-    datum: OccurrenceDatum, poses: dict[int, Pose]
-) -> tuple[ScalarXYZ, Frame]:
-    pose = poses[id(datum.path[0])]
+def _world_datum(datum: OccurrenceDatum, poses: OwnerPoses) -> tuple[ScalarXYZ, Frame]:
+    pose = poses.pose_of(datum.path[0])
     for parent, child in zip(datum.path, datum.path[1:], strict=False):
-        local = _owner_poses(definition_of(parent).objects)
-        pose = pose.compose(local[id(child)])
+        local = OwnerPoses.from_objects(definition_of(parent).objects)
+        pose = pose.compose(local.pose_of(child))
     point, basis = _local_datum(datum)
     return add_xyz(pose.position, rotate_xyz(pose.rotation, point)), Frame(
         x=rotate_vector(pose.rotation, basis.x),
@@ -133,17 +79,15 @@ def _local_datum(datum: OccurrenceDatum) -> tuple[ScalarXYZ, Frame]:
     )
     reference = Reference(datum.shape, name)
     geometry = datum.shape.geometry
-    if reference.is_extrusion_datum or isinstance(
-        geometry, (BodyMoveIR, BodyRotateIR, BodyRenameIR)
-    ):
-        # Rigid history retains its existing qualified authored datum policy.
+    if reference.is_extrusion_datum:
         return reference.extrusion_datum()
     support = reference.primitive_datum()
-    if support is None:
-        raise _invalid(
-            "Datum requires supported authored primitive or extrusion geometry."
-        )
-    return support
+    if support is not None:
+        return support
+    if isinstance(geometry, DatumPreservingOperationIR):
+        # Preserve the existing resolution boundary for non-primitive history.
+        return reference.extrusion_datum()
+    raise _invalid("Datum requires supported authored primitive or extrusion geometry.")
 
 
 def _basis(frame: Frame) -> Matrix3:

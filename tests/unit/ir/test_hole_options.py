@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf.ir import BoxIR, ShapeIR
+from cbpf.ir import BoxIR, Shape3DIR
 from cbpf.ir.primitives3d.hole import (
     CounterboreIR,
     CountersinkIR,
@@ -27,7 +27,7 @@ def test_hole_option_applicability_preserves_diagnostic_order(option, message):
     When: Construct the receiver-dependent hole intent.
     Then: INVALID_HOLE is reported during model_definition with the stated message.
     """
-    receiver = ShapeIR(BoxIR(60, 40, 10))
+    receiver = Shape3DIR(BoxIR(60, 40, 10))
     with pytest.raises(ForgeError) as caught:
         HoleIR(receiver, 6, 8, (0, 0, 5), (0, 0, -1), options=option)
     assert caught.value.code == "INVALID_HOLE"
@@ -41,7 +41,7 @@ def test_hole_option_depth_not_limited_by_through_all(option):
     When: Construct the through-all operation.
     Then: Retain the original option object and Depth.THROUGH_ALL.
     """
-    receiver = ShapeIR(BoxIR(60, 40, 10))
+    receiver = Shape3DIR(BoxIR(60, 40, 10))
     intent = HoleIR(
         receiver, 6, Depth.THROUGH_ALL, (0, 0, 5), (0, 0, -1), options=option
     )

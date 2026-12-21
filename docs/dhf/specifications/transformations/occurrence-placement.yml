@@ -1,5 +1,5 @@
 title: Typed occurrence translation
-api: [components.at-component, components.at-occurrence, components.move-component, components.move-occurrence, components.attach-component, components.attach-occurrence]
+api: [components.at-component, components.at-occurrence, components.move-component, components.move-occurrence, components.attach-component, components.attach-occurrence, components.linear-pattern-component]
 specifications:
   - id: SPEC-OCCURRENCE-EDITABLE-TRANSLATION
     statement: "Preserve typed length coordinates in occurrence placement. An editable first placement of an identity occurrence retains native translation dependencies with a literal rigid orientation. Fixed length constants retain the existing numeric path. Reject copying an editable pose or composing a subsequent placement until qualified."
@@ -18,3 +18,12 @@ specifications:
       alignment. Reject unsupported joint kinds, foreign or identical endpoints,
       ambiguous chains and conflicting placement. Linked definitions share
       geometry, not physical endpoint identities.
+  - id: SPEC-OCCURRENCE-PATTERN
+    statement: >-
+      Repeat one exact earlier occurrence in its owner frame using an
+      original-inclusive positive integer count, signed nonzero spacing and
+      finite nonzero direction. Negative spacing reverses physical travel.
+      Preserve symbolic quantities, source
+      definition identity and the independent producer. Do not generate
+      authored component roots or expose individual member selection.
+      Explicit selection distinguishes the complete pattern from the original.

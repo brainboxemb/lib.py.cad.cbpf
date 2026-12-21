@@ -88,3 +88,39 @@ verifications:
     criteria:
       - Exact owner path, local frame transformed to world coordinates, native grounding and angle request.
       - Reject corrupted grounding, solver DOF, endpoint, joint identity, angular value, limits and local snap observations.
+  - id: VER-OCCURRENCE-PATTERN-INTENT
+    verifies: [SPEC-OCCURRENCE-PATTERN]
+    owner: unit.frontend
+    method: Author a symbolic terminal row and test invalid quantity and owner inputs.
+    criteria:
+      - Exact source and non-consuming root registration, normalized direction and dimension roles.
+  - id: VER-OCCURRENCE-PATTERN-SOURCE
+    verifies: [SPEC-OCCURRENCE-PATTERN]
+    owner: integration.source
+    method: Compile the same authored source with implicit and explicit selection.
+    criteria:
+      - Select only the source and its actions, the complete producer, or all independent roots as specified.
+  - id: VER-OCCURRENCE-PATTERN-PLAN
+    verifies: [SPEC-OCCURRENCE-PATTERN, BKS-SC-OCCURRENCE-PATTERN]
+    owner: unit.backend
+    method: Plan neutral occurrence intent and bind an exact observed root path.
+    criteria:
+      - Retain the source action, owner and expression-valued count and spacing without material operands.
+  - id: VER-OCCURRENCE-PATTERN-EFFECTS
+    verifies: [BKS-SC-OCCURRENCE-PATTERN]
+    owner: unit.backend
+    method: Validate exact before and after ownership and feature effects, including count one and malformed responses.
+    criteria:
+      - Require managed producer identity and exact root and definition additions; reject changed retained poses or ownership.
+  - id: VER-OCCURRENCE-PATTERN-REPLAY
+    verifies: [SPEC-OCCURRENCE-PATTERN, BKS-SC-OCCURRENCE-PATTERN]
+    owner: integration.backend.solidcraft
+    method: Execute neutral root patterns with signed principal and arbitrary directions, signed spacing and saved sign changes, and a named root assembly.
+    criteria:
+      - Initial count one and two, exact poses, closed measured bodies, shared definition ownership, retained independent roots, editable quantities and saved reopening.
+  - id: VER-OCCURRENCE-PATTERN-PUBLIC
+    verifies: [SPEC-OCCURRENCE-PATTERN, BKS-SC-OCCURRENCE-PATTERN]
+    owner: integration.forge
+    method: Execute the public occurrence pattern example and measure its three placements.
+    criteria:
+      - One definition, one authored occurrence, two generated occurrences, exact closed body geometry and one managed pattern.

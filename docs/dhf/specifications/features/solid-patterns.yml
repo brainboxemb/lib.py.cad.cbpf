@@ -2,15 +2,15 @@ title: Solid body and feature patterns
 api: [features.shape-linear-pattern, features.shape-rectangular-pattern, features.shape-circular-pattern, features.shape-path-pattern, features.feature]
 specifications:
   - id: SPEC-SOLPAT-BODY
-    statement: Omitting the feature source copies the entire body as distinct terminal bodies, including the original in the count.
+    statement: Omitting the feature source copies the entire body as distinct bodies forming a material set, including the original in the count. The set is not a single-body operand even when it has only one current member.
   - id: SPEC-SOLPAT-PLACEMENT
-    statement: Preserve the original and arrange linear, rectangular and circular copies with authored direction or plane, alignment and reversal. Circular copies use the authored axis through the owner origin.
+    statement: Preserve the original and arrange linear, rectangular and circular copies with authored direction or plane, alignment and reversal. Linear and rectangular count-spacing pitches are finite, signed and nonzero; negative pitch reverses physical travel independently of authored reversal. Circular copies use the authored axis through the owner origin.
   - id: SPEC-SOLPAT-PATH
     statement: A path pattern uses a completed principal-plane sketch with one unrounded closed Polygon2D or Path2D contour in authored order. Copies keep identical orientation.
   - id: SPEC-SOLPAT-SOURCE
-    statement: Select exactly one previously applied material cut or join, or an exact fillet or chamfer result, on the current receiver. Use the authored operand or exact applied result; retain legacy named feature selection. Reject unrelated equal objects, unapplied or multiply applied sources, and sources across independent body boundaries. Shell, sheet forming, intersection, transforms and prior pattern results are not eligible seeds. Selection does not imply backend support.
+    statement: Select one or more distinct previously applied material cuts, joins or exact fillet or chamfer results on the current receiver. Use the authored operand, exact applied result or completed named Feature handle; all resolve the same exact receiver operations. Reject unrelated equal objects, unapplied or multiply applied sources, and sources across independent body boundaries. Shell, sheet forming, intersection, transforms and independent body repetition results are not eligible seeds. Selection does not imply backend support.
   - id: SPEC-SOLPAT-COMPOSED
-    statement: A selected unnamed union of relatively moved Cylinder and Cone cutters supports rectangular feature patterns as an ordered set of applied cuts. Other composed histories are not implied.
+    statement: A selected unnamed union of relatively moved Cylinder and Cone cutters supports standalone rectangular feature patterns as an ordered set of applied cuts. In explicit groups, retain its entire span when repeating the cut and associated operations.
   - id: SPEC-SOLPAT-EDIT
     statement: Supported native patterns retain authored parameter expressions and update the body or applied feature geometry after saved count, pitch and source dimension edits.
   - id: SPEC-SOLPAT-ADDITIVE
@@ -20,3 +20,52 @@ specifications:
       Linear and rectangular pattern quantities include the original.
       One original with zero added copies retains editable native pattern
       intent; zero original-inclusive quantity remains invalid.
+  - id: SPEC-SOLPAT-MODIFIER
+    statement: Repeat the exact immediate fillet or chamfer result on one receiver in a supported pattern of corresponding existing edges, without repeating the earlier operations that created them.
+  - id: SPEC-SOLPAT-GROUP
+    statement: Select a sequence of distinct previously applied operations on the exact receiver. Repeat only those operations in their original timeline order regardless of selection order. Preserve existing single-source behavior and reject duplicate, ambiguous, unrelated and empty source sequences.
+  - id: SPEC-SOLPAT-OMISSION
+    statement: Omit complete non-original instances of a solid feature pattern. Use distinct in-range zero-based initial positions. Use grid pairs for rectangular patterns, ascending authored-axis distance for linear patterns, ascending signed unwrapped angle for circular patterns and increasing travel distance for path patterns. Preserve the original and retain omitted logical steps after saved count changes and restoration. Body and sheet omission are excluded.
+  - id: SPEC-SOLPAT-RIM
+    statement: Select the top rim of an unsuppressed named through hole with Edges.from_operation and Faces.TOP on the same receiver. Exclude unrelated holes and the outer boundary; reject missing, ambiguous or suppressed source names. A feature pattern may intervene if the original rim survives; an independent body pattern remains a boundary.
+  - id: SPEC-SOLPAT-RECURSIVE
+    statement: An applied feature pattern or feature mirror result may be selected as one exact operation on the same receiver. It denotes only its generated members, not its original sources. Include original operations explicitly when required; preserve original-inclusive quantities, omitted members, owner continuity and symbolic dependencies. An initially empty generated set remains an editable repeat, without implicitly repeating the seed.
+  - id: SPEC-SOLPAT-SPAN
+    statement: An explicitly selected logical operation may contribute multiple ordered applied features to one group. Preserve every selected member in timeline order on the exact receiver. Reject unsupported tool families, independent bodies, missing or overlapping spans. A complete selected cylinder join followed by cut(s) and optional modifiers supports rectangular pattern and feature mirror.
+  - id: SPEC-CUT-RIM
+    statement: An unsuppressed named direct sketch-extrusion cut on the same receiver can be referenced by Edges.from_operation and Faces.TOP. Select its exact generated upper boundary and exclude unrelated and lower edges. Reject missing, duplicate, suppressed, stale and independent history.
+  - id: SPEC-DRAFT-REPEAT-JOIN
+    statement: Repeat the immediate consuming join of one supported direct drafted tool as a linear feature row on the exact receiver, retaining editable original-inclusive count and pitch. First scope is start alignment, unreversed and without omission.
+  - id: SPEC-SOLPAT-COMPLETE-SET
+    statement: >-
+      A supported ordinary repeat of an earlier body-pattern result consumes
+      that complete material set, including its original and generated bodies.
+      Retain every current source member and add its requested copies, with
+      original-inclusive quantities and editable source membership. Keep the
+      authored ordinary material source distinct from selected applied features.
+      Reject unsupported set operations, incomplete or stale results and
+      independent uses of consumed operands rather than substituting a body.
+  - id: SPEC-SOLPAT-LINEAR-EXTENT
+    statement: >-
+      A linear body or applied-feature pattern accepts one positive total
+      extent instead of spacing. Count remains original-inclusive and editable,
+      including one. Retain both authored scalar expressions, exact source,
+      fixed original position, alignment and reversal. The extent is the
+      first-to-last station distance when there is more than one instance.
+      Reject conflicting or missing distance inputs; applied feature omission uses initial physical positions.
+  - id: SPEC-SOLPAT-LINEAR-DISTANCES
+    statement: >-
+      A linear body or applied-feature row accepts count with a cyclic positive
+      spacing list, or spacing and extent without count, optionally adding the
+      exact end station. Preserve expressions and original placement; count
+      includes the original and all end copies, at most 500 initially.
+      Center uses half the extent on each side; reject pitch exceeding reach,
+      invalid or unused gaps and conflicting inputs. Existing feature omission
+      uses initial physical positions and retains the logical slots.
+  - id: SPEC-SOLPAT-RECTANGULAR-DISTANCES
+    statement: >-
+      A rectangular pattern accepts any of the four linear distance choices
+      independently for each direction. Keep original-inclusive quantities,
+      a total initial limit of 500, expressions, alignment and reversal.
+      Refuse conflicting or missing direction inputs before mutation.
+      Applied omission retains the logical pair across count and distance edits.

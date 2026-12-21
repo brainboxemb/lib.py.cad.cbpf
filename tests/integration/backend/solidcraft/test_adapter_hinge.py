@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR, JointIR, OccurrenceIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.shape import BooleanIR
@@ -102,13 +102,13 @@ def test_native_hinge_motion(linked, native_case, native_session, native_query):
 
 def _leaf(name):
     # Source: catalog models/basic/hinge/reference/SOURCE.md, not a box surrogate.
-    plate = ShapeIR(BoxIR(40, 30, 3), position=(20, 15, 0), anchor=Anchor.BOTTOM)
-    knuckle = ShapeIR(
+    plate = Shape3DIR(BoxIR(40, 30, 3), position=(20, 15, 0), anchor=Anchor.BOTTOM)
+    knuckle = Shape3DIR(
         CylinderIR(8, 40, Axis.X), position=(0, 33, 4), anchor=Anchor.LEFT
     )
     return ComponentIR(
         "HingeLeaf",
-        (ShapeIR(BooleanIR(plate, knuckle)),),
+        (Shape3DIR(BooleanIR(plate, knuckle)),),
         occurrence_name=name,
         anchors=(("hinge_axis", AnchorFrame((0, 33, 4), (-1, 0, 0), (0, 0, -1))),),
     )

@@ -22,7 +22,7 @@ parameters:
   - {name: pitch, type: Scalar, kind: keyword-only, unit: mm, description: "Positive center spacing."}
   - {name: margin, type: "Scalar | None", kind: keyword-only, default: null, unit: mm, description: "Optional positive edge clearance."}
   - {name: pattern, type: str, kind: keyword-only, default: staggered, description: "Staggered or square pattern."}
-returns: Shape
+returns: Shape3D
 return_description: The sheet with its manufacturing perforation pattern.
 examples:
   - name: Perforate

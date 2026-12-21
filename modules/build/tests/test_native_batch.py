@@ -96,6 +96,23 @@ def test_failed_container_identity_is_not_retried(workspace, monkeypatch):
     assert json.loads((output / "runtime-batch.json").read_text())["preparation_errors"]
 
 
+def test_digest_mismatch_never_starts_container(workspace, monkeypatch):
+    step, output, case = workspace
+    (step / "runtime.yml").unlink()
+    digest = _IMAGE.rsplit(":", 1)[0] + "@sha256:" + "b" * 64
+    (step / "ci.yml").write_text(
+        f"schema: 1\nruntimes:\n  solidcraft:\n    image: {_IMAGE}\n"
+        f'    version: "0.53.0"\n    digest: {digest}\n'
+    )
+    run = Mock()
+    monkeypatch.setattr("forge_dev_tools.native_batch.subprocess.run", run)
+    with pytest.raises(RuntimeError, match="incomplete lifecycle"):
+        with native_batch(step, output):
+            with pytest.raises(RuntimeError, match="differs from snapshot pin"):
+                native_command(case)
+    run.assert_not_called()
+
+
 def test_mitcad_pin_is_prepared_once_and_recorded(workspace, monkeypatch):
     step, output, case = workspace
     run = Mock()

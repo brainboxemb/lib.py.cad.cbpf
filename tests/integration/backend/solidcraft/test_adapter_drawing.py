@@ -6,7 +6,7 @@ from dataclasses import replace
 
 import pytest
 
-from cbpf.ir import BooleanIR, BoxIR, ComponentIR, CylinderIR, ModelIR, ShapeIR
+from cbpf.ir import BooleanIR, BoxIR, ComponentIR, CylinderIR, ModelIR, Shape3DIR
 from cbpf.ir.drawing import (
     DrawingDimension,
     DrawingIR,
@@ -25,10 +25,10 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
           metadata, export options and persisted sheets match the declaration.
     """
     output, command = native_case("drawing_native")
-    blank = ShapeIR(BoxIR(80, 50, 8), name="PlateBody")
-    bore = ShapeIR(CylinderIR(10, 12))
-    plate = ComponentIR("Plate", (ShapeIR(BooleanIR(blank, bore, "cut")),))
-    other = ComponentIR("Other", (ShapeIR(BoxIR(20, 20, 20), name="OtherBody"),))
+    blank = Shape3DIR(BoxIR(80, 50, 8), name="PlateBody")
+    bore = Shape3DIR(CylinderIR(10, 12))
+    plate = ComponentIR("Plate", (Shape3DIR(BooleanIR(blank, bore, "cut")),))
+    other = ComponentIR("Other", (Shape3DIR(BoxIR(20, 20, 20), name="OtherBody"),))
     first = DrawingIR(plate, "SamplePlate")
     second = DrawingIR(
         plate,
@@ -102,6 +102,7 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
         assert inspected["revisions"]["rows"][-1]["hidden"] is True
         native_query(backend, "drawing.open", {"drawing": inspected["id"]})
         try:
+            _assert_linked_sources(backend, native_query, sheet)
             dimensions = [
                 native_query(
                     backend, "drawing.dimension.inspect", {"dimension": identity}
@@ -184,4 +185,30 @@ def test_native_drawing_and_export(native_case, native_session, native_query):
         reopened = native_query(backend, "drawing.open", {"drawing": inspected["id"]})
         assert reopened["id"] == inspected["id"]
         assert len(reopened["sheets"][0]["views"]) == 4
+        _assert_linked_sources(backend, native_query, reopened["sheets"][0])
         native_query(backend, "drawing.close", {})
+
+
+def _assert_linked_sources(backend, query, sheet):
+    views = [
+        query(backend, "drawing.view.inspect", {"view": view["id"]})
+        for view in sheet["views"]
+    ]
+    (front,) = [view for view in views if view["kind"] == "base"]
+    source = front["settings"]["occurrences"]
+    assert source["from"] == "this"
+    assert source["set"] == source["value"]
+    assert len(source["value"]) == 1
+    for view in views:
+        drawn = [body for body in view["bodies"] if body["drawn"]]
+        (plate,) = drawn
+        assert plate["body"] == "PlateBody"
+        assert source["value"] == [plate["path"]]
+        if view is not front:
+            inherited = view["settings"]["occurrences"]
+            assert inherited["from"] == "parent"
+            assert inherited["parent"] == front["view"]
+            assert inherited["set"] is None
+            assert inherited["value"] == source["value"]
+    (iso,) = [view for view in views if view["kind"] == "pictorial"]
+    assert iso["settings"]["visual_style"]["value"] == "shaded"

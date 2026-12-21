@@ -1,7 +1,9 @@
 import pytest
 
 from cbpf import ArcTo, Close, Edges, ForgeError, LineTo, Path2D, Polygon2D, Start
+from cbpf.backend.solidcraft.named_edges import plan_named_member
 from cbpf.backend.solidcraft.translators import ShapeTranslator
+from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
 from cbpf.ir.model import ModelIR
 
 
@@ -135,16 +137,34 @@ def test_arc_endpoint_retains_sharp_vertex():
 
 @pytest.mark.parametrize("names", [("bevel", "a"), ("a", "bevel")])
 def test_between_operation_and_profile_keeps_exact_receiver_provenance(names):
+    """Given: A named operation and an original profile side.
+    When: Plan the same mixed selector in both operand orders.
+    Then: Resolve the original section once and preserve both cap picks.
+    """
     body = Polygon2D(
         [("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]
     ).extrude(15)
+    original = body.to_ir().geometry
     body = body.chamfer(2, edges=Edges.between("a", "b"), name="bevel")
+    translated = []
+
+    def translate(intent):
+        translated.append(intent)
+        return ExtrudeTranslator().translate(intent)
+
+    picks, operations = plan_named_member(
+        body.to_ir(), Edges.between(*names), (0, 0, 0), translate
+    )
+    assert len(translated) == 1 and translated[0] is original
+    assert operations == ("bevel",)
+    assert tuple(pick.extent for pick in picks) == (0, 15)
     model = body.chamfer(0.5, edges=Edges.between(*names)).to_ir()
     plan = ShapeTranslator().translate(ModelIR((model,)))
     step = plan[-1]
     expected = (1, "a") if names[0] == "bevel" else ("a", 1)
     assert step.face_pairs == (expected,)
     assert step.named_source == 0
+    assert step.named_picks == picks
     assert len(step.named_picks) == 2
     assert all(pick.kind == "profile" and pick.name == "a" for pick in step.named_picks)
 

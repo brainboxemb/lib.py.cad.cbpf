@@ -232,7 +232,7 @@ def test_registration_failure_restores_shared_owner_dictionary(monkeypatch):
     When: Catch the commit error inside an active named feature.
     Then: Restore both ordered dictionaries in place and allow recovery.
     """
-    import cbpf.frontend.bodies.shape as shape_module
+    import cbpf.frontend.shapes.shape3d as shape_module
 
     original = shape_module.register
 
@@ -259,4 +259,60 @@ def test_registration_failure_restores_shared_owner_dictionary(monkeypatch):
             assert cut._intent is None
             result = body - tool
         assert cut._configuration_target() is result.to_ir()
+        assert tuple(roots.values()) == (result,)
+
+
+def test_primitive_registration_failure_restores_owner_and_feature(monkeypatch):
+    """Given: A primitive registration that fails after writing its root.
+    When: Catch the failure and construct another Box in the same Feature.
+    Then: Keep the original root, exact class and recovered feature identity.
+    """
+    import cbpf.frontend.shapes.shape3d as shape_module
+
+    original = shape_module.register
+
+    def fail_after_register(*args, **kwargs):
+        original(*args, **kwargs)
+        raise ForgeError("INVALID_FEATURE", "Injected failure.", "model_definition")
+
+    with collect_roots() as roots:
+        existing = Box(5, 5, 5)
+        before = _state()
+        with feature("recover") as created:
+            with monkeypatch.context() as patch:
+                patch.setattr(shape_module, "register", fail_after_register)
+                with pytest.raises(ForgeError, match="Injected failure"):
+                    Box(10, 8, 6)
+            assert _state() == before
+            assert tuple(roots.values()) == (existing,)
+            assert created._intent is None
+            result = Box(10, 8, 6)
+        assert type(result) is Box
+        assert created._configuration_target() is result.to_ir()
+        assert tuple(roots.values()) == (existing, result)
+
+
+def test_single_result_transform_registration_is_atomic(monkeypatch):
+    """Given: A solid and a transformation registration failure.
+    When: The registration writes the result before raising.
+    Then: Retain the original root and permit the same transformation again.
+    """
+    import cbpf.frontend.shapes.shape3d as shape_module
+
+    original = shape_module.register
+
+    def fail_after_register(*args, **kwargs):
+        original(*args, **kwargs)
+        raise ForgeError("INVALID_FEATURE", "Injected failure.", "model_definition")
+
+    with collect_roots() as roots:
+        body = Box(20, 10, 4)
+        before = _state()
+        with monkeypatch.context() as patch:
+            patch.setattr(shape_module, "register", fail_after_register)
+            with pytest.raises(ForgeError, match="Injected failure"):
+                body.rotate(z=90)
+        assert _state() == before
+        assert tuple(roots.values()) == (body,)
+        result = body.rotate(z=90)
         assert tuple(roots.values()) == (result,)

@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, project_xyz, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
+from cbpf.ir.operations.history import OperandReference, Shape3DOperationIR
 from cbpf.ir.scalar import ScalarIR, scalar_value
 from cbpf.ir.sketch import SketchIR, Text2DIR
 from cbpf.shared.diagnostics import ForgeError
@@ -34,8 +35,19 @@ class AxisLineIR:
 
 
 @dataclass(frozen=True)
-class RevolveIR:
+class RevolveIR(Shape3DOperationIR):
     """One closed sketch revolved about a coplanar owner-local line."""
+
+    def allows_join_operand_reference(self) -> bool:
+        """Retain this family's existing independent join-reference eligibility."""
+        return True
+
+    def auxiliary_operands(self) -> tuple[OperandReference, ...]:
+        """Retain the authored section and axis as distinct roles."""
+        return (
+            OperandReference("profile", self.source),
+            OperandReference("axis", self.axis),
+        )
 
     source: SketchIR
     axis: AxisLineIR
@@ -47,9 +59,10 @@ class RevolveIR:
         if (
             not isinstance(self.source, SketchIR)
             or not isinstance(self.source.plane, (Plane, ConstructionPlaneIR))
+            or self.source.open_path is not None
             or len(self.source.entities) != 1
             or self.source.patterns
-            or isinstance(self.source.entities[0], Text2DIR)
+            or isinstance(self.source.entity_geometry(0), Text2DIR)
         ):
             raise _invalid("Expected one standalone closed sketch profile.")
         if not isinstance(self.axis, AxisLineIR) or type(self.sym) is not bool:

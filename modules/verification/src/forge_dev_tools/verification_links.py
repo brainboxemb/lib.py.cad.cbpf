@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from forge_dev_tools.junit_identity import junit_identity
-from forge_dev_tools.layout import runtime_config, step_name
+from forge_dev_tools.layout import runtime_config, runtime_digest_matches, step_name
 from forge_dev_tools.verification_artifacts import retained_case_artifacts
 
 
@@ -321,6 +321,7 @@ def _runtime(step: Path, output: Path) -> dict[str, Any] | None:
         or observed.get("cli_version") != f"solidcraft-cli {expected.get('version')}"
         or not observed.get("image_id")
         or not observed.get("repo_digests")
+        or not runtime_digest_matches(expected, observed)
     ):
         return None
     return observed

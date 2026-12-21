@@ -40,7 +40,7 @@ def test_names_and_movement():
         profile = Polygon2D([("a", (0, 0)), ("b", (10, 0)), ("c", (0, 10))])
         assert profile.segments.names == profile.vertices.names == ("a", "b", "c")
         profile.move(2, 3)
-    assert sketch.to_ir().entities[0].position == (2, 3)
+    assert sketch.to_ir().entity_geometry(0).position == (2, 3)
     assert profile.segments.names == ("a", "b", "c")
 
 
