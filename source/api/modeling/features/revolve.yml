@@ -36,7 +36,7 @@ parameters:
   - {name: angle, type: Scalar, kind: keyword-only, default: 360, unit: deg, description: Positive total sweep.}
   - {name: sym, type: bool, kind: keyword-only, default: false, description: Sweep equally to both sides.}
   - {name: name, type: "str | None", kind: keyword-only, default: null, description: New standalone body label.}
-returns: Shape
+returns: Shape3D
 return_description: The revolved solid.
 examples:
   - name: Turned cylinder

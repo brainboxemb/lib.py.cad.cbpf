@@ -28,12 +28,11 @@ Create solid and planar geometry or draw a sketch.
 
 Position, modify, combine and repeat geometry.
 
-- [Shape](shape/)
+- [Shape3D](shape3d/)
 - [Shape2D](shape2d/)
 - [Transformations](transformations/)
 - [Features](features/)
 - [Booleans](booleans/)
-- [Body operations](body/)
 
 {{< /forge-api-category >}}
 
@@ -77,9 +76,9 @@ Dimensions, math, reference geometry and path elements.
 
 ## Complete operation index {#modeling-api}
 
-Step: **step0137** · Qualification: **passed**
+Step: **step0185** · Qualification: **passed**
 
-Source revision: `cbbf48d7cbce87d3c062305ed4a52414604459f1`
+Source revision: `da04c1bc35ba09093ea570179e8b3f57b850e9c5`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -118,13 +117,13 @@ Use this index for exact operations. Constructors and functions are standalone c
 
 ### Shape2D
 
-- {{< forge-anchor "shape2d-copy" "" >}} [Contour2D.copy](shape2d/#shape2d-copy) — Method
-- {{< forge-anchor "shape2d-mirror" "" >}} [Contour2D.mirror](shape2d/#shape2d-mirror) — Method
+- {{< forge-anchor "shape2d-copy" "" >}} [Path2D.copy](shape2d/#shape2d-copy) — Method
+- {{< forge-anchor "shape2d-mirror" "" >}} [Path2D.mirror](shape2d/#shape2d-mirror) — Method
 
 ### Shape2D / Named Geometry
 
-- {{< forge-anchor "shape2d-named-geometry-segments" "" >}} [Contour2D.segments](shape2d/named-geometry/#shape2d-named-geometry-segments) — Property
-- {{< forge-anchor "shape2d-named-geometry-vertices" "" >}} [Contour2D.vertices](shape2d/named-geometry/#shape2d-named-geometry-vertices) — Property
+- {{< forge-anchor "shape2d-named-geometry-segments" "" >}} [Path2D.segments](shape2d/named-geometry/#shape2d-named-geometry-segments) — Property
+- {{< forge-anchor "shape2d-named-geometry-vertices" "" >}} [Path2D.vertices](shape2d/named-geometry/#shape2d-named-geometry-vertices) — Property
 
 ### Primitives 3D — Standalone calls
 
@@ -159,16 +158,16 @@ Use this index for exact operations. Constructors and functions are standalone c
 ### Sketch — Methods and operators
 
 - {{< forge-anchor "sketch-chain" "" >}} [Sketch.chain](sketch/#sketch-chain) — Method
-- {{< forge-anchor "sketch-chain-finish" "" >}} [SketchChain.finish](sketch/#sketch-chain-finish) — Method
-- {{< forge-anchor "sketch-chain-line-to" "" >}} [SketchChain.line_to](sketch/#sketch-chain-line-to) — Method
-- {{< forge-anchor "sketch-chain-tangent-arc-to" "" >}} [SketchChain.tangent_arc_to](sketch/#sketch-chain-tangent-arc-to) — Method
+- {{< forge-anchor "sketch-chain-finish" "" >}} [PathBuilder.finish](sketch/#sketch-chain-finish) — Method
+- {{< forge-anchor "sketch-chain-line-to" "" >}} [PathBuilder.line_to](sketch/#sketch-chain-line-to) — Method
+- {{< forge-anchor "sketch-chain-tangent-arc-to" "" >}} [PathBuilder.tangent_arc_to](sketch/#sketch-chain-tangent-arc-to) — Method
 - {{< forge-anchor "sketch-circular-pattern" "" >}} [Sketch.circular_pattern](sketch/#sketch-circular-pattern) — Method
-- {{< forge-anchor "sketch-exclude" "" >}} [SketchPattern.exclude](sketch/#sketch-exclude) — Method
+- {{< forge-anchor "sketch-exclude" "" >}} [OperationReference.exclude](sketch/#sketch-exclude) — Method
 - {{< forge-anchor "sketch-line" "" >}} [Sketch.line](sketch/#sketch-line) — Method
 - {{< forge-anchor "sketch-linear-pattern" "" >}} [Sketch.linear_pattern](sketch/#sketch-linear-pattern) — Method
 - {{< forge-anchor "sketch-mirror" "" >}} [Sketch.mirror](sketch/#sketch-mirror) — Method
 - {{< forge-anchor "sketch-rectangular-pattern" "" >}} [Sketch.rectangular_pattern](sketch/#sketch-rectangular-pattern) — Method
-- {{< forge-anchor "sketch-select" "" >}} [SketchPattern.select](sketch/#sketch-select) — Method
+- {{< forge-anchor "sketch-select" "" >}} [OperationReference.select](sketch/#sketch-select) — Method
 
 ### Component — Standalone calls
 
@@ -199,6 +198,7 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "components-feature-component" "" >}} [Component.feature](components/#components-feature-component) — Method
 - {{< forge-anchor "components-feature-occurrence" "" >}} [Occurrence.feature](components/#components-feature-occurrence) — Method
 - {{< forge-anchor "components-feature-reference" "" >}} [ChildReference.feature](components/#components-feature-reference) — Method
+- {{< forge-anchor "components-linear-pattern-component" "" >}} [Component.linear_pattern](components/#components-linear-pattern-component) — Method
 - {{< forge-anchor "components-move-component" "" >}} [Component.move](components/#components-move-component) — Method
 - {{< forge-anchor "components-move-occurrence" "" >}} [Occurrence.move](components/#components-move-occurrence) — Method
 - {{< forge-anchor "components-on-component" "" >}} [Component.on](components/#components-on-component) — Method
@@ -232,7 +232,7 @@ Use this index for exact operations. Constructors and functions are standalone c
 ### Material — Methods and operators
 
 - {{< forge-anchor "components-with-material" "" >}} [Component.with_material](materials/#components-with-material) — Method
-- {{< forge-anchor "body-with-material" "" >}} [Shape.with_material](materials/#body-with-material) — Method
+- {{< forge-anchor "shape3d-with-material" "" >}} [Shape3D.with_material](materials/#shape3d-with-material) — Method
 
 ### Features — Standalone calls
 
@@ -241,25 +241,26 @@ Use this index for exact operations. Constructors and functions are standalone c
 
 ### Features — Methods and operators
 
-- {{< forge-anchor "features-chamfer" "" >}} [Shape.chamfer](features/#features-chamfer) — Method
+- {{< forge-anchor "features-chamfer" "" >}} [Shape3D.chamfer](features/#features-chamfer) — Method
+- {{< forge-anchor "features-draft" "" >}} [Shape3D.draft](features/#features-draft) — Method
 - {{< forge-anchor "features-extrude" "" >}} [Shape2D.extrude](features/#features-extrude) — Method
 - {{< forge-anchor "features-extrude-sketch" "" >}} [Sketch.extrude](features/#features-extrude-sketch) — Method
-- {{< forge-anchor "features-fillet" "" >}} [Shape.fillet](features/#features-fillet) — Method
+- {{< forge-anchor "features-fillet" "" >}} [Shape3D.fillet](features/#features-fillet) — Method
 - {{< forge-anchor "features-revolve" "" >}} [Sketch.revolve](features/#features-revolve) — Method
-- {{< forge-anchor "features-shape-circular-pattern" "" >}} [Shape.circular_pattern](features/#features-shape-circular-pattern) — Method
-- {{< forge-anchor "features-shape-linear-pattern" "" >}} [Shape.linear_pattern](features/#features-shape-linear-pattern) — Method
-- {{< forge-anchor "features-shape-path-pattern" "" >}} [Shape.path_pattern](features/#features-shape-path-pattern) — Method
-- {{< forge-anchor "features-shape-rectangular-pattern" "" >}} [Shape.rectangular_pattern](features/#features-shape-rectangular-pattern) — Method
-- {{< forge-anchor "features-shell" "" >}} [Shape.shell](features/#features-shell) — Method
+- {{< forge-anchor "features-shape-circular-pattern" "" >}} [Shape3D.circular_pattern](features/#features-shape-circular-pattern) — Method
+- {{< forge-anchor "features-shape-linear-pattern" "" >}} [Shape3D.linear_pattern](features/#features-shape-linear-pattern) — Method
+- {{< forge-anchor "features-shape-path-pattern" "" >}} [Shape3D.path_pattern](features/#features-shape-path-pattern) — Method
+- {{< forge-anchor "features-shape-rectangular-pattern" "" >}} [Shape3D.rectangular_pattern](features/#features-shape-rectangular-pattern) — Method
+- {{< forge-anchor "features-shell" "" >}} [Shape3D.shell](features/#features-shell) — Method
 
 ### Sheet Metal
 
-- {{< forge-anchor "features-contour-flange" "" >}} [OpenSketchChain.contour_flange](sheet-metal/#features-contour-flange) — Method
-- {{< forge-anchor "features-flange" "" >}} [Shape.flange](sheet-metal/#features-flange) — Method
-- {{< forge-anchor "features-fold" "" >}} [Shape.fold](sheet-metal/#features-fold) — Method
-- {{< forge-anchor "features-hem" "" >}} [Shape.hem](sheet-metal/#features-hem) — Method
-- {{< forge-anchor "features-path-flange" "" >}} [Shape.path_flange](sheet-metal/#features-path-flange) — Method
-- {{< forge-anchor "features-perforate" "" >}} [Shape.perforate](sheet-metal/#features-perforate) — Method
+- {{< forge-anchor "features-contour-flange" "" >}} [Path2D.contour_flange](sheet-metal/#features-contour-flange) — Method
+- {{< forge-anchor "features-flange" "" >}} [Shape3D.flange](sheet-metal/#features-flange) — Method
+- {{< forge-anchor "features-fold" "" >}} [Shape3D.fold](sheet-metal/#features-fold) — Method
+- {{< forge-anchor "features-hem" "" >}} [Shape3D.hem](sheet-metal/#features-hem) — Method
+- {{< forge-anchor "features-path-flange" "" >}} [Shape3D.path_flange](sheet-metal/#features-path-flange) — Method
+- {{< forge-anchor "features-perforate" "" >}} [Shape3D.perforate](sheet-metal/#features-perforate) — Method
 - {{< forge-anchor "features-sheet-metal" "" >}} [Sketch.sheet_metal](sheet-metal/#features-sheet-metal) — Method
 
 ### Plastic — Standalone calls
@@ -276,33 +277,39 @@ Use this index for exact operations. Constructors and functions are standalone c
 
 ### Transformations
 
-- {{< forge-anchor "transformations-align" "" >}} [Shape.align](transformations/#transformations-align) — Method
-- {{< forge-anchor "transformations-at" "" >}} [Shape.at](transformations/#transformations-at) — Method
-- {{< forge-anchor "transformations-attach" "" >}} [Shape.attach](transformations/#transformations-attach) — Method
+- {{< forge-anchor "transformations-align" "" >}} [Shape3D.align](transformations/#transformations-align) — Method
+- {{< forge-anchor "transformations-at" "" >}} [Shape3D.at](transformations/#transformations-at) — Method
+- {{< forge-anchor "transformations-attach" "" >}} [Shape3D.attach](transformations/#transformations-attach) — Method
 - {{< forge-anchor "transformations-construction-plane-move" "" >}} [ConstructionPlane.move](transformations/#transformations-construction-plane-move) — Method
 - {{< forge-anchor "transformations-construction-plane-rotate" "" >}} [ConstructionPlane.rotate](transformations/#transformations-construction-plane-rotate) — Method
-- {{< forge-anchor "transformations-mirror" "" >}} [Shape.mirror](transformations/#transformations-mirror) — Method
-- {{< forge-anchor "transformations-move" "" >}} [Shape.move](transformations/#transformations-move) — Method
+- {{< forge-anchor "transformations-mirror" "" >}} [Shape3D.mirror](transformations/#transformations-mirror) — Method
+- {{< forge-anchor "transformations-move" "" >}} [Shape3D.move](transformations/#transformations-move) — Method
 - {{< forge-anchor "transformations-move2d" "" >}} [Shape2D.move](transformations/#transformations-move2d) — Method
-- {{< forge-anchor "transformations-on" "" >}} [Shape.on](transformations/#transformations-on) — Method
+- {{< forge-anchor "transformations-on" "" >}} [Shape3D.on](transformations/#transformations-on) — Method
 - {{< forge-anchor "transformations-plane-move" "" >}} [Plane.move](transformations/#transformations-plane-move) — Method
 - {{< forge-anchor "transformations-plane-rotate" "" >}} [Plane.rotate](transformations/#transformations-plane-rotate) — Method
-- {{< forge-anchor "transformations-rotate" "" >}} [Shape.rotate](transformations/#transformations-rotate) — Method
+- {{< forge-anchor "transformations-rotate" "" >}} [Shape3D.rotate](transformations/#transformations-rotate) — Method
+- {{< forge-anchor "transformations-scale" "" >}} [Shape3D.scale](transformations/#transformations-scale) — Method
+- {{< forge-anchor "transformations-split" "" >}} [Shape3D.split](transformations/#transformations-split) — Method
 
-### Body operations
+### Shape3D
 
-- {{< forge-anchor "body-configure" "" >}} [Shape.configure](body/#body-configure) — Method
-- {{< forge-anchor "body-copy" "" >}} [Shape.copy](body/#body-copy) — Method
-- {{< forge-anchor "body-face" "" >}} [Shape.face](body/#body-face) — Method
-- {{< forge-anchor "body-feature-suppress-when" "" >}} [Shape.feature_suppress_when](body/#body-feature-suppress-when) — Method
-- {{< forge-anchor "body-name" "" >}} [Shape.name](body/#body-name) — Property
-- {{< forge-anchor "body-rename" "" >}} [Shape.rename](body/#body-rename) — Method
-- {{< forge-anchor "body-segments" "" >}} [Shape.segments](body/#body-segments) — Property
-- {{< forge-anchor "body-set" "" >}} [Shape.set](body/#body-set) — Method
-- {{< forge-anchor "body-vertices" "" >}} [Shape.vertices](body/#body-vertices) — Property
-- {{< forge-anchor "body-with-appearance" "" >}} [Shape.with_appearance](body/#body-with-appearance) — Method
+- {{< forge-anchor "shape3d-configure" "" >}} [Shape3D.configure](shape3d/#shape3d-configure) — Method
+- {{< forge-anchor "shape3d-copy" "" >}} [Shape3D.copy](shape3d/#shape3d-copy) — Method
+- {{< forge-anchor "shape3d-face" "" >}} [Shape3D.face](shape3d/#shape3d-face) — Method
+- {{< forge-anchor "shape3d-feature-suppress-when" "" >}} [Shape3D.feature_suppress_when](shape3d/#shape3d-feature-suppress-when) — Method
+- {{< forge-anchor "shape3d-name" "" >}} [Shape3D.name](shape3d/#shape3d-name) — Property
+- {{< forge-anchor "shape3d-rename" "" >}} [Shape3D.rename](shape3d/#shape3d-rename) — Method
+- {{< forge-anchor "shape3d-segments" "" >}} [Shape3D.segments](shape3d/#shape3d-segments) — Property
+- {{< forge-anchor "shape3d-set" "" >}} [Shape3D.set](shape3d/#shape3d-set) — Method
+- {{< forge-anchor "shape3d-vertices" "" >}} [Shape3D.vertices](shape3d/#shape3d-vertices) — Property
+- {{< forge-anchor "shape3d-with-appearance" "" >}} [Shape3D.with_appearance](shape3d/#shape3d-with-appearance) — Method
 
-### Booleans
+### Booleans — Standalone calls
+
+- {{< forge-anchor "booleans-joint_cut" "" >}} [cut](booleans/#booleans-joint_cut) — Function
+
+### Booleans — Methods and operators
 
 - {{< forge-anchor "booleans-add" "" >}} [Addition](booleans/#booleans-add) — Operator
 - {{< forge-anchor "booleans-cut" "" >}} [Cut](booleans/#booleans-cut) — Operator
@@ -342,6 +349,9 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "geometry-direction" "" >}} [Direction](geometry/direction/#geometry-direction)
 - {{< forge-anchor "geometry-edges" "" >}} [Edges](geometry/edges/#geometry-edges)
 - {{< forge-anchor "geometry-faces" "" >}} [Faces](geometry/faces/#geometry-faces)
+- {{< forge-anchor "geometry-keep" "" >}} [Keep](geometry/keep/#geometry-keep)
 - {{< forge-anchor "geometry-plane" "" >}} [Plane](geometry/plane/#geometry-plane)
 - {{< forge-anchor "geometry-reference" "" >}} [Reference](geometry/reference/#geometry-reference)
+- {{< forge-anchor "geometry-scalepivot" "" >}} [ScalePivot](geometry/scalepivot/#geometry-scalepivot)
+- {{< forge-anchor "geometry-toobject" "" >}} [ToObject](geometry/toobject/#geometry-toobject)
 - {{< forge-anchor "geometry-vector" "" >}} [Vector](geometry/vector/#geometry-vector)

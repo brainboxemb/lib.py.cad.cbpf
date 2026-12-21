@@ -37,7 +37,7 @@ verifications:
       - "ModelIR raises ForgeError."
   - id: VER-SKPAT-GRID-BINDING
     verifies: [BKS-SC-SKPAT-SUPPRESSION]
-    owner: unit.legacy
+    owner: unit.backend
     method: "Resolve centered grid coordinates from reversed native response order."
     criteria:
       - "The two corner indices and the center resolve to the independently expected curve IDs."
@@ -160,3 +160,11 @@ verifications:
     criteria:
       - "Each cut identity and linked definition persists; independent driver changes affect only the intended definition."
       - "Exact flat cut centers, radii, bend length, closed volume and bounds match the independent expected geometry; fixed positive input creates no additional parameter."
+  - id: VER-SKPAT-SIGNED-REPLAY
+    verifies: [SPEC-SKPAT-COUNTS, SPEC-SKPAT-ALIGNMENT, SPEC-SKPAT-SUPPRESSION, SPEC-SKPAT-SAVED, BKS-SC-SKPAT-COPIES, BKS-SC-SKPAT-SUPPRESSION]
+    owner: integration.backend.solidcraft
+    method: Execute start, centered reversed and two-axis signed sketch rows with optional generated omission; save, reopen and change count and pitch signs.
+    criteria:
+      - The exact signed parameter expressions, authored directions and reversal are retained.
+      - Independent physical positions, original and surviving logical curve IDs and radii agree at each saved state.
+      - The initial physical omission selects the intended generated circle; its construction flag survives sign and count edits while that slot remains active.

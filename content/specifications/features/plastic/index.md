@@ -7,7 +7,7 @@ excludeSearch: true
 
 Create a cylindrical screw boss on an existing body.
 
-Snapshot **step0137** · passed
+Snapshot **step0185** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -35,9 +35,9 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)
 
 ## API definition
 
-Snapshot: **step0137**
+Snapshot: **step0185**
 
-Qualified source: `cbbf48d7cbce87d3c062305ed4a52414604459f1`
+Qualified source: `da04c1bc35ba09093ea570179e8b3f57b850e9c5`
 
 Qualification: **passed**
 
@@ -91,7 +91,7 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8, hole_d=3).at(0, 0, 8)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.boss/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.boss/1.json)
 
 #### Lip {#features-lip}
 
@@ -141,7 +141,7 @@ model = body + Lip(width=2, height=3).at(0, -18.5, 20)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.lip/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.lip/1.json)
 
 #### Rest {#features-rest}
 
@@ -192,7 +192,7 @@ model = Box(60, 60, 3, anchor=BOTTOM) + Rest(width=10, height=4, length=20, alon
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.rest/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.rest/1.json)
 
 #### SnapFit {#features-snap-fit}
 
@@ -247,7 +247,7 @@ model = Box(40, 40, 4, anchor=BOTTOM) + SnapFit(length=15, thickness=1.5, width=
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.snap-fit/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.snap-fit/1.json)
 
 #### at {#features-plastic-at}
 
@@ -294,7 +294,7 @@ model = Box(50, 40, 8, anchor=BOTTOM) + Boss(d=10, h=8).at(0, 0, 8)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.plastic-at/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.plastic-at/1.json)
 
 #### on {#features-plastic-on}
 
@@ -347,7 +347,7 @@ model = tray + Boss(d=6, h=4).on(tray.face(Faces.INNER_BOTTOM), x=10, y=-5)
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.plastic-on/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.plastic-on/1.json)
 
 
 {{< /forge-details >}}
@@ -362,7 +362,7 @@ Realizes: [`SPEC-PLASTIC-RECEIVER`](#spec-plastic-receiver), [`SPEC-PLASTIC-DIME
 
 #### solidcraft · Floor {#bks-sc-plastic-floor}
 
-Resolve exact shell-floor lineage and point membership before issuing the native Boss request. Fail for missing or invalid lineage and do not weaken ambiguity detection for an unqualified standalone face. 
+Resolve exact shell-floor lineage and planar interior point membership before issuing plastic.boss. Use observed incident planes and exact ray identity; reject missing, ambiguous or incomplete observations, including viewport replies and warnings. Keep standalone face ambiguity detection. 
 
 Realizes: [`SPEC-PLASTIC-INNER-FLOOR`](#spec-plastic-inner-floor)
 
@@ -370,15 +370,15 @@ Realizes: [`SPEC-PLASTIC-INNER-FLOOR`](#spec-plastic-inner-floor)
 
 ## Verification evidence
 
-**8 verification obligations** · 5 functional specifications · 2 backend specifications
+**11 verification obligations** · 5 functional specifications · 2 backend specifications
 
-Snapshot: **step0137** · Qualification: **passed**
+Snapshot: **step0185** · Qualification: **passed**
 
-Qualified source: `cbbf48d7cbce87d3c062305ed4a52414604459f1`
+Qualified source: `da04c1bc35ba09093ea570179e8b3f57b850e9c5`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
-Native runtime: solidcraft-cli 0.57.0.
+Native runtime: solidcraft-cli 0.61.0.
 
 [Full verification matrix](../../verification-matrix/)
 
@@ -396,14 +396,14 @@ Verifies: [`SPEC-PLASTIC-RECEIVER`](#spec-plastic-receiver), `features.plastic-a
 
 Owner: unit.frontend
 
-Test: **[TEST-PLASTIC-RECEIVER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cbbf48d7cbce87d3c062305ed4a52414604459f1/tests/unit/frontend/test_plastic.py#L26)**
+Test: **[TEST-PLASTIC-RECEIVER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/unit/frontend/test_plastic.py#L26)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_placed_plastic_retains_receiver&#91;feature3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -422,11 +422,11 @@ Verifies: [`SPEC-PLASTIC-DIMENSIONS`](#spec-plastic-dimensions), [`SPEC-PLASTIC-
 
 Owner: unit.frontend
 
-Test: **[TEST-PLASTIC-SYMBOLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cbbf48d7cbce87d3c062305ed4a52414604459f1/tests/unit/frontend/test_plastic.py#L41)**
+Test: **[TEST-PLASTIC-SYMBOLIC](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/unit/frontend/test_plastic.py#L41)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_plastic.py::test_symbolic_boss_dimension_and_literal_position | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_symbolic_boss_dimension_and_literal_position | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -445,11 +445,11 @@ Verifies: [`SPEC-PLASTIC-INNER-FLOOR`](#spec-plastic-inner-floor), `features.pla
 
 Owner: unit.frontend
 
-Test: **[TEST-PLASTIC-INNER-FLOOR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cbbf48d7cbce87d3c062305ed4a52414604459f1/tests/unit/frontend/test_plastic.py#L62)**
+Test: **[TEST-PLASTIC-INNER-FLOOR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/unit/frontend/test_plastic.py#L62)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_plastic.py::test_boss_exact_inner_bottom_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_boss_exact_inner_bottom_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -469,16 +469,16 @@ Verifies: [`SPEC-PLASTIC-DIMENSIONS`](#spec-plastic-dimensions)
 
 Owner: unit.frontend
 
-Test: **[TEST-PLASTIC-DIMENSIONS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cbbf48d7cbce87d3c062305ed4a52414604459f1/tests/unit/frontend/test_plastic.py#L130)**
+Test: **[TEST-PLASTIC-DIMENSIONS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/unit/frontend/test_plastic.py#L130)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Boss-kwargs0-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Lip-kwargs1-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Rest-kwargs2-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs3-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs4-INVALID_PLASTIC_FEATURE&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/tests/unit.xml) |
-| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs5-INVALID_PLASTIC_FEATURE&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Boss-kwargs0-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Lip-kwargs1-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;Rest-kwargs2-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs3-INVALID_DIMENSION&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs4-INVALID_PLASTIC_FEATURE&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_plastic.py::test_invalid_plastic_dimensions&#91;SnapFit-kwargs5-INVALID_PLASTIC_FEATURE&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -497,11 +497,11 @@ Verifies: [`BKS-SC-PLASTIC-FLOOR`](#bks-sc-plastic-floor)
 
 Owner: unit.backend
 
-Test: **[TEST-SC-PLASTIC-POINT-LINEAGE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cbbf48d7cbce87d3c062305ed4a52414604459f1/tests/unit/backend/test_plastic_binding.py#L20)**
+Test: **[TEST-SC-PLASTIC-POINT-LINEAGE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/unit/backend/solidcraft/test_plastic_binding.py#L20)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_plastic_binding.py::test_plastic_point_selects_exact_coplanar_descendant | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_plastic_binding.py::test_plastic_point_selects_exact_coplanar_descendant | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -519,12 +519,12 @@ Verifies: [`BKS-SC-PLASTIC-FLOOR`](#bks-sc-plastic-floor)
 
 Owner: unit.backend
 
-Test: **[TEST-SC-PLASTIC-INVALID-LINEAGE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cbbf48d7cbce87d3c062305ed4a52414604459f1/tests/unit/backend/test_plastic_binding.py#L54)**
+Test: **[TEST-SC-PLASTIC-INVALID-LINEAGE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/unit/backend/solidcraft/test_plastic_binding.py#L58)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/test_plastic_binding.py::test_invalid_plastic_support&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/tests/unit.xml) |
-| tests/unit/backend/test_plastic_binding.py::test_invalid_plastic_support&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_plastic_binding.py::test_invalid_plastic_support&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_plastic_binding.py::test_invalid_plastic_support&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -544,14 +544,14 @@ Verifies: [`SPEC-PLASTIC-GEOMETRY`](#spec-plastic-geometry), [`SPEC-PLASTIC-DIME
 
 Owner: integration.forge
 
-Test: **[TEST-SC-PLASTIC-SAVED-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cbbf48d7cbce87d3c062305ed4a52414604459f1/tests/integration/forge/test_plastic_native.py#L63)**
+Test: **[TEST-SC-PLASTIC-SAVED-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/integration/forge/test_plastic_native.py#L63)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;boss&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;lip&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;rest&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;snap_fit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;boss&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;lip&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;rest&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_native_plastic_saved_edit&#91;snap_fit&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -571,12 +571,79 @@ Verifies: [`SPEC-PLASTIC-INNER-FLOOR`](#spec-plastic-inner-floor), [`BKS-SC-PLAS
 
 Owner: integration.forge
 
-Test: **[TEST-SC-PLASTIC-SHELL-SUPPORT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/cbbf48d7cbce87d3c062305ed4a52414604459f1/tests/integration/forge/test_plastic_native.py#L110)**
+Test: **[TEST-SC-PLASTIC-SHELL-SUPPORT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/integration/forge/test_plastic_native.py#L110)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_plastic_native.py::test_boss_shell_support_saved_edit&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/native-workers/worker-3/tests/backend.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-drill-entry-interior" "Entry interior" "Backend unit" "ok" "1 passed" >}}
+
+Supply an exact planar-face interior hit, then boundary identities, viewport frames and a ray-casting warning.
+
+**Acceptance criteria**
+
+- One candidate ray; the exact interior hit validates and edge or vertex hits fail as ambiguous.
+- Viewport frames and warnings fail with BACKEND_INVALID_RESPONSE even when the hit otherwise appears to identify the interior.
+
+Verification ID: `VER-DRILL-ENTRY-INTERIOR`
+
+Verifies: [`BKS-SC-PLASTIC-FLOOR`](#bks-sc-plastic-floor)
+
+Owner: unit.backend
+
+Test: **[TEST-DRILL-ENTRY-INTERIOR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/unit/backend/solidcraft/test_hole_entry.py#L10)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/solidcraft/test_hole_entry.py::test_native_entry_requires_observed_face_interior | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-drill-entry-missing" "Entry missing" "Backend unit" "ok" "1 passed" >}}
+
+Supply a planar candidate but no ray intersection.
+
+**Acceptance criteria**
+
+- Reject with HOLE_ENTRY_NOT_FOUND (existing shared entry-query diagnostic).
+
+Verification ID: `VER-DRILL-ENTRY-MISSING`
+
+Verifies: [`BKS-SC-PLASTIC-FLOOR`](#bks-sc-plastic-floor)
+
+Owner: unit.backend
+
+Test: **[TEST-DRILL-ENTRY-MISSING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/unit/backend/solidcraft/test_hole_entry.py#L46)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/solidcraft/test_hole_entry.py::test_native_entry_rejects_missing_actual_intersection | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-drill-entry-rays" "Entry rays" "Backend unit" "ok" "1 passed" >}}
+
+Compare a point on one observed plane and another on two planes.
+
+**Acceptance criteria**
+
+- The exact single ray and two-candidate count agree.
+
+Verification ID: `VER-DRILL-ENTRY-RAYS`
+
+Verifies: [`BKS-SC-PLASTIC-FLOOR`](#bks-sc-plastic-floor)
+
+Owner: unit.backend
+
+Test: **[TEST-DRILL-ENTRY-RAYS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/da04c1bc35ba09093ea570179e8b3f57b850e9c5/tests/unit/backend/solidcraft/test_hole_entry.py#L63)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/solidcraft/test_hole_entry.py::test_entry_rays_only_use_observed_planes_at_requested_point | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 

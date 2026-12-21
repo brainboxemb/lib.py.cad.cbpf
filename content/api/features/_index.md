@@ -5,9 +5,9 @@ title: "Features"
 
 ## Reference {#modeling-api}
 
-Step: **step0137** · Qualification: **passed**
+Step: **step0185** · Qualification: **passed**
 
-Source revision: `cbbf48d7cbce87d3c062305ed4a52414604459f1`
+Source revision: `da04c1bc35ba09093ea570179e8b3f57b850e9c5`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -87,10 +87,10 @@ model = plate.linear_pattern(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/shape_pattern_feature/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/shape_pattern_feature/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/shape_pattern_feature/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.feature/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/shape_pattern_feature/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/shape_pattern_feature/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/shape_pattern_feature/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.feature/1.json)
 
 {{< /forge-details >}}
 
@@ -123,7 +123,7 @@ Loft(sections, *, name=None)
 | sections | list&#91;Sketch&#93; | — | Required | Exactly two ordered completed standalone sketches.  |
 | name | str &#124; None | — | None | New standalone body label.  |
 
-**Returns:** Shape. The solid between the sections.
+**Returns:** Shape3D. The solid between the sections.
 
 **Behavior and limitations**
 
@@ -161,16 +161,16 @@ model = Loft([foot, tip], name="Frustum")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/loft_frustum/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/loft_frustum/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/loft_frustum/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.loft/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/loft_frustum/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/loft_frustum/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/loft_frustum/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.loft/1.json)
 
 {{< /forge-details >}}
 
 ### Methods and operators {#features--methods-and-operators}
 
-#### Shape.chamfer {#features-chamfer}
+#### Shape3D.chamfer {#features-chamfer}
 
 **Method** — Bevel selected edges with equal or unequal setbacks.
 
@@ -205,7 +205,7 @@ shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tan
 | tangent_chain | bool | — | False | Include tangent continuations of the selected edges.  |
 | name | str &#124; None | — | None | Optional operation name for generated edge selection.  |
 
-**Returns:** Shape. One beveled body.
+**Returns:** Shape3D. One beveled body.
 
 **Behavior and limitations**
 
@@ -254,11 +254,138 @@ model = plate.chamfer(distance_mm, distance2=distance2_mm, edges=FRONT + LEFT)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/chamfer_vertical/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/chamfer_vertical/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/chamfer_vertical/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.chamfer/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.chamfer/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/chamfer_vertical/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/chamfer_vertical/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/chamfer_vertical/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.chamfer/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.chamfer/2.json)
+
+{{< /forge-details >}}
+
+#### Shape3D.draft {#features-draft}
+
+**Method** — Tilt selected planar faces around a neutral plane.
+
+**Usage**
+
+Narrow the two side faces of a rectangular block.
+
+```python
+from cbpf import Axis, Box, Faces, Plane
+
+model = Box(20, 12, 6, name="Slide").draft(
+    angle_deg=5,
+    faces=(Faces.FRONT, Faces.BACK),
+    neutral_plane=Plane.YZ.move(x=-10),
+    pull=Axis.X,
+)
+```
+
+Widen only the inclined flanks of a trapezoid toward negative X.
+
+```python
+from cbpf import Axis, Direction, Plane, Polygon2D, Sketch
+
+with Sketch("Section", plane=Plane.YZ, offset=24) as section:
+    Polygon2D(
+        [
+            ("bottom", (-6, 0)),
+            ("right_flank", (6, 0)),
+            ("top", (3, 6)),
+            ("left_flank", (-3, 6)),
+        ]
+    )
+body = section.extrude(12, dir=Direction.NEGATIVE, name="Slide")
+model = body.draft(
+    angle_deg=-5,
+    faces=(body.segments["left_flank"], body.segments["right_flank"]),
+    neutral_plane=Plane.YZ.move(x=24),
+    pull=-Axis.X,
+)
+```
+
+**Syntax**
+
+```python
+shape.draft(angle_deg, *, faces, neutral_plane, pull=None)
+```
+
+| Parameter | Type | Unit | Default | Description |
+| --- | --- | --- | --- | --- |
+| angle_deg | Scalar | — | Required | Signed draft angle in degrees.  |
+| faces | [Faces](../geometry/#geometry-faces) &#124; SegmentReference &#124; list&#91;[Faces](../geometry/#geometry-faces) &#124; SegmentReference&#93; &#124; tuple&#91;[Faces](../geometry/#geometry-faces) &#124; SegmentReference, ...&#93; | — | Required | Distinct cardinal faces or original straight profile segment references.  |
+| neutral_plane | [Plane](../geometry/#geometry-plane) &#124; [ConstructionPlane](../geometry/#geometry-constructionplane) | — | Required | Standard or translated standard plane retaining its section.  |
+| pull | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) &#124; None | — | None | Direction parallel or opposite to the neutral plane normal; defaults to that normal.  |
+
+**Returns:** Shape3D. The same solid with its selected faces drafted.
+
+**Behavior and limitations**
+
+Apply a signed draft angle to selected planar faces of a solid. The neutral plane fixes the section where the original dimensions are retained. The selected faces lean inward for a positive angle and outward for a negative angle along the pull direction.
+
+Select distinct cardinal faces in the owning component's coordinates, or use body.segments&#91;"name"&#93; to select the side face made by a straight profile segment. The latter is supported on a direct one-sided extrusion of one straight, unrounded contour on a standard or offset sketch plane. A segment reference must belong to that original contour. Each selection must identify one actual planar face; selecting the same face twice is rejected.
+
+Use a standard or translated standard neutral plane; the plane position may depend on parameters. The pull direction defaults to the plane normal, or may be reversed. Angles must be finite, nonzero and strictly between -90 and 90 degrees. SolidCraft may refuse geometry that cannot be built. Named segment selection after other body operations, curved or rounded contours, multiple regions, patterned or constrained sketches, raw points, rotated neutral planes and applied Draft repetition are not supported.
+
+{{< forge-details "Complete examples" >}}
+
+**Selected side draft**
+
+```python
+from cbpf import Axis, Box, Faces, Plane
+
+model = Box(20, 12, 6, name="Slide").draft(
+    angle_deg=5,
+    faces=(Faces.FRONT, Faces.BACK),
+    neutral_plane=Plane.YZ.move(x=-10),
+    pull=Axis.X,
+)
+```
+
+**Inclined profile flank Draft**
+
+```python
+from cbpf import Axis, Direction, Plane, Polygon2D, Sketch
+
+with Sketch("Section", plane=Plane.YZ, offset=24) as section:
+    Polygon2D(
+        [
+            ("bottom", (-6, 0)),
+            ("right_flank", (6, 0)),
+            ("top", (3, 6)),
+            ("left_flank", (-3, 6)),
+        ]
+    )
+body = section.extrude(12, dir=Direction.NEGATIVE, name="Slide")
+model = body.draft(
+    angle_deg=-5,
+    faces=(body.segments["left_flank"], body.segments["right_flank"]),
+    neutral_plane=Plane.YZ.move(x=24),
+    pull=-Axis.X,
+)
+```
+
+{{< /forge-details >}}
+
+**Selected side draft:** {{< forge-example-link "main" "examples/draft_box/model.py" >}}
+
+**Inclined profile flank Draft:** {{< forge-example-link "main" "examples/draft_profile/model.py" >}}
+
+{{< forge-details "Support and verification" >}}
+
+**Support**
+
+| Layer | Status |
+| --- | --- |
+| Frontend | available |
+| SolidCraft | observed |
+| Stub | not verified |
+
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/draft_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/draft_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/draft_box/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.draft/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.draft/2.json)
 
 {{< /forge-details >}}
 
@@ -284,12 +411,12 @@ profile.extrude(distance, *, dir=None, name=None, taper_deg=0)
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| distance | Scalar &#124; tuple&#91;float, float&#93; | mm | Required | Signed scalar distance or ordered signed extent bounds.  |
+| distance | Scalar &#124; tuple&#91;Scalar, Scalar&#93; | mm | Required | Signed scalar distance or ordered signed extent bounds.  |
 | dir | [Direction](../geometry/#geometry-direction) &#124; None | — | None | Explicit direction for positive scalar magnitude; BOTH is total thickness.  |
 | name | str &#124; None | — | None | Optional name of the resulting body.  |
 | taper_deg | Scalar | deg | 0 | Signed draft angle away from the start plane, strictly between -90 and 90.  |
 
-**Returns:** Shape. A new solid preserving the original planar source and extent.
+**Returns:** Shape3D. A new solid preserving the original planar source and extent.
 
 **Behavior and limitations**
 
@@ -299,7 +426,7 @@ Create a solid directly from an independent planar profile.
 
 For example, extrude(10) extends from Z=0 to Z=10, extrude(-10) from Z=-10 to Z=0, and extrude(10, dir=Direction.BOTH) from Z=-5 to Z=5. Direction.BOTH uses the total thickness, not the thickness on each side.
 
-**Extent bounds.** Instead of a single distance, use a tuple (lower, upper) with lower &lt;= 0 &lt;= upper and lower &lt; upper. For example, extrude((-2, 8)) extends from Z=-2 to Z=8. Do not combine a tuple with dir. The scalar distance may contain parameter expressions; tuple bounds must be fixed numbers.
+**Extent bounds.** Instead of a single distance, use a tuple (lower, upper) with lower &lt;= 0 &lt;= upper and lower &lt; upper. For example, extrude((-2, 8)) extends from Z=-2 to Z=8. Do not combine a tuple with dir. The scalar distance may contain parameter expressions, including independently editable tuple bounds. A zero-initial expression remains editable; at least one initial side must extend beyond the sketch plane.
 
 **Plane and profile selection.** Independent profiles use Plane.XY. Use Sketch.extrude for a sketch on another plane or when selecting particular closed regions by points inside them.
 
@@ -413,18 +540,18 @@ profile.extrude(10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/extrude_positive/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/extrude_positive/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/extrude_positive/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/stub_extrude_positive/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.extrude/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.extrude/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.extrude/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.extrude/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.extrude/5.json)
-- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.extrude/6.json)
-- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.extrude/7.json)
-- [Example 8 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.extrude/8.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/extrude_positive/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/extrude_positive/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/extrude_positive/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/stub_extrude_positive/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.extrude/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.extrude/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.extrude/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.extrude/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.extrude/5.json)
+- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.extrude/6.json)
+- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.extrude/7.json)
+- [Example 8 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.extrude/8.json)
 
 {{< /forge-details >}}
 
@@ -488,22 +615,37 @@ with Sketch("Plate") as sketch:
 model = sketch.extrude(10, profiles=[(-20, 0), (0, 0)])
 ```
 
+Terminate at an independently editable plane.
+
+```python
+from cbpf import Circle2D, Parameter, Plane, Sketch, ToObject
+
+reach_mm = Parameter("reach_mm", 30)
+upper = Plane.XY.move(z=reach_mm)
+with Sketch("Profile") as sketch:
+    Circle2D(d=10)
+model = sketch.extrude((0, ToObject(upper)))
+```
+
 **Syntax**
 
 ```python
-sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)
+sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0, start_offset=0, from_object=None, to_next=False)
 ```
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| distance | Scalar &#124; tuple&#91;float, float&#93; &#124; None | mm | None | Signed scalar distance or ordered signed extent bounds.  |
+| distance | Scalar &#124; tuple&#91;ExtentSide, ExtentSide&#93; &#124; None | mm | None | Signed scalar distance or ordered signed extent bounds.  |
 | through_all | bool | — | False | Cut through the entire support body. Use only in subtraction; omit distance, dir and name.  |
 | dir | [Direction](../geometry/#geometry-direction) &#124; None | — | None | Explicit direction for positive scalar magnitude; BOTH is total thickness.  |
 | name | str &#124; None | — | None | Optional name of the resulting body.  |
-| profiles | list&#91;tuple&#91;float, float&#93;&#93; &#124; SketchProfileSelection &#124; None | — | None | Points in the sketch XY plane identifying closed regions, or a selection from a pattern in the same sketch.  |
+| profiles | list&#91;tuple&#91;float, float&#93;&#93; &#124; ProfileSelection &#124; None | — | None | Points in the sketch XY plane identifying closed regions, or a selection from a pattern in the same sketch.  |
 | taper_deg | Scalar | deg | 0 | Signed draft angle away from the start plane, strictly between -90 and 90.  |
+| start_offset | Scalar | mm | 0 | Signed start offset along the sketch normal.  |
+| from_object | [Plane](../geometry/#geometry-plane) &#124; [ConstructionPlane](../geometry/#geometry-constructionplane) &#124; None | — | None | Reusable parallel reference plane defining the finite extrusion start.  |
+| to_next | bool | — | False | One-sided termination at the next body; omit distance and do not use BOTH.  |
 
-**Returns:** Shape. A solid Shape or a cutting tool to subtract from the support body.
+**Returns:** Shape3D. A Shape3D representing a solid, independent text solids or a cutting tool.
 
 **Behavior and limitations**
 
@@ -513,7 +655,11 @@ Extrude a completed sketch along its plane normal. Use the resulting solid on it
 
 Measured along the sketch normal, extrude(10) spans 0 to 10 mm, extrude(-10) spans -10 to 0 mm, and extrude(10, dir=Direction.BOTH) spans -5 to 5 mm. Direction.BOTH uses the total thickness, not the thickness on each side.
 
-**Extent bounds.** Instead of a single distance, use a tuple (lower, upper) with lower &lt;= 0 &lt;= upper and lower &lt; upper. For example, extrude((-2, 8)) spans -2 to 8 mm along the normal. Do not combine a tuple with dir. The scalar distance may contain parameter expressions; tuple bounds must be fixed numbers.
+**Extent bounds.** Instead of a single distance, use a tuple (lower, upper) with lower &lt;= 0 &lt;= upper and lower &lt; upper. For example, extrude((-2, 8)) spans -2 to 8 mm along the normal. Do not combine a tuple with dir. The scalar distance may contain parameter expressions, including independent signed tuple bounds.
+
+**Open and reference bounds.** None inside a tuple is an unbounded side; a zero value is a finite endpoint. Open bounds require subtraction from the exact support body and cannot be named. For a finite reference end use ToObject(plane, offset=0) in the corresponding tuple position. Use a reusable parallel construction plane; offset follows that side's travel direction. A body-face end reference is not included in this initial contract. For example, extrude((0, ToObject(upper))) extends from the sketch to upper.
+
+**Start and next body.** start_offset shifts the start along the sketch normal, independent of extrusion direction. from_object selects a reusable parallel plane as the start of a finite extrusion. The start controls do not combine with open/reference ends or To Next. to_next=True stops at the next body in the chosen direction. Use it without distance or BOTH; it uses earlier material in declaration order. It creates a separate solid or cuts an exact receiver, not an automatic join. These modes do not add support for arbitrary faces, occurrences, taper, independent text or sheet-specific operations.
 
 **Profile selection.** Use local XY points to select the closed material regions to extrude. Each point identifies a region, not a radius or selection area. Nested boundaries form distinct regions.
 
@@ -532,6 +678,8 @@ See the Sketch definition for supported side datums on simple profiles, fixed ro
 **Supported regions.** SolidCraft extrusion is verified for simple closed sketch regions and strictly nested pairs of rectangles or circles. General planar regions have not yet been verified.
 
 A finite cut may use several separate closed regions in a sketch on a standard plane that is not attached to another body. The cutting tool must be unnamed, must not be moved or copied, and the sketch must not contain patterns. This does not establish support for standalone extrusion into multiple bodies, named or copied tools with multiple regions, or cuts that split the target body.
+
+**Independent lettering.** A sketch containing one Text2D entity on a standard plane can be extruded into separate closed bodies, one for each disconnected material region. Letter openings remain empty. Use a finite one-sided distance and position the text with its sketch coordinates. The result cannot be given one body name or used as a single-body operand. Existing face-attached raised and engraved lettering remains supported.
 
 **Taper.** A nonzero or symbolic taper_deg is supported for one finite, one-sided rectangle or circle. Positive angles expand the extrusion; negative angles contract it. Zero produces a straight extrusion. Taper currently excludes through-all, symmetric or interval extents, explicit region selection and patterned taper. A parameter-driven signed distance must initially be positive when taper is used.
 
@@ -658,21 +806,21 @@ model = sketch.extrude(10, profiles=[(-20, 0), (0, 0)])
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/face_through/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/face_through/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/face_through/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/stub_face_through/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.extrude-sketch/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.extrude-sketch/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.extrude-sketch/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.extrude-sketch/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.extrude-sketch/5.json)
-- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.extrude-sketch/6.json)
-- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.extrude-sketch/7.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/face_through/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/face_through/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/face_through/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/stub_face_through/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.extrude-sketch/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.extrude-sketch/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.extrude-sketch/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.extrude-sketch/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.extrude-sketch/5.json)
+- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.extrude-sketch/6.json)
+- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.extrude-sketch/7.json)
 
 {{< /forge-details >}}
 
-#### Shape.fillet {#features-fillet}
+#### Shape3D.fillet {#features-fillet}
 
 **Method** — Round selected edges with a constant radius.
 
@@ -706,7 +854,7 @@ shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)
 | tangent_chain | bool | — | False | Include tangent continuations of the selected edges.  |
 | name | str &#124; None | — | None | Optional operation name for generated edge selection.  |
 
-**Returns:** Shape. One rounded body.
+**Returns:** Shape3D. One rounded body.
 
 **Behavior and limitations**
 
@@ -767,12 +915,12 @@ model = plate.fillet(radius_mm, edges=[(6, 0, 7.5)])
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/fillet_vertical/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/fillet_vertical/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/fillet_vertical/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.fillet/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.fillet/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.fillet/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/fillet_vertical/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/fillet_vertical/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/fillet_vertical/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.fillet/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.fillet/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.fillet/3.json)
 
 {{< /forge-details >}}
 
@@ -816,7 +964,7 @@ sketch.revolve(*, axis, angle=360, sym=False, name=None)
 | sym | bool | — | False | Sweep equally to both sides.  |
 | name | str &#124; None | — | None | New standalone body label.  |
 
-**Returns:** Shape. The revolved solid.
+**Returns:** Shape3D. The revolved solid.
 
 **Behavior and limitations**
 
@@ -873,19 +1021,30 @@ model = profile.revolve(axis=Axis.X, name="Turned")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/revolve_cylinder/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/revolve_cylinder/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/revolve_cylinder/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.revolve/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.revolve/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/revolve_cylinder/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/revolve_cylinder/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/revolve_cylinder/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.revolve/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.revolve/2.json)
 
 {{< /forge-details >}}
 
-#### Shape.circular_pattern {#features-shape-circular-pattern}
+#### Shape3D.circular_pattern {#features-shape-circular-pattern}
 
 **Method** — Repeat a body or applied feature around an axis.
 
 **Usage**
+
+Repeat a hole around an axis, leaving one empty position.
+
+```python
+from cbpf import Box, Hole
+
+plate = Box(100, 100, 10)
+hole = Hole(d=8).on(plate.top, x=25)
+plate = plate + hole
+model = plate.circular_pattern(hole, count=4, suppress=[2])
+```
 
 Pattern a body.
 
@@ -899,23 +1058,34 @@ seed = Box(10, 6, 4).move(x=30)
 seed = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
 ```
 
+Repeat a rectangular body set as a whole.
+
+```python
+from cbpf import Box
+
+seed = Box(6, 6, 6).move(x=20, y=5)
+grid = seed.rectangular_pattern(count=(2, 2), spacing=(10, 10))
+model = grid.circular_pattern(count=2, angle=360)
+```
+
 **Syntax**
 
 ```python
-shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment='start', reversed=False, feature=None)
+shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment='start', reversed=False, feature=None, suppress=None)
 ```
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; None | — | None | Previously applied tool or operation result; omit to repeat the whole body.  |
+| source | Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body or a supported complete body set.  |
 | count | Scalar | — | Required | Number of instances including the original.  |
 | angle | Scalar | — | 360 | Angular extent in degrees.  |
 | axis | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) | — | Axis.Z | Axis through owner origin.  |
 | alignment | str | — | start | Start (default), center or end position of the original.  |
 | reversed | bool | — | False | Reverse direction.  |
-| feature | Feature &#124; None | — | None | Optional legacy named context reference; mutually exclusive with source.  |
+| feature | Feature &#124; None | — | None | Optional completed named Feature reference; mutually exclusive with source.  |
+| suppress | list&#91;int&#93; &#124; None | — | None | Initial zero-based feature positions to omit.  |
 
-**Returns:** Shape. Pattern result.
+**Returns:** Shape3D. Pattern result.
 
 **Behavior and limitations**
 
@@ -925,7 +1095,15 @@ shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment=
 
 **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
 
-**Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
+**Applied modifiers and groups.** Repeat an immediate fillet or chamfer on corresponding existing edges. Supply a sequence of distinct applied sources to repeat selected operations together in their original timeline order. Each selected operation must retain its complete supported feature span on the same body. An explicitly grouped unnamed union of placed cylinder or cone cutters retains every cut command.
+
+**Omitting instances.** Use suppress to omit zero-based initial positions in ascending signed angular order, without wrapping angles at 360 degrees. A negative angle or reversal changes the order. The angular pitch is angle/count for a full circle and angle/(count-1) for a partial circle. The original cannot be omitted. Excluded steps remain excluded when restored after a saved count reduction. Pitch or angle edits can move the corresponding position. Duplicate and out-of-range indices are invalid.
+
+**Complete body sets.** An ordinary rectangular pattern result can be repeated as a whole by omitting source. The supported SolidCraft combination is a root-level rectangular set followed by a circular repeat about Axis.Z with start alignment and no reversal or omission. The outer count and signed angle may be literal or parameter-driven. The two pattern results must be unnamed and unannotated, and the producer and seed cannot also be used independently. All original and generated grid bodies participate, even when the initial grid count is one. The source grid counts, pitches, seed dimensions, outer count and angle remain editable after saving. Other set operations are not supported.
+
+**Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded as applied-feature sources.
+
+**Limitations.** Arbitrary histories, copied bodies, unsupported composite tool types, body or sheet omission, additive joins and Boss patterns are not qualified.
 
 {{< forge-details "Complete examples" >}}
 
@@ -955,18 +1133,31 @@ model = seed.circular_pattern(count=count_count, angle=angle_deg, axis=Axis.Z)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/shape_pattern_circular/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/shape_pattern_circular/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/shape_pattern_circular/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.shape-circular-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/shape_pattern_circular/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/shape_pattern_circular/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/shape_pattern_circular/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.shape-circular-pattern/1.json)
 
 {{< /forge-details >}}
 
-#### Shape.linear_pattern {#features-shape-linear-pattern}
+#### Shape3D.linear_pattern {#features-shape-linear-pattern}
 
 **Method** — Repeat a body or applied feature along a straight line.
 
 **Usage**
+
+Repeat a hole along a row, leaving two empty positions.
+
+```python
+from cbpf import Box, Hole
+
+plate = Box(100, 80, 10)
+hole = Hole(d=8).on(plate.top)
+plate = plate + hole
+model = plate.linear_pattern(
+    hole, count=5, spacing=18, alignment="center", suppress=[0, 4]
+)
+```
 
 Repeat a previously applied cutter directly.
 
@@ -977,6 +1168,21 @@ plate = Box(200, 80, 10)
 cutter = Cylinder(d=8, h=20).move(x=-60)
 plate = plate - cutter
 plate = plate.linear_pattern(cutter, count=4, spacing=30)
+```
+
+Repeat a drafted additive tool on the same stock.
+
+```python
+from cbpf import Axis, Box, Faces, Plane
+
+stock = Box(44, 60, 12).move(z=6)
+key = Box(20, 8, 6).move(x=12, y=-15, z=14)
+key = key.draft(
+    3, faces=(Faces.FRONT, Faces.BACK),
+    neutral_plane=Plane.YZ.move(x=2), pull=Axis.X,
+)
+stock = stock + key
+model = stock.linear_pattern(key, count=3, spacing=15, direction=Axis.Y)
 ```
 
 Pattern a body.
@@ -991,33 +1197,75 @@ seed = Box(10, 6, 4)
 seed = seed.linear_pattern(count=count_count, spacing=pitch_mm, direction=Axis.X)
 ```
 
+Distribute four bodies over a fixed span of 90 mm.
+
+```python
+from cbpf import Box
+
+model = Box(10, 6, 4).linear_pattern(count=4, extent=90)
+```
+
+Repeat five bodies with a cyclic list of gaps.
+
+```python
+from cbpf import Box
+
+model = Box(4, 3, 2).linear_pattern(count=5, spacing_list=[10, 20, 30])
+```
+
+Fit copies in 80 mm, including a final copy at 80 mm.
+
+```python
+from cbpf import Box
+
+model = Box(4, 3, 2).linear_pattern(
+    spacing=30, extent=80, copy_at_end=True
+)
+```
+
 **Syntax**
 
 ```python
-shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment='start', reversed=False, feature=None)
+shape.linear_pattern(source=None, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, direction=Axis.X, alignment='start', reversed=False, feature=None, suppress=None)
 ```
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; None | — | None | Previously applied tool or operation result; omit to repeat the whole body.  |
-| count | Scalar | — | Required | Number of instances including the original.  |
-| spacing | Scalar | — | Required | Positive center-to-center pitch in mm.  |
+| source | Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body.  |
+| count | Scalar &#124; None | — | None | Number including the original; omit only with spacing and extent.  |
+| spacing | Scalar &#124; None | — | None | Signed nonzero pitch with count; positive pitch with extent, in mm.  |
+| extent | Scalar &#124; None | — | None | Positive total first-to-last distance in mm.  |
+| spacing_list | list&#91;Scalar&#93; &#124; None | — | None | Positive cyclic gaps in mm with count.  |
+| copy_at_end | bool | — | False | Add the exact end position with spacing and extent.  |
 | direction | [Axis](../geometry/#geometry-axis) &#124; [Vector](../geometry/#geometry-vector) | — | Axis.X | Direction in the owning component.  |
 | alignment | str | — | start | Start (default), center or end position of the original.  |
 | reversed | bool | — | False | Reverse direction.  |
-| feature | Feature &#124; None | — | None | Optional legacy named context reference; mutually exclusive with source.  |
+| feature | Feature &#124; None | — | None | Optional completed named Feature reference; mutually exclusive with source.  |
+| suppress | list&#91;int&#93; &#124; None | — | None | Initial zero-based feature positions to omit.  |
 
-**Returns:** Shape. Pattern result.
+**Returns:** Shape3D. Pattern result.
 
 **Behavior and limitations**
 
 **Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source.
 
-**Count and pitch.** Count includes the original and must evaluate to an integer from 1 to 500. A count of one retains an editable pattern with no additional copies. Spacing is a positive center-to-center pitch in millimeters. Direction is relative to the owning component.
+**Distance choices.** Count includes the original and must evaluate to an integer from 1 to 500. A count of one keeps the editable original. Choose one of these forms:
+
+- count and spacing: a signed nonzero center-to-center pitch. - count and extent: a positive total first-to-last distance. - count and spacing_list: a cyclic list of positive gaps, starting again from the original on each side. - spacing and extent: a positive pitch and positive total span, with the count derived from them. Set copy_at_end=True to add the exact end position when the span is not divisible by the pitch.
+
+Distances are in millimeters and may be parameter expressions. Negative spacing is supported only with ordinary count and spacing. In centered alignment, derived spacing uses half the total span on each side. The pitch must fit within the available span; the resulting count includes any end copies.
 
 **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count.
 
-**Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
+**Applied modifiers and groups.** Repeat an immediate fillet or chamfer on corresponding existing edges, or supply a sequence of distinct applied sources to repeat selected operations together in their original order. Each selected operation must retain its complete supported feature span on the same body. An explicitly grouped unnamed union of placed cylinder or cone cutters retains every cut command.
+
+**Omitting instances.** Use suppress to omit zero-based initial positions in ascending order along the authored direction. Alignment, reversal and the initial spacing sign determine the original's index. For a centered five-instance row, suppress=&#91;0, 4&#93; leaves the middle three positions. The original cannot be omitted. Excluded steps remain excluded when restored after a saved count reduction. Distance edits can move the omitted logical position; a newly created endpoint is not automatically omitted. Duplicate and out-of-range indices are invalid.
+
+**Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
+
+**Drafted joins.** Immediately after joining a separately drafted box or a supported straight-contour extrusion, supply that drafted tool as source. Repeat its applied join on the same body, not the independent tool. This case supports a start-aligned, unreversed row without omissions, including an editable count of one.
+
+**Limitations.** Arbitrary histories, copied bodies, unsupported composite tool types and body or sheet omission are not supported. Other direct additive joins outside the documented rectangular cases and Boss patterns are not supported.
 
 {{< forge-details "Complete examples" >}}
 
@@ -1033,7 +1281,7 @@ seed = Box(10, 6, 4)
 model = seed.linear_pattern(count=count_count, spacing=pitch_mm, direction=Axis.X)
 ```
 
-**Legacy explicitly named cut pattern**
+**Named cut pattern**
 
 ```python
 from cbpf import Axis, Box, Cylinder, feature
@@ -1051,11 +1299,25 @@ model = plate.linear_pattern(
 )
 ```
 
+**Linear pattern with fixed extent**
+
+```python
+from cbpf import Axis, Box
+
+count_count = 4
+extent_mm = 90
+
+seed = Box(10, 6, 4)
+model = seed.linear_pattern(count=count_count, extent=extent_mm, direction=Axis.X)
+```
+
 {{< /forge-details >}}
 
 **linear pattern:** {{< forge-example-link "main" "examples/shape_pattern_linear/model.py" >}}
 
-**Legacy explicitly named cut pattern:** {{< forge-example-link "main" "examples/shape_pattern_feature/model.py" >}}
+**Named cut pattern:** {{< forge-example-link "main" "examples/shape_pattern_feature/model.py" >}}
+
+**Linear pattern with fixed extent:** {{< forge-example-link "main" "examples/shape_pattern_extent/model.py" >}}
 
 {{< forge-details "Support and verification" >}}
 
@@ -1067,19 +1329,33 @@ model = plate.linear_pattern(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/shape_pattern_linear/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/shape_pattern_linear/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/shape_pattern_linear/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.shape-linear-pattern/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.shape-linear-pattern/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/shape_pattern_linear/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/shape_pattern_linear/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/shape_pattern_linear/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.shape-linear-pattern/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.shape-linear-pattern/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.shape-linear-pattern/3.json)
 
 {{< /forge-details >}}
 
-#### Shape.path_pattern {#features-shape-path-pattern}
+#### Shape3D.path_pattern {#features-shape-path-pattern}
 
-**Method** — Repeat a body or applied cut along a closed sketch path.
+**Method** — Repeat a body or applied feature along a closed sketch path.
 
 **Usage**
+
+Repeat a hole along a turning path, leaving one empty position.
+
+```python
+from cbpf import Box, Hole, Polygon2D, Sketch
+
+plate = Box(100, 100, 10)
+hole = Hole(d=8).on(plate.top)
+plate = plate + hole
+with Sketch("Guide") as path:
+    Polygon2D([(0, 0), (20, 0), (20, 30), (0, 30)])
+model = plate.path_pattern(hole, path=path, count=4, spacing=20, suppress=[1])
+```
 
 Repeat a body along a closed path.
 
@@ -1099,18 +1375,19 @@ seed = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
 **Syntax**
 
 ```python
-shape.path_pattern(source=None, *, path, count, spacing, feature=None)
+shape.path_pattern(source=None, *, path, count, spacing, feature=None, suppress=None)
 ```
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; None | — | None | Previously applied tool or operation result; omit to repeat the whole body.  |
+| source | Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body.  |
 | path | Sketch | — | Required | Completed one-contour path sketch.  |
 | count | Scalar | — | Required | Number of instances including the original.  |
 | spacing | Scalar | — | Required | Pitch along the path in mm.  |
-| feature | Feature &#124; None | — | None | Optional legacy named context reference; mutually exclusive with source.  |
+| feature | Feature &#124; None | — | None | Optional completed named Feature reference; mutually exclusive with source.  |
+| suppress | list&#91;int&#93; &#124; None | — | None | Initial zero-based feature positions to omit.  |
 
-**Returns:** Shape. The repeated bodies or features.
+**Returns:** Shape3D. The repeated bodies or features.
 
 **Behavior and limitations**
 
@@ -1120,7 +1397,13 @@ shape.path_pattern(source=None, *, path, count, spacing, feature=None)
 
 **Count and pitch.** Count includes the original and must evaluate to an integer from 2 to 500. Spacing is a positive distance in millimeters measured along the path.
 
-**Limitations.** Open paths and other orientation modes are not supported. Repetition of cuts is restricted to the documented hole and Boolean histories; arbitrary modifiers and multiple selected operations have not been verified. Fillet and chamfer can be selected in the Python definition but cannot be repeated in SolidCraft. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
+**Applied modifiers and groups.** Repeat an immediate fillet or chamfer on corresponding existing edges, or supply a sequence of distinct applied sources to repeat selected operations together in their original order. Each selected operation must retain its complete supported feature span on the same body. An explicitly grouped unnamed union of placed cylinder or cone cutters retains every cut command.
+
+**Omitting instances.** Use suppress to omit zero-based positions in increasing travel distance from the original station. For a closed path, distances continue in the same order when the path returns to its starting point. The original cannot be omitted. Excluded steps remain excluded when restored after a saved count reduction. Pitch or angle edits can move the corresponding position. Duplicate and out-of-range indices are invalid.
+
+**Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
+
+**Limitations.** Open paths and other orientation modes are not supported. Arbitrary histories, unsupported composite tool types, body or sheet omission, additive joins and Boss patterns are not qualified.
 
 {{< forge-details "Complete examples" >}}
 
@@ -1153,14 +1436,14 @@ model = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/shape_pattern_path/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/shape_pattern_path/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/shape_pattern_path/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.shape-path-pattern/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/shape_pattern_path/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/shape_pattern_path/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/shape_pattern_path/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.shape-path-pattern/1.json)
 
 {{< /forge-details >}}
 
-#### Shape.rectangular_pattern {#features-shape-rectangular-pattern}
+#### Shape3D.rectangular_pattern {#features-shape-rectangular-pattern}
 
 **Method** — Repeat a body or applied feature in a rectangular grid.
 
@@ -1175,6 +1458,24 @@ plate = Box(100, 60, 10)
 hole = Hole(d=8, through_all=True).on(plate.top, x=-35, y=-15)
 plate = plate + hole
 plate = plate.rectangular_pattern(hole, count=(2, 2), spacing=(70, 30))
+```
+
+Repeat a hole and its entry bevel together, omitting one grid position.
+
+```python
+from cbpf import Box, Edges, Faces, Hole, feature
+
+plate = Box(100, 80, 10)
+hole = Hole(d=8).on(plate.top)
+with feature("Bore"):
+    plate = plate + hole
+beveled = plate.chamfer(
+    0.5, edges=Edges.from_operation("Bore", faces=(Faces.TOP,))
+)
+model = beveled.rectangular_pattern(
+    [hole, beveled], count=(3, 3), spacing=20,
+    alignment="center", suppress=[(0, 0)],
+)
 ```
 
 Repeat a reusable composed tapered blind cutter.
@@ -1221,37 +1522,65 @@ seed = seed.rectangular_pattern(
 )
 ```
 
+Use different distance choices in two directions.
+
+```python
+from cbpf import Box
+
+model = Box(4, 3, 2).rectangular_pattern(
+    count=(5, None), spacing=(None, 30),
+    spacing_list=([10, 20, 30], None),
+    extent=(None, 80), copy_at_end=(False, True),
+)
+```
+
 **Syntax**
 
 ```python
-shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment='start', reversed=False, feature=None)
+shape.rectangular_pattern(source=None, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, plane=Plane.XY, alignment='start', reversed=False, feature=None, suppress=None)
 ```
 
 | Parameter | Type | Unit | Default | Description |
 | --- | --- | --- | --- | --- |
-| source | Shape &#124; PlacedHole &#124; PlacedPlasticFeature &#124; None | — | None | Previously applied tool or operation result; omit to repeat the whole body.  |
-| count | tuple&#91;Scalar, Scalar&#93; | — | Required | Instance counts along the two plane axes.  |
-| spacing | Scalar &#124; tuple&#91;Scalar, Scalar&#93; | — | Required | Shared pitch or two pitches in mm.  |
+| source | Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature &#124; Sequence&#91;Shape3D &#124; PlacedHole &#124; PlacedPlasticFeature&#93; &#124; None | — | None | Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body.  |
+| count | tuple&#91;Scalar &#124; None, Scalar &#124; None&#93; &#124; None | — | None | Original-inclusive counts; None for a derived-count direction.  |
+| spacing | Scalar &#124; tuple&#91;Scalar &#124; None, Scalar &#124; None&#93; &#124; None | — | None | Shared pitch or independent pitches in mm.  |
+| extent | tuple&#91;Scalar &#124; None, Scalar &#124; None&#93; &#124; None | — | None | Independent total spans in mm.  |
+| spacing_list | tuple&#91;list&#91;Scalar&#93; &#124; None, list&#91;Scalar&#93; &#124; None&#93; &#124; None | — | None | Independent cyclic gap lists in mm.  |
+| copy_at_end | bool &#124; tuple&#91;bool, bool&#93; | — | False | Add exact endpoints to spacing and extent directions.  |
 | plane | [Plane](../geometry/#geometry-plane) | — | Plane.XY | Grid plane in the owning component.  |
 | alignment | str &#124; tuple&#91;str, str&#93; | — | start | Start (default), center or end position of the original.  |
 | reversed | bool &#124; tuple&#91;bool, bool&#93; | — | False | Reverse direction.  |
-| feature | Feature &#124; None | — | None | Optional legacy named context reference; mutually exclusive with source.  |
+| feature | Feature &#124; None | — | None | Optional completed named Feature reference; mutually exclusive with source.  |
+| suppress | list&#91;tuple&#91;int, int&#93;&#93; &#124; None | — | None | Initial physical grid positions to omit.  |
 
-**Returns:** Shape. Pattern result.
+**Returns:** Shape3D. Pattern result.
 
 **Behavior and limitations**
 
 **Body or feature.** Omit source to repeat the whole body as separate bodies. To repeat a cut, supply the original placed Hole or cutter that was applied to the body. A named Feature context is not required. The optional feature argument selects a completed named operation instead; do not combine it with source. An eligible applied additive tool may also be selected.
 
-**Grid.** Count is a pair of positive integers for the two named axes of plane, with at most 500 total instances including the original. A count of one on an axis introduces no additional copies along that axis. Use one positive pitch in millimeters for both axes or supply a pair of pitches.
+**Ordinary Boolean tool.** Repeat an unnamed, unannotated and unshared cylinder without a source argument, then use the pattern as the right operand of a join or cut. Literal placement and parameter-dependent relative moves are supported with start alignment, no reversal and no omissions. Symbolic placement requires the default XY directions. A positive one-sided extrusion of a literal rectangle or concentric annulus on the exact receiver face may likewise be joined using the default XY grid; attached cutting patterns and other profile types are excluded. Other ordinary body sets are not Boolean operands. See circular_pattern for the supported complete-set repeat.
+
+**Grid.** The two directions follow the named axes of plane. A count of one introduces no additional copies along that axis.
+
+**Distance choices.** Each direction independently accepts count and signed nonzero spacing, count and positive extent, count and a cyclic list of positive gaps, or positive spacing and extent without count. Use None in a pair for an input that does not apply to that axis. A scalar spacing broadcasts to both axes. With spacing and extent, copy_at_end adds the exact endpoint if the pitch does not divide the span. Centered directions use half the span on each side for spacing and extent, and restart cyclic gaps at the original on both sides. Negative spacing reverses travel independently of reversal in the count and spacing form. All distances are in millimeters and may be expressions. Each count includes the original and the initial product must not exceed 500.
 
 **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. Alignment and reversal can be set independently for the two axes.
 
-**Supported additive features.** The immediate direct join of a cylinder or a sketch extrusion attached to an actual face can be repeated without creating temporary tool bodies. Other intervening operations are not covered by this support.
+**Supported additive features.** The immediate direct join of a cylinder or a sketch extrusion attached to an actual face can be repeated without creating temporary tool bodies. A complete explicitly selected cylinder join followed by cut(s) and optional modifiers can also be repeated; unrelated intervening operations remain excluded.
+
+An immediate join of an exclusive unnamed and unannotated cylinder placed by parameter-dependent relative moves may be repeated by selecting that exact applied tool. This case requires a singular source, default XY grid, start alignment, no reversal and no omissions. Count one remains editable. Grouped or named selection of the moved tool is outside this applied-feature extension.
 
 **Supported cutting features.** In addition to holes and direct cuts, an unnamed union of relatively moved Cylinder and Cone cutters can be applied as ordered cuts and repeated together, retaining parameter-dependent placement, dimensions, counts and pitches. Other compound tools have not been verified. A direct cut of multiple profiles in one sketch can be repeated on the original flat sheet before folding; use separate closed regions in that sketch for disjoint openings.
 
-**Limitations.** SolidCraft repetition is verified for the documented hole and Boolean operation histories. Arbitrary modifier histories, copied bodies, multiple independently selected operations and per-instance suppression have not been verified. Fillet and chamfer results can be selected as pattern sources in the Python definition, but their repetition in SolidCraft is not supported. Boss patterns are not supported by the qualified implementation; no substitute geometry is created.
+**Applied modifiers and groups.** An immediate fillet or chamfer result can be repeated on corresponding existing edges. Supply a sequence of distinct applied sources to repeat selected operations together in their original timeline order. Each selected operation must retain its complete supported feature span on the same body. An explicitly grouped unnamed union of placed cylinder or cone cutters retains every cut command. The additive restrictions above also apply to groups.
+
+**Omitting instances.** Use suppress with a list of zero-based (i, j) indices in the initial grid, increasing along the authored axes regardless of pitch sign or reversal. The original seed cannot be omitted. Exclusions retain their logical offsets from the original across saved count edits; an inactive excluded slot remains omitted when restored. The indices are not a dynamic complement of a changing grid.
+
+**Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
+
+**Limitations.** Instance omission requires a feature pattern on an ordinary solid. Body and sheet omissions, arbitrary histories, copied bodies and unsupported composite tool types are not qualified. Boss patterns are not supported; no substitute geometry is created.
 
 {{< forge-details "Complete examples" >}}
 
@@ -1315,15 +1644,15 @@ body = body.rectangular_pattern(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/consumer_plate/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/consumer_plate/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/consumer_plate/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.shape-rectangular-pattern/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.shape-rectangular-pattern/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/consumer_plate/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/consumer_plate/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/consumer_plate/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.shape-rectangular-pattern/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.shape-rectangular-pattern/2.json)
 
 {{< /forge-details >}}
 
-#### Shape.shell {#features-shell}
+#### Shape3D.shell {#features-shell}
 
 **Method** — Hollow a solid with a constant inward wall thickness.
 
@@ -1348,7 +1677,7 @@ shape.shell(thickness, *, open=Faces.TOP)
 | thickness | Scalar | — | Required | Positive wall thickness in mm.  |
 | open | [Faces](../geometry/#geometry-faces) &#124; list&#91;[Faces](../geometry/#geometry-faces)&#93; &#124; tuple&#91;[Faces](../geometry/#geometry-faces), ...&#93; | — | Faces.TOP | Distinct cardinal openings.  |
 
-**Returns:** Shape. One inward shelled body.
+**Returns:** Shape3D. One inward shelled body.
 
 **Behavior and limitations**
 
@@ -1380,10 +1709,10 @@ model = Box(80, 50, 30, name="Tray").shell(2, open=Faces.TOP)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/shell_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/shell_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/examples/shell_box/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3ba41f5aaba5b41084aadf3e4e81d909250a1655/current/step0137/api-examples/features.shell/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/shell_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/shell_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/examples/shell_box/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/af2318a999e565c45e4f9190abe5bd2ee3e28178/step0185/api-examples/features.shell/1.json)
 
 {{< /forge-details >}}
 
@@ -1391,13 +1720,13 @@ model = Box(80, 50, 30, name="Tray").shell(2, open=Faces.TOP)
 ## Material-specific features
 
 - {{< forge-anchor "features-boss" "" >}} [Boss](../plastic/#features-boss)
-- {{< forge-anchor "features-contour-flange" "" >}} [OpenSketchChain.contour_flange](../sheet-metal/#features-contour-flange)
-- {{< forge-anchor "features-flange" "" >}} [Shape.flange](../sheet-metal/#features-flange)
-- {{< forge-anchor "features-fold" "" >}} [Shape.fold](../sheet-metal/#features-fold)
-- {{< forge-anchor "features-hem" "" >}} [Shape.hem](../sheet-metal/#features-hem)
+- {{< forge-anchor "features-contour-flange" "" >}} [Path2D.contour_flange](../sheet-metal/#features-contour-flange)
+- {{< forge-anchor "features-flange" "" >}} [Shape3D.flange](../sheet-metal/#features-flange)
+- {{< forge-anchor "features-fold" "" >}} [Shape3D.fold](../sheet-metal/#features-fold)
+- {{< forge-anchor "features-hem" "" >}} [Shape3D.hem](../sheet-metal/#features-hem)
 - {{< forge-anchor "features-lip" "" >}} [Lip](../plastic/#features-lip)
-- {{< forge-anchor "features-path-flange" "" >}} [Shape.path_flange](../sheet-metal/#features-path-flange)
-- {{< forge-anchor "features-perforate" "" >}} [Shape.perforate](../sheet-metal/#features-perforate)
+- {{< forge-anchor "features-path-flange" "" >}} [Shape3D.path_flange](../sheet-metal/#features-path-flange)
+- {{< forge-anchor "features-perforate" "" >}} [Shape3D.perforate](../sheet-metal/#features-perforate)
 - {{< forge-anchor "features-plastic-at" "" >}} [PlasticFeature.at](../plastic/#features-plastic-at)
 - {{< forge-anchor "features-plastic-on" "" >}} [PlasticFeature.on](../plastic/#features-plastic-on)
 - {{< forge-anchor "features-rest" "" >}} [Rest](../plastic/#features-rest)

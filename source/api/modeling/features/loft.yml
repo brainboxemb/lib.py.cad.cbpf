@@ -21,7 +21,7 @@ usage:
 parameters:
   - {name: sections, type: "list[Sketch]", description: Exactly two ordered completed standalone sketches.}
   - {name: name, type: "str | None", kind: keyword-only, default: null, description: New standalone body label.}
-returns: Shape
+returns: Shape3D
 return_description: The solid between the sections.
 examples:
   - name: Circular frustum

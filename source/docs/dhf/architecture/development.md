@@ -138,7 +138,7 @@ public and direct IR rejection matrices explicit (30 cases each).
 | Public construction and dimension validation | [test_box.py](../../../tests/unit/frontend/test_box.py) | `test_box_intent`, `test_invalid_dimensions` | Explicit |
 | Direct IR dimension validation | [test_box_dimensions.py](../../../tests/unit/ir/test_box_dimensions.py) | `test_invalid_dimensions` | Family-related |
 | Anchor selection | [test_anchors.py](../../../tests/unit/frontend/test_anchors.py) | `test_all_named_anchors_and_compositions` | Family-related |
-| SolidCraft command translation | [test_translation.py](../../../tests/unit/backend/test_translation.py) | `test_box_translation` | Family-related |
+| SolidCraft command translation | [test_translation.py](../../../tests/unit/backend/solidcraft/test_translation.py) | `test_box_translation` | Family-related |
 | Measured SolidCraft geometry | [test_adapter_box.py](../../../tests/integration/backend/solidcraft/test_adapter_box.py) | `test_adapter_box_geometry` | Family-related |
 | Saved bottom-anchor parameter edits | [test_parametric_placement_native.py](../../../tests/native_legacy/test_parametric_placement_native.py) | `test_unmodified_consumer_bottom_box` | Family-related |
 
@@ -191,7 +191,7 @@ flowchart TD
     H --> B
     G --> I{"Current head, base and tested tree pass?"}
     I -- No --> A
-    I -- Yes --> J["Owner /merge"]
+    I -- Yes --> J["Authorized /merge via owner account"]
     D --> J
     J --> K["Integrate into permanent lane"]
     K --> V{"Software change?"}
@@ -211,7 +211,11 @@ flowchart TD
 Draft feedback is not acceptance. Ready software changes require every
 configured layer. The merge policy requires a successful
 `ci.yml / qualify-read-only` check for the current PR head, base and tested
-merge tree. Only the owner may request integration. Historical maintenance,
+merge tree. Only the authenticated owner account may issue the command.
+For an approved bounded DEV change, the agent may submit `/merge` through
+that account without a second approval (#1042). MAIN promotion, EXP and
+conflict recovery still require a separate explicit maintainer decision.
+Historical maintenance,
 Pages, and Extended qualification are not substitutes for this required
 check. Independent module checks must still be reviewed for the affected
 scope. Read the [merge policy](development-policy.md#merge-policy--maintainer-directed-2026-12-05)
@@ -238,6 +242,7 @@ identity and stale flag before treating a record as current.
 | Workflow | Purpose | Writes |
 | --- | --- | --- |
 | [ci.yml](../../../.github/workflows/ci.yml) | Candidate checks, affected-module tests, permanent qualification, archive request | Permanent evidence and accepted archive only on trusted routes |
+| [pr-follow-up.yml](../../../.github/workflows/pr-follow-up.yml) | Start independent checks after a successful DEV PR software run | Actions dispatch only; no candidate checkout |
 | [merge-policy.yml](../../../.github/workflows/merge-policy.yml) | Owner commands, exact qualification validation, integration and temporary branch retirement | Reviewed source refs and explicit workflow requests |
 | [extended-models.yml](../../../.github/workflows/extended-models.yml) | Separately selected expensive regression tests | Extended evidence, not primary acceptance |
 | [pages.yml](../../../.github/workflows/pages.yml) | Render qualified current documentation and isolated PR previews | Documentation/site refs; no CAD execution |
@@ -246,16 +251,43 @@ identity and stale flag before treating a record as current.
 | [branch-cleanup.yml](../../../.github/workflows/branch-cleanup.yml) | Owner requests conservative cleanup or explicit exact-SHA retirement of individually reviewed superseded branches | Same shared released tool; preserves active and permanent refs; unique work is never retired automatically |
 | [pr-claim-change.yml](../../../.github/workflows/pr-claim-change.yml) | Control the shared PR preview slot | Preview claim administration |
 
+### DEV PR follow-up runs
+
+```mermaid
+flowchart LR
+    subgraph SW["Software run"]
+        S["Requested software/model checks"] --> E["Run ends"]
+    end
+    E -.->|Successful and opted in| T{{"Completion trigger on MAIN"}}
+    T -.-> M["Separate module test run"]
+    T -.-> P["Separate Pages preview run, if relevant"]
+```
+
+The software run reports its own result and ends. The trusted completion
+trigger starts the applicable independent runs; it does not wait for them.
+The trigger validates the current PR head, base and tested merge revision
+before dispatch. Each follow-up has separate runners, results and artifacts.
+Failed software checks and Markdown-only updates do not start these runs.
+Draft module tests use source imports; Ready and manual module tests use
+installed packages. The existing required software check and independent
+review of affected module results remain unchanged. The new route applies
+to same-repository issue PRs into DEV. Stable PR and permanent publication
+routes are unchanged.
+
 ### CI implementation and ownership
 
 The existing [SCPF project configuration](https://github.com/brainboxemb/lib.py.solidcraft.forge/blob/main/ci.yml)
 and its [qualified library template](https://github.com/brainboxemb/template.cad.library/tree/e9fb95cd22cb574d615d0bf9a8115c30bbac7ddf)
 are the reference for separating permanent CI configuration from branch-local
-build selection. SolidCraft image/version are read from the same
-`runtimes.solidcraft` mapping; the CBPF host path grants are an extension of
-that runtime role. The shared [configuration reader](../../../modules/common/src/forge_dev_tools/layout.py)
-retains the original format only when reading historical snapshots. No new
-workflow or alternate configuration file is needed.
+build selection. The SolidCraft image, expected CLI version and repository
+digest are defined together in `ci.yml` under `runtimes.solidcraft`.
+The CBPF host path grants are an extension of that runtime role.
+The shared [configuration reader](../../../modules/common/src/forge_dev_tools/layout.py)
+retains the original format for historical snapshots. Composition cases
+identify the backend role without duplicating its runtime configuration.
+Validate that configuration before starting CAD, including in backend-only
+feedback, and retain the actual runtime identity in `runtime.json`.
+No new workflow or alternate configuration file is needed.
 
 #### Configuration alignment with SCPF
 
@@ -265,7 +297,7 @@ differences.
 
 | Reference field | CBPF today and its owner |
 | --- | --- |
-| `schema`, `runtimes.solidcraft` | Shared configuration shape, read by [common layout](../../../modules/common/src/forge_dev_tools/layout.py); CBPF additionally records its host font path policy. |
+| `schema`, `runtimes.solidcraft` | Shared configuration shape, read by [common layout](../../../modules/common/src/forge_dev_tools/layout.py); CBPF additionally records the expected repository digest and host font path policy. |
 | `branches` | SCPF declares stable/development roles and temporary prefixes. CBPF's allowed integration directions and prefixes remain in the [merge policy](../../../modules/merge-policy/src/forge_dev_merge_policy/merge.py), with actual triggers in GitHub workflow YAML. A candidate configuration must not grant itself merge authority. |
 | `generated` | SCPF declares build and Pages branch names. CBPF currently publishes `build/main`, `build/dev`, document projections and `gh-pages` through the build and Pages owners. See [evidence publication](../../../modules/build/src/forge_dev_tools/publish_evidence.py) and [Pages workflow](../../../.github/workflows/pages.yml). |
 | `qualification.pull_requests.docs_only` | SCPF uses configured documentation prefixes; CBPF deliberately classifies Markdown-only diffs, because YAML specifications and verification definitions under docs/ are executable qualification inputs. The [classifier](../../../modules/ci/src/forge_dev_ci/classify.py) verifies the actual comparison before deciding. |

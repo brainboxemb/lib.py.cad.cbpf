@@ -36,7 +36,7 @@ parameters:
   - {name: rule_name, type: str, kind: keyword-only, default: Forge Sheet, description: Explicit sheet rule name.}
   - {name: flip, type: bool, kind: keyword-only, default: false, description: Put sheet material on the other side of the chain.}
   - {name: reverse, type: bool, kind: keyword-only, default: false, description: Reverse the sweep direction.}
-returns: Shape
+returns: Shape3D
 return_description: The formed sheet body.
 examples:
   - name: Contour flange

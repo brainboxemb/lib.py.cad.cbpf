@@ -5,9 +5,9 @@ type: "docs"
 
 ## Syntax {#modeling-cheatsheet}
 
-Step: **step0137**
+Step: **step0185**
 
-Source revision: `cbbf48d7cbce87d3c062305ed4a52414604459f1`
+Source revision: `da04c1bc35ba09093ea570179e8b3f57b850e9c5`
 
 Qualification: **passed**
 
@@ -30,7 +30,7 @@ Qualification: **passed**
 | [SlotCenterPoint2D](../api/primitives2d/#primitives2d-slot-center-point) | Constructor | `SlotCenterPoint2D(center, end, width)` | Create a straight slot from its midpoint and one end center. |
 | [SlotCenterToCenter2D](../api/primitives2d/#primitives2d-slot-center-to-center) | Constructor | `SlotCenterToCenter2D(p0, p1, width)` | Create a straight slot between two semicircle centers. |
 | [SlotOverall2D](../api/primitives2d/#primitives2d-slot-overall) | Constructor | `SlotOverall2D(p0, p1, width)` | Create a straight slot between its outermost endpoints. |
-| [Text2D](../api/primitives2d/#primitives2d-text) | Constructor | `Text2D(text, *, height=6, font='DejaVu Sans Bold')` | Create editable lettering in a sketch attached to a face. |
+| [Text2D](../api/primitives2d/#primitives2d-text) | Constructor | `Text2D(text, *, height=6, font='DejaVu Sans Bold')` | Create editable lettering in a sketch. |
 
 ## Path elements
 
@@ -51,15 +51,15 @@ Qualification: **passed**
 
 | Operation | Kind | Syntax | Description |
 | --- | --- | --- | --- |
-| [Contour2D.copy](../api/shape2d/#shape2d-copy) | Method | `contour.copy()` | Create an independent copy of a closed contour. |
-| [Contour2D.mirror](../api/shape2d/#shape2d-mirror) | Method | `contour.mirror(axis)` | Reflect a closed contour across a local sketch axis. |
+| [Path2D.copy](../api/shape2d/#shape2d-copy) | Method | `contour.copy()` | Create an independent copy of a closed contour. |
+| [Path2D.mirror](../api/shape2d/#shape2d-mirror) | Method | `contour.mirror(axis)` | Reflect a closed contour across a local sketch axis. |
 
 ## Shape2D / Named Geometry
 
 | Operation | Kind | Syntax | Description |
 | --- | --- | --- | --- |
-| [Contour2D.segments](../api/shape2d/named-geometry/#shape2d-named-geometry-segments) | Property | `profile.segments` | Read the original named profile segments. |
-| [Contour2D.vertices](../api/shape2d/named-geometry/#shape2d-named-geometry-vertices) | Property | `profile.vertices` | Read the original named profile vertices. |
+| [Path2D.segments](../api/shape2d/named-geometry/#shape2d-named-geometry-segments) | Property | `profile.segments` | Read the original named profile segments. |
+| [Path2D.vertices](../api/shape2d/named-geometry/#shape2d-named-geometry-vertices) | Property | `profile.vertices` | Read the original named profile vertices. |
 
 ## Primitives 3D — Standalone calls
 
@@ -67,15 +67,15 @@ Qualification: **passed**
 | --- | --- | --- | --- |
 | [Box](../api/primitives3d/#primitives3d-box) | Constructor | `Box(length, width, height, *, anchor=Anchor.CENTER, name=None)` | Create a rectangular solid with a selectable origin. |
 | [Cone](../api/primitives3d/#primitives3d-cone) | Constructor | `Cone(*, d=None, r=None, h, top_d=None, top_r=None, axis=Axis.Z, anchor=Anchor.CENTER, name=None)` | Create a cone or truncated cone with a selectable origin. |
-| [CounterboreHole](../api/primitives3d/#primitives3d-counterbore-hole) | Constructor | `CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None)` | Create a drilled hole with a larger cylindrical head recess. |
-| [CountersinkHole](../api/primitives3d/#primitives3d-countersink-hole) | Constructor | `CountersinkHole(*, d=None, r=None, countersink_d=None, countersink_r=None, countersink_angle=90, depth=None, through_all=None, direction=None)` | Create a drilled hole with a conical head recess. |
+| [CounterboreHole](../api/primitives3d/#primitives3d-counterbore-hole) | Constructor | `CounterboreHole(*, d=None, r=None, counterbore_d=None, counterbore_r=None, counterbore_depth, depth=None, through_all=None, direction=None, tip_angle_deg=None)` | Create a drilled hole with a larger cylindrical head recess. |
+| [CountersinkHole](../api/primitives3d/#primitives3d-countersink-hole) | Constructor | `CountersinkHole(*, d=None, r=None, countersink_d=None, countersink_r=None, countersink_angle=90, depth=None, through_all=None, direction=None, tip_angle_deg=None)` | Create a drilled hole with a conical head recess. |
 | [Cylinder](../api/primitives3d/#primitives3d-cylinder) | Constructor | `Cylinder(*, d=None, r=None, h, axis=Axis.Z, anchor=Anchor.CENTER, name=None)` | Create a circular cylinder with a selectable axis and origin. |
-| [Hole](../api/primitives3d/#primitives3d-hole) | Constructor | `Hole(*, d=None, r=None, depth=None, through_all=None, direction=None)` | Create a drilled through-hole or blind hole. |
+| [Hole](../api/primitives3d/#primitives3d-hole) | Constructor | `Hole(*, d=None, r=None, depth=None, through_all=None, direction=None, tip_angle_deg=None)` | Create a drilled through-hole or blind hole. |
 | [OvalTube](../api/primitives3d/#primitives3d-oval-tube) | Function | `OvalTube(width, depth, wall, h, *, anchor=Anchor.CENTER)` | Create an elliptical tube with constant wall thickness. |
 | [RectTube](../api/primitives3d/#primitives3d-rect-tube) | Function | `RectTube(width, depth, wall, h, *, anchor=Anchor.CENTER)` | Create a rectangular tube with both ends open. |
 | [Sphere](../api/primitives3d/#primitives3d-sphere) | Constructor | `Sphere(radius=None, *, r=None, d=None, anchor=Anchor.CENTER, name=None)` | Create a sphere with a selectable origin. |
 | [TaperedBox](../api/primitives3d/#primitives3d-tapered-box) | Function | `TaperedBox(length, width, height, *, from_z, inset, anchor=Anchor.CENTER, name=None)` | Create a rectangular solid with a straight base and inward-sloping upper sides. |
-| [ThreadedHole](../api/primitives3d/#primitives3d-threaded-hole) | Constructor | `ThreadedHole(*, thread, d=None, r=None, depth=None, through_all=None, direction=None, hand='right', thread_depth=None, modeled=False, ease_out=None)` | Create a drilled hole with an internal thread. |
+| [ThreadedHole](../api/primitives3d/#primitives3d-threaded-hole) | Constructor | `ThreadedHole(*, thread, d=None, r=None, depth=None, through_all=None, direction=None, tip_angle_deg=None, hand='right', thread_depth=None, modeled=False, ease_out=None)` | Create a drilled hole with an internal thread. |
 | [Torus](../api/primitives3d/#primitives3d-torus) | Constructor | `Torus(*, major, minor, anchor=Anchor.CENTER, name=None)` | Create a ring-shaped solid with a circular cross-section. |
 | [Tube](../api/primitives3d/#primitives3d-tube) | Function | `Tube(*, d, wall, h, axis=Axis.Z, anchor=Anchor.CENTER)` | Create a circular tube with both ends open. |
 
@@ -102,16 +102,16 @@ Qualification: **passed**
 | Operation | Kind | Syntax | Description |
 | --- | --- | --- | --- |
 | [Sketch.chain](../api/sketch/#sketch-chain) | Method | `sketch.chain(*, start)` | Start an open sequence of connected sketch segments. |
-| [SketchChain.finish](../api/sketch/#sketch-chain-finish) | Method | `chain.finish()` | Complete an open sequence of connected segments. |
-| [SketchChain.line_to](../api/sketch/#sketch-chain-line-to) | Method | `chain.line_to(end)` | Append a straight segment to an open chain. |
-| [SketchChain.tangent_arc_to](../api/sketch/#sketch-chain-tangent-arc-to) | Method | `chain.tangent_arc_to(end)` | Append a circular arc tangent to the preceding line. |
+| [PathBuilder.finish](../api/sketch/#sketch-chain-finish) | Method | `chain.finish()` | Complete an open sequence of connected segments. |
+| [PathBuilder.line_to](../api/sketch/#sketch-chain-line-to) | Method | `chain.line_to(end)` | Append a straight segment to an open chain. |
+| [PathBuilder.tangent_arc_to](../api/sketch/#sketch-chain-tangent-arc-to) | Method | `chain.tangent_arc_to(end)` | Append a circular arc tangent to the preceding line. |
 | [Sketch.circular_pattern](../api/sketch/#sketch-circular-pattern) | Method | `sketch.circular_pattern(source, *, count, center=None, angle=360, alignment='start', reversed=False)` | Repeat sketch geometry around a center. |
-| [SketchPattern.exclude](../api/sketch/#sketch-exclude) | Method | `grid.exclude(indices)` | Select the initial grid regions except those specified. |
+| [OperationReference.exclude](../api/sketch/#sketch-exclude) | Method | `grid.exclude(indices)` | Select the initial grid regions except those specified. |
 | [Sketch.line](../api/sketch/#sketch-line) | Method | `sketch.line(*, start, end)` | Define a single open line in a sketch. |
-| [Sketch.linear_pattern](../api/sketch/#sketch-linear-pattern) | Method | `sketch.linear_pattern(source, *, count, spacing, direction=Axis.X, alignment='start', reversed=False, auto_suppress=False)` | Repeat sketch geometry along a straight row. |
+| [Sketch.linear_pattern](../api/sketch/#sketch-linear-pattern) | Method | `sketch.linear_pattern(source, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, direction=Axis.X, alignment='start', reversed=False, auto_suppress=False)` | Repeat sketch geometry along a straight row. |
 | [Sketch.mirror](../api/sketch/#sketch-mirror) | Method | `sketch.mirror(source, axis)` | Create linked reflected copies of sketch geometry. |
-| [Sketch.rectangular_pattern](../api/sketch/#sketch-rectangular-pattern) | Method | `sketch.rectangular_pattern(source, *, count, spacing, alignment='start', reversed=False, suppress=None)` | Repeat sketch geometry in a rectangular grid. |
-| [SketchPattern.select](../api/sketch/#sketch-select) | Method | `grid.select(indices)` | Select specified regions from the initial grid. |
+| [Sketch.rectangular_pattern](../api/sketch/#sketch-rectangular-pattern) | Method | `sketch.rectangular_pattern(source, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, alignment='start', reversed=False, suppress=None)` | Repeat sketch geometry in a rectangular grid. |
+| [OperationReference.select](../api/sketch/#sketch-select) | Method | `grid.select(indices)` | Select specified regions from the initial grid. |
 
 ## Component — Standalone calls
 
@@ -146,6 +146,7 @@ Qualification: **passed**
 | [Component.feature](../api/components/#components-feature-component) | Method | `component.feature(name)` | Find a named feature in a component definition. |
 | [Occurrence.feature](../api/components/#components-feature-occurrence) | Method | `occurrence.feature(name)` | Find a named feature in the occurrence's shared definition. |
 | [ChildReference.feature](../api/components/#components-feature-reference) | Method | `child_reference.feature(name)` | Find a named feature in the referenced child's definition. |
+| [Component.linear_pattern](../api/components/#components-linear-pattern-component) | Method | `component.linear_pattern(*, count, spacing, direction=Axis.X)` | Repeat a complete component or named root assembly along a direction. |
 | [Component.move](../api/components/#components-move-component) | Method | `component.move(x=0, y=0, z=0)` | Translate an occurrence relative to its current position. |
 | [Occurrence.move](../api/components/#components-move-occurrence) | Method | `occurrence.move(x=0, y=0, z=0)` | Translate an occurrence relative to its current position. |
 | [Component.on](../api/components/#components-on-component) | Method | `component.on(target, *, x=0, y=0, child=None)` | Place an occurrence's bottom datum on another occurrence. |
@@ -187,7 +188,7 @@ Qualification: **passed**
 | Operation | Kind | Syntax | Description |
 | --- | --- | --- | --- |
 | [Component.with_material](../api/materials/#components-with-material) | Method | `component.with_material(material)` | Assign the default physical material of a component's own bodies. |
-| [Shape.with_material](../api/materials/#body-with-material) | Method | `shape.with_material(name, *, density_g_cm3, color=None)` | Assign a physical material to a completed body. |
+| [Shape3D.with_material](../api/materials/#shape3d-with-material) | Method | `shape.with_material(name, *, density_g_cm3, color=None)` | Assign a physical material to a completed body. |
 
 ## Features — Standalone calls
 
@@ -200,27 +201,28 @@ Qualification: **passed**
 
 | Operation | Kind | Syntax | Description |
 | --- | --- | --- | --- |
-| [Shape.chamfer](../api/features/#features-chamfer) | Method | `shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Bevel selected edges with equal or unequal setbacks. |
+| [Shape3D.chamfer](../api/features/#features-chamfer) | Method | `shape.chamfer(distance, *, distance2=None, flip=False, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Bevel selected edges with equal or unequal setbacks. |
+| [Shape3D.draft](../api/features/#features-draft) | Method | `shape.draft(angle_deg, *, faces, neutral_plane, pull=None)` | Tilt selected planar faces around a neutral plane. |
 | [Shape2D.extrude](../api/features/#features-extrude) | Method | `profile.extrude(distance, *, dir=None, name=None, taper_deg=0)` | Extrude a planar profile to create a solid. |
-| [Sketch.extrude](../api/features/#features-extrude-sketch) | Method | `sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0)` | Extrude a sketch to create a solid or a cutting tool. |
-| [Shape.fillet](../api/features/#features-fillet) | Method | `shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Round selected edges with a constant radius. |
+| [Sketch.extrude](../api/features/#features-extrude-sketch) | Method | `sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0, start_offset=0, from_object=None, to_next=False)` | Extrude a sketch to create a solid or a cutting tool. |
+| [Shape3D.fillet](../api/features/#features-fillet) | Method | `shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Round selected edges with a constant radius. |
 | [Sketch.revolve](../api/features/#features-revolve) | Method | `sketch.revolve(*, axis, angle=360, sym=False, name=None)` | Revolve one closed sketch profile around a coplanar axis. |
-| [Shape.circular_pattern](../api/features/#features-shape-circular-pattern) | Method | `shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment='start', reversed=False, feature=None)` | Repeat a body or applied feature around an axis. |
-| [Shape.linear_pattern](../api/features/#features-shape-linear-pattern) | Method | `shape.linear_pattern(source=None, *, count, spacing, direction=Axis.X, alignment='start', reversed=False, feature=None)` | Repeat a body or applied feature along a straight line. |
-| [Shape.path_pattern](../api/features/#features-shape-path-pattern) | Method | `shape.path_pattern(source=None, *, path, count, spacing, feature=None)` | Repeat a body or applied cut along a closed sketch path. |
-| [Shape.rectangular_pattern](../api/features/#features-shape-rectangular-pattern) | Method | `shape.rectangular_pattern(source=None, *, count, spacing, plane=Plane.XY, alignment='start', reversed=False, feature=None)` | Repeat a body or applied feature in a rectangular grid. |
-| [Shape.shell](../api/features/#features-shell) | Method | `shape.shell(thickness, *, open=Faces.TOP)` | Hollow a solid with a constant inward wall thickness. |
+| [Shape3D.circular_pattern](../api/features/#features-shape-circular-pattern) | Method | `shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment='start', reversed=False, feature=None, suppress=None)` | Repeat a body or applied feature around an axis. |
+| [Shape3D.linear_pattern](../api/features/#features-shape-linear-pattern) | Method | `shape.linear_pattern(source=None, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, direction=Axis.X, alignment='start', reversed=False, feature=None, suppress=None)` | Repeat a body or applied feature along a straight line. |
+| [Shape3D.path_pattern](../api/features/#features-shape-path-pattern) | Method | `shape.path_pattern(source=None, *, path, count, spacing, feature=None, suppress=None)` | Repeat a body or applied feature along a closed sketch path. |
+| [Shape3D.rectangular_pattern](../api/features/#features-shape-rectangular-pattern) | Method | `shape.rectangular_pattern(source=None, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, plane=Plane.XY, alignment='start', reversed=False, feature=None, suppress=None)` | Repeat a body or applied feature in a rectangular grid. |
+| [Shape3D.shell](../api/features/#features-shell) | Method | `shape.shell(thickness, *, open=Faces.TOP)` | Hollow a solid with a constant inward wall thickness. |
 
 ## Sheet Metal
 
 | Operation | Kind | Syntax | Description |
 | --- | --- | --- | --- |
-| [OpenSketchChain.contour_flange](../api/sheet-metal/#features-contour-flange) | Method | `contour.contour_flange(*, distance, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet', flip=False, reverse=False)` | Create sheet metal by sweeping an open sketch contour. |
-| [Shape.flange](../api/sheet-metal/#features-flange) | Method | `shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)` | Add bent flanges along straight edges of a sheet. |
-| [Shape.fold](../api/sheet-metal/#features-fold) | Method | `shape.fold(*, line, angle=90, fixed=None, position='centerline', flip=False)` | Bend a sheet along a straight fold line. |
-| [Shape.hem](../api/sheet-metal/#features-hem) | Method | `shape.hem(*, edges, length, gap=None, flip=False)` | Fold a straight sheet edge back through 180 degrees. |
-| [Shape.path_flange](../api/sheet-metal/#features-path-flange) | Method | `shape.path_flange(*, edge, path, radius=None)` | Add a sheet flange along a connected straight-segment path. |
-| [Shape.perforate](../api/sheet-metal/#features-perforate) | Method | `shape.perforate(*, diameter, pitch, margin=None, pattern='staggered')` | Specify a manufacturing perforation pattern on a sheet. |
+| [Path2D.contour_flange](../api/sheet-metal/#features-contour-flange) | Method | `contour.contour_flange(*, distance, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet', flip=False, reverse=False)` | Create sheet metal by sweeping an open sketch contour. |
+| [Shape3D.flange](../api/sheet-metal/#features-flange) | Method | `shape.flange(*, edges, height, angle=90, height_from=None, position=None, flip=False)` | Add bent flanges along straight edges of a sheet. |
+| [Shape3D.fold](../api/sheet-metal/#features-fold) | Method | `shape.fold(*, line, angle=90, fixed=None, position='centerline', flip=False)` | Bend a sheet along a straight fold line. |
+| [Shape3D.hem](../api/sheet-metal/#features-hem) | Method | `shape.hem(*, edges, length, gap=None, flip=False)` | Fold a straight sheet edge back through 180 degrees. |
+| [Shape3D.path_flange](../api/sheet-metal/#features-path-flange) | Method | `shape.path_flange(*, edge, path, radius=None)` | Add a sheet flange along a connected straight-segment path. |
+| [Shape3D.perforate](../api/sheet-metal/#features-perforate) | Method | `shape.perforate(*, diameter, pitch, margin=None, pattern='staggered')` | Specify a manufacturing perforation pattern on a sheet. |
 | [Sketch.sheet_metal](../api/sheet-metal/#features-sheet-metal) | Method | `sketch.sheet_metal(*, thickness, bend_radius, k_factor=0.5, rule_name='Forge Sheet')` | Create a sheet-metal blank from a closed sketch. |
 
 ## Plastic — Standalone calls
@@ -243,35 +245,43 @@ Qualification: **passed**
 
 | Operation | Kind | Syntax | Description |
 | --- | --- | --- | --- |
-| [Shape.align](../api/transformations/#transformations-align) | Method | `shape.align(target, child)` | Translate a body until two parallel reference planes coincide. |
-| [Shape.at](../api/transformations/#transformations-at) | Method | `shape.at(x=0, y=0, z=0, *, anchor=None)` | Position a body at absolute coordinates. |
-| [Shape.attach](../api/transformations/#transformations-attach) | Method | `shape.attach(target, child)` | Position and orient a body using two named references. |
+| [Shape3D.align](../api/transformations/#transformations-align) | Method | `shape.align(target, child)` | Translate a body until two parallel reference planes coincide. |
+| [Shape3D.at](../api/transformations/#transformations-at) | Method | `shape.at(x=0, y=0, z=0, *, anchor=None)` | Position a body at absolute coordinates. |
+| [Shape3D.attach](../api/transformations/#transformations-attach) | Method | `shape.attach(target, child)` | Position and orient a body using two named references. |
 | [ConstructionPlane.move](../api/transformations/#transformations-construction-plane-move) | Method | `construction_plane.move(x=0, y=0, z=0)` | Translate a plane along the owning X, Y and Z axes. |
 | [ConstructionPlane.rotate](../api/transformations/#transformations-construction-plane-rotate) | Method | `construction_plane.rotate(x=0, y=0, z=0)` | Rotate a plane around its own origin. |
-| [Shape.mirror](../api/transformations/#transformations-mirror) | Method | `shape.mirror(plane)` | Reflect a body across a plane. |
-| [Shape.move](../api/transformations/#transformations-move) | Method | `shape.move(x=0, y=0, z=0)` | Translate a body by relative XYZ distances. |
+| [Shape3D.mirror](../api/transformations/#transformations-mirror) | Method | `shape.mirror(plane, *, source=None, feature=None)` | Reflect a body or selected applied features across a plane. |
+| [Shape3D.move](../api/transformations/#transformations-move) | Method | `shape.move(x=0, y=0, z=0)` | Translate a body by relative XYZ distances. |
 | [Shape2D.move](../api/transformations/#transformations-move2d) | Method | `entity.move(x=0, y=0)` | Translate a planar profile within its sketch plane. |
-| [Shape.on](../api/transformations/#transformations-on) | Method | `shape.on(target, *, x=0, y=0)` | Place the bottom of a body on a target reference. |
+| [Shape3D.on](../api/transformations/#transformations-on) | Method | `shape.on(target, *, x=0, y=0)` | Place the bottom of a body on a target reference. |
 | [Plane.move](../api/transformations/#transformations-plane-move) | Method | `plane.move(x=0, y=0, z=0)` | Translate a plane along the owning X, Y and Z axes. |
 | [Plane.rotate](../api/transformations/#transformations-plane-rotate) | Method | `plane.rotate(x=0, y=0, z=0)` | Rotate a plane around its own origin. |
-| [Shape.rotate](../api/transformations/#transformations-rotate) | Method | `shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0)` | Rotate a body about its local origin. |
+| [Shape3D.rotate](../api/transformations/#transformations-rotate) | Method | `shape.rotate(axis, angle) / shape.rotate(*, x=0, y=0, z=0)` | Rotate a body about its local origin. |
+| [Shape3D.scale](../api/transformations/#transformations-scale) | Method | `shape.scale(factor, *, origin=(0, 0, 0))` | Scale material about a fixed or associative point. |
+| [Shape3D.split](../api/transformations/#transformations-split) | Method | `shape.split(plane, *, keep=Keep.BOTH)` | Partition a solid with an owner-local plane. |
 
-## Body operations
+## Shape3D
 
 | Operation | Kind | Syntax | Description |
 | --- | --- | --- | --- |
-| [Shape.configure](../api/body/#body-configure) | Method | `shape.configure(*, active, columns, rows, drives=None)` | Define editable configurations for a completed body. |
-| [Shape.copy](../api/body/#body-copy) | Method | `shape.copy(*, name=None)` | Create an independent copy of a body. |
-| [Shape.face](../api/body/#body-face) | Method | `shape.face(selector)` | Select a planar face of a body. |
-| [Shape.feature_suppress_when](../api/body/#body-feature-suppress-when) | Method | `shape.feature_suppress_when(source, parameter, *, below)` | Suppress an applied cut when an input is below a threshold. |
-| [Shape.name](../api/body/#body-name) | Property | `shape.name` | Read the explicitly assigned body name. |
-| [Shape.rename](../api/body/#body-rename) | Method | `shape.rename(name)` | Assign a new name to a body. |
-| [Shape.segments](../api/body/#body-segments) | Property | `shape.segments` | Read the names and references of original profile segments. |
-| [Shape.set](../api/body/#body-set) | Method | `shape.set(**changes)` | Change existing model parameters after geometry is created. |
-| [Shape.vertices](../api/body/#body-vertices) | Property | `shape.vertices` | Read the names and references of original profile vertices. |
-| [Shape.with_appearance](../api/body/#body-with-appearance) | Method | `shape.with_appearance(color)` | Set the display color of a completed body. |
+| [Shape3D.configure](../api/shape3d/#shape3d-configure) | Method | `shape.configure(*, active, columns, rows, drives=None)` | Define editable configurations for a completed body. |
+| [Shape3D.copy](../api/shape3d/#shape3d-copy) | Method | `shape.copy(*, name=None)` | Create an independent copy of a body. |
+| [Shape3D.face](../api/shape3d/#shape3d-face) | Method | `shape.face(selector)` | Select a planar face of a body. |
+| [Shape3D.feature_suppress_when](../api/shape3d/#shape3d-feature-suppress-when) | Method | `shape.feature_suppress_when(source, parameter, *, below)` | Suppress an applied cut when an input is below a threshold. |
+| [Shape3D.name](../api/shape3d/#shape3d-name) | Property | `shape.name` | Read the explicitly assigned body name. |
+| [Shape3D.rename](../api/shape3d/#shape3d-rename) | Method | `shape.rename(name)` | Assign a new name to a body. |
+| [Shape3D.segments](../api/shape3d/#shape3d-segments) | Property | `shape.segments` | Read the names and references of original profile segments. |
+| [Shape3D.set](../api/shape3d/#shape3d-set) | Method | `shape.set(**changes)` | Change existing model parameters after geometry is created. |
+| [Shape3D.vertices](../api/shape3d/#shape3d-vertices) | Property | `shape.vertices` | Read the names and references of original profile vertices. |
+| [Shape3D.with_appearance](../api/shape3d/#shape3d-with-appearance) | Method | `shape.with_appearance(color)` | Set the display color of a completed body. |
 
-## Booleans
+## Booleans — Standalone calls
+
+| Operation | Kind | Syntax | Description |
+| --- | --- | --- | --- |
+| [cut](../api/booleans/#booleans-joint_cut) | Function | `cut(*, targets, tool)` | Remove material from several separate solids in one operation. |
+
+## Booleans — Methods and operators
 
 | Operation | Kind | Syntax | Description |
 | --- | --- | --- | --- |
@@ -319,8 +329,11 @@ Qualification: **passed**
 | [Direction](../api/geometry/direction/#geometry-direction) | `Direction.POSITIVE` |
 | [Edges](../api/geometry/edges/#geometry-edges) | `Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both', 'top', 'bottom'], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)` |
 | [Faces](../api/geometry/faces/#geometry-faces) | `Faces.TOP` |
+| [Keep](../api/geometry/keep/#geometry-keep) | `Keep.POSITIVE` |
 | [Plane](../api/geometry/plane/#geometry-plane) | `Plane.XY` |
-| [Reference](../api/geometry/reference/#geometry-reference) | `Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)` |
+| [Reference](../api/geometry/reference/#geometry-reference) | `Reference(owner: Shape3DIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)` |
+| [ScalePivot](../api/geometry/scalepivot/#geometry-scalepivot) | `ScalePivot(kind: Literal['center', 'vertex'], anchor: Anchor | None)` |
+| [ToObject](../api/geometry/toobject/#geometry-toobject) | `ToObject(reference: Plane | ConstructionPlane, offset: Scalar)` |
 | [Vector](../api/geometry/vector/#geometry-vector) | `Vector(x: float, y: float, z: float)` |
 
 ## Examples

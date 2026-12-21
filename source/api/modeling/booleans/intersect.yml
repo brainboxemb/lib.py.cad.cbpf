@@ -24,9 +24,9 @@ usage:
       c = Box(20, 20, 20).move(x=5)
       model = a & (b + c)
 parameters:
-  - {name: a, type: Shape, description: Left solid shape.}
-  - {name: b, type: Shape, description: Right solid shape.}
-returns: Shape
+  - {name: a, type: Shape3D, description: Left solid shape.}
+  - {name: b, type: Shape3D, description: Right solid shape.}
+returns: Shape3D
 return_description: A new shape retaining the order of the operations.
 examples:
   - name: intersect

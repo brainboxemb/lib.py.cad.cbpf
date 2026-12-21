@@ -1,0 +1,33 @@
+id: components.linear-pattern-component
+name: linear_pattern
+form: method
+receiver: component
+summary: Repeat a complete component or named root assembly along a direction.
+description: |
+  Create an editable linear row of linked occurrences of the same component definition. The count includes the original occurrence. Every generated placement keeps the original orientation and shares the same geometry, so edits to the component definition affect the entire row.
+
+  The direction is measured in the parent coordinate system, independent of the source's rotation. Count is a dimensionless integer from 1 to 500 at creation; spacing is a signed nonzero length in millimeters. A negative spacing reverses travel along the specified direction. Both accept parameter expressions. A count of one retains the editable pattern.
+
+  Select the complete pattern with model = row, or omit model to keep other independent roots. Selecting model = part selects only the original component. The return value is not a list and does not provide individual member selection or further placement operations.
+
+  **Supported scope.** Use a completed root component or named root assembly and one terminal pattern in SolidCraft. Later source placement or copying, nested occurrence sources, joints, relative placement, configuration, drawings and exploded views of the pattern are not supported. MitCAD execution is not supported.
+usage:
+  - description: Place three linked occurrences at 15 mm intervals.
+    code: |
+      from cbpf import Axis, Box, Component
+
+      with Component("Part") as part:
+          Box(6, 4, 4)
+
+      row = part.linear_pattern(count=3, spacing=15, direction=Axis.X)
+      model = row
+parameters:
+  - {name: count, type: Scalar, kind: keyword-only, description: Original-inclusive integer count or dimensionless expression.}
+  - {name: spacing, type: Scalar, kind: keyword-only, unit: mm, description: Signed nonzero pitch between consecutive occurrences.}
+  - {name: direction, type: "Axis | Vector", kind: keyword-only, default: Axis.X, default_kind: symbol, description: Nonzero direction in the parent frame.}
+returns: OccurrencePattern
+return_description: The terminal editable pattern including its original occurrence.
+examples:
+  - name: Linear component row
+    file: examples/occurrence_pattern/model.py
+    expected_file: examples/occurrence_pattern/expected-ir.yml

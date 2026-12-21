@@ -17,6 +17,9 @@ api:
   - transformations.attach
   - booleans.union
   - booleans.cut
+  - booleans.joint_cut
+  - transformations.scale
+  - transformations.split
   - booleans.intersect
   - geometry.reference
 specifications:
@@ -70,3 +73,132 @@ specifications:
       without changing its size or detaching it from the support.
       This does not establish general persistent constraints or
       associativity for arbitrary references or topology changes.
+  - id: SPEC-SHAPE-PATTERN-TOOL
+    title: Use a rectangular cylinder pattern as a material tool
+    statement: >-
+      A separate, unshared direct cylinder repeated in an ordinary rectangular
+      grid can be joined to or subtracted from a single material receiver.
+      Preserve the authored Boolean and pattern operands, original-inclusive
+      counts, pitch and dimensions, with literal seed placement. Initially
+      support start alignment, no
+      reversal or omission, connected join and a single remaining cut solid.
+      Count one retains an editable repeat.
+  - id: SPEC-SHAPE-ATTACHED-PATTERN-TOOL
+    title: Join an ordinary pattern of face-attached extrusions
+    statement: >-
+      A separate unshared extrusion of one rectangle or concentric annulus
+      on the exact current receiver face may be repeated in an ordinary
+      rectangular grid and joined to that receiver. Preserve the authored
+      Boolean and pattern, positive one-sided height and editable original-
+      inclusive counts and pitches. Support literal profile geometry, default
+      XY directions and start alignment, without reversal or omission.
+      Count one retains an editable repeat.
+  - id: SPEC-SHAPE-SYMBOLIC-CYLINDER-REPEAT
+    title: Repeat an applied cylinder with a parameter-dependent position
+    statement: >-
+      Repeat the exact immediate applied join of one exclusive unnamed,
+      unannotated cylinder and its relative move chain. Preserve dimensions,
+      anchor, signed axis and parameter-dependent coordinates. Support a
+      singular rectangular repeat in the default XY directions with start
+      alignment and no reversal or omission. Count includes the original
+      and remains editable at count one. Preserve independent body patterns,
+      ordinary joins and the established cutting routes.
+  - id: SPEC-SHAPE-SYMBOLIC-PATTERN-TOOL
+    title: Use a symbolically moved cylinder pattern as a material tool
+    statement: >-
+      A separate exclusive unannotated cylinder and its relative move
+      chain may be repeated in an ordinary rectangular grid and joined to
+      or subtracted from one receiving solid. Preserve authored operands,
+      parameter-dependent placement, dimensions, anchor and signed axis.
+      Support the default XY start grid, without reversal or omission,
+      connected join and a single remaining cut solid. Count includes the
+      original and remains editable at count one.
+  - id: SPEC-SHAPE-JOINT-CUT
+    title: Cut several separate shapes with one tool
+    statement: >-
+      Select at least two distinct current shapes and one distinct tool in
+      the same owner, with exclusive material dependencies. Remove the
+      tool's overlapping material from every selected shape, preserving
+      the authored order and without joining them or affecting unselected
+      material. Replace the selected roots and tool atomically. Preserve
+      a terminal material result even when no body or only one body
+      remains. Do not select an arbitrary single-body datum or permit
+      further geometry, annotation or configuration on this result.
+  - id: SPEC-SHAPE-PLANE-PARTITION
+    title: Partition material by an oriented owner-local plane
+    statement: >-
+      Consume one exact current material source with a standard or
+      transformed owner-local plane. Preserve all resulting solids,
+      including multiple pieces on one side, without choosing a scalar
+      member. Preserve authored plane expressions, source ownership and
+      independent material. Refuse independent reuse of consumed
+      dependencies and unsupported scalar continuation.
+  - id: SPEC-SHAPE-SCALE
+    title: Scale material about a fixed owner-local point
+    statement: >-
+      Apply a strictly positive finite dimensionless uniform factor or
+      independent XYZ factors to one exact material source. Preserve
+      editable factors and the fixed pivot in owner coordinates. Replace
+      the source with the same scaled material receiver; retain a managed
+      feature even when the initial factor is one. Preserve independent
+      material and reject unverified continuation or reused dependencies.
+  - id: SPEC-SHAPE-SCALE-COMPOSITION
+    title: Preserve ordered scale and rigid transformations
+    statement: >-
+      Compose fixed-point scale with relative move and owner-axis rotation
+      on one stable material receiver. Transform the authored origin by
+      each affine scale and translate it by each move; rotation about the
+      current authored origin retains that origin. Keep derived length and
+      unitless factor roles, operation order and editable dependencies.
+      Refuse other consumers, annotations and external datums of the chain.
+  - id: SPEC-SHAPE-PRIMITIVE-SCALE
+    title: Scale stable analytic primitives
+    statement: >-
+      Retain the authored Box, Cylinder, Sphere, Cone or ring Torus
+      and its exact ordered scale, move and rotation history.
+      Preserve dimension expressions, bounds anchors and oriented axes.
+      The affine transform applies to the material rather than replacing
+      the primitive dimensions. Other histories and consumers remain
+      outside this bounded extension.
+  - id: SPEC-SHAPE-ASSOCIATIVE-SCALE
+    title: Scale about a receiver-relative point
+    statement: >-
+      Retain literal XYZ scaling and add a typed current bounds center
+      or original Box material vertex. Center selection accepts Box,
+      Sphere, Cylinder and ring Torus; vertex selection accepts all eight
+      original Box corners only. Preserve editable dimensions, factors,
+      ordered Scale, Move and Rotate, authored origin and exact ownership.
+      Reject unsupported sources and incomplete corner selectors.
+  - id: SPEC-SHAPE-SPLIT-RETENTION
+    title: Retain an oriented half-space of a plane partition
+    statement: >-
+      Keep both sides by default or retain exactly the chosen oriented
+      side of supported convex stock. Preserve source ownership, plane
+      expressions and unrelated material. Keep.BOTH remains terminal.
+  - id: SPEC-SHAPE-SPLIT-MOVE
+    title: Move the explicitly retained side of a partition
+    statement: >-
+      Translate one explicitly retained half-space using ordered relative
+      XYZ displacements in its material owner. Preserve exact partition
+      intent, operation order, parameter expressions and independent
+      material. Zero displacement emits no feature. Refuse independent
+      reuse, scalar datums, other operations and complete partition Move.
+  - id: SPEC-SHAPE-SPLIT-ROLES
+    title: Preserve independent oriented roles of one complete partition
+    statement: >-
+      Reference the positive and negative material roles of one exact
+      complete partition without repeating the producer or choosing an
+      engine body name. Allow ordered relative Move on each role while
+      preserving both roles in the same owner. Reject duplicate roles,
+      shared stock, overlapping aggregate roots, incomplete accounting,
+      other consumers and scalar datums. Preserve independent producers
+      even when their authored geometry is equal.
+  - id: SPEC-SHAPE-OPERATION-MODEL
+    title: Preserve one common authored operation graph
+    statement: >-
+      A material result identifies its actual producer and exposes an ordered
+      read-only operation collection. Each operation exposes exact ordered
+      operands with their semantic roles. Receiver history excludes the private
+      history of tools, stops at independent material boundaries and preserves
+      one producing operation for all output roles. A source-definition link
+      does not establish a surviving evaluated topology identity.

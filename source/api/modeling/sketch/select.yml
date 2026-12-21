@@ -36,7 +36,7 @@ usage:
       model = plate - sketch.extrude(through_all=True, profiles=grid.select([(0, 0), (8, 6)]))
 parameters:
   - {name: indices, type: "list[tuple[int, int]]", description: Initial grid positions.}
-returns: SketchProfileSelection
+returns: ProfileSelection
 return_description: Selected regions for Sketch.extrude in the same sketch.
 examples:
   - name: Cut only two selected circular regions

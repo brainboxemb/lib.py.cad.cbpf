@@ -27,13 +27,13 @@ usage:
       
       model = plate - sketch.extrude(through_all=True)
 parameters:
-  - {name: source, type: "Shape2D | SketchPattern", description: Earlier geometry in this Sketch.}
+  - {name: source, type: "Shape2D | OperationReference", description: Earlier geometry in this Sketch.}
   - {name: count, type: "Scalar", kind: keyword-only, description: Number of instances including the original.}
   - {name: center, type: "tuple[float, float] | None", kind: keyword-only, default: null, description: Fixed local center; omitted means origin.}
   - {name: angle, type: "Scalar", kind: keyword-only, default: 360, description: Signed angular extent in degrees.}
   - {name: alignment, type: "str", kind: keyword-only, default: start, description: Source alignment.}
   - {name: reversed, type: "bool", kind: keyword-only, default: false, description: Reverse direction.}
-returns: SketchPattern
+returns: OperationReference
 return_description: The original geometry and its copies for subsequent sketch operations.
 examples:
   - name: Create an associative circular sketch pattern.

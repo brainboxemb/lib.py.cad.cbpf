@@ -10,10 +10,12 @@ specifications:
   - id: SPEC-DRILL-APPLY
     statement: "The four constructors are public primitives3d operations awaiting placement, not independent bodies. Apply a placed single hole with plus to its exact material receiver, retaining its original identity and name."
   - id: SPEC-DRILL-ENTRY
-    statement: "Absolute entry uses owner-local XYZ on the actual receiver surface. An omitted direction is resolved inward on a unique actual planar face interior at initial native execution. Reject undefined or ambiguous entries."
+    statement: "Absolute entry uses owner-local XYZ on the receiver surface. With direction omitted, delegate direction selection and entry validity to the CAD system, including supported boundary and curved-surface entries. Propagate a refused drilling operation."
   - id: SPEC-DRILL-FACE
     statement: "Face-relative placement retains the exact receiving snapshot and local offsets; equal but distinct receivers are invalid. Explicit faces and supported cardinal references use their authored frame and follow upstream geometry."
   - id: SPEC-DRILL-OPTIONS
     statement: "Support simple, cylindrical counterbore, conical countersink and native standard tapped holes. Standard threaded holes are cosmetic unless modeled. This bounded family does not independently qualify the modeled groove, runout or advanced thread options."
   - id: SPEC-DRILL-EDIT
-    statement: "Preserve authored symbolic drill dimensions and supported entry expressions in saved native designs; face-attached drilling follows supported upstream height changes. Independent saved CAD edits do not rerun Forge's initial entry guard."
+    statement: "Preserve authored symbolic drill dimensions and supported entry expressions in saved CAD models; face-attached drilling follows supported upstream height changes."
+  - id: SPEC-DRILL-POINT
+    statement: "All four Hole constructors accept an optional included tip_angle_deg in (0.115, 180] for blind depth only. Depth excludes the cone. Omission retains a flat bottom and unchanged intent; 180 degrees is flat. Preserve editable angle dependencies."

@@ -22,9 +22,9 @@ usage:
       plate = Box(60, 40, 10)
       model = plate + Hole(r=3).on(plate.top)
 parameters:
-  - {name: a, type: Shape, description: Left solid receiver.}
-  - {name: b, type: 'Shape | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature', description: Right solid or placed feature; an unplaced feature is rejected.}
-returns: Shape
+  - {name: a, type: Shape3D, description: Left solid receiver.}
+  - {name: b, type: 'Shape3D | Hole | PlacedHole | PlasticFeature | PlacedPlasticFeature', description: Right solid or placed feature; an unplaced feature is rejected.}
+returns: Shape3D
 return_description: A new shape retaining the modeling operations.
 examples:
   - name: Stack two boxes

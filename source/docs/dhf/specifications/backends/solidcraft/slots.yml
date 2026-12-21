@@ -1,0 +1,20 @@
+backend: solidcraft
+specifications:
+  - id: BKS-SC-SLOT-CURVED-WIDTH
+    title: Retain the width of an editable arc slot
+    realizes: [SPEC-SLOT-CURVED-WIDTH]
+    statement: >-
+      The saved sketch retains the authored radius expression, width and sweep.
+      Changing the radius input after reopening updates the centerline and
+      both boundary arcs without changing cap radii or rotating the profile.
+  - id: BKS-SC-SLOT-DIRECT-EDIT
+    title: Direct parameter-driven slot placement
+    realizes: [SPEC-SLOT-STRAIGHT-EDIT]
+    statement: >-
+      Use expression-valued cap centers or midpoint and cap center in the
+      SolidCraft slot creator. For overall ends, derive the cap centers
+      from the signed direction and half width before creating the slot.
+      Drive a literal width explicitly and retain a parameter-driven
+      width without duplicating dimensions. Do not add a separate
+      orientation, length or midpoint dimension to placed points. For a
+      wholly fixed cap or midpoint, fix only its returned point identity.

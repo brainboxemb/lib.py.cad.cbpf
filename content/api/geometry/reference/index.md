@@ -18,12 +18,12 @@ Use a named point and orientation belonging to a particular body definition. Obt
 Not all shapes and resulting surfaces support all reference operations. Use the supported cases described by the receiving operation.
 
 ```python
-Reference(owner: ShapeIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)
+Reference(owner: Shape3DIR, name: Literal['origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'], is_extrusion_datum: bool)
 ```
 
 | Field | Type |
 | --- | --- |
-| `owner` | ShapeIR |
+| `owner` | Shape3DIR |
 | `name` | Literal&#91;'origin', 'center', 'top', 'bottom', 'left', 'right', 'front', 'back'&#93; |
 | `is_extrusion_datum` | bool |
 

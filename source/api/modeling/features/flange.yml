@@ -45,7 +45,7 @@ parameters:
   - {name: height_from, type: "str | None", kind: keyword-only, default: null, description: "Outer, inner or tangent."}
   - {name: position, type: "str | None", kind: keyword-only, default: null, description: "Inside, outside, middle, material_outside or tangent."}
   - {name: flip, type: bool, kind: keyword-only, default: false, description: "Reverse bend direction."}
-returns: Shape
+returns: Shape3D
 return_description: The sheet with its added edge flanges.
 examples:
   - name: Edge flange
