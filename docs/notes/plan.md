@@ -67,6 +67,13 @@ The bounded R1–R5 architecture audit is closed; no second audit step.
 
 ### Object-model audit closure
 
+Change 0455 is implemented and accepted through PR #1133 (DEV
+`7e9606cf`) and the reviewed MAIN promotion #1149. MAIN and DEV were
+synchronized at `da04c1bc`, with fresh permanent product and module
+verification on both lanes. See the [completion review](../dhf/history/reviews/change0455-model-construction.md).
+The ordinary integration does not allocate S186 or replace the immutable
+S185 snapshot. The existing S186 functional plan remains separate.
+
 Use the [current S176 audit](research/object-model-audit-s176.md) and
 issue #947, not a feature checklist or a new architecture program.
 The following table is the active finding-level progress record.
