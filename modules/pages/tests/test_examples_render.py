@@ -4,6 +4,7 @@ import json
 import shutil
 import subprocess
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
 
@@ -449,3 +450,80 @@ def test_invalid_example_category_is_rejected(
     )
     assert result.returncode != 0
     assert message in result.stderr
+
+
+@pytest.mark.skipif(shutil.which("hugo") is None, reason="Hugo not installed")
+@pytest.mark.parametrize("lane", ["", "dev/", "test/"])
+def test_compact_sitemap_preserves_html(tmp_path: Path, lane: str) -> None:
+    base = "https://brainboxemb.github.io/lib.py.cad.cbpf/" + lane
+    (tmp_path / "hugo.toml").write_text(f'baseURL = "{base}"\n')
+    layouts = tmp_path / "layouts"
+    layouts.mkdir()
+    for name in ("home.html", "page.html", "section.html", "taxonomy.html", "term.html"):
+        (layouts / name).write_text("<html><body>{{ .Title }}</body></html>")
+    for name in (
+        "api/_index.md",
+        "api/box.md",
+        "examples/_index.md",
+        "examples/box.md",
+        "guide/_index.md",
+        "guide/design.md",
+        "specifications/_index.md",
+        "specifications/box.md",
+        "workspace/_index.md",
+        "workspace/box.md",
+        "cheatsheet.md",
+        "model-authoring.md",
+        "modeling-guide.md",
+    ):
+        page = tmp_path / "content" / name
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text("---\ntitle: Fixture\n---\nContent.\n")
+    disabled = tmp_path / "content/api/disabled.md"
+    disabled.write_text("---\ntitle: Disabled\nsitemap:\n  disable: true\n---\n")
+
+    def render(destination: Path) -> set[str]:
+        subprocess.run(
+            ["hugo", "--source", str(tmp_path), "--destination", str(destination)],
+            check=True,
+            capture_output=True,
+        )
+        root = ElementTree.parse(destination / "sitemap.xml").getroot()
+        return {
+            node.text or ""
+            for node in root.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+        }
+
+    before = tmp_path / "before"
+    after = tmp_path / "after"
+    original = render(before)
+    shutil.copyfile(
+        ROOT / "site/current/layouts/sitemap.xml", layouts / "sitemap.xml"
+    )
+    selected = render(after)
+    expected = {
+        base + route
+        for route in (
+            "",
+            "api/",
+            "api/box/",
+            "examples/",
+            "guide/",
+            "specifications/",
+            "cheatsheet/",
+            "model-authoring/",
+            "modeling-guide/",
+        )
+    }
+    assert expected <= original
+    assert base + "workspace/box/" in original
+    assert base + "examples/box/" in original
+    assert base + "api/disabled/" not in original
+    assert selected == (original if lane else expected)
+    assert {
+        page.relative_to(before): page.read_bytes()
+        for page in before.rglob("*.html")
+    } == {
+        page.relative_to(after): page.read_bytes()
+        for page in after.rglob("*.html")
+    }
