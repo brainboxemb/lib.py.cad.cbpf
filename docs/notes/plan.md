@@ -988,6 +988,8 @@ Maintainer-approved 2026-12-04: [#374](https://github.com/brainboxemb/lib.py.cad
 
 ## Backlog and open issues
 
+- [#1147](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/1147): Change 0458 — exclude DEV and TEST from Google Search. Keep the stable sitemap and local site search unchanged; coordinate with #1140 before integration.
+
 Keep actual open issues authoritative for details. S83 is the approved repository restructuring, not a new modeling feature.
 S84 addresses the bounded documentation/readability and test-ownership review.
 The maintainer prioritized S85–S88 on 2026-12-04. Qualification and concrete consumer regressions belong to each step, not a separate maintenance milestone.

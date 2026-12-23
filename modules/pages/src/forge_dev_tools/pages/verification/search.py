@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
+from xml.etree import ElementTree
 
 
 def audit_combined_site(output: Path, base_path: str) -> None:
@@ -76,3 +77,22 @@ def audit_independent_lane(output: Path, base_path: str, lane: str) -> None:
                 or not (output / relative / "index.html").is_file()
             ):
                 raise ValueError(f"Invalid current lane search route: {key}")
+
+
+def audit_google_indexing(output: Path, base_path: str, lane: str) -> None:
+    """Check rendered lane metadata without changing the local search index."""
+    directive = '<meta name="googlebot" content="noindex, follow">'
+    for path in (output / "index.html", output / "history/index.html"):
+        if path.is_file():
+            count = path.read_text(encoding="utf-8").count(directive)
+            if count != (0 if lane == "main" else 1):
+                raise ValueError(f"Incorrect Googlebot indexing policy: {path}")
+    if lane == "main":
+        root = ElementTree.parse(output / "sitemap.xml").getroot()
+        namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+        for loc in root.findall(f"{namespace}url/{namespace}loc"):
+            route = urlsplit(loc.text or "").path
+            relative = route.removeprefix(base_path)
+            excluded = {"dev", "test", "pr", "candidate-specification-preview"}
+            if not route.startswith(base_path) or relative.split("/")[0] in excluded:
+                raise ValueError(f"Nonproduction URL in MAIN sitemap: {loc.text}")

@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 
 from forge_dev_tools.pages.verification.search import (
     audit_combined_site,
+    audit_google_indexing,
     audit_independent_lane,
 )
 
@@ -178,6 +179,7 @@ def render_lane(
         )
         audit_readers(data, output, base_path, lane=lane)
     audit_independent_lane(output, urlsplit(base).path, lane)
+    audit_google_indexing(output, urlsplit(base).path, lane)
 
 
 def _lane_configuration(project: Path, lane: str, content: Path) -> str:
@@ -409,6 +411,7 @@ def _legacy_redirects(output: Path, route: str) -> None:
         script_url = json.dumps(url)
         target.write_text(
             '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="googlebot" content="noindex, follow">'
             f'<link rel="canonical" href="{escaped}">'
             f"<script>location.replace(new URL({script_url}, location.href).href"
             " + location.search + location.hash);</script>"
