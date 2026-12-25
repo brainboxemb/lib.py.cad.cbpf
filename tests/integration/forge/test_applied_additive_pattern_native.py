@@ -271,3 +271,121 @@ plate = plate - port.extrude(-wall_mm)
             assert change["errors"] == []
             _verify(fresh, backend, native_query, "tray-annulus", *expected, port=True)
         fresh.save(output / "restored.sc")
+
+
+@pytest.mark.verifies("VER-SOLPAT-ADDITIVE-ROW-EDIT", id="TEST-SOLPAT-ADDITIVE-ROW-EDIT")
+@pytest.mark.parametrize("kind", ["box", "cylinder", "key", "rounded-key", "combine"])
+def test_applied_additive_row_saved_edits(kind, native_case, native_query, forge_session):
+    """Given: A direct join or a consumed extrusion tool on one plate.
+    When: Repeat the join in a row and edit the saved count and spacing.
+    Then: Keep the exact joined feature and independently measured material.
+    """
+    source = _BASE + """
+from cbpf import Axis, Close, LineTo, Path2D, Plane, Start
+
+copies_count = 3
+pitch_mm = 15
+length_mm = 6
+"""
+    if kind == "box":
+        source += """
+post = Box(4, 4, height_mm, anchor=Anchor.BOTTOM).move(-20, -10, 2)
+"""
+        command_name = "solid.box"
+        volume_per_length = 16
+        center_x = -20
+    elif kind == "cylinder":
+        source += _SEEDS["cylinder"]
+        command_name = "solid.cylinder"
+        volume_per_length = math.pi * 9
+        center_x = -20
+    else:
+        radius = ", radius=1" if kind == "rounded-key" else ""
+        source += f"""
+with Sketch("Key", plane=Plane.YZ, offset=-20) as sketch:
+    Path2D([
+        Start(-12, 2), LineTo(-8, 2), LineTo(-8, 6),
+        LineTo(-12, 6{radius}), Close(),
+    ])
+post = sketch.extrude(length_mm)
+"""
+        if kind == "combine":
+            source += 'post = post.move(x=1)\n'
+        command_name = "solid.combine" if kind == "combine" else "solid.extrude"
+        volume_per_length = 16 - (1 - math.pi / 4) if radius else 16
+        center_x = -16 if kind == "combine" else -17
+    source += """
+plate = plate + post
+plate = plate.linear_pattern(
+    post, count=copies_count, spacing=pitch_mm, direction=Axis.X
+)
+"""
+    output, command = native_case(f"applied_additive_row_{kind}")
+    design = output / "model.sc"
+
+    def verify(forge, backend, count, pitch):
+        (body,) = forge.measure()
+        assert body.name == "Plate" and body.closed
+        length = 4 if kind in {"box", "cylinder"} else 6
+        assert body.volume_mm3 == pytest.approx(
+            12000 + count * volume_per_length * length, abs=1e-4, rel=0
+        )
+        assert body.minimum == pytest.approx((-50, -30, 0))
+        assert body.maximum == pytest.approx((50, 30, 6))
+        xs = [center_x + i * pitch for i in range(count)]
+        xs.append(center_x + count * pitch)
+        hits = native_query(
+            backend,
+            "view.pick",
+            {
+                "bodies": [body.name],
+                "clouds": False,
+                "rays": [
+                    {"origin": [x, -10, 10], "dir": [0, 0, -1]} for x in xs
+                ],
+            },
+        )["hits"]
+        assert [hit["point"][2] for hit in hits] == pytest.approx(
+            [6] * count + [2]
+        )
+
+    with forge_session(output, command, "initial-session.json") as (forge, backend):
+        model = forge.load_model(source, filename=f"additive_row_{kind}.py")
+        assert forge.execute(model).created_bodies == ("Plate",)
+        commands = [item.to_dict() for item in backend.last_commands]
+        (seed,) = [
+            item
+            for item in commands
+            if item["command"] == command_name and item["params"]["operation"] == "join"
+        ]
+        assert seed["params"]["targets"] == ["Plate"]
+        (pattern,) = [
+            item for item in commands if item["command"] == "solid.pattern.rectangular"
+        ]
+        assert len(pattern["params"]["features"]) == 1
+        assert "bodies" not in pattern["params"]
+        if kind != "box":
+            observed = native_query(
+                backend, "timeline.inspect", {"feature": _feature(backend, command_name)}
+            )
+            assert pattern["params"]["features"] == [observed["name"]]
+        assert sum(item["command"] == "solid.combine" for item in commands) == (
+            1 if kind == "combine" else 0
+        )
+        verify(forge, backend, 3, 15)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+        native_query(backend, "doc.open", {"path": str(design.resolve())})
+        verify(forge, backend, 3, 15)
+        for parameter, value, count, pitch in (
+            ("copies_count", 2, 2, 15),
+            ("pitch_mm", 12, 2, 12),
+            ("copies_count", 3, 3, 12),
+            ("pitch_mm", 15, 3, 15),
+        ):
+            change = native_query(
+                backend, "parameters.change", {"name": parameter, "expression": value}
+            )
+            assert change["errors"] == []
+            verify(forge, backend, count, pitch)
+        forge.save(output / "restored.sc")
