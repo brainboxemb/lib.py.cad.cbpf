@@ -14,6 +14,72 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-25
+
+Repeat features that have already been added to a solid, without building
+each copy separately. This makes rows of mounting posts, locating keys
+and similar features easier to define and edit.
+
+### Public API and behavior
+
+- **Fixed:** `Shape.linear_pattern()`, `rectangular_pattern()`,
+  `circular_pattern()` and `path_pattern()` now select an applied join
+  using the operation that added material to the receiving solid.
+  Previously, some valid joins were rejected because of the shape used
+  to create the feature.
+- **Fixed:** Linear patterns support joined boxes, cylinders and finite
+  sketch extrusions, including straight and rounded closed Path2D profiles
+  on a displaced sketch plane. A cylinder joined to a solid has also been
+  verified in rectangular, circular and path patterns.
+- **Fixed:** A supported separately moved or drafted tool can be joined
+  to a solid and its join repeated in a linear row. The original tool
+  is consumed, rather than retained as an extra body.
+
+For example, add one rounded key to a plate and repeat it along the X axis:
+
+```python
+from cbpf import Anchor, Axis, Box, Close, LineTo, Path2D, Plane, Sketch, Start
+
+copies_count = 3
+pitch_mm = 15
+length_mm = 6
+
+plate = Box(100, 60, 2, anchor=Anchor.BOTTOM, name="Plate")
+
+with Sketch("Key", plane=Plane.YZ, offset=-20) as sketch:
+    Path2D([
+        Start(-12, 2), LineTo(-8, 2), LineTo(-8, 6),
+        LineTo(-12, 6, radius=1), Close(),
+    ])
+
+key = sketch.extrude(length_mm)
+plate = plate + key
+plate = plate.linear_pattern(
+    key, count=copies_count, spacing=pitch_mm, direction=Axis.X
+)
+```
+
+The result is one solid plate with three keys, including the original.
+The count and pitch remain editable after saving and reopening the
+SolidCraft model. This example's geometry and saved parameter edits
+have been verified.
+
+### Compatibility
+
+- No changes to public method signatures or the neutral IR.
+  Existing model source does not require migration.
+- Stable milestone S0185 and SolidCraft 0.61.0 remain unchanged.
+
+### Known limitations
+
+- Select the newly applied join immediately after adding the feature.
+  Earlier joins after intervening operations are not covered by this fix.
+- Separate-tool joins require a start-aligned linear row without
+  reversal or omitted instances.
+- Existing group, mirror and Boss limitations remain. Other geometry
+  and pattern-mode combinations have not been independently qualified;
+  general geometry-independent composition is not yet complete.
+
 ## [0.2.0] - 2026-12-21
 
 Second packaged release, based on the accepted Stable S0185 milestone and
