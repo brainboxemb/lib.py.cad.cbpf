@@ -398,3 +398,115 @@ plate = plate.linear_pattern(
             assert change["errors"] == []
             verify(forge, backend, count, pitch)
         forge.save(output / "restored.sc")
+
+
+@pytest.mark.verifies(
+    "VER-SOLPAT-ADDITIVE-MODES-EDIT", id="TEST-SOLPAT-ADDITIVE-MODES-EDIT"
+)
+@pytest.mark.parametrize("mode", ["rectangular", "circular", "path"])
+def test_applied_additive_modes_saved_edits(
+    mode, native_case, native_query, forge_session
+):
+    """Given: A direct cylindrical join on a plate.
+    When: Repeat in a grid, around an axis or along a turning path.
+    Then: Preserve the selected feature and measured stations after saved edits.
+    """
+    source = """
+from cbpf import Anchor, Box, Cylinder, Polygon2D, Sketch
+
+copies_count = 3
+pitch_mm = 20
+angle_deg = 180
+plate = Box(160, 140, 2, anchor=Anchor.BOTTOM, name="Plate")
+"""
+    if mode == "circular":
+        source += """
+post = Cylinder(d=6, h=4, anchor=Anchor.BOTTOM).move(30, 0, 2)
+plate = plate + post
+plate = plate.circular_pattern(post, count=copies_count, angle=angle_deg)
+"""
+    else:
+        source += """
+post = Cylinder(d=6, h=4, anchor=Anchor.BOTTOM).move(0, 0, 2)
+plate = plate + post
+"""
+        if mode == "path":
+            source += """
+with Sketch("Guide") as path:
+    Polygon2D([(0, 0), (30, 0), (30, 50), (0, 50)])
+plate = plate.path_pattern(post, path=path, count=copies_count, spacing=pitch_mm)
+"""
+        else:
+            source += """
+plate = plate.rectangular_pattern(
+    post, count=(copies_count, 2), spacing=(pitch_mm, 25)
+)
+"""
+    output, command = native_case(f"applied_additive_{mode}_edits")
+    design = output / "model.sc"
+
+    def verify(forge, backend, count, distance):
+        if mode == "circular":
+            expected = {
+                (
+                    round(30 * math.cos(math.radians(i * distance / (count - 1))), 6),
+                    round(30 * math.sin(math.radians(i * distance / (count - 1))), 6),
+                )
+                for i in range(count)
+            }
+        elif mode == "path":
+            expected = {
+                (min(i * distance, 30), max(i * distance - 30, 0))
+                for i in range(count)
+            }
+        else:
+            expected = {(i * distance, y) for i in range(count) for y in (0, 25)}
+        (body,) = forge.measure()
+        assert body.name == "Plate" and body.closed
+        assert body.volume_mm3 == pytest.approx(
+            160 * 140 * 2 + len(expected) * math.pi * 9 * 4, abs=1e-4, rel=0
+        )
+        assert body.minimum == pytest.approx((-80, -70, 0))
+        assert body.maximum == pytest.approx((80, 70, 6))
+        faces = native_query(backend, "model.faces", {"body": body.name})["faces"]
+        centers = {
+            tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
+            for face in faces
+            if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(3)
+        }
+        assert centers == expected
+
+    parameter = "angle_deg" if mode == "circular" else "pitch_mm"
+    initial = 180 if mode == "circular" else 20
+    changed = 120 if mode == "circular" else 18
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_model(source, filename=f"additive_{mode}.py")
+        assert forge.execute(model).created_bodies == ("Plate",)
+        commands = [c.to_dict() for c in backend.last_commands]
+        (seed,) = [c for c in commands if c["command"] == "solid.cylinder"]
+        assert seed["params"]["operation"] == "join"
+        (pattern,) = [c for c in commands if c["command"].startswith("solid.pattern.")]
+        observed = native_query(
+            backend,
+            "timeline.inspect",
+            {"feature": _feature(backend, "solid.cylinder")},
+        )
+        assert pattern["params"]["features"] == [observed["name"]]
+        assert "bodies" not in pattern["params"]
+        verify(forge, backend, 3, initial)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+        native_query(backend, "doc.open", {"path": str(design.resolve())})
+        verify(forge, backend, 3, initial)
+        for name, value, count, distance in (
+            ("copies_count", 2, 2, initial),
+            (parameter, changed, 2, changed),
+            ("copies_count", 3, 3, changed),
+            (parameter, initial, 3, initial),
+        ):
+            edit = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert edit["errors"] == []
+            verify(forge, backend, count, distance)
+        forge.save(output / "restored.sc")

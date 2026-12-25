@@ -170,6 +170,13 @@ verifications:
     criteria:
       - One closed receiver has independently calculated volume and bounds, with the correct measured station heights after each edit.
       - Direct joins create no tool body or Combine; the moved extrusion selects its consuming Combine. The pattern selects one applied feature, not a body set.
+  - id: VER-SOLPAT-ADDITIVE-MODES-EDIT
+    verifies: [SPEC-SOLPAT-ADDITIVE, BKS-SC-SOLPAT-ADDITIVE, SPEC-SOLPAT-EDIT]
+    owner: integration.forge
+    method: Repeat a direct cylinder join in a grid, around an axis and along a turning path; reopen, edit count and pitch or angle, and restore.
+    criteria:
+      - One closed receiver has the independent analytic volume, bounds and expected cylinder centers at every edit.
+      - Each repeat binds the exact observed applied join feature, not a body set.
   - id: VER-SOLPAT-RESULT-EFFECT
     verifies: [BKS-SC-SOLPAT-BODY, BKS-SC-SOLPAT-FEATURE]
     owner: unit.backend
