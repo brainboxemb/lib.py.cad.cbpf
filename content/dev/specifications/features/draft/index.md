@@ -7,7 +7,7 @@ excludeSearch: true
 
 Tilt selected planar faces around a neutral plane.
 
-Snapshot **step0185** · passed
+Snapshot **step0185** · passed (stale)
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -24,9 +24,9 @@ model = Box(20, 12, 6, name="Slide").draft(
 )
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/examples/draft_box/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/examples/draft_box/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/examples/draft_box/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/examples/draft_box/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/examples/draft_box/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/draft_box/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/draft_box/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/draft_box/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/draft_box/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/draft_box/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/examples/draft_box/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/draft_box/preview.png)
 
 ## Expected behavior
 
@@ -47,7 +47,7 @@ Snapshot: **step0185**
 
 Qualified source: `52c577245f57d469250b7966b433acf498e7c6de`
 
-Qualification: **passed**
+Qualification: **passed (stale)**
 
 ### Features
 
@@ -157,11 +157,11 @@ model = body.draft(
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/examples/draft_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/examples/draft_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/examples/draft_box/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/api-examples/features.draft/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/api-examples/features.draft/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/draft_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/draft_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/draft_box/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/api-examples/features.draft/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/api-examples/features.draft/2.json)
 
 
 {{< /forge-details >}}
@@ -170,7 +170,7 @@ model = body.draft(
 
 **13 verification obligations** · 4 functional specifications · 0 backend specifications
 
-Snapshot: **step0185** · Qualification: **passed**
+Snapshot: **step0185** · Qualification: **passed (stale)**
 
 Qualified source: `52c577245f57d469250b7966b433acf498e7c6de`
 
@@ -198,7 +198,7 @@ Test: **[TEST-DRAFT-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_draft.py::test_draft_retains_angle_and_neutral_plane | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_draft_retains_angle_and_neutral_plane | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -220,18 +220,18 @@ Test: **[TEST-DRAFT-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;-90-Faces.FRONT-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;0-Faces.FRONT-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;5-Faces.FRONT-YZ-Y&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;5-Faces.FRONT-YZ-pull11&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;5-Faces.FRONT-plane9-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;5-Faces.INNER_FRONT-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;5-faces5-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;5-faces6-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;5-front-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;90-Faces.FRONT-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;True-Faces.FRONT-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;nan-Faces.FRONT-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;-90-Faces.FRONT-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;0-Faces.FRONT-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;5-Faces.FRONT-YZ-Y&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;5-Faces.FRONT-YZ-pull11&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;5-Faces.FRONT-plane9-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;5-Faces.INNER_FRONT-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;5-faces5-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;5-faces6-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;5-front-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;90-Faces.FRONT-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;True-Faces.FRONT-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_invalid_draft&#91;nan-Faces.FRONT-YZ-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -253,7 +253,7 @@ Test: **[TEST-DRAFT-WIRE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_draft_binding.py::test_draft_binds_exact_receiver_faces_and_plane | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_draft_binding.py::test_draft_binds_exact_receiver_faces_and_plane | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -276,16 +276,16 @@ Test: **[TEST-DRAFT-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blo
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_saved_geometry&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_saved_geometry&#91;1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_saved_geometry&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_saved_geometry&#91;1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-4/tests/backend.xml) |
 
 Test: **[TEST-DRAFT-STANDARD-PLANES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52c577245f57d469250b7966b433acf498e7c6de/tests/integration/backend/solidcraft/test_adapter_draft.py#L164)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_standard_plane_default_pull&#91;XY-position0-faces0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_standard_plane_default_pull&#91;XZ-position1-faces1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_standard_plane_default_pull&#91;YZ-position2-faces2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_standard_plane_default_pull&#91;XY-position0-faces0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_standard_plane_default_pull&#91;XZ-position1-faces1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_standard_plane_default_pull&#91;YZ-position2-faces2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -307,7 +307,7 @@ Test: **[TEST-DRAFT-ABSENT-FACE](https://github.com/brainboxemb/lib.py.cad.cbpf/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_refuses_absent_cardinal_face | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_refuses_absent_cardinal_face | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -329,7 +329,7 @@ Test: **[TEST-DRAFT-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_draft.py::test_documented_draft_box | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_public_draft.py::test_documented_draft_box | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -351,7 +351,7 @@ Test: **[TEST-DRAFT-PROFILE-INTENT](https://github.com/brainboxemb/lib.py.cad.cb
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_draft.py::test_draft_profile_references_preserve_exact_source_and_serialization | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_draft_profile_references_preserve_exact_source_and_serialization | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -373,13 +373,13 @@ Test: **[TEST-DRAFT-PROFILE-INVALID](https://github.com/brainboxemb/lib.py.cad.c
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_draft.py::test_draft_invalid_profile_references&#91;both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_draft_invalid_profile_references&#91;duplicate&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_draft_invalid_profile_references&#91;foreign&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_draft_invalid_profile_references&#91;history&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_draft_invalid_profile_references&#91;raw&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_draft_invalid_profile_references&#91;rounded&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_draft.py::test_draft_invalid_profile_references&#91;vertex&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_draft_invalid_profile_references&#91;both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_draft_invalid_profile_references&#91;duplicate&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_draft_invalid_profile_references&#91;foreign&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_draft_invalid_profile_references&#91;history&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_draft_invalid_profile_references&#91;raw&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_draft_invalid_profile_references&#91;rounded&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_draft.py::test_draft_invalid_profile_references&#91;vertex&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -401,7 +401,7 @@ Test: **[TEST-DRAFT-PROFILE-WIRE](https://github.com/brainboxemb/lib.py.cad.cbpf
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_draft_binding.py::test_named_draft_plans_exact_cap_observations | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_draft_binding.py::test_named_draft_plans_exact_cap_observations | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -423,12 +423,12 @@ Test: **[TEST-DRAFT-PROFILE-OBSERVED](https://github.com/brainboxemb/lib.py.cad.
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_draft_binding.py::test_named_draft_observed_planar_face&#91;None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_draft_binding.py::test_named_draft_observed_planar_face&#91;ambiguous&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_draft_binding.py::test_named_draft_observed_planar_face&#91;curved&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_draft_binding.py::test_named_draft_observed_planar_face&#91;foreign&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_draft_binding.py::test_named_draft_observed_planar_face&#91;inexact&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_draft_binding.py::test_named_draft_observed_planar_face&#91;missing&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_draft_binding.py::test_named_draft_observed_planar_face&#91;None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_draft_binding.py::test_named_draft_observed_planar_face&#91;ambiguous&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_draft_binding.py::test_named_draft_observed_planar_face&#91;curved&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_draft_binding.py::test_named_draft_observed_planar_face&#91;foreign&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_draft_binding.py::test_named_draft_observed_planar_face&#91;inexact&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_draft_binding.py::test_named_draft_observed_planar_face&#91;missing&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -452,13 +452,13 @@ Test: **[TEST-DRAFT-PROFILE-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_named_negative_profile | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_named_negative_profile | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-4/tests/backend.xml) |
 
 Test: **[TEST-DRAFT-KEY-FOUR-FACES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52c577245f57d469250b7966b433acf498e7c6de/tests/integration/backend/solidcraft/test_adapter_draft.py#L347)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_four_named_key_faces | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_draft.py::test_draft_four_named_key_faces | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -480,7 +480,7 @@ Test: **[TEST-DRAFT-PROFILE-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.c
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_draft.py::test_documented_draft_profile | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_public_draft.py::test_documented_draft_profile | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -503,8 +503,8 @@ Test: **[TEST-DRAFT-PROFILE-MIXED](https://github.com/brainboxemb/lib.py.cad.cbp
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_draft.py::test_named_and_cardinal_draft&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_draft.py::test_named_and_cardinal_draft&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/2dd17cf3cbee9863f131ef2cce0733a29d5dfc1c/current/step0185/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_draft.py::test_named_and_cardinal_draft&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_draft.py::test_named_and_cardinal_draft&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
