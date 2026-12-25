@@ -7,7 +7,7 @@ excludeSearch: true
 
 Revolve one closed sketch profile around a coplanar axis.
 
-Snapshot **step0185** · passed (stale)
+Snapshot **step0185** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -22,9 +22,9 @@ with Sketch("Radial", plane=Plane.XZ) as profile:
 model = profile.revolve(axis=Axis.X, name="Turned")
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/revolve_cylinder/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/revolve_cylinder/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/revolve_cylinder/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/revolve_cylinder/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/revolve_cylinder/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/revolve_cylinder/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/revolve_cylinder/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/revolve_cylinder/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/revolve_cylinder/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/revolve_cylinder/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/revolve_cylinder/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/revolve_cylinder/preview.png)
 
 ## Expected behavior
 
@@ -45,9 +45,9 @@ model = profile.revolve(axis=Axis.X, name="Turned")
 
 Snapshot: **step0185**
 
-Qualified source: `52c577245f57d469250b7966b433acf498e7c6de`
+Qualified source: `928937c59a9fb01b8537c7e97be6fa7c65012a38`
 
-Qualification: **passed (stale)**
+Qualification: **passed**
 
 ### Features
 
@@ -135,11 +135,11 @@ model = profile.revolve(axis=Axis.X, name="Turned")
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/revolve_cylinder/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/revolve_cylinder/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/examples/revolve_cylinder/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/api-examples/features.revolve/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/api-examples/features.revolve/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/revolve_cylinder/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/revolve_cylinder/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/revolve_cylinder/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/api-examples/features.revolve/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/api-examples/features.revolve/2.json)
 
 
 {{< /forge-details >}}
@@ -170,9 +170,9 @@ Realizes: [`SPEC-REVOLVE-NAMED-RINGS`](#spec-revolve-named-rings)
 
 **12 verification obligations** · 6 functional specifications · 3 backend specifications
 
-Snapshot: **step0185** · Qualification: **passed (stale)**
+Snapshot: **step0185** · Qualification: **passed**
 
-Qualified source: `52c577245f57d469250b7966b433acf498e7c6de`
+Qualified source: `928937c59a9fb01b8537c7e97be6fa7c65012a38`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -195,11 +195,11 @@ Verifies: [`SPEC-REVOLVE-INTENT`](#spec-revolve-intent), [`SPEC-REVOLVE-SWEEP`](
 
 Owner: unit.legacy
 
-Test: **[TEST-REVOLVE-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52c577245f57d469250b7966b433acf498e7c6de/tests/unit/test_revolve.py#L34)**
+Test: **[TEST-REVOLVE-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/unit/test_revolve.py#L34)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_revolve.py::test_shifted_symbolic_revolve_preserves_units_and_roots | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/test_revolve.py::test_shifted_symbolic_revolve_preserves_units_and_roots | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -217,11 +217,11 @@ Verifies: [`SPEC-REVOLVE-INVALID`](#spec-revolve-invalid)
 
 Owner: unit.legacy
 
-Test: **[TEST-REVOLVE-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52c577245f57d469250b7966b433acf498e7c6de/tests/unit/test_revolve.py#L63)**
+Test: **[TEST-REVOLVE-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/unit/test_revolve.py#L63)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_revolve.py::test_revolve_rejects_non_coplanar_and_ambiguous_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/test_revolve.py::test_revolve_rejects_non_coplanar_and_ambiguous_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -239,12 +239,12 @@ Verifies: [`SPEC-REVOLVE-APPLIED`](#spec-revolve-applied), [`BKS-SC-REVOLVE-APPL
 
 Owner: unit.legacy
 
-Test: **[TEST-REVOLVE-APPLIED-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52c577245f57d469250b7966b433acf498e7c6de/tests/unit/test_revolve.py#L81)**
+Test: **[TEST-REVOLVE-APPLIED-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/unit/test_revolve.py#L81)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_revolve.py::test_direct_revolve_pattern_plans_one_applied_feature&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
-| tests/unit/test_revolve.py::test_direct_revolve_pattern_plans_one_applied_feature&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/test_revolve.py::test_direct_revolve_pattern_plans_one_applied_feature&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
+| tests/unit/test_revolve.py::test_direct_revolve_pattern_plans_one_applied_feature&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -263,11 +263,11 @@ Verifies: `features.revolve`, [`BKS-SC-REVOLVE-NATIVE`](#bks-sc-revolve-native)
 
 Owner: integration.forge
 
-Test: **[TEST-SC-REVOLVE-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52c577245f57d469250b7966b433acf498e7c6de/tests/integration/forge/test_revolve_native.py#L15)**
+Test: **[TEST-SC-REVOLVE-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/integration/forge/test_revolve_native.py#L15)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_revolve_native.py::test_revolve_documented_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_revolve_native.py::test_revolve_documented_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -287,12 +287,12 @@ Verifies: [`SPEC-REVOLVE-SWEEP`](#spec-revolve-sweep), [`BKS-SC-REVOLVE-NATIVE`]
 
 Owner: integration.forge
 
-Test: **[TEST-SC-REVOLVE-SAVED-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52c577245f57d469250b7966b433acf498e7c6de/tests/integration/forge/test_revolve_native.py#L44)**
+Test: **[TEST-SC-REVOLVE-SAVED-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/integration/forge/test_revolve_native.py#L44)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_revolve_native.py::test_shifted_revolve_saved_angle&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_revolve_native.py::test_shifted_revolve_saved_angle&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_revolve_native.py::test_shifted_revolve_saved_angle&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_revolve_native.py::test_shifted_revolve_saved_angle&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -311,12 +311,12 @@ Verifies: [`SPEC-REVOLVE-APPLIED`](#spec-revolve-applied), [`BKS-SC-REVOLVE-APPL
 
 Owner: native.legacy
 
-Test: **[TEST-SC-REVOLVE-HUB75-PATTERN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52c577245f57d469250b7966b433acf498e7c6de/tests/native_legacy/test_hub75_revolve_native.py#L19)**
+Test: **[TEST-SC-REVOLVE-HUB75-PATTERN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/native_legacy/test_hub75_revolve_native.py#L19)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/native_legacy/test_hub75_revolve_native.py::test_hub75_exact_stepped_revolve_pattern&#91;locator&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-1/tests/backend.xml) |
-| tests/native_legacy/test_hub75_revolve_native.py::test_hub75_exact_stepped_revolve_pattern&#91;mount&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_hub75_revolve_native.py::test_hub75_exact_stepped_revolve_pattern&#91;locator&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/native_legacy/test_hub75_revolve_native.py::test_hub75_exact_stepped_revolve_pattern&#91;mount&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -335,18 +335,18 @@ Verifies: [`SPEC-REVOLVE-POSITIONED`](#spec-revolve-positioned), [`SPEC-REVOLVE-
 
 Owner: unit.legacy
 
-Test: **[TEST-REVOLVE-POSITIONED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52c577245f57d469250b7966b433acf498e7c6de/tests/unit/test_revolve.py#L129)**
+Test: **[TEST-REVOLVE-POSITIONED](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/unit/test_revolve.py#L129)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_revolve.py::test_positioned_principal_axis_retains_symbolic_origin&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
-| tests/unit/test_revolve.py::test_positioned_principal_axis_retains_symbolic_origin&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/test_revolve.py::test_positioned_principal_axis_retains_symbolic_origin&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
+| tests/unit/test_revolve.py::test_positioned_principal_axis_retains_symbolic_origin&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
 
-Test: **[TEST-REVOLVE-POSITIONED-EXPLICIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52c577245f57d469250b7966b433acf498e7c6de/tests/unit/test_revolve.py#L165)**
+Test: **[TEST-REVOLVE-POSITIONED-EXPLICIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/unit/test_revolve.py#L165)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_revolve.py::test_positioned_explicit_lines_and_unproven_axes | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/test_revolve.py::test_positioned_explicit_lines_and_unproven_axes | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -364,11 +364,11 @@ Verifies: [`SPEC-REVOLVE-POSITIONED`](#spec-revolve-positioned), [`BKS-SC-REVOLV
 
 Owner: integration.forge
 
-Test: **[TEST-SC-REVOLVE-POSITIONED-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52c577245f57d469250b7966b433acf498e7c6de/tests/integration/forge/test_revolve_native.py#L105)**
+Test: **[TEST-SC-REVOLVE-POSITIONED-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/integration/forge/test_revolve_native.py#L105)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_revolve_native.py::test_positioned_revolve_documented_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_revolve_native.py::test_positioned_revolve_documented_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -387,12 +387,12 @@ Verifies: [`SPEC-REVOLVE-POSITIONED`](#spec-revolve-positioned), [`SPEC-REVOLVE-
 
 Owner: integration.forge
 
-Test: **[TEST-SC-REVOLVE-POSITIONED-PATTERN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52c577245f57d469250b7966b433acf498e7c6de/tests/integration/forge/test_revolve_native.py#L136)**
+Test: **[TEST-SC-REVOLVE-POSITIONED-PATTERN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/integration/forge/test_revolve_native.py#L136)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_revolve_native.py::test_positioned_revolve_cut_pattern_saved_edit&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_revolve_native.py::test_positioned_revolve_cut_pattern_saved_edit&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_revolve_native.py::test_positioned_revolve_cut_pattern_saved_edit&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_revolve_native.py::test_positioned_revolve_cut_pattern_saved_edit&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -410,11 +410,11 @@ Verifies: [`SPEC-REVOLVE-NAMED-RINGS`](#spec-revolve-named-rings)
 
 Owner: unit.legacy
 
-Test: **[TEST-REVOLVE-NAMED-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52c577245f57d469250b7966b433acf498e7c6de/tests/unit/test_revolve.py#L191)**
+Test: **[TEST-REVOLVE-NAMED-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/unit/test_revolve.py#L191)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_revolve.py::test_revolved_named_edge_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/test_revolve.py::test_revolved_named_edge_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -432,16 +432,16 @@ Verifies: [`SPEC-REVOLVE-NAMED-RINGS`](#spec-revolve-named-rings), [`BKS-SC-REVO
 
 Owner: integration.forge
 
-Test: **[TEST-REVOLVE-NAMED-RINGS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52c577245f57d469250b7966b433acf498e7c6de/tests/integration/forge/test_public_revolved_edges.py#L29)**
+Test: **[TEST-REVOLVE-NAMED-RINGS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/integration/forge/test_public_revolved_edges.py#L29)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_revolved_edges.py::test_revolved_named_rims&#91;between&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_public_revolved_edges.py::test_revolved_named_rims&#91;cut-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_public_revolved_edges.py::test_revolved_named_rims&#91;end&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_public_revolved_edges.py::test_revolved_named_rims&#91;rigid&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_public_revolved_edges.py::test_revolved_named_rims&#91;start&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_public_revolved_edges.py::test_revolved_named_rims&#91;vertex&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_public_revolved_edges.py::test_revolved_named_rims&#91;between&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_public_revolved_edges.py::test_revolved_named_rims&#91;cut-pattern&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_public_revolved_edges.py::test_revolved_named_rims&#91;end&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_public_revolved_edges.py::test_revolved_named_rims&#91;rigid&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_public_revolved_edges.py::test_revolved_named_rims&#91;start&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_public_revolved_edges.py::test_revolved_named_rims&#91;vertex&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -459,11 +459,11 @@ Verifies: [`SPEC-REVOLVE-NAMED-RINGS`](#spec-revolve-named-rings), [`BKS-SC-REVO
 
 Owner: unit.legacy
 
-Test: **[TEST-REVOLVE-RING-REFUSAL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/52c577245f57d469250b7966b433acf498e7c6de/tests/unit/test_revolve.py#L222)**
+Test: **[TEST-REVOLVE-RING-REFUSAL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/unit/test_revolve.py#L222)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/test_revolve.py::test_circular_mapping_requires_a_unique_surviving_ring | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/91299281bbc51c1045b9128d5c3bcad8f8a11a68/current/step0185/tests/unit.xml) |
+| tests/unit/test_revolve.py::test_circular_mapping_requires_a_unique_surviving_ring | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
