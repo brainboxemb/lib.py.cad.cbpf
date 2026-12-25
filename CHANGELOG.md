@@ -14,6 +14,18 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+### Public API and behavior
+
+- **Fixed:** `Shape.linear_pattern()`, `rectangular_pattern()`,
+  `circular_pattern()` and `path_pattern()` resolve an immediate applied
+  additive join by its actual receiver-bound feature. Direct cylinder joins
+  are verified in all four modes. Linear rows also support direct box joins,
+  finite detached straight or rounded closed Path2D sketch extrusions and
+  supported separate-tool joins. Separate-tool joins require start alignment,
+  no reversal and no omission. Existing group and mirror limits remain;
+  earlier joins and Boss patterns are not included. Other combinations are
+  not yet measured. No model-source migration is required.
+
 ## [0.2.0] - 2026-12-21
 
 Second packaged release, based on the accepted Stable S0185 milestone and
