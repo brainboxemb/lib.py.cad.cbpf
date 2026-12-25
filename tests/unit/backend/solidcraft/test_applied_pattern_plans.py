@@ -15,7 +15,7 @@ from cbpf.backend.solidcraft.translators.plan import (
     has_applied_feature_targets,
     resolve_feature_spans,
 )
-from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator, _CopyPlan
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
@@ -174,6 +174,31 @@ def test_additive_pattern_binds_one_native_join(kind, mode):
     command = plan[2].command
     assert isinstance(command, PatternCommand)
     assert command.feature_sources == (1,)
+
+
+@pytest.mark.verifies("VER-SOLPAT-ADDITIVE-SCOPE", id="TEST-SOLPAT-ADDITIVE-DEMAND")
+def test_additive_pattern_demand_preserves_other_join_plans():
+    """Given: A detached sketch join selected by a pattern or mirror.
+    When: Collect the exact applied-operation demand.
+    Then: Only a singular additive pattern requests direct sketch lowering.
+    """
+    base = Shape3DIR(BoxIR(60, 40, 8))
+    sketch = SketchIR("Seed", Plane.XY, (Rectangle2DIR(5, 4),), offset=3)
+    tool = Shape3DIR(ExtrudeIR(sketch, 6))
+    applied = Shape3DIR(BooleanIR(base, tool, "join"))
+    ordinary = ShapeTranslator().translate_shape(applied)
+    assert isinstance(ordinary[-1].command, CombineCommand)
+    mirror = Shape3DIR(FeatureMirrorIR(applied, Plane.YZ, (0,)))
+    mirror_plan = _CopyPlan()
+    mirror_plan.collect(mirror)
+    assert id(applied) in mirror_plan.pattern_sources
+    assert id(applied) not in mirror_plan.additive_pattern_sources
+    row = Shape3DIR(
+        BodyPatternIR(applied, "linear", (3,), (15,), (1, 0, 0), operation_refs=(0,))
+    )
+    row_plan = _CopyPlan()
+    row_plan.collect(row)
+    assert id(applied) in row_plan.additive_pattern_sources
 
 
 @pytest.mark.verifies("VER-SOLPAT-ADDITIVE-SCOPE", id="TEST-SOLPAT-CONSUMING-JOIN")
