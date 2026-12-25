@@ -14,6 +14,10 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-25
+
+Patch release of the applied pattern replay correction. Stable milestone S0185 and SolidCraft 0.61.0 remain unchanged.
+
 ### Public API and behavior
 
 - **Fixed:** `Shape.linear_pattern()`, `rectangular_pattern()`,
