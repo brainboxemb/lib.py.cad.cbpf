@@ -7,7 +7,7 @@ title: "Parameters"
 
 Step: **step0185** · Qualification: **passed**
 
-Source revision: `65940a99031c01b5792153838997848739eaa6a1`
+Source revision: `928937c59a9fb01b8537c7e97be6fa7c65012a38`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -79,10 +79,10 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/dimensional_compensation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/dimensional_compensation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/dimensional_compensation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/api-examples/parameters.compensation/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/dimensional_compensation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/dimensional_compensation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/dimensional_compensation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/api-examples/parameters.compensation/1.json)
 
 {{< /forge-details >}}
 
@@ -149,10 +149,10 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/dimensional_compensation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/dimensional_compensation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/dimensional_compensation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/api-examples/parameters.grow/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/dimensional_compensation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/dimensional_compensation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/dimensional_compensation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/api-examples/parameters.grow/1.json)
 
 {{< /forge-details >}}
 
@@ -219,11 +219,11 @@ Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/parameter_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/parameter_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/parameter_box/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/stub_parameter_box/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/api-examples/parameters.half/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/api-examples/parameters.half/1.json)
 
 {{< /forge-details >}}
 
@@ -291,11 +291,11 @@ Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/parameter_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/parameter_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/parameter_box/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/stub_parameter_box/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/api-examples/parameters.midpoint/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/api-examples/parameters.midpoint/1.json)
 
 {{< /forge-details >}}
 
@@ -365,11 +365,11 @@ Box(inner_mm, midpoint(width_mm, inner_mm), half(height_mm) * scale_ratio)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/parameter_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/parameter_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/parameter_box/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/stub_parameter_box/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/api-examples/parameters.num/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/api-examples/parameters.num/1.json)
 
 {{< /forge-details >}}
 
@@ -480,13 +480,13 @@ model = Box(10, 6, 4).linear_pattern(count=count, spacing=PITCH_MM, direction=Ax
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/parameter_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/parameter_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/parameter_box/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/stub_parameter_box/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/api-examples/parameters.parameter/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/api-examples/parameters.parameter/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/api-examples/parameters.parameter/3.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/parameter_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/parameter_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/parameter_box/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/stub_parameter_box/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/api-examples/parameters.parameter/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/api-examples/parameters.parameter/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/api-examples/parameters.parameter/3.json)
 
 {{< /forge-details >}}
 
@@ -553,10 +553,10 @@ Box(grow(nominal_mm, SLIDE), shrink(nominal_mm, PRINT), 4)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/dimensional_compensation/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/dimensional_compensation/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/examples/dimensional_compensation/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6ee534c0abbdac3aaa483e2a1694c79be21a3f1e/current/step0185/api-examples/parameters.shrink/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/dimensional_compensation/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/dimensional_compensation/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/examples/dimensional_compensation/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9678472619f72fb5a2074a831c5f076b6317e553/current/step0185/api-examples/parameters.shrink/1.json)
 
 {{< /forge-details >}}
 
