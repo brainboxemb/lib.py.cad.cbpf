@@ -48,7 +48,8 @@ A direct applied join is a command that joins material to the exact receiver, wi
 | same | emit_pattern, _unqualified_pattern | Unchanged: common wire quantities, observed feature IDs and refusal. |
 | backend/solidcraft/translators/booleans.py | plan_boolean | For an exclusively selected, unshifted, unnamed finite detached sketch join, use the existing receiver-bound extrusion route rather than a separate tool. Preserve special sheet, attached face, reference extent, copy and presentation rules. |
 | same | _emit_face_extrusion, _apply | Reuse unchanged. The latter remains the ordinary fallback for separate tool ownership. |
-| backend/solidcraft/translators/plan.py | resolve_feature_spans, has_applied_feature_targets | Reuse unchanged; exact receiver spine and explicit consuming index. |
+| backend/solidcraft/translators/plan.py | PlanContext.is_additive_pattern_source | Add the typed query used by plan_boolean; implemented by _PlanContext. |
+| same | resolve_feature_spans, has_applied_feature_targets | Reuse unchanged; exact receiver spine and explicit consuming index. |
 | backend/solidcraft/translators/shape.py | _CopyPlan.collect, _PlanContext | Distinguish exact immediate singular additive pattern demand from the existing combined pattern/mirror demand, using the existing copy plan. Expose a query for this demand to plan_boolean. No new owner or registry. |
 | same | ShapeTranslator._realize, _realize_geometry, validate_pattern_tool_uses | Reuse unchanged exact feature span recording, ownership and direct primitive lowering. |
 | backend/solidcraft/shell_faces.py | caller of is_immediate_additive_pattern | Retain the previous rectangular eligibility for shell face lineage; a broader pattern contract does not establish face survival. |
@@ -58,6 +59,156 @@ A direct applied join is a command that joins material to the exact receiver, wi
 | frontend, IR, public API signature | all | No changes. |
 
 The operation and placement checks remain in the current owners; no parallel operation registry, shape inheritance redesign, model-specific primitive or per-copy loop is introduced.
+
+## Exact Python interfaces and implementation
+
+The following is the proposed source-level change, not a new public interface. Existing function signatures remain unchanged unless explicitly listed. The catalog consumer in PR #671 uses a `Sketch("Male dovetail section", plane=Plane.YZ, offset=start_x)` with a closed Path2D and finite extrusion. The direct join must preserve this YZ sketch and its offset; a test using only an XY rectangle is insufficient.
+
+### pattern_sources.py
+
+Replace the existing two immediate predicates with these implementations. They return False for ordinary body patterns and groups rather than calling the singular resolver on them.
+
+```python
+def is_immediate_additive_pattern(pattern: BodyPatternIR) -> bool:
+    """Identify a singular immediate authored join."""
+    sources = pattern.feature_sources()
+    applied = pattern.source.geometry
+    return (
+        len(sources) == 1
+        and sources[0] is pattern.source
+        and isinstance(applied, BooleanIR)
+        and applied.operation == "join"
+    )
+
+
+def is_immediate_feature_pattern(pattern: BodyPatternIR) -> bool:
+    """Identify an immediate modifier or additive application."""
+    sources = pattern.feature_sources()
+    return (
+        len(sources) == 1
+        and sources[0] is pattern.source
+        and (
+            isinstance(pattern.source.geometry, EdgeModifierIR)
+            or is_immediate_additive_pattern(pattern)
+        )
+    )
+
+
+def is_consuming_join_row(pattern: BodyPatternIR) -> bool:
+    """Allow a consuming join only for the existing default row."""
+    return is_immediate_additive_pattern(pattern) and _default_linear_row(pattern)
+```
+
+- Remove `is_drafted_join_pattern(pattern: BodyPatternIR) -> bool` and its import in patterns.py. Its replacement does not inspect DraftIR.
+- Rename `_drafted_linear_row(pattern: BodyPatternIR) -> bool` to `_default_linear_row(pattern: BodyPatternIR) -> bool` and update both callers; retain its existing body exactly. Keep `_drafted_application(node: Shape3DIR, operation: str) -> bool` for the cut-row mirror only.
+- Leave `is_eligible_additive_source(pattern: BodyPatternIR, selected: Shape3DIR) -> bool` and `is_eligible_additive_group(receiver: Shape3DIR, selected: Shape3DIR, sources: tuple[Shape3DIR, ...]) -> bool` unchanged for groups and shell lineage.
+- Leave `symbolic_cylinder_join_chain(pattern: BodyPatternIR) -> tuple[Shape3DIR, ...] | None`, `moved_cylinder_chain(node: Shape3DIR) -> tuple[Shape3DIR, ...] | None` and `is_drafted_cut_row_mirror(mirror: FeatureMirrorIR, sources: tuple[Shape3DIR, ...]) -> bool` unchanged apart from the shared row helper name.
+
+### plan.py and shape.py
+
+Add one typed query to the existing planner protocol. Do not add a parameter to plan_boolean or any public shape method.
+
+```python
+# PlanContext (Protocol), plan.py
+def is_additive_pattern_source(self, node: Shape3DIR) -> bool:
+    """Whether a singular immediate applied pattern selects this join."""
+    ...
+
+# _CopyPlan (dataclass), shape.py — new field
+additive_pattern_sources: set[int] = field(default_factory=set)
+
+# _CopyPlan.collect(self, shape: Shape3DIR) -> None
+# Inside the existing BodyPatternIR branch:
+if is_immediate_additive_pattern(geometry):
+    self.additive_pattern_sources.add(id(geometry.source))
+
+# _PlanContext, shape.py
+def is_additive_pattern_source(self, node: Shape3DIR) -> bool:
+    return id(node) in self.copies.additive_pattern_sources
+```
+
+Import the immediate predicate in shape.py. The new set is a subset of the existing pattern_sources set, collected during the same dependency traversal. It tracks planning demand only, not another feature identity or result registry. The existing `is_pattern_source` query, copy dependencies, applied_results and command recording remain unchanged.
+
+### booleans.py
+
+Keep the existing `plan_boolean(shape: Shape3DIR, geometry: BooleanIR, position: tuple[float, float, float], context: PlanContext, translate: Callable[[ExtrudeIR], ExtrudePlan], *, sections: SectionFeaturePlanner, moved_cylinder: tuple[Shape3DIR, ...] | None = None, pattern_tool_chain: tuple[Shape3DIR, ...] | None = None) -> int` signature.
+
+Insert this branch after existing face/reference extrusion handling and before the independent-tool fallback. All variables already exist in plan_boolean.
+
+```python
+if (
+    geometry.operation == "join"
+    and context.is_additive_pattern_source(shape)
+    and isinstance(right_geometry, ExtrudeIR)
+    and isinstance(right_geometry.source, SketchIR)
+    and isinstance(right_geometry.source.plane, (Plane, ConstructionPlaneIR))
+    and not right_geometry.is_unbounded
+    and not right_geometry.has_extended_extent
+    and position == (0, 0, 0)
+    and geometry.right.position == (0, 0, 0)
+    and geometry.right.name is None
+    and geometry.right.feature_name is None
+    and geometry.right.operation_name is None
+    and geometry.right.material is None
+    and geometry.right.appearance is None
+    and not context.is_copy_dependency(geometry.right)
+):
+    left = context.realize(geometry.left, position)
+    return _emit_face_extrusion(
+        right_geometry, geometry.operation, left, shape.name, context, translate
+    )
+```
+
+In the existing union receiver-reversal condition, add `and not context.is_additive_pattern_source(shape)`. Leave the other clauses unchanged. This preserves the authored receiver in the selected join. If direct extrusion guards fail, normal lowering still owns the operation and the consuming row check decides replay eligibility. A bare planar expression (`ExtrudeIR.source: Shape2DIR`) or moved tool is not covered by this new direct sketch branch; its existing realization and consuming-join eligibility remain applicable. No new planar translator is required.
+
+### patterns.py
+
+Keep `plan_pattern(shape: Shape3DIR, geometry: BodyPatternIR, parent: tuple[float, float, float], context: PlanContext) -> int` unchanged. Import `is_immediate_additive_pattern` and `is_consuming_join_row` in place of `is_drafted_join_pattern`. The current singular/group admission and exact-span resolution remain. In the existing singular non-cut/revolve block, after the current span length and receiver index checks, replace only the consuming-index logic:
+
+```python
+consuming_index = None
+if is_immediate_additive_pattern(geometry):
+    if getattr(seed.command, "operation", None) != "join":
+        raise _unqualified_pattern()
+    if seed.tool is not None:
+        if not (
+            isinstance(seed.command, CombineCommand)
+            and is_consuming_join_row(geometry)
+        ):
+            raise _unqualified_pattern()
+        consuming_index = feature_indices[0]
+if not has_applied_feature_targets(
+    context, feature_indices, consuming_index=consuming_index
+):
+    raise _unqualified_pattern()
+```
+
+`ShapeTranslator._realize` already verifies that the observed planned command's operation agrees with the selected BooleanIR and records the feature span. The additional check above explicitly enforces join replay at its point of admission. Recursive repeats and modifiers do not enter the immediate-join block.
+
+### shell_faces.py
+
+In `_shell_source(owner: Shape3DIR) -> ShellIR | None`, replace the import of `is_immediate_additive_pattern` with `is_eligible_additive_source`, and the call with `is_eligible_additive_source(geometry, geometry.feature_source())`. The existing one-reference guard makes the singular resolution safe. Preserve the remaining conditions unchanged.
+
+### Updated class members
+
+```mermaid
+classDiagram
+  class PlanContext {
+    <<Protocol>>
+    +is_additive_pattern_source(node: Shape3DIR) bool
+  }
+  class _PlanContext {
+    +is_additive_pattern_source(node: Shape3DIR) bool
+  }
+  class _CopyPlan {
+    +additive_pattern_sources: set~int~
+    +collect(shape: Shape3DIR) None
+  }
+  PlanContext <|.. _PlanContext
+  _PlanContext --> _CopyPlan : existing copies
+```
+
+No new public class, field, constructor argument, IR operation or backend command. The only new class field is internal planning demand and the only new method is the matching protocol query. The private row helper is renamed and the Draft-specific join helper is replaced.
 
 ## Implementation sequence
 
@@ -97,7 +248,7 @@ For the first two plans there is no independent tool body. For the third, the to
 | `tests/unit/backend/solidcraft/test_unqualified_pattern_sources.py` | `test_new_selector_fails_closed_before_native_lowering`; `test_group_cannot_bypass_additive_scope`; `test_group_rejects_unsupported_composite_tool` | Move only box and linear-cylinder singular cases to positive plan tests. Retain earlier-cylinder and Boss refusals, group and unsupported composite refusals. |
 | `tests/unit/backend/solidcraft/test_applied_pattern_plans.py` | `test_additive_pattern_binds_one_native_join`; `test_applied_span_requires_exact_bound_target`; `test_feature_span_identity_is_independent_of_label` | Extend the additive case with box and detached finite sketch, both linear and rectangular; assert exact receiver, one feature index, no tool and no Combine for direct cases. Add circular/path positive plans if admitted, and retain exact-span negatives. Test that mirror-only demand does not broaden the join contract. |
 | `tests/unit/backend/solidcraft/test_drafted_tool_repeat_plan.py` | `test_drafted_repeat_uses_exact_consuming_feature`; `test_drafted_join_rejects_unqualified_repeat`; `test_drafted_cut_mirror_requires_exact_own_row` | Retain these cases; add a non-Draft separate-tool join with the same consuming-index and row contract. Check that the ordinary tool creation is not selected. |
-| `tests/integration/forge/test_applied_additive_pattern_native.py` | `test_applied_additive_pattern_native`; `test_shell_face_after_applied_additive_pattern` | Retain current four sources and shell lineage case; extend or add focused public witnesses for box, linear cylinder, detached straight and rounded closed Path2D, plus count/pitch edits and restoration. For new source profiles calculate expected section area independently of the translator. |
+| `tests/integration/forge/test_applied_additive_pattern_native.py` | `test_applied_additive_pattern_native`; `test_shell_face_after_applied_additive_pattern` | Retain current four sources and shell lineage case; extend or add focused public witnesses for box, linear cylinder, detached straight and rounded closed Path2D on a nonzero-offset YZ sketch (matching PR #671), plus count/pitch edits and restoration. For new source profiles calculate expected section area independently of the translator. |
 | `docs/dhf/verification/features/solid-patterns.yml` | VER-SOLPAT-ADDITIVE-SCOPE, VER-SOLPAT-NATIVE-ADDITIVE, VER-SOLPAT-GROUP-SCOPE, VER-DRAFT-REPEAT-SCOPE | Split positive and negative outcomes where needed; preserve existing group and mirror scope. Map new cases to explicit criteria and test IDs. |
 | `docs/dhf/specifications/backends/solidcraft/solid-patterns.yml` | BKS-SC-SOLPAT-ADDITIVE, BKS-SC-DRAFT-REPEAT-JOIN | Describe direct material binding and the separate consuming-join row boundary; do not claim unmeasured geometry or modes. |
 | `docs/dhf/specifications/features/solid-patterns.yml` | SPEC-SOLPAT-ADDITIVE | Existing generic applied-join contract stays unchanged. |
