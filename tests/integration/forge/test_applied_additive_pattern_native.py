@@ -273,20 +273,27 @@ plate = plate - port.extrude(-wall_mm)
         fresh.save(output / "restored.sc")
 
 
-@pytest.mark.verifies("VER-SOLPAT-ADDITIVE-ROW-EDIT", id="TEST-SOLPAT-ADDITIVE-ROW-EDIT")
+@pytest.mark.verifies(
+    "VER-SOLPAT-ADDITIVE-ROW-EDIT", id="TEST-SOLPAT-ADDITIVE-ROW-EDIT"
+)
 @pytest.mark.parametrize("kind", ["box", "cylinder", "key", "rounded-key", "combine"])
-def test_applied_additive_row_saved_edits(kind, native_case, native_query, forge_session):
+def test_applied_additive_row_saved_edits(
+    kind, native_case, native_query, forge_session
+):
     """Given: A direct join or a consumed extrusion tool on one plate.
     When: Repeat the join in a row and edit the saved count and spacing.
     Then: Keep the exact joined feature and independently measured material.
     """
-    source = _BASE + """
+    source = (
+        _BASE
+        + """
 from cbpf import Axis, Close, LineTo, Path2D, Plane, Start
 
 copies_count = 3
 pitch_mm = 15
 length_mm = 6
 """
+    )
     if kind == "box":
         source += """
 post = Box(4, 4, height_mm, anchor=Anchor.BOTTOM).move(-20, -10, 2)
@@ -366,7 +373,9 @@ plate = plate.linear_pattern(
         assert "bodies" not in pattern["params"]
         if kind != "box":
             observed = native_query(
-                backend, "timeline.inspect", {"feature": _feature(backend, command_name)}
+                backend,
+                "timeline.inspect",
+                {"feature": _feature(backend, command_name)},
             )
             assert pattern["params"]["features"] == [observed["name"]]
         assert sum(item["command"] == "solid.combine" for item in commands) == (
