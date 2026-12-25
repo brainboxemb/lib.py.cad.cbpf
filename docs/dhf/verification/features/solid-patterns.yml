@@ -152,9 +152,11 @@ verifications:
   - id: VER-SOLPAT-ADDITIVE-SCOPE
     verifies: [BKS-SC-SOLPAT-ADDITIVE]
     owner: unit.backend
-    method: "Translate new selectors for a box join, a linear cylinder pattern, an earlier cylinder after a move and a Boss."
+    method: Plan exact immediate direct joins and a separate-tool consuming join; check unsupported earlier cylinder and Boss selectors.
     criteria:
-      - "Each raises BACKEND_UNSUPPORTED_OPERATION in backend translation before native execution."
+      - Direct box, cylinder and sketch joins bind exactly one receiver-bound command with no independent tool across the four pattern modes.
+      - An immediate default linear row of a separate tool selects the consuming Combine, not the tool creation.
+      - Earlier cylinder after a move and Boss raise BACKEND_UNSUPPORTED_OPERATION before SolidCraft execution.
   - id: VER-SOLPAT-NATIVE-ADDITIVE
     verifies: [SPEC-SOLPAT-ADDITIVE, BKS-SC-SOLPAT-ADDITIVE, SPEC-SOLPAT-EDIT]
     owner: integration.forge
