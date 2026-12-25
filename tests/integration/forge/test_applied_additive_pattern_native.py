@@ -310,7 +310,7 @@ with Sketch("Key", plane=Plane.YZ, offset=-20) as sketch:
 post = sketch.extrude(length_mm)
 """
         if kind == "combine":
-            source += 'post = post.move(x=1)\n'
+            source += "post = post.move(x=1)\n"
         command_name = "solid.combine" if kind == "combine" else "solid.extrude"
         volume_per_length = 16 - (1 - math.pi / 4) if radius else 16
         center_x = -16 if kind == "combine" else -17
@@ -340,14 +340,10 @@ plate = plate.linear_pattern(
             {
                 "bodies": [body.name],
                 "clouds": False,
-                "rays": [
-                    {"origin": [x, -10, 10], "dir": [0, 0, -1]} for x in xs
-                ],
+                "rays": [{"origin": [x, -10, 10], "dir": [0, 0, -1]} for x in xs],
             },
         )["hits"]
-        assert [hit["point"][2] for hit in hits] == pytest.approx(
-            [6] * count + [2]
-        )
+        assert [hit["point"][2] for hit in hits] == pytest.approx([6] * count + [2])
 
     with forge_session(output, command, "initial-session.json") as (forge, backend):
         model = forge.load_model(source, filename=f"additive_row_{kind}.py")
@@ -358,7 +354,11 @@ plate = plate.linear_pattern(
             for item in commands
             if item["command"] == command_name and item["params"]["operation"] == "join"
         ]
-        assert seed["params"]["targets"] == ["Plate"]
+        if kind == "combine":
+            assert seed["params"]["target"] == "Plate"
+            assert seed["params"]["keep_tools"] is False
+        else:
+            assert seed["params"]["targets"] == ["Plate"]
         (pattern,) = [
             item for item in commands if item["command"] == "solid.pattern.rectangular"
         ]

@@ -113,9 +113,7 @@ def _shell_source(owner: Shape3DIR) -> ShellIR | None:
                 len(geometry.operation_refs or ()) != 1
                 or not (
                     is_cut_or_revolve_pattern(geometry)
-                    or is_eligible_additive_source(
-                        geometry, geometry.feature_source()
-                    )
+                    or is_eligible_additive_source(geometry, geometry.feature_source())
                 )
             )
         ):
