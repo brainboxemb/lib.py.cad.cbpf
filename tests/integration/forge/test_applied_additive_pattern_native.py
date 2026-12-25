@@ -456,8 +456,7 @@ plate = plate.rectangular_pattern(
             }
         elif mode == "path":
             expected = {
-                (min(i * distance, 30), max(i * distance - 30, 0))
-                for i in range(count)
+                (min(i * distance, 30), max(i * distance - 30, 0)) for i in range(count)
             }
         else:
             expected = {(i * distance, y) for i in range(count) for y in (0, 25)}
