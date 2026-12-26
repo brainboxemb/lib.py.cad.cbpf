@@ -166,16 +166,16 @@ and record evidence. Do not add a per-geometry capability table.
 7. For the consuming-cut mirror exception, require exact two selected
    operations, cut then its own default linear row, YZ plane, exact
    Combine cut, single spans, PatternCommand feature_sources containing
-   the cut and repeat target equal to the cut. Remove the Draft seed
-   condition only after an independent non-Draft witness passes.
+   the cut and repeat target equal to the cut. Replace the Draft seed condition with that exact command contract;
+   include the independent non-Draft witness in ordinary verification.
 8. Emit one native repeat; bind the actual selected feature handles.
    Native success must include expected material results. A valid plan
    is not sufficient evidence for saved regeneration.
 
 For earlier joins, standalone immediate feature mirrors, non-default
 consuming rows, other group modes and intervening operations: investigate
-separately. Do not extend support by dropping a guard without a native
-witness; do not describe an untested guard as an engine limitation.
+separately. Implement the common rule and verify new behavior in the normal test
+suite; do not describe an untested guard as an engine limitation.
 
 ## 5. Lowering and topology follow-through
 
@@ -226,7 +226,7 @@ face mapping needs separate topology changes, keep the old behavior
 in the topology owner and document the limitation rather than putting
 the seed test back in repeat planning.
 
-## 6. Native feasibility and test design
+## 6. Implementation verification and test design
 
 S186 evidence is the control, not new verification:
 [primary 51924852687](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/51924852687),
@@ -251,9 +251,12 @@ or consumer modifications.
 The existing S186 group negative for "box" and "linear-cylinder"
 constructs a cut **before** the selected join, unlike the measured
 join→cut group. It is not proof that Box or a linear dependent group is
-unsupported. Keep the order-based negative until independently verified;
-add an equivalent join-first test with different geometry. Do not turn
-the existing negative positive merely to make a refactor pass.
+unsupported. Retain incomplete-group and intervening-operation negatives. The
+existing rectangular cut-then-cylinder-join positive establishes a
+second accepted order. A rectangular cut-then-box-join now has the
+same semantic contract; replace its old seed-class negative with an
+explicit positive plan and independent geometry test. Linear join groups
+remain outside the initial group-mode contract.
 
 ### Exact test and documentation owners
 
@@ -275,11 +278,156 @@ Existing S176 comparison retains the spacing contract; the historical
 comparison does not establish parity for these exact applied groups or
 Loft replay. No production parity or new execution result is claimed.
 
-## 7. Implementation order and exit boundary
+## 7. Detailed implementation pseudocode
 
-1. Establish targeted baseline and native feasibility for the new group
-   and Loft cases. Log exact plans, native output, independent geometry
-   and save/reopen. Keep unresolved failures visible.
+The maintainer clarified that ordinary implementation and verification
+are sufficient; no separate feasibility gate is required.
+
+### 7.1 Semantic source policy (pattern_sources.py)
+
+~~~python
+def selected_relation(node):
+    link = lineage_of(node)
+    return link.relation if link and link.continuity == SAME else None
+
+def material_history_contains(receiver, selected):
+    for node in receiver_history(receiver):
+        if selected_relation(node) not in (JOIN, CUT):
+            return False
+        if node is selected:
+            return True
+    return False
+
+def dependent_join_suffix(receiver, join, selected):
+    members = identity_set(selected)
+    has_cut = False
+    for node in receiver_history(receiver):
+        if node not in members:
+            return False
+        if node is join:
+            return has_cut
+        if selected_relation(node) == CUT:
+            has_cut = True
+        elif selected_relation(node) != MODIFIER:
+            return False
+    return False
+
+def allows_selection(repeat, sources):
+    if no sources: return body_pattern_only
+    if pattern and single:
+        return applied_repeat(source) or (
+            relation in (JOIN, CUT) and material_history_contains(receiver, source)
+        ) or (relation == MODIFIER and source is receiver)
+    if pattern and multiple:
+        for join in selected joins:
+            require rectangular and (
+                join is receiver or dependent_join_suffix(receiver, join, sources)
+            )
+        return True
+    if mirror:
+        for source in sources:
+            require relation in (CUT, MODIFIER) or applied_repeat(source) or (
+                relation == JOIN and (
+                    source is receiver and single
+                    or dependent_join_suffix(receiver, source, sources)
+                )
+            )
+        return True
+~~~
+
+Existing rectangular cut-then-immediate-join order remains supported;
+the group rule is about operation history, not tool geometry. The
+existing symbolic cylinder grid ownership restriction stays in the
+primitive placement lowering, not the selection predicate.
+
+### 7.2 Shared native plan admission (translators/plan.py)
+
+~~~python
+def validate_repeat_sources(context, receiver, sources, spans, *, repeat):
+    # resolve_feature_spans has already validated distinct, exact
+    # indices on one receiver history, including complete multi-command spans.
+    indices = sorted(flatten(spans))
+    if pattern and single:
+        relation = selected_relation(source)
+        if relation in (CUT, JOIN) and material_history_contains(repeat.source, source):
+            if relation == CUT:
+                if len(indices) > 1 and repeat.kind != "rectangular":
+                    raise existing_composed_cut_error
+                # Preserve the already-supported singular cut contract,
+                # including a consuming Combine. No unrelated tool allowed.
+                return all(bound_target and (no_tool or exact_cut_combine))
+            require len(indices) == 1
+            require actual command.operation == "join"
+            if tool:
+                require exact Combine join and immediate default linear row
+            return bound_target
+        require len(indices) == 1
+        require index == receiver or is_applied_repeat(source)
+        return has_applied_feature_targets(context, indices)
+    if mirror and exact_consuming_cut_row_structure:
+        if actual single cut span and repeat span are the matching
+           Combine cut and PatternCommand on that same cut:
+            allow that one consuming cut index
+    return has_applied_feature_targets(context, indices, allowed_consuming_index)
+~~~
+
+The two callers retain their established unsupported-operation
+diagnostics. The helper is pure; no realization, emission or alternate
+geometry selection occurs here. Ordinary body-pattern/complete-set
+branches remain unchanged. The command ledger already validates native
+operation identity before storing spans.
+
+### 7.3 Demand and placement
+
+~~~python
+_CopyPlan.collect:
+    for source in pattern_or_mirror.feature_sources():
+        pattern_sources.add(id(source))
+    # Existing bounded native placement lowering:
+    if BodyPatternIR:
+        chain = repeat_join_placement_chain(geometry)
+        if chain: repeat_join_placements[id(geometry.source)] = chain
+
+plan_boolean:
+    if repeat_join_placement is present:
+        validate exclusive owner / unannotated tool
+        seed, center = moved_primitive_center(chain, position)
+        return context.apply_primitive(seed, position, "join", receiver, center=center)
+    # Existing geometry-specific lowering stays in Boolean/section translator.
+    if join and context.is_pattern_source(shape) and finite_detached_extrusion:
+        return existing_receiver_bound_extrusion(...)
+    if ordinary_reverse_join_optimization and not context.is_pattern_source(shape):
+        return existing_reverse_join(...)
+    return existing_material_application(...)
+~~~
+
+Remove the duplicate additive_pattern_sources set and context method.
+The ordinary #483 path still uses the original bounded cylinder-chain
+contract. Move the placement helpers to the primitive translator owner;
+the geometry-specific implementation is intentionally retained there.
+The shell topology guard retains its original measured restrictions
+locally, separate from generic repeat admission. The response fast path
+is not changed until an actual command-contract issue is observed.
+
+### 7.4 Implementation sequence and expected diff
+
+| File | Exact change |
+| --- | --- |
+| pattern_sources.py | Replace seed checks with relation, suffix and repeat structure helpers; retain empty-repeat calculation. |
+| translators/plan.py | Add shared post-realization admission, reuse resolve_feature_spans and has_applied_feature_targets. |
+| translators/patterns.py | Replace pre/post guard block with shared semantic and native checks. |
+| translators/transforms.py | Replace separate mirror checks with same helpers. |
+| translators/primitives3d/primitive.py | Own existing bounded moved-cylinder placement recognition and scalar offset composition. |
+| translators/shape.py | Remove redundant additive demand, use single selected-source set and existing ownership validation. |
+| translators/booleans.py | Use selected-source demand for receiver-bound joins, import moved placement center helper. |
+| shell_faces.py | Own retained topology-specific eligibility without importing repeat admission. |
+| tests | Adapt only changed demand/seed-class contracts; add independent Loft and equivalent group witnesses; retain unrelated negatives. |
+
+## 8. Implementation order and exit boundary
+
+1. Complete the internal pseudocode and implement against the accepted
+   S186 baseline. Run normal unit, integration and backend tests; inspect
+   actual failures rather than requiring a separate feasibility phase.
 2. Refactor common operation admission and span validation with existing
    positive/negative controls first. Replace producer-based repeat
    predicates, do not add competing ones. Then integrate measured
