@@ -46,25 +46,6 @@ def material_history_contains(receiver: Shape3DIR, selected: Shape3DIR) -> bool:
     return False
 
 
-def _dependent_join_suffix(
-    receiver: Shape3DIR, selected: Shape3DIR, sources: tuple[Shape3DIR, ...]
-) -> bool:
-    """Require the selected join and its complete downstream cut/modifier chain."""
-    members = {id(node) for node in sources}
-    has_cut = False
-    for node in receiver_history(receiver):
-        if id(node) not in members:
-            return False
-        if node is selected:
-            return has_cut
-        relation = selected_relation(node)
-        if relation is Relation.CUT:
-            has_cut = True
-        elif relation is not Relation.MODIFIER:
-            return False
-    return False
-
-
 def allows_repeat_selection(
     repeat: BodyPatternIR | FeatureMirrorIR, sources: tuple[Shape3DIR, ...]
 ) -> bool:
@@ -84,8 +65,7 @@ def allows_repeat_selection(
             or (
                 repeat.kind == "rectangular"
                 and (
-                    node is receiver
-                    or _dependent_join_suffix(receiver, node, sources)
+                    node is receiver or _dependent_join_suffix(receiver, node, sources)
                 )
             )
             for node in sources
@@ -143,3 +123,22 @@ def _default_linear_row(pattern: BodyPatternIR) -> bool:
         and pattern.reversed == (False,)
         and not pattern.suppress
     )
+
+
+def _dependent_join_suffix(
+    receiver: Shape3DIR, selected: Shape3DIR, sources: tuple[Shape3DIR, ...]
+) -> bool:
+    """Require the selected join and its complete downstream cut/modifier chain."""
+    members = {id(node) for node in sources}
+    has_cut = False
+    for node in receiver_history(receiver):
+        if id(node) not in members:
+            return False
+        if node is selected:
+            return has_cut
+        relation = selected_relation(node)
+        if relation is Relation.CUT:
+            has_cut = True
+        elif relation is not Relation.MODIFIER:
+            return False
+    return False

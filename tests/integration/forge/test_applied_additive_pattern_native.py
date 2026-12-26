@@ -511,9 +511,7 @@ plate = plate.rectangular_pattern(
         forge.save(output / "restored.sc")
 
 
-@pytest.mark.verifies(
-    "VER-SOLPAT-ADDITIVE-ROW-EDIT", id="TEST-SOLPAT-LOFT-ROW-EDIT"
-)
+@pytest.mark.verifies("VER-SOLPAT-ADDITIVE-ROW-EDIT", id="TEST-SOLPAT-LOFT-ROW-EDIT")
 @pytest.mark.parametrize("operation", ["join", "cut"])
 def test_applied_loft_centered_row_saved_edits(
     operation, native_case, native_query, forge_session

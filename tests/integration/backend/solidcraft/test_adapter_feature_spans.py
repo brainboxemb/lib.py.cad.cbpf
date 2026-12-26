@@ -354,9 +354,15 @@ def test_dependent_non_cylinder_group_geometry(
         if mode == "mirror"
         else Shape3DIR(
             BodyPatternIR(
-                cut, "rectangular", (2, 1), (20, 20), (1, 0, 0),
-                direction2=(0, 1, 0), alignment=("start", "start"),
-                reversed=(False, False), operation_refs=(1, 0),
+                cut,
+                "rectangular",
+                (2, 1),
+                (20, 20),
+                (1, 0, 0),
+                direction2=(0, 1, 0),
+                alignment=("start", "start"),
+                reversed=(False, False),
+                operation_refs=(1, 0),
             )
         )
     )
@@ -367,7 +373,8 @@ def test_dependent_non_cylinder_group_geometry(
         assert body.name == "Plate" and body.closed
         assert body.volume_mm3 == pytest.approx(
             120000 + 2 * (12 * 12 * 5 - math.pi * (d / 2) ** 2 * 15),
-            abs=1e-4, rel=0,
+            abs=1e-4,
+            rel=0,
         )
         faces = native_query(backend, "model.faces", {"body": "Plate"})["faces"]
         bores = [f for f in faces if f.get("cylinder")]
@@ -382,8 +389,10 @@ def test_dependent_non_cylinder_group_geometry(
         assert backend.execute(ModelIR((root,))).created_bodies == ("Plate",)
         commands = [c.to_dict() for c in backend.last_commands]
         (repeat,) = [
-            c for c in commands
-            if c["command"].startswith("solid.pattern.") or c["command"] == "solid.mirror"
+            c
+            for c in commands
+            if c["command"].startswith("solid.pattern.")
+            or c["command"] == "solid.mirror"
         ]
         assert len(repeat["params"]["features"]) == 2
         assert "bodies" not in repeat["params"]

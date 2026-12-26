@@ -6,7 +6,13 @@ from typing import Generic, TypeVar
 from cbpf.backend.solidcraft.commands.command import BodyCommand
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import add_scalar
-from cbpf.ir.shape import BodyPatternIR, BooleanIR, ScalarXYZ, Shape3DIR, Translation3DIR
+from cbpf.ir.shape import (
+    BodyPatternIR,
+    BooleanIR,
+    ScalarXYZ,
+    Shape3DIR,
+    Translation3DIR,
+)
 
 T = TypeVar("T")
 

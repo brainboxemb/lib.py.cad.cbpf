@@ -96,7 +96,9 @@ def test_dependent_additive_group_preserves_join_cut_modifier(kind, producer):
     elif producer == "box":
         boss = Shape3DIR(BoxIR(12, 12, 6), position=(20, 15, 7))
     else:
-        sketch = SketchIR("Post", Plane.XY, (Rectangle2DIR(12, 12, (20, 15)),), offset=4)
+        sketch = SketchIR(
+            "Post", Plane.XY, (Rectangle2DIR(12, 12, (20, 15)),), offset=4
+        )
         boss = Shape3DIR(ExtrudeIR(sketch, 6))
     raised = Shape3DIR(BooleanIR(base, boss, "join"))
     cutter = Shape3DIR(CylinderIR(4, 30), position=(20, 15, 0))

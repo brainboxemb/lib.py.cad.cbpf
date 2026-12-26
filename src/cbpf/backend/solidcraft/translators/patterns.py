@@ -38,7 +38,9 @@ def plan_pattern(
     source = context.realize(geometry.source, parent)
     feature_indices: tuple[int, ...] = ()
     if geometry.has_feature_source:
-        spans, feature_indices = resolve_feature_spans(context, source, selected_sources)
+        spans, feature_indices = resolve_feature_spans(
+            context, source, selected_sources
+        )
         if not validate_repeat_sources(
             context, source, selected_sources, spans, repeat=geometry
         ):

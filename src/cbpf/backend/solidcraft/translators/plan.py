@@ -331,17 +331,7 @@ def validate_repeat_sources(
                     raise planning_error(
                         "Composed cut patterns require a rectangular pattern."
                     )
-                return all(
-                    context.step(index).target is not None
-                    and (
-                        context.step(index).tool is None
-                        or (
-                            isinstance(context.step(index).command, CombineCommand)
-                            and context.step(index).command.operation == "cut"
-                        )
-                    )
-                    for index in indices
-                )
+                return all(_is_bound_cut(context.step(index)) for index in indices)
             if len(indices) != 1:
                 return False
             seed = context.step(indices[0])
@@ -401,3 +391,13 @@ def _receiver_history(
         if not isinstance(step.target, int):
             return
         source = step.target
+
+
+def _is_bound_cut(step: PlannedCommand) -> bool:
+    return step.target is not None and (
+        step.tool is None
+        or (
+            isinstance(step.command, CombineCommand)
+            and step.command.operation == "cut"
+        )
+    )

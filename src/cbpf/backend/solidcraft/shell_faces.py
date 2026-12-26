@@ -8,7 +8,12 @@ from cbpf.backend.solidcraft.translators.primitives3d.primitive import (
     repeat_join_placement_chain,
 )
 from cbpf.ir.extrude import ExtrudeIR
-from cbpf.ir.operations.history import Continuity, Relation, lineage_of, receiver_history
+from cbpf.ir.operations.history import (
+    Continuity,
+    Relation,
+    lineage_of,
+    receiver_history,
+)
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import (
