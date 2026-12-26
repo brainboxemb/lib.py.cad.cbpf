@@ -551,7 +551,9 @@ plate = plate.linear_pattern(
         assert body.volume_mm3 == pytest.approx(
             60000 + sign * count * volume, abs=1e-4, rel=0
         )
-        xs = [(i - (count - 1) / 2) * pitch for i in range(count)]
+        # Center alignment keeps the original fixed; an even row has the
+        # extra instance on the positive side (see the public contract).
+        xs = [0, pitch] if count == 2 else [-pitch, 0, pitch]
         xs.append(40)
         hits = native_query(
             backend,
