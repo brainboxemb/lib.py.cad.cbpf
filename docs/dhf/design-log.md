@@ -1,3 +1,15 @@
+# Step0187 — Geometry-independent applied operation composition (Candidate)
+
+[Change 0469](changes/0469-s187-applied-operation-composition.md), #1178/#475.
+Share authored relation and realized native span checks between pattern
+and feature mirror. Use the existing selected-source ledger for
+receiver-bound lowering. Move bounded primitive placement and shell
+topology rules out of generic source admission. Public API and neutral
+IR unchanged. Candidate primary 51954861267 passed including Loft join
+and cut saved edits and box/extrusion dependent groups. Final candidate
+and permanent archive acceptance remain required. No runtime or
+production parity change.
+
 # Step0186 — Applied pattern replay (Accepted)
 
 [Change 0467](changes/0467-s186-applied-pattern-replay.md), #1173/#475.

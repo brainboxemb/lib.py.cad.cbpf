@@ -517,9 +517,7 @@ def test_consuming_extrusion_cut_and_its_row_mirror(
     def verify(backend, spacing):
         (body,) = backend.measure()
         assert body.name == "Plate" and body.closed
-        assert body.volume_mm3 == pytest.approx(
-            120000 - 4 * 6 * 4 * 5, abs=1e-4, rel=0
-        )
+        assert body.volume_mm3 == pytest.approx(120000 - 4 * 6 * 4 * 5, abs=1e-4, rel=0)
         stations = [(x, y) for x in (-20, 20) for y in (-15, -15 + spacing)]
         stations.append((0, 0))
         hits = native_query(

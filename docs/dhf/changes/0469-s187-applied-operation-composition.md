@@ -4,7 +4,7 @@
 **Baseline:** v0.2.2, DEV `824feb8da72ef0340e55e20b1313a0e03070466c`,
 immutable S186 `c24293ff2ef2b66966aec73e04caa7cc39e80821`.
 **Issues:** #1178, #475, #947, #988.
-**Status:** Design under review. No new CAD behavior or native test result claimed.
+**Status:** Implemented candidate on the isolated S187 branch. Full primary candidate run 51954861267 passed. Additional history and consuming-cut witnesses are included in the subsequent candidate; permanent step acceptance is not yet claimed.
 
 ## 1. User-visible objective
 
@@ -450,3 +450,37 @@ contract. If evidence requires independently scoped geometry or topology
 changes, record those separately and allocate a subsequent step when
 approved; do not call a partial milestone the completion of #475.
 No release or MAIN promotion is requested by this design.
+
+
+## 9. Implementation evidence
+
+The first implementation replaced the producer-dependent group and
+mirror guards with the common relation/command-span admission. Eight
+production modules changed (346 additions, 329 deletions). The redundant
+additive demand set was removed. The existing command-response contract
+already handles Loft through exact timeline inspection, so no additional
+Loft condition was added.
+
+- Initial static/type/format failures in 51953312695 and 51953726583
+  were corrected. The architecture dependency test now restricts the
+  generic source policy to semantic IR and pattern operation types.
+- Native run 51953970462 passed all existing tests and the new
+  dependent box/extrusion group witnesses. Its two new Loft tests failed
+  the station check because the test incorrectly moved the original
+  on an even centered row. The public center-alignment contract keeps
+  the original fixed. The independent expectation was corrected to
+  [0, pitch] for count two and [-pitch, 0, pitch] for count three.
+- [Full candidate 51954861267](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/51954861267)
+  on 4a21a4d0 passed static, 2,795 unit, 518 integration, 986 backend
+  cases and generated-document validation. Both Loft join and cut
+  saved count/pitch edits and the dependent non-cylinder groups passed.
+- Additional native witnesses exercise cut-then-join, earlier direct
+  join, single immediate join mirror and non-Draft consuming cut-row
+  mirror. Their qualification belongs to the final candidate.
+
+The Loft witness is a two-section rectangular frustum, not yet the
+complete #988 double-dovetail clamp consumer. The existing bounded
+symbolic cylinder lowering is relocated, not generalized to all
+primitive placements. Shell topology retains the existing proven
+producer-specific mapping locally. Neither #475 closure nor new
+ordinary body-pattern Boolean support is claimed.
