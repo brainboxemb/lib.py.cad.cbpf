@@ -191,7 +191,11 @@ retain the detailed feature history and limitations.
   A selected join and its dependent cut can be repeated together
   on the same solid. Rectangular groups and feature mirrors have
   been exercised with cylinder, box and detached sketch extrusion
-  joins.
+  joins. A rectangular group can also select an earlier cut and an
+  immediate box join. The immediate box join can be mirrored or
+  repeated after a later unrelated cut. A consuming named extrusion
+  cut and its own default linear row can be mirrored without a
+  Draft-specific rule.
 
 - **Fixed:** A direct two-section Loft join or cut can be selected
   in an editable centered linear row. For example:

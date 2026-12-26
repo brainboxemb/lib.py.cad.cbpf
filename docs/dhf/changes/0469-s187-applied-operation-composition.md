@@ -4,7 +4,7 @@
 **Baseline:** v0.2.2, DEV `824feb8da72ef0340e55e20b1313a0e03070466c`,
 immutable S186 `c24293ff2ef2b66966aec73e04caa7cc39e80821`.
 **Issues:** #1178, #475, #947, #988.
-**Status:** Implemented candidate on the isolated S187 branch. Full primary candidate run 51954861267 passed. Additional history and consuming-cut witnesses are included in the subsequent candidate; permanent step acceptance is not yet claimed.
+**Status:** Implemented and primary-qualified candidate on the isolated S187 branch. Full primary candidate 51956003443 passed. Permanent step acceptance is not yet claimed.
 
 ## 1. User-visible objective
 
@@ -474,9 +474,11 @@ Loft condition was added.
   on 4a21a4d0 passed static, 2,795 unit, 518 integration, 986 backend
   cases and generated-document validation. Both Loft join and cut
   saved count/pitch edits and the dependent non-cylinder groups passed.
-- Additional native witnesses exercise cut-then-join, earlier direct
-  join, single immediate join mirror and non-Draft consuming cut-row
-  mirror. Their qualification belongs to the final candidate.
+- [Full candidate 51956003443](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/51956003443)
+  on 1d8698df passed static, 2,795 unit, 518 integration and 990 native
+  backend cases, including all four additional history and non-Draft
+  consuming-cut witnesses. Generated documentation validation passed.
+  The remaining changes after that run are documentation only.
 
 The Loft witness is a two-section rectangular frustum, not yet the
 complete #988 double-dovetail clamp consumer. The existing bounded

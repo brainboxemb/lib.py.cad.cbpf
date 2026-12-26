@@ -6,8 +6,8 @@ and feature mirror. Use the existing selected-source ledger for
 receiver-bound lowering. Move bounded primitive placement and shell
 topology rules out of generic source admission. Public API and neutral
 IR unchanged. Candidate primary 51954861267 passed including Loft join
-and cut saved edits and box/extrusion dependent groups. Final candidate
-and permanent archive acceptance remain required. No runtime or
+and cut saved edits and box/extrusion dependent groups. Candidate 51956003443 also passed the added history and consuming-cut
+mirror witnesses (990 backend cases). Permanent archive acceptance remains required. No runtime or
 production parity change.
 
 # Step0186 — Applied pattern replay (Accepted)
