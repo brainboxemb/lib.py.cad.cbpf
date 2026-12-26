@@ -1316,24 +1316,6 @@
   {
     "owner": "forge",
     "scope": "primary",
-    "source": "tests/integration/forge/test_applied_additive_pattern_native.py",
-    "line": 280,
-    "test": "test_applied_additive_row_saved_edits",
-    "contract": "Given: A direct join or a consumed extrusion tool on one plate.\nWhen: Repeat the join in a row and edit the saved count and spacing.\nThen: Keep the exact joined feature and independently measured material.",
-    "documentation_status": "documented"
-  },
-  {
-    "owner": "forge",
-    "scope": "primary",
-    "source": "tests/integration/forge/test_applied_additive_pattern_native.py",
-    "line": 407,
-    "test": "test_applied_additive_modes_saved_edits",
-    "contract": "Given: A direct cylindrical join on a plate.\nWhen: Repeat in a grid, around an axis or along a turning path.\nThen: Preserve the selected feature and measured stations after saved edits.",
-    "documentation_status": "documented"
-  },
-  {
-    "owner": "forge",
-    "scope": "primary",
     "source": "tests/integration/forge/test_automatic_pattern_native.py",
     "line": 11,
     "test": "test_automatic_pattern_saved_native_edits",
@@ -4188,34 +4170,16 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/solidcraft/test_applied_pattern_plans.py",
-    "line": 104,
+    "line": 102,
     "test": "test_additive_pattern_binds_one_native_join",
-    "contract": "Given: A direct additive primitive or finite sketch extrusion.\nWhen: Plan a pattern of the exact applied join.\nThen: Bind one feature without creating or combining tool bodies.",
+    "contract": "Given: A direct additive primitive or face-attached extrusion.\nWhen: Plan a rectangular pattern of the exact applied join.\nThen: Bind one native feature without creating or combining tool bodies.",
     "documentation_status": "documented"
   },
   {
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/solidcraft/test_applied_pattern_plans.py",
-    "line": 180,
-    "test": "test_additive_pattern_demand_preserves_other_join_plans",
-    "contract": "Given: A detached sketch join selected by a pattern or mirror.\nWhen: Collect the exact applied-operation demand.\nThen: Only a singular additive pattern requests direct sketch lowering.",
-    "documentation_status": "documented"
-  },
-  {
-    "owner": "unit.backend",
-    "scope": "source",
-    "source": "tests/unit/backend/solidcraft/test_applied_pattern_plans.py",
-    "line": 205,
-    "test": "test_separate_tool_pattern_binds_consuming_join",
-    "contract": "Given: A named detached extrusion that remains a separate tool.\nWhen: Plan an immediate default linear row.\nThen: Select the consuming join, not the independent tool extrusion.",
-    "documentation_status": "documented"
-  },
-  {
-    "owner": "unit.backend",
-    "scope": "source",
-    "source": "tests/unit/backend/solidcraft/test_applied_pattern_plans.py",
-    "line": 230,
+    "line": 142,
     "test": "test_modifier_pattern_binds_exact_feature",
     "contract": "Given: A neutral modifier after a cut pattern on one receiver.\nWhen: Plan the rectangular repetition of the exact modifier result.\nThen: Bind the modifier, not the preceding cut or its pattern.",
     "documentation_status": "documented"
@@ -4224,7 +4188,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/solidcraft/test_applied_pattern_plans.py",
-    "line": 279,
+    "line": 191,
     "test": "test_group_binds_supported_immediate_join",
     "contract": "Given: A direct cut followed by an immediate cylinder join.\nWhen: Plan a rectangular pattern selecting both exact operations.\nThen: Bind the two target-bound commands in their original order.",
     "documentation_status": "documented"
@@ -4233,7 +4197,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/solidcraft/test_applied_pattern_plans.py",
-    "line": 335,
+    "line": 247,
     "test": "test_pattern_omission_command_numbers",
     "contract": "Given: Initial omission indices with independently known copy numbers.\nWhen: Translate a neutral feature pattern to its SolidCraft command.\nThen: Preserve symbolic quantities and exclude only the requested copies.",
     "documentation_status": "documented"
@@ -4242,7 +4206,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/solidcraft/test_applied_pattern_plans.py",
-    "line": 391,
+    "line": 303,
     "test": "test_sheet_feature_pattern_rejects_omission_before_execution",
     "contract": "Given: A flat sheet and a supported applied sketch extrusion cut.\nWhen: Plan the same rectangular cut pattern with and without omission.\nThen: Preserve the supported sheet pattern and reject sheet omission.",
     "documentation_status": "documented"
@@ -4251,7 +4215,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/solidcraft/test_applied_pattern_plans.py",
-    "line": 437,
+    "line": 349,
     "test": "test_recursive_repeat_plan_binds_prior_command",
     "contract": "Given: A direct cut followed by a same-body repeat.\nWhen: Repeat the generated features with another operation.\nThen: Bind only the prior repeat command on the exact receiver.",
     "documentation_status": "documented"
@@ -4260,7 +4224,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/solidcraft/test_applied_pattern_plans.py",
-    "line": 467,
+    "line": 379,
     "test": "test_recursive_full_group_plan_retains_explicit_seed_and_repeats",
     "contract": "Given: A cut, chamfer, pattern and feature mirror.\nWhen: Mirror the complete group.\nThen: Bind the four exact preceding feature-producing commands.",
     "documentation_status": "documented"
@@ -4269,7 +4233,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/solidcraft/test_applied_pattern_plans.py",
-    "line": 498,
+    "line": 410,
     "test": "test_empty_repeat_mirror_effect_is_derived_from_exact_selection",
     "contract": "Given: A pattern with authored count and omission, then a feature mirror.\nWhen: Select copies only or also select the original cut.\nThen: Expect an unchanged receiver only when every selected source is empty.",
     "documentation_status": "documented"
@@ -4278,7 +4242,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/solidcraft/test_applied_pattern_plans.py",
-    "line": 553,
+    "line": 465,
     "test": "test_signed_pattern_omission_preserves_authored_wire",
     "contract": "Given: Initial physical omissions and independently known logical slots.\nWhen: Translate signed pitches with authored alignment and reversal.\nThen: Preserve the signed values, reversal flags and exact omitted slots.",
     "documentation_status": "documented"
@@ -4287,7 +4251,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/solidcraft/test_applied_pattern_plans.py",
-    "line": 600,
+    "line": 512,
     "test": "test_applied_span_requires_exact_bound_target",
     "contract": "Given: A resolved span and a separately validated consuming index.\nWhen: Check target and tool binding for the selected feature commands.\nThen: Require an existing target; allow only the exact consuming tool.",
     "documentation_status": "documented"
@@ -4296,7 +4260,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/solidcraft/test_applied_pattern_plans.py",
-    "line": 629,
+    "line": 541,
     "test": "test_feature_span_identity_is_independent_of_label",
     "contract": "Given: Two applied cuts and their planned receiver ancestry.\nWhen: Resolve complete, missing, unrelated or overlapping feature spans.\nThen: Admit only the exact nonoverlapping spans regardless of feature labels.",
     "documentation_status": "documented"
@@ -4305,7 +4269,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/solidcraft/test_applied_pattern_plans.py",
-    "line": 657,
+    "line": 569,
     "test": "test_literal_moved_cylinder_keeps_applied_pattern_span",
     "contract": "Given: A literal translated cylinder used in a rectangular join repeat.\nWhen: Select that join alone or together with an earlier cut.\nThen: Preserve the direct feature span even on a non-default grid.",
     "documentation_status": "documented"
@@ -6726,7 +6690,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/solidcraft/test_unqualified_pattern_sources.py",
-    "line": 58,
+    "line": 64,
     "test": "test_modifier_source_is_identified_but_not_realized",
     "contract": "Given: An exact edge modifier result selected by a neutral pattern.\nWhen: Plan the earlier modifier after an intervening body move.\nThen: Reject unsupported realization before executing a CAD command.",
     "documentation_status": "documented"
@@ -6735,7 +6699,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/solidcraft/test_unqualified_pattern_sources.py",
-    "line": 83,
+    "line": 89,
     "test": "test_group_cannot_bypass_additive_scope",
     "contract": "Given: A group containing a join outside the supported additive scope.\nWhen: Plan the group together with a separate cut.\nThen: Reject before executing a SolidCraft command.",
     "documentation_status": "documented"
@@ -6744,7 +6708,7 @@
     "owner": "unit.backend",
     "scope": "source",
     "source": "tests/unit/backend/solidcraft/test_unqualified_pattern_sources.py",
-    "line": 124,
+    "line": 130,
     "test": "test_group_rejects_unsupported_composite_tool",
     "contract": "Given: A composite cutter outside the supported primitive union.\nWhen: Plan both applied operations as one rectangular group.\nThen: Reject the unsupported tool without substituting a body copy.",
     "documentation_status": "documented"
