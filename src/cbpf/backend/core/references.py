@@ -8,7 +8,6 @@ from typing import Generic, TypeVar
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.shape import (
     BodyCopyIR,
-    BodyMoveIR,
     BodyPatternIR,
     BodyRenameIR,
     BooleanIR,
@@ -17,6 +16,7 @@ from cbpf.ir.shape import (
     HoleIR,
     PlasticIR,
     ShellIR,
+    Translation3DIR,
 )
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
@@ -129,7 +129,7 @@ def local_owner_orientation(reference: Face) -> Frame:
             geometry,
             (
                 BodyCopyIR,
-                BodyMoveIR,
+                Translation3DIR,
                 BodyPatternIR,
                 BodyRenameIR,
                 EdgeModifierIR,

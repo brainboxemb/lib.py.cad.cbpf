@@ -8,7 +8,7 @@ from cbpf.ir import (
     Circle2DIR,
     ExtrudeIR,
     Rectangle2DIR,
-    ShapeIR,
+    Shape3DIR,
     SketchIR,
 )
 from cbpf.ir.parameter import ParameterIR
@@ -27,23 +27,23 @@ def test_historical_cap_targets_current_receiver():
           front's symbolic origin and no topology selection.
     """
     depth = ParameterIR("depth_mm", LiteralIR(10), "mm")
-    base = ShapeIR(
+    base = Shape3DIR(
         ExtrudeIR(SketchIR("Base", Plane.XZ, (Rectangle2DIR(60, 40),)), depth)
     )
-    guide = ShapeIR(
+    guide = Shape3DIR(
         ExtrudeIR(
             SketchIR("Guide", Reference(base, "back"), (Rectangle2DIR(20, 10),)), 3
         )
     )
-    joined = ShapeIR(BooleanIR(base, guide))
-    cut = ShapeIR(
+    joined = Shape3DIR(BooleanIR(base, guide))
+    cut = Shape3DIR(
         ExtrudeIR(
             SketchIR("Cut", Reference(base, "front"), (Circle2DIR(4),)),
             2,
             Direction.NEGATIVE,
         )
     )
-    plan = ShapeTranslator().translate_shape(ShapeIR(BooleanIR(joined, cut, "cut")))
+    plan = ShapeTranslator().translate_shape(Shape3DIR(BooleanIR(joined, cut, "cut")))
 
     assert len(plan) == 3
     assert plan[1].target == 0
@@ -64,9 +64,9 @@ def test_unrelated_historical_owner_is_rejected():
     When: The adapter plans the cut on the second owner.
     Then: The exact receiver boundary prevents the unrelated operation.
     """
-    first = ShapeIR(ExtrudeIR(Rectangle2DIR(60, 40), 10))
-    second = ShapeIR(ExtrudeIR(Rectangle2DIR(60, 40), 10))
-    cut = ShapeIR(
+    first = Shape3DIR(ExtrudeIR(Rectangle2DIR(60, 40), 10))
+    second = Shape3DIR(ExtrudeIR(Rectangle2DIR(60, 40), 10))
+    cut = Shape3DIR(
         ExtrudeIR(
             SketchIR("Cut", Reference(first, "top"), (Circle2DIR(4),)),
             2,
@@ -74,4 +74,4 @@ def test_unrelated_historical_owner_is_rejected():
         )
     )
     with pytest.raises(ForgeError, match="exact unshifted Boolean source"):
-        ShapeTranslator().translate_shape(ShapeIR(BooleanIR(second, cut, "cut")))
+        ShapeTranslator().translate_shape(Shape3DIR(BooleanIR(second, cut, "cut")))

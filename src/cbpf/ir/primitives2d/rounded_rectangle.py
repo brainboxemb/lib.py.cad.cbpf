@@ -5,7 +5,7 @@ from typing import Self
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.primitives2d.profile import (
-    SketchEntityIR,
+    Entity2DIR,
     invalid_contour,
     validate_position,
 )
@@ -13,7 +13,7 @@ from cbpf.ir.scalar import ScalarIR, scalar_value
 
 
 @dataclass(frozen=True)
-class RoundedRectangle2DIR(SketchEntityIR):
+class RoundedRectangle2DIR(Entity2DIR):
     """Centered rectangle with four equal exact corner radii."""
 
     length: float | ScalarIR

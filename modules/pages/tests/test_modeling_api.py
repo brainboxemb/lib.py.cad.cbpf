@@ -380,7 +380,9 @@ def test_current_reader_distinguishes_creators_and_receivers(
     components = (api / "components/_index.md").read_text()
     drawings = (api / "drawings/_index.md").read_text()
     materials = (api / "materials/_index.md").read_text()
-    body = (api / "body/_index.md").read_text()
+    solid = (api / "shape3d/_index.md").read_text()
+    assert not (api / "body").exists()
+    assert not (api / "shape").exists()
     planar = (api / "shape2d/_index.md").read_text()
     named = (api / "shape2d/named-geometry/_index.md").read_text()
     assert 'title: "Shape2D"' in planar
@@ -438,9 +440,11 @@ def test_current_reader_distinguishes_creators_and_receivers(
     assert root.index("### Create geometry") < root.index(
         "### Work with existing geometry"
     )
-    assert root.index("[Primitives 3D](primitives3d/)") < root.index("[Shape](shape/)")
+    assert root.index("[Primitives 3D](primitives3d/)") < root.index(
+        "[Shape3D](shape3d/)"
+    )
     assert "[Box](primitives3d/#primitives3d-box) — Constructor" in root
-    assert "[Shape.on](transformations/#transformations-on) — Method" in root
+    assert "[Shape3D.on](transformations/#transformations-on) — Method" in root
     assert "[Component.on](components/#components-on-component) — Method" in root
     assert "[Occurrence.on](components/#components-on-occurrence) — Method" in root
     assert root.count("{{< forge-api-categories >}}") == 1
@@ -449,7 +453,7 @@ def test_current_reader_distinguishes_creators_and_receivers(
     assert root.count("{{< /forge-api-category >}}") == 5
     assert "[Complete operation index](#modeling-api)" in root
     assert "[Cheatsheet](../cheatsheet/)" in root
-    assert "[Shape operations](../shape/)" in primitive
+    assert "[Shape3D operations](../shape3d/)" in primitive
     assert '{{< forge-details "Complete examples" >}}' in primitive
     assert '{{< forge-details "Support and verification" >}}' in primitive
     assert "{{< /forge-details >}}" in primitive
@@ -474,10 +478,12 @@ def test_current_reader_distinguishes_creators_and_receivers(
     assert primitive.index("#### Tube {#primitives3d-tube}") < primitive.index(
         "#### Hole.on {#primitives3d-hole-on}"
     )
-    assert "[Shape.on](../api/transformations/#transformations-on) | Method |" in cheat
+    assert (
+        "[Shape3D.on](../api/transformations/#transformations-on) | Method |" in cheat
+    )
     assert "[Box](../api/primitives3d/#primitives3d-box) | Constructor |" in cheat
 
-    on = positioning.split("#### Shape.on {#transformations-on}", 1)[1]
+    on = positioning.split("#### Shape3D.on {#transformations-on}", 1)[1]
     on = on.split("\n#### ", 1)[0]
     assert on.index("**Usage**") < on.index("**Syntax**")
     assert on.count("Place the local bottom on a target datum.") == 1
@@ -526,7 +532,7 @@ def test_current_reader_distinguishes_creators_and_receivers(
     for origin, name, legacy in (
         ("components", "material", components),
         ("components", "with-material", components),
-        ("body", "with-material", body),
+        ("shape3d", "with-material", solid),
     ):
         anchor = f"{origin}-{name}"
         assert f"{{#{anchor}}}" in materials

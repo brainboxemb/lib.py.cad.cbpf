@@ -5,17 +5,21 @@ import math
 
 import pytest
 
-from cbpf.ir import ModelIR, ShapeIR
+from cbpf.ir import ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.configuration import ConfigurationIR, SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
-from cbpf.ir.primitives2d.contour import ContourIR, ContourVertexIR, LineSegmentIR
-from cbpf.ir.primitives2d.open_chain import OpenChainIR, TangentArcSegmentIR
+from cbpf.ir.primitives2d.path import (
+    LineSegmentIR,
+    PathIR,
+    PathVertexIR,
+    TangentArcSegmentIR,
+)
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.primitives3d.hole import CounterboreIR, Depth, HoleIR
 from cbpf.ir.scalar import LiteralIR, scale_scalar
-from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BodyRotateIR, BooleanIR
+from cbpf.ir.shape import BodyPatternIR, BodyRotateIR, BooleanIR, Move3DIR
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetContourFlangeIR,
@@ -27,7 +31,7 @@ from cbpf.ir.sheet_metal import (
     SheetRuleIR,
 )
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR, StraightSlot2DIR
-from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
+from cbpf.ir.sketch_pattern import LocalSourceIR, RectangularPatternIR
 from cbpf.shared.geometry import Anchor, Axis, Edges, Plane
 
 
@@ -49,8 +53,8 @@ def test_adapter_sheet_pattern_suppression_saved_edits(
         (Circle2DIR(4, (-15, 35)), Circle2DIR(4, (-5, 35))),
         offset=2,
     )
-    cut = ShapeIR(BooleanIR(_blank(depth), ShapeIR(ExtrudeIR(openings, -4)), "cut"))
-    repeated = ShapeIR(
+    cut = Shape3DIR(BooleanIR(_blank(depth), Shape3DIR(ExtrudeIR(openings, -4)), "cut"))
+    repeated = Shape3DIR(
         BodyPatternIR(
             cut,
             "rectangular",
@@ -66,13 +70,18 @@ def test_adapter_sheet_pattern_suppression_saved_edits(
     line = SketchIR(
         "Fold line",
         Plane.XY,
-        (),
-        open_chain=OpenChainIR(
-            ((20, scale_scalar(depth, -0.5)), (20, scale_scalar(depth, 0.5))),
-            (LineSegmentIR("fold_line"),),
+        (
+            PathIR(
+                (
+                    PathVertexIR((20, scale_scalar(depth, -0.5))),
+                    PathVertexIR((20, scale_scalar(depth, 0.5))),
+                ),
+                (LineSegmentIR("fold_line"),),
+                closed=False,
+            ),
         ),
     )
-    folded = ShapeIR(SheetFoldIR(repeated, line, 90, (-30, 0, 0)), name="Sheet")
+    folded = Shape3DIR(SheetFoldIR(repeated, line, 90, (-30, 0, 0)), name="Sheet")
     design = output / "absent.sc"
     query = native_query
     with native_session(output, command, role="build") as backend:
@@ -296,14 +305,19 @@ def test_adapter_fold_saved_edits(line_kind, native_case, native_session, native
         line = SketchIR(
             "Fold line",
             Plane.XY,
-            (),
-            open_chain=OpenChainIR(
-                ((x, scale_scalar(depth, -0.5)), (x, scale_scalar(depth, 0.5))),
-                (LineSegmentIR("fold_line"),),
+            (
+                PathIR(
+                    (
+                        PathVertexIR((x, scale_scalar(depth, -0.5))),
+                        PathVertexIR((x, scale_scalar(depth, 0.5))),
+                    ),
+                    (LineSegmentIR("fold_line"),),
+                    closed=False,
+                ),
             ),
         )
     model = ModelIR(
-        (ShapeIR(SheetFoldIR(source, line, angle, (-30, 0, 0)), name="Sheet"),)
+        (Shape3DIR(SheetFoldIR(source, line, angle, (-30, 0, 0)), name="Sheet"),)
     )
     design = output / "model.sc"
     with native_session(output, command, role="build") as backend:
@@ -351,7 +365,7 @@ def test_adapter_edge_flange_saved_edits(native_case, native_session, native_que
     angle = ParameterIR("angle_deg", LiteralIR(90), "deg")
     model = ModelIR(
         (
-            ShapeIR(
+            Shape3DIR(
                 SheetEdgeFlangeIR(_blank(40), ((40, 0, 2),), height, angle),
                 name="Sheet",
             ),
@@ -391,7 +405,7 @@ def test_adapter_edge_flange_saved_edits(native_case, native_session, native_que
 
 
 def _blank(depth):
-    return ShapeIR(
+    return Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, depth),)),
             SheetRuleIR("Sheet Rule", 2, 2),
@@ -486,7 +500,7 @@ def test_adapter_hem_saved_edits(native_case, native_session, native_query):
     length = ParameterIR("length_mm", LiteralIR(12), "mm")
     gap = ParameterIR("gap_mm", LiteralIR(4), "mm")
     model = ModelIR(
-        (ShapeIR(SheetHemIR(_blank(40), ((40, 0, 2),), length, gap), name="Sheet"),)
+        (Shape3DIR(SheetHemIR(_blank(40), ((40, 0, 2),), length, gap), name="Sheet"),)
     )
     design = output / "model.sc"
     with native_session(output, command, role="build") as backend:
@@ -527,12 +541,20 @@ def test_adapter_path_flange_saved_edits(native_case, native_session, native_que
     path = SketchIR(
         "Path",
         Plane.XZ,
-        (),
-        open_chain=OpenChainIR(((40, 2), (40, endpoint)), (LineSegmentIR("path1"),)),
+        (
+            PathIR(
+                (
+                    PathVertexIR((40, 2)),
+                    PathVertexIR((40, endpoint)),
+                ),
+                (LineSegmentIR("path1"),),
+                closed=False,
+            ),
+        ),
     )
     model = ModelIR(
         (
-            ShapeIR(
+            Shape3DIR(
                 SheetPathFlangeIR(_blank(40), (40, 0, 2), path, radius), name="Sheet"
             ),
         )
@@ -574,7 +596,7 @@ def test_adapter_perforate_saved_edits(native_case, native_session, native_query
     diameter = ParameterIR("diameter_mm", LiteralIR(5), "mm")
     pitch = ParameterIR("pitch_mm", LiteralIR(10), "mm")
     margin = ParameterIR("margin_mm", LiteralIR(5), "mm")
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(60, 40),)),
             SheetRuleIR("Sheet Rule", 2, 2),
@@ -583,7 +605,7 @@ def test_adapter_perforate_saved_edits(native_case, native_session, native_query
     )
     model = ModelIR(
         (
-            ShapeIR(
+            Shape3DIR(
                 SheetPerforateIR(blank, diameter, pitch, margin, "square"),
                 name="Sheet",
             ),
@@ -643,8 +665,8 @@ def test_adapter_sheet_cut_pattern_fold_saved_edits(
         ),
         offset=2,
     )
-    cut = ShapeIR(BooleanIR(blank, ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
-    repeated = ShapeIR(
+    cut = Shape3DIR(BooleanIR(blank, Shape3DIR(ExtrudeIR(sketch, -4)), "cut"))
+    repeated = Shape3DIR(
         BodyPatternIR(
             cut,
             "rectangular",
@@ -657,7 +679,7 @@ def test_adapter_sheet_cut_pattern_fold_saved_edits(
             operation_refs=(0,),
         )
     )
-    root = ShapeIR(
+    root = Shape3DIR(
         SheetFoldIR(repeated, ((20, -60), (20, 60)), 90, (-30, 0, 0)),
         name="Sheet",
     )
@@ -725,8 +747,8 @@ def test_adapter_sheet_components_saved_edits(
         (Circle2DIR(4, (-15, -45)), Circle2DIR(4, (-15, -35))),
         offset=2,
     )
-    cut = ShapeIR(BooleanIR(blank, ShapeIR(ExtrudeIR(openings, -4)), "cut"))
-    repeated = ShapeIR(
+    cut = Shape3DIR(BooleanIR(blank, Shape3DIR(ExtrudeIR(openings, -4)), "cut"))
+    repeated = Shape3DIR(
         BodyPatternIR(
             cut,
             "rectangular",
@@ -739,11 +761,11 @@ def test_adapter_sheet_components_saved_edits(
             operation_refs=(0,),
         )
     )
-    folded = ShapeIR(
+    folded = Shape3DIR(
         SheetFoldIR(repeated, ((20, -60), (20, 60)), 90, (-30, 0, 0)),
         name="Sheet",
     )
-    second = ShapeIR(
+    second = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(20, 30),)),
             SheetRuleIR("Sheet Rule", 3, 3),
@@ -1000,7 +1022,7 @@ def test_adapter_sheet_counterbore_and_formed_cuts(
     """
     output, command = native_case(f"sheet_counterbore_and_formed_cuts_{component}")
     seat_depth = ParameterIR("seat_depth_mm", LiteralIR(0.4), "mm")
-    bore = ShapeIR(
+    bore = Shape3DIR(
         HoleIR(
             _blank(40),
             3.2,
@@ -1010,11 +1032,11 @@ def test_adapter_sheet_counterbore_and_formed_cuts(
             CounterboreIR(4, seat_depth),
         )
     )
-    folded = ShapeIR(SheetFoldIR(bore, ((20, -20), (20, 20)), 90, (-30, 0, 0)))
+    folded = Shape3DIR(SheetFoldIR(bore, ((20, -20), (20, 20)), 90, (-30, 0, 0)))
     opening = SketchIR("Web opening", Plane.XY, (Circle2DIR(4, (0, 10)),), offset=2)
-    cut = ShapeIR(BooleanIR(folded, ShapeIR(ExtrudeIR(opening, -4)), "cut"))
-    wall_tool = ShapeIR(CylinderIR(3, 10, Axis.X), position=(20, -10, 12))
-    result = ShapeIR(BooleanIR(cut, wall_tool, "cut"), name="Sheet")
+    cut = Shape3DIR(BooleanIR(folded, Shape3DIR(ExtrudeIR(opening, -4)), "cut"))
+    wall_tool = Shape3DIR(CylinderIR(3, 10, Axis.X), position=(20, -10, 12))
+    result = Shape3DIR(BooleanIR(cut, wall_tool, "cut"), name="Sheet")
     owner = ComponentIR("Formed part", (result,))
     model = ModelIR((owner if component else result,))
     design = output / "model.sc"
@@ -1089,13 +1111,13 @@ def test_adapter_sheet_contour_ordinary_hole(
     """
     output, command = native_case(f"sheet_contour_ordinary_hole_{component}")
     diameter = ParameterIR("bore_mm", LiteralIR(3.2), "mm")
-    chain = OpenChainIR(
+    chain = PathIR(
         (
-            (43, -2),
-            (56.85, -2),
-            (58.35, -3.5),
-            (58.35, -16.3),
-            (56.41340572836789, -14.61654428313933),
+            PathVertexIR((43, -2)),
+            PathVertexIR((56.85, -2)),
+            PathVertexIR((58.35, -3.5)),
+            PathVertexIR((58.35, -16.3)),
+            PathVertexIR((56.41340572836789, -14.61654428313933)),
         ),
         (
             LineSegmentIR("leg"),
@@ -1103,13 +1125,14 @@ def test_adapter_sheet_contour_ordinary_hole(
             LineSegmentIR("return"),
             TangentArcSegmentIR("curl"),
         ),
+        closed=False,
     )
-    contour = SketchIR("Contour", Plane.XZ, (), open_chain=chain)
-    sheet = ShapeIR(
+    contour = SketchIR("Contour", Plane.XZ, (chain,))
+    sheet = Shape3DIR(
         SheetContourFlangeIR(contour, SheetRuleIR("Spring Rule", 0.7, 0.8, 0.42), 8.4),
         name="Spring",
     )
-    result = ShapeIR(
+    result = Shape3DIR(
         HoleIR(sheet, diameter, Depth.THROUGH_ALL, (45.5, -4.2, -2), None),
         name="Spring",
     )
@@ -1192,7 +1215,7 @@ def test_adapter_independent_sheet_sketch_patterns(
         ),
         patterns=tuple(
             RectangularPatternIR(
-                PatternSourceIR(index),
+                LocalSourceIR("entity", index),
                 count,
                 pitch,
                 1,
@@ -1210,8 +1233,8 @@ def test_adapter_independent_sheet_sketch_patterns(
         ),
         offset=2,
     )
-    cut = ShapeIR(BooleanIR(_blank(120), ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
-    folded = ShapeIR(
+    cut = Shape3DIR(BooleanIR(_blank(120), Shape3DIR(ExtrudeIR(sketch, -4)), "cut"))
+    folded = Shape3DIR(
         SheetFoldIR(cut, ((20, -60), (20, 60)), 90, (-30, 0, 0)),
         name="Sheet",
     )
@@ -1295,20 +1318,20 @@ def test_adapter_grouped_sheet_bodies_saved_edits(
     """
     output, command = native_case("grouped_sheet_bodies_saved_edits")
     thickness = ParameterIR("spring_thickness_mm", LiteralIR(3), "mm")
-    foot = ShapeIR(
+    foot = Shape3DIR(
         SheetFoldIR(_blank(120), ((20, -60), (20, 60)), 90, (-30, 0, 0)),
         name="Sheet",
     )
-    spring = ShapeIR(
+    spring = Shape3DIR(
         SheetBaseIR(
             SketchIR("Spring blank", Plane.XY, (Rectangle2DIR(20, 30),)),
             SheetRuleIR("Sheet Rule", thickness, 3),
         ),
         name="Spring",
     )
-    rotated = ShapeIR(BodyRotateIR(spring, (180, 0, 0)), name="Spring")
-    placed = ShapeIR(BodyMoveIR(rotated, (0, 100, 0)), name="Spring")
-    pin = ShapeIR(CylinderIR(4, 8), position=(60, 100, 0), name="Pin")
+    rotated = Shape3DIR(BodyRotateIR(spring, (180, 0, 0)), name="Spring")
+    placed = Shape3DIR(Move3DIR(rotated, (0, 100, 0)), name="Spring")
+    pin = Shape3DIR(CylinderIR(4, 8), position=(60, 100, 0), name="Pin")
     part = ComponentIR("Base", (foot, placed, pin))
     linked = OccurrenceIR(part, "Linked")
     assembly = ComponentIR(
@@ -1404,14 +1427,14 @@ def test_adapter_optional_cut_before_fold_in_linked_component(
         (Circle2DIR(4, (-15, 0)),),
         offset=2,
     )
-    cut = ShapeIR(BooleanIR(_blank(depth), ShapeIR(ExtrudeIR(required, -4)), "cut"))
+    cut = Shape3DIR(BooleanIR(_blank(depth), Shape3DIR(ExtrudeIR(required, -4)), "cut"))
     optional = SketchIR(
         "Optional",
         Plane.XY,
         (Circle2DIR(4, (-15, 35)),),
         patterns=(
             RectangularPatternIR(
-                PatternSourceIR(0),
+                LocalSourceIR("entity", 0),
                 2,
                 10,
                 1,
@@ -1426,17 +1449,22 @@ def test_adapter_optional_cut_before_fold_in_linked_component(
         ),
         offset=2,
     )
-    switched = ShapeIR(BooleanIR(cut, ShapeIR(ExtrudeIR(optional, -4)), "cut"))
+    switched = Shape3DIR(BooleanIR(cut, Shape3DIR(ExtrudeIR(optional, -4)), "cut"))
     line = SketchIR(
         "Fold line",
         Plane.XY,
-        (),
-        open_chain=OpenChainIR(
-            ((20, scale_scalar(depth, -0.5)), (20, scale_scalar(depth, 0.5))),
-            (LineSegmentIR("fold_line"),),
+        (
+            PathIR(
+                (
+                    PathVertexIR((20, scale_scalar(depth, -0.5))),
+                    PathVertexIR((20, scale_scalar(depth, 0.5))),
+                ),
+                (LineSegmentIR("fold_line"),),
+                closed=False,
+            ),
         ),
     )
-    folded = ShapeIR(SheetFoldIR(switched, line, 90, (-30, 0, 0)), name="Sheet")
+    folded = Shape3DIR(SheetFoldIR(switched, line, 90, (-30, 0, 0)), name="Sheet")
     part = ComponentIR("Rail", (folded,))
     linked = OccurrenceIR(part, "Linked")
     assembly = ComponentIR(
@@ -1552,19 +1580,26 @@ def test_adapter_independent_sheet_switches_saved_edits(
     switches = []
     for index, depth in enumerate(drivers):
         required = SketchIR("Required", Plane.XY, (Circle2DIR(4, (-15, 0)),), offset=2)
-        cut = ShapeIR(BooleanIR(_blank(depth), ShapeIR(ExtrudeIR(required, -4)), "cut"))
+        cut = Shape3DIR(
+            BooleanIR(_blank(depth), Shape3DIR(ExtrudeIR(required, -4)), "cut")
+        )
         optional = SketchIR("Optional", Plane.XY, (Circle2DIR(4, (-15, 35)),), offset=2)
-        switched = ShapeIR(BooleanIR(cut, ShapeIR(ExtrudeIR(optional, -4)), "cut"))
+        switched = Shape3DIR(BooleanIR(cut, Shape3DIR(ExtrudeIR(optional, -4)), "cut"))
         line = SketchIR(
             "Fold line",
             Plane.XY,
-            (),
-            open_chain=OpenChainIR(
-                ((20, scale_scalar(depth, -0.5)), (20, scale_scalar(depth, 0.5))),
-                (LineSegmentIR("fold_line"),),
+            (
+                PathIR(
+                    (
+                        PathVertexIR((20, scale_scalar(depth, -0.5))),
+                        PathVertexIR((20, scale_scalar(depth, 0.5))),
+                    ),
+                    (LineSegmentIR("fold_line"),),
+                    closed=False,
+                ),
             ),
         )
-        folded = ShapeIR(SheetFoldIR(switched, line, 90, (-30, 0, 0)), name="Sheet")
+        folded = Shape3DIR(SheetFoldIR(switched, line, 90, (-30, 0, 0)), name="Sheet")
         definitions.append(ComponentIR(f"Rail{index}", (folded,)))
         switches.append(SuppressionSwitchIR(switched, depth, 100))
     linked = OccurrenceIR(definitions[0], "Linked")
@@ -1836,8 +1871,8 @@ def test_adapter_bracket_semantic_edge_names(
         if named
         else Edges.from_anchor(Anchor.TOP + Anchor.LEFT)
     )
-    long = ShapeIR(SheetEdgeFlangeIR(blank, front + back, height, position="inside"))
-    end = ShapeIR(
+    long = Shape3DIR(SheetEdgeFlangeIR(blank, front + back, height, position="inside"))
+    end = Shape3DIR(
         SheetEdgeFlangeIR(
             long,
             right,
@@ -1846,7 +1881,7 @@ def test_adapter_bracket_semantic_edge_names(
             position="inside",
         )
     )
-    model = ShapeIR(
+    model = Shape3DIR(
         SheetHemIR(end, left, 8),
         name="Sheet",
     )
@@ -1924,16 +1959,16 @@ def _bracket_blank():
     width = ParameterIR("width_mm", LiteralIR(120), "mm")
     depth = ParameterIR("depth_mm", LiteralIR(60), "mm")
     thickness = ParameterIR("thickness_mm", LiteralIR(2), "mm")
-    contour = ContourIR(
+    contour = PathIR(
         tuple(
-            ContourVertexIR(point, f"v{i}")
+            PathVertexIR(point, f"v{i}")
             for i, point in enumerate(
                 ((0, 0), (width, 0), (width, depth), (0, depth)), start=1
             )
         ),
         tuple(LineSegmentIR(f"side{i}") for i in range(1, 5)),
     )
-    return ShapeIR(
+    return Shape3DIR(
         SheetBaseIR(
             SketchIR("Base", Plane.XY, (contour,)),
             SheetRuleIR("Steel 2mm", thickness, 2, 0.44),
@@ -1999,16 +2034,16 @@ def test_adapter_semantic_sheet_owner(named, native_case, native_session, native
         blank = _blank(40)
         selection = Edges.from_anchor(Anchor.TOP + direction)
         if named:
-            contour = ContourIR(
+            contour = PathIR(
                 tuple(
-                    ContourVertexIR(point, f"v{i}")
+                    PathVertexIR(point, f"v{i}")
                     for i, point in enumerate(
                         ((-40, -20), (40, -20), (40, 20), (-40, 20)), start=1
                     )
                 ),
                 tuple(LineSegmentIR(f"side{i}") for i in range(1, 5)),
             )
-            blank = ShapeIR(
+            blank = Shape3DIR(
                 SheetBaseIR(
                     SketchIR("Blank", Plane.XY, (contour,)),
                     SheetRuleIR("Sheet Rule", 2, 2),
@@ -2018,7 +2053,7 @@ def test_adapter_semantic_sheet_owner(named, native_case, native_session, native
             selection = Edges.from_profile(
                 "side2" if direction == Anchor.RIGHT else "side4", sides="top"
             )
-        model = ShapeIR(SheetEdgeFlangeIR(blank, selection, size), name="Sheet")
+        model = Shape3DIR(SheetEdgeFlangeIR(blank, selection, size), name="Sheet")
         parts.append(ComponentIR(label, (model,)))
     first, second = parts
     linked = OccurrenceIR(first, "Linked")
@@ -2121,7 +2156,7 @@ def test_adapter_named_sheet_skin_direction(
     """
     output, command = native_case(f"sheet_named_skin_{side}")
     blank = _bracket_blank()
-    model = ShapeIR(
+    model = Shape3DIR(
         SheetEdgeFlangeIR(blank, Edges.from_profile("side2", sides=side), 20),
         name="Sheet",
     )

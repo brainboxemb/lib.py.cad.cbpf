@@ -14,18 +14,18 @@ from cbpf.backend.solidcraft.results import (
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import (
     BoxIR,
-    ContourIR,
-    ContourVertexIR,
     ExtrudeIR,
     LineSegmentIR,
     ModelIR,
-    ShapeIR,
+    PathIR,
+    PathVertexIR,
+    Shape3DIR,
     SketchIR,
     SphereIR,
 )
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, BooleanIR, SplitIR
+from cbpf.ir.shape import BooleanIR, Move3DIR, SplitIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep, Plane
 
@@ -93,8 +93,8 @@ def test_retention_plan(keep):
     When: Plan the model and bind the split command.
     Then: Preserve the terminal result and mode without changing the wire command.
     """
-    stock = ShapeIR(BoxIR(20, 8, 6), name="Stock")
-    model = ModelIR((ShapeIR(SplitIR(stock, Plane.YZ, keep)),))
+    stock = Shape3DIR(BoxIR(20, 8, 6), name="Stock")
+    model = ModelIR((Shape3DIR(SplitIR(stock, Plane.YZ, keep)),))
     original = model.to_dict()
     commands, roots = ShapeTranslator().plan_model(model)
     assert roots == (1,)
@@ -119,7 +119,7 @@ def test_retention_rejects_unqualified_primitive(keep):
     When: Request oriented retention in the bounded adapter.
     Then: Refuse before executing any CAD commands.
     """
-    model = ModelIR((ShapeIR(SplitIR(ShapeIR(SphereIR(6)), Plane.YZ, keep)),))
+    model = ModelIR((Shape3DIR(SplitIR(Shape3DIR(SphereIR(6)), Plane.YZ, keep)),))
     with pytest.raises(ForgeError, match="stable unannotated source"):
         ShapeTranslator().plan_model(model)
 
@@ -132,16 +132,16 @@ def test_retention_rejects_dynamic_side_membership(keep):
     Then: Preserve the former and reject the latter before CAD execution.
     """
     points = ((0, -6), (20, -6), (20, -2), (5, -2), (5, 2), (20, 2), (20, 6), (0, 6))
-    contour = ContourIR(
-        tuple(ContourVertexIR(point, f"v{i}") for i, point in enumerate(points)),
+    contour = PathIR(
+        tuple(PathVertexIR(point, f"v{i}") for i, point in enumerate(points)),
         tuple(LineSegmentIR(f"s{i}") for i in range(len(points))),
     )
-    stock = ShapeIR(ExtrudeIR(SketchIR("StockProfile", Plane.XY, (contour,)), 6))
-    complete = ModelIR((ShapeIR(SplitIR(stock, Plane.YZ)),))
+    stock = Shape3DIR(ExtrudeIR(SketchIR("StockProfile", Plane.XY, (contour,)), 6))
+    complete = ModelIR((Shape3DIR(SplitIR(stock, Plane.YZ)),))
     commands, roots = ShapeTranslator().plan_model(complete)
     assert roots == (len(commands) - 1,)
     assert commands[-1].result_role == "terminal_split"
-    model = ModelIR((ShapeIR(SplitIR(stock, Plane.YZ, keep)),))
+    model = ModelIR((Shape3DIR(SplitIR(stock, Plane.YZ, keep)),))
     with pytest.raises(ForgeError, match="Split retention requires Box"):
         ShapeTranslator().plan_model(model)
 
@@ -153,10 +153,10 @@ def test_retained_move_plan(keep):
     When: Plan the model and bind each exact prior result.
     Then: Use the existing Move commands without a scalar datum or copy.
     """
-    stock = ShapeIR(BoxIR(20, 8, 6), name="Stock")
-    retained = ShapeIR(SplitIR(stock, Plane.YZ, keep))
+    stock = Shape3DIR(BoxIR(20, 8, 6), name="Stock")
+    retained = Shape3DIR(SplitIR(stock, Plane.YZ, keep))
     distance = ParameterIR("move_mm", LiteralIR(15), "mm")
-    first = ShapeIR(BodyMoveIR(retained, (0, distance, 0)))
+    first = Shape3DIR(Move3DIR(retained, (0, distance, 0)))
     second = first.translated(3, 0, 1)
     model = ModelIR((second,))
     before = model.to_dict()
@@ -179,10 +179,10 @@ def test_retained_move_plan(keep):
             result.center_position()
         with pytest.raises(ForgeError):
             result.rotated(0, 0, 30)
-    witness = ShapeIR(BoxIR(2, 2, 2))
+    witness = Shape3DIR(BoxIR(2, 2, 2))
     for left, right in ((second, witness), (witness, second)):
         with pytest.raises(ForgeError):
-            ShapeTranslator().plan_model(ModelIR((ShapeIR(BooleanIR(left, right)),)))
+            ShapeTranslator().plan_model(ModelIR((Shape3DIR(BooleanIR(left, right)),)))
 
 
 @pytest.mark.verifies("VER-SC-SHAPE-SPLIT-MOVE-PLAN", id="TEST-KEEP-MOVE-BOTH")
@@ -191,10 +191,10 @@ def test_complete_partition_move_is_refused():
     When: Attempt direct neutral Move construction.
     Then: Never select an arbitrary member of the complete result.
     """
-    complete = ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, 6)), Plane.YZ))
+    complete = Shape3DIR(SplitIR(Shape3DIR(BoxIR(20, 8, 6)), Plane.YZ))
     for distance in (3, ParameterIR("move_mm", LiteralIR(3), "mm")):
         with pytest.raises(ForgeError):
-            BodyMoveIR(complete, (distance, 0, 0))
+            Move3DIR(complete, (distance, 0, 0))
 
 
 @pytest.mark.verifies("VER-SC-SHAPE-SPLIT-MOVE-PLAN", id="TEST-KEEP-MOVE-EFFECT")

@@ -10,11 +10,11 @@ from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.backend.solidcraft.results import ValidatedTransition, split_role_members
 from cbpf.backend.solidcraft.translators.plan import PlannedCommand
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.ir import BoxIR, ModelIR, ShapeIR, SphereIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR, SphereIR
 from cbpf.ir.component import material_ownership
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, SplitIR, SplitSideIR
+from cbpf.ir.shape import Move3DIR, SplitIR, SplitSideIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep, Plane
 
@@ -27,17 +27,17 @@ def test_one_split_for_two_independent_moves(reverse, symbolic, monkeypatch):
     When: Plan the model in either role order.
     Then: Emit one partition and bind each exact role once.
     """
-    shared_moves: list[BodyMoveIR] = []
+    shared_moves: list[Move3DIR] = []
     lower_transform = shape_translation.plan_transform
 
     def track_transform(shape, geometry, position, context):
-        if isinstance(geometry, BodyMoveIR):
+        if isinstance(geometry, Move3DIR):
             shared_moves.append(geometry)
         return lower_transform(shape, geometry, position, context)
 
     monkeypatch.setattr(shape_translation, "plan_transform", track_transform)
-    stock = ShapeIR(BoxIR(20, 8, 6), name="Stock")
-    producer = ShapeIR(SplitIR(stock, Plane.YZ))
+    stock = Shape3DIR(BoxIR(20, 8, 6), name="Stock")
+    producer = Shape3DIR(SplitIR(stock, Plane.YZ))
     distances = (
         {
             "positive": ParameterIR("positive_mm", LiteralIR(15), "mm"),
@@ -46,10 +46,10 @@ def test_one_split_for_two_independent_moves(reverse, symbolic, monkeypatch):
         if symbolic
         else {"positive": 15, "negative": -15}
     )
-    positive = ShapeIR(SplitSideIR(producer, Keep.POSITIVE)).translated(
+    positive = Shape3DIR(SplitSideIR(producer, Keep.POSITIVE)).translated(
         distances["positive"], 0, 0
     )
-    negative = ShapeIR(SplitSideIR(producer, Keep.NEGATIVE)).translated(
+    negative = Shape3DIR(SplitSideIR(producer, Keep.NEGATIVE)).translated(
         distances["negative"], 0, 0
     )
     objects = (negative, positive) if reverse else (positive, negative)
@@ -122,7 +122,9 @@ def test_one_split_for_two_independent_moves(reverse, symbolic, monkeypatch):
                 execution.operand, execution.operands, execution.fixed_operands
             )
         ordinary = (
-            ShapeIR(BoxIR(20, 8, 6)).rotated(0, 0, 10).translated(distances[role], 0, 0)
+            Shape3DIR(BoxIR(20, 8, 6))
+            .rotated(0, 0, 10)
+            .translated(distances[role], 0, 0)
         )
         ordinary_plan, ordinary_roots = ShapeTranslator().plan_model(
             ModelIR((ordinary,))
@@ -143,9 +145,9 @@ def test_untouched_sibling_and_ordered_continuation():
     When: Plan the two final material results.
     Then: Keep the sibling as an exact producer role without a dummy command.
     """
-    producer = ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, 6)), Plane.YZ))
-    positive = ShapeIR(SplitSideIR(producer, Keep.POSITIVE))
-    negative = ShapeIR(SplitSideIR(producer, Keep.NEGATIVE))
+    producer = Shape3DIR(SplitIR(Shape3DIR(BoxIR(20, 8, 6)), Plane.YZ))
+    positive = Shape3DIR(SplitSideIR(producer, Keep.POSITIVE))
+    negative = Shape3DIR(SplitSideIR(producer, Keep.NEGATIVE))
     moved = negative.translated(-15, 0, 0).translated(0, 3, 0)
     commands, roots = ShapeTranslator().plan_model(ModelIR((positive, moved)))
     assert roots == (ResultRef(1, "positive"), 3)
@@ -161,14 +163,14 @@ def test_independent_producers_are_not_deduplicated():
     Then: Realize each producer exactly once and keep their identities separate.
     """
     producers = tuple(
-        ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, 6)), Plane.YZ)) for _ in range(2)
+        Shape3DIR(SplitIR(Shape3DIR(BoxIR(20, 8, 6)), Plane.YZ)) for _ in range(2)
     )
     objects = tuple(
         root
         for producer in producers
         for root in (
-            ShapeIR(SplitSideIR(producer, Keep.POSITIVE)).translated(15, 0, 0),
-            ShapeIR(SplitSideIR(producer, Keep.NEGATIVE)),
+            Shape3DIR(SplitSideIR(producer, Keep.POSITIVE)).translated(15, 0, 0),
+            Shape3DIR(SplitSideIR(producer, Keep.NEGATIVE)),
         )
     )
     commands, roots = ShapeTranslator().plan_model(ModelIR(objects))
@@ -201,10 +203,10 @@ def test_role_transition_and_scope_refusals():
             split_role_members(command, invalid)
     with pytest.raises(ForgeError):
         split_role_members(SplitCommand(Plane.YZ, "Stock"), valid)
-    producer = ShapeIR(SplitIR(ShapeIR(SphereIR(6)), Plane.YZ))
+    producer = Shape3DIR(SplitIR(Shape3DIR(SphereIR(6)), Plane.YZ))
     model = ModelIR(
         tuple(
-            ShapeIR(SplitSideIR(producer, role))
+            Shape3DIR(SplitSideIR(producer, role))
             for role in (Keep.POSITIVE, Keep.NEGATIVE)
         )
     )

@@ -2,7 +2,8 @@
 
 import pytest
 
-from cbpf import Box, ForgeError
+from cbpf import Anchor, Box, ForgeError
+from cbpf.ir.shape import Move3DIR, Position3DIR
 
 
 @pytest.mark.parametrize("density", [0, -1, 1001, float("nan"), True])
@@ -40,3 +41,33 @@ def test_repeated_annotation_replaces_only_its_category():
     assert result.to_ir().appearance == "#112233"
     assert result.to_ir().material.name == "Second"
     assert original.to_ir().material is None
+
+
+def test_literal_placement_retains_original_annotation_and_operation():
+    """Given: A Box with material and explicit appearance.
+    When: Move, replace its material and position its top at an absolute target.
+    Then: Retain the exact source and avoid duplicating annotation fields.
+    """
+    source = (
+        Box(20, 10, 4)
+        .with_material("PETG", density_g_cm3=1.27)
+        .with_appearance("#112233")
+    )
+    moved = source.move(x=5)
+    assert isinstance(moved.to_ir().geometry, Move3DIR)
+    assert moved.to_ir().geometry.source is source.to_ir()
+    assert moved.to_ir().material is None
+    assert moved.to_ir().appearance is None
+    replaced = moved.with_material("PETG", density_g_cm3=1.5)
+    placed = replaced.at(x=15, z=20, anchor=Anchor.TOP)
+    operation = placed.to_ir().geometry
+    assert isinstance(operation, Position3DIR)
+    assert operation.source is replaced.to_ir()
+    assert operation.target == (15, 0, 20)
+    assert operation.anchor is Anchor.TOP
+    assert placed.to_ir().center_position() == (15, 0, 18)
+    assert placed.to_ir().material is None
+    assert placed.to_ir().appearance is None
+    assert source.to_ir().material.density_g_cm3 == 1.27
+    assert source.to_ir().appearance == "#112233"
+    assert replaced.to_ir().material.density_g_cm3 == 1.5

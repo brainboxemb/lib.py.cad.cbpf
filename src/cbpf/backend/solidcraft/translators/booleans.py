@@ -15,11 +15,9 @@ from cbpf.backend.solidcraft.translators.sketch_features import SectionFeaturePl
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.primitives3d import BoxIR, ConeIR, CylinderIR
-from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR
 from cbpf.ir.scalar import ScalarIR, add_scalar
 from cbpf.ir.shape import (
     AttachmentIR,
-    BodyMoveIR,
     BodyPatternIR,
     BodyRenameIR,
     BooleanIR,
@@ -28,11 +26,11 @@ from cbpf.ir.shape import (
     HoleIR,
     JointCutIR,
     PlasticIR,
-    PrimitivePlacementIR,
     Reference,
     ScalarXYZ,
-    ShapeIR,
+    Shape3DIR,
     ShellIR,
+    Translation3DIR,
 )
 from cbpf.ir.sheet_metal import is_direct_sheet_cut, valid_sheet_history
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR
@@ -41,15 +39,15 @@ from cbpf.shared.geometry import Axis, Direction, Plane
 
 
 def plan_boolean(
-    shape: ShapeIR,
+    shape: Shape3DIR,
     geometry: BooleanIR,
     position: tuple[float, float, float],
     context: PlanContext,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
     *,
     sections: SectionFeaturePlanner,
-    moved_cylinder: tuple[ShapeIR, ...] | None = None,
-    pattern_tool_chain: tuple[ShapeIR, ...] | None = None,
+    moved_cylinder: tuple[Shape3DIR, ...] | None = None,
+    pattern_tool_chain: tuple[Shape3DIR, ...] | None = None,
 ) -> int:
     """Preserve direct applied features and exact composite tool dependencies."""
     if moved_cylinder is not None:
@@ -84,7 +82,7 @@ def plan_boolean(
         and context.is_pattern_source(shape)
     ):
         tool = geometry.right
-        while isinstance(tool.geometry, BodyMoveIR):
+        while isinstance(tool.geometry, Translation3DIR):
             tool = tool.geometry.source
         if isinstance(tool.geometry, BooleanIR):
             leaves = _composed_cut_leaves(geometry.right, position, context)
@@ -211,15 +209,34 @@ def plan_boolean(
         return context.emit(
             PlannedCommand(command, left, extrusion=extrusion, expected_name=shape.name)
         )
+    if (
+        geometry.operation == "join"
+        and context.is_additive_pattern_source(shape)
+        and isinstance(right_geometry, ExtrudeIR)
+        and isinstance(right_geometry.source, SketchIR)
+        and isinstance(right_geometry.source.plane, (Plane, ConstructionPlaneIR))
+        and not right_geometry.is_unbounded
+        and not right_geometry.has_extended_extent
+        and position == (0, 0, 0)
+        and geometry.right.position == (0, 0, 0)
+        and geometry.right.name is None
+        and geometry.right.feature_name is None
+        and geometry.right.operation_name is None
+        and geometry.right.material is None
+        and geometry.right.appearance is None
+        and not context.is_copy_dependency(geometry.right)
+    ):
+        left = context.realize(geometry.left, position)
+        return _emit_face_extrusion(
+            right_geometry, geometry.operation, left, shape.name, context, translate
+        )
     # A union can use its completed right subtree as the native target.
     # This preserves the authored grouping without a temporary primitive body.
     if (
         geometry.operation == "join"
+        and not context.is_additive_pattern_source(shape)
         and shape.name is None
-        and not context.is_copy_dependency(geometry.left)
-        and isinstance(
-            geometry.left.geometry, (PrimitiveGeometryIR, PrimitivePlacementIR)
-        )
+        and context.can_apply_primitive(geometry.left)
         and isinstance(geometry.right.geometry, BooleanIR)
     ):
         right = context.realize(geometry.right, position)
@@ -229,7 +246,7 @@ def plan_boolean(
 
 
 def plan_joint_cut(
-    shape: ShapeIR,
+    shape: Shape3DIR,
     geometry: JointCutIR,
     parent: tuple[float, float, float],
     context: PlanContext,
@@ -269,7 +286,7 @@ def plan_joint_cut(
         or intent.source.dimensions is not None
         or not all(
             isinstance(entity, (Rectangle2DIR, Circle2DIR))
-            for entity in intent.source.entities
+            for entity in intent.source.entity_geometries()
         )
         or not all(_stable_joint_target(target) for target in geometry.targets)
     ):
@@ -284,7 +301,7 @@ def plan_joint_cut(
     )
 
 
-def _stable_joint_target(node: ShapeIR) -> bool:
+def _stable_joint_target(node: Shape3DIR) -> bool:
     """Recognize only the measured stable scalar source history."""
     if (
         node.material is not None
@@ -293,7 +310,7 @@ def _stable_joint_target(node: ShapeIR) -> bool:
         or node.operation_name is not None
     ):
         return False
-    if isinstance(node.geometry, BodyMoveIR):
+    if isinstance(node.geometry, Translation3DIR):
         return _stable_joint_target(node.geometry.source)
     return isinstance(node.geometry, BoxIR) or (
         isinstance(node.geometry, CylinderIR) and node.geometry.axis is Axis.Z
@@ -301,13 +318,13 @@ def _stable_joint_target(node: ShapeIR) -> bool:
 
 
 def _plan_pattern_tool(
-    shape: ShapeIR,
+    shape: Shape3DIR,
     boolean: BooleanIR,
     pattern: BodyPatternIR,
     position: tuple[float, float, float],
     context: PlanContext,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
-    chain: tuple[ShapeIR, ...] | None,
+    chain: tuple[Shape3DIR, ...] | None,
 ) -> int:
     """Apply one eligible ordinary seed and repeat its observed material feature."""
     seed = pattern.source
@@ -328,6 +345,7 @@ def _plan_pattern_tool(
         )
         or (
             chain is not None
+            and seed.literal_primitive_geometry() is None
             and (pattern.direction != (1, 0, 0) or pattern.direction2 != (0, 1, 0))
         )
         or any(
@@ -372,16 +390,16 @@ def _plan_pattern_tool(
 
 
 def _moved_cylinder_center(
-    chain: tuple[ShapeIR, ...], position: tuple[float, float, float]
-) -> tuple[ShapeIR, ScalarXYZ]:
+    chain: tuple[Shape3DIR, ...], position: tuple[float, float, float]
+) -> tuple[Shape3DIR, ScalarXYZ]:
     """Compose relative offsets without evaluating the cylinder parameters."""
     offset: ScalarXYZ = position
     for node in chain[:-1]:
         move = node.geometry
-        assert isinstance(move, BodyMoveIR)
+        assert isinstance(move, Translation3DIR)
         x, y, z = offset
         px, py, pz = node.position
-        dx, dy, dz = move.offset
+        dx, dy, dz = move.displacement()
         offset = (
             add_scalar(add_scalar(x, px), dx),
             add_scalar(add_scalar(y, py), dy),
@@ -423,7 +441,7 @@ def _attached_pattern_seed(
         or sketch.offset != 0
     ):
         return False
-    entities = sketch.entities
+    entities = sketch.entity_geometries()
     if len(entities) == 1 and isinstance(entities[0], Rectangle2DIR):
         rectangle = entities[0]
         return not any(
@@ -474,7 +492,7 @@ def _emit_face_extrusion(
 
 
 def _apply(
-    shape: ShapeIR,
+    shape: Shape3DIR,
     parent: tuple[float, float, float],
     operation: str,
     target: int,
@@ -483,17 +501,15 @@ def _apply(
     geometry = shape.geometry
     if isinstance(geometry, AttachmentIR) and geometry.requires_observed_support:
         raise planning_error("Composite attachment needs its exact live support.")
-    if not context.is_copy_dependency(shape) and isinstance(
-        geometry, (PrimitiveGeometryIR, PrimitivePlacementIR)
-    ):
+    if context.can_apply_primitive(shape):
         return context.apply_primitive(shape, parent, operation, target)
     tool = context.realize(shape, parent)
     return context.emit(PlannedCommand(CombineCommand(operation), target, tool))
 
 
 def _composed_cut_leaves(
-    shape: ShapeIR, offset: ScalarXYZ, context: PlanContext
-) -> list[tuple[ShapeIR, ScalarXYZ]] | None:
+    shape: Shape3DIR, offset: ScalarXYZ, context: PlanContext
+) -> list[tuple[Shape3DIR, ScalarXYZ]] | None:
     """Distribute relative moves over an unnamed primitive union only."""
     if (
         context.is_copy_dependency(shape)
@@ -511,8 +527,8 @@ def _composed_cut_leaves(
         return [(shape, (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz)))]
     px, py, pz = shape.position
     offset = (add_scalar(x, px), add_scalar(y, py), add_scalar(z, pz))
-    if isinstance(geometry, BodyMoveIR):
-        dx, dy, dz = geometry.offset
+    if isinstance(geometry, Translation3DIR):
+        dx, dy, dz = geometry.displacement()
         x, y, z = offset
         return _composed_cut_leaves(
             geometry.source,
@@ -527,7 +543,7 @@ def _composed_cut_leaves(
     return None
 
 
-def _has_material_owner(current: ShapeIR, owner: ShapeIR) -> bool:
+def _has_material_owner(current: Shape3DIR, owner: Shape3DIR) -> bool:
     """Find an exact historical receiver before any later rigid transformation."""
     while current is not owner:
         if current.position != (0, 0, 0):

@@ -4,7 +4,7 @@ import pytest
 
 from cbpf import Box, Faces, ForgeError, Keep, Parameter, Plane
 from cbpf.frontend.authoring import collect_component, collect_roots
-from cbpf.ir.shape import BodyMoveIR, SplitIR
+from cbpf.ir.shape import Move3DIR, SplitIR
 
 
 @pytest.mark.verifies("VER-SHAPE-SPLIT-RETENTION-INTENT", id="TEST-KEEP-INTENT")
@@ -75,9 +75,9 @@ def test_retention_move_chain(keep):
         distance = Parameter("move_mm", 15, unit="mm")
         second = first.move(y=distance)
         assert tuple(roots.values()) == (witness, second)
-        assert isinstance(first.to_ir().geometry, BodyMoveIR)
+        assert isinstance(first.to_ir().geometry, Move3DIR)
         assert first.to_ir().geometry.source is retained.to_ir()
-        assert isinstance(second.to_ir().geometry, BodyMoveIR)
+        assert isinstance(second.to_ir().geometry, Move3DIR)
         assert second.to_ir().geometry.source is first.to_ir()
         assert second.to_ir().translated(0, 0, 0) is second.to_ir()
         before = tuple(roots.values())

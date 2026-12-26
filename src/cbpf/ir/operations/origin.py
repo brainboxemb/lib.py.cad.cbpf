@@ -1,30 +1,22 @@
-"""Authored origin semantics shared by body operations."""
+"""Shared source origin and associative datum behavior for solid operations."""
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
+from abc import abstractmethod
 from typing import TYPE_CHECKING
 
 from cbpf.ir.coordinates import ScalarXYZ, add_xyz
-from cbpf.ir.operations.history import Lineage, OperationIR, SourceContinuity
+from cbpf.ir.operations.history import Lineage, Shape3DOperationIR, SourceContinuity
 
 if TYPE_CHECKING:
-    from cbpf.ir.shape import ShapeIR
+    from cbpf.ir.shape import Shape3DIR
     from cbpf.shared.geometry.frame import XYZ, Frame
 
 
-class AuthoredOriginIR(OperationIR, ABC):
-    """An operation that determines its authored origin from its operands."""
-
-    @abstractmethod
-    def origin_coordinates(self) -> ScalarXYZ:
-        """Return the authored origin without resolving native topology."""
-
-
-class SourceOperationIR(AuthoredOriginIR):
+class SourceOperationIR(Shape3DOperationIR):
     """An operation whose authored origin follows its source by default."""
 
-    source: ShapeIR
+    source: Shape3DIR
     _source_continuity = SourceContinuity.STOP
 
     def lineage(self) -> Lineage:
@@ -36,14 +28,16 @@ class SourceOperationIR(AuthoredOriginIR):
         return self.source.origin_coordinates()
 
 
-class RigidDatumOperationIR(SourceOperationIR):
-    """Source operation retaining associative datum identity through rigid motion."""
+class DatumPreservingOperationIR(SourceOperationIR):
+    """Preserve an associative datum through a source operation."""
 
     def has_associative_datum(self) -> bool:
         """Preserve the source's eligibility without classifying its producer."""
         return self.source.has_associative_datum()
 
-    def associative_datum(self, owner: ShapeIR, normal: XYZ) -> tuple[ScalarXYZ, Frame]:
+    def associative_datum(
+        self, owner: Shape3DIR, normal: XYZ
+    ) -> tuple[ScalarXYZ, Frame]:
         """Resolve the source once and apply the operation and owner placement."""
         origin, basis = self.source.associative_datum(normal)
         origin, basis = self.transform_datum(origin, basis)

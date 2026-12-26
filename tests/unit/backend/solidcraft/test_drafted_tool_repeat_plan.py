@@ -9,28 +9,28 @@ from cbpf.backend.solidcraft.commands.draft import DraftCommand
 from cbpf.backend.solidcraft.commands.mirror import FeatureMirrorCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.ir import BoxIR, DraftIR, ShapeIR
+from cbpf.ir import BoxIR, DraftIR, Shape3DIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
-from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BooleanIR, FeatureMirrorIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, FeatureMirrorIR, Move3DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Faces, Plane
 
 
 def _applied(operation):
-    stock = ShapeIR(BoxIR(44, 60, 12), position=(0, 0, 6), name="Stock")
-    blank = ShapeIR(
+    stock = Shape3DIR(BoxIR(44, 60, 12), position=(0, 0, 6), name="Stock")
+    blank = Shape3DIR(
         BoxIR(20, 8, 6), position=(12, -15, 7 if operation == "cut" else 14)
     )
-    tool = ShapeIR(
+    tool = Shape3DIR(
         DraftIR(
             blank,
             3,
             (Faces.FRONT, Faces.BACK),
-            ConstructionPlaneIR(Plane.YZ, (2, 0, 0)),
+            ConstructionPlaneIR(Plane.YZ, moves=((2, 0, 0),)),
             (1, 0, 0),
         )
     )
-    return ShapeIR(BooleanIR(stock, tool, operation))
+    return Shape3DIR(BooleanIR(stock, tool, operation))
 
 
 @pytest.mark.verifies("VER-DRAFT-REPEAT-PLAN", id="TEST-DRAFT-REPEAT-PLAN")
@@ -42,11 +42,13 @@ def test_drafted_repeat_uses_exact_consuming_feature(operation):
     """
     applied = _applied(operation)
     selector = {"operation_refs": (0,)}
-    row = ShapeIR(BodyPatternIR(applied, "linear", (3,), (15,), (0, 1, 0), **selector))
+    row = Shape3DIR(
+        BodyPatternIR(applied, "linear", (3,), (15,), (0, 1, 0), **selector)
+    )
     root = row
     if operation == "cut":
-        root = ShapeIR(FeatureMirrorIR(row, Plane.YZ, (1, 0)))
-        reverse = ShapeIR(FeatureMirrorIR(row, Plane.YZ, (0, 1)))
+        root = Shape3DIR(FeatureMirrorIR(row, Plane.YZ, (1, 0)))
+        reverse = Shape3DIR(FeatureMirrorIR(row, Plane.YZ, (0, 1)))
         assert ShapeTranslator().translate_shape(
             root
         ) == ShapeTranslator().translate_shape(reverse)
@@ -88,7 +90,7 @@ def test_drafted_join_rejects_unqualified_repeat(fault):
     )
     if fault == "earlier":
         intent = replace(
-            intent, source=ShapeIR(BodyMoveIR(joined, (0, 1, 0))), operation_refs=(1,)
+            intent, source=Shape3DIR(Move3DIR(joined, (0, 1, 0))), operation_refs=(1,)
         )
     elif fault == "rectangular":
         intent = replace(
@@ -107,7 +109,7 @@ def test_drafted_join_rejects_unqualified_repeat(fault):
     else:
         intent = replace(intent, suppress=(2,))
     with pytest.raises(ForgeError) as caught:
-        ShapeTranslator().translate_shape(ShapeIR(intent))
+        ShapeTranslator().translate_shape(Shape3DIR(intent))
     assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"
 
 
@@ -125,15 +127,15 @@ def test_drafted_cut_mirror_requires_exact_own_row(fault):
     if fault == "cut-only":
         mirror = FeatureMirrorIR(cut, Plane.YZ, (0,))
     elif fault == "other-plane":
-        mirror = FeatureMirrorIR(ShapeIR(row), Plane.XZ, (1, 0))
+        mirror = FeatureMirrorIR(Shape3DIR(row), Plane.XZ, (1, 0))
     elif fault == "nondefault":
         mirror = FeatureMirrorIR(
-            ShapeIR(replace(row, alignment=("center",))), Plane.YZ, (1, 0)
+            Shape3DIR(replace(row, alignment=("center",))), Plane.YZ, (1, 0)
         )
     else:
-        other = ShapeIR(BooleanIR(cut, ShapeIR(BoxIR(2, 2, 2)), "cut"))
-        unrelated = ShapeIR(replace(row, source=other))
+        other = Shape3DIR(BooleanIR(cut, Shape3DIR(BoxIR(2, 2, 2)), "cut"))
+        unrelated = Shape3DIR(replace(row, source=other))
         mirror = FeatureMirrorIR(unrelated, Plane.YZ, (2, 0))
     with pytest.raises(ForgeError) as caught:
-        ShapeTranslator().translate_shape(ShapeIR(mirror))
+        ShapeTranslator().translate_shape(Shape3DIR(mirror))
     assert caught.value.code == "BACKEND_UNSUPPORTED_OPERATION"

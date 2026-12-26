@@ -1,22 +1,35 @@
-# Step0185 — Semantic revolved edges (Candidate)
+# Step0186 — Applied pattern replay (Candidate)
+
+[Change 0467](changes/0467-s186-applied-pattern-replay.md), #1173/#475.
+Reapply the reviewed singular applied-join correction from CR 0464
+as a functional milestone after closed S185. Exact authored operation,
+receiver and realized feature span determine admission instead of
+the seed geometry class. Reuse existing extrusion lowering and keep
+the bounded consuming-join row, shell, group and mirror restrictions.
+No public signatures, neutral IR, consumer migration or runtime change.
+Pinned production SCPF `0baee90cba948910821673293c2c58b8c58673f5`:
+retain existing CBPF modeling usage; the historical S160 comparison
+does not establish this applied-join contract in production. No new
+production parity claim. New S186 qualification and archive required;
+broader geometry-independent composition remains open.
+
+# Step0185 — Semantic revolved edges (Accepted)
 
 [Change 0454](changes/0454-semantic-revolved-edges.md), #968/#972.
-Extend existing selectors to surviving full-turn revolved rings. The
-common authored operation, receiver history, material result and command
-contracts remove competing selectors and preserve exact identities.
-Independent stepped-annulus, cut/repeat and saved-edit tests replace the
-catalog-specific library witness. Luxury upper-grip saved replay retains
-its independently reproduced limitation.
+Extend existing selectors to surviving full-turn revolved rings. Shared
+OperationIR/OperationCollection, exact operands, common authored and
+planned receiver history and command material semantics replace competing
+selection paths. Five forwarding modules removed. The bounded test
+correction and actual source impact are verified. No new public signature,
+MitCAD scope or runtime change.
 
-Full Draft 50469791008 passed at `bd9a9136`: 4,744 primary tests,
-including 971 SolidCraft cases, plus API evidence. The bounded test
-correction is complete; 365.6 s qualification is still above the 180 s
-objective. The common planned receiver path and remaining Boolean
-placement admission are verified. The catalog source review found no retired references in 261 inspected
-Python files. Diagnostic 50471002480 passed both Star Knob variants and
-12 Standard saved edits; permanent catalog adoption remains separate. No new public selector or runtime
-change. Final Ready, controlled DEV integration, permanent evidence
-and immutable snapshot remain outstanding.
+Accepted DEV `65c25d96`, permanent 50474387794 passed 4,744 primary cases
+and API evidence; exact snapshot `3177c3db` verified. Extended 50475106507
+passed four cases. Catalog diagnostic 50471002480 passed nominal Standard
+and Luxury and 12 Standard saved edits; Luxury upper-grip replay and
+permanent catalog adoption remain separate. R6 closed within its reviewed
+scope. Archived qualification 360.8 s; 180 s objective remains open.
+[Completion review](history/reviews/step0185-semantic-revolved-edges.md).
 
 # Step0184 — Blind-hole drill points (Candidate)
 

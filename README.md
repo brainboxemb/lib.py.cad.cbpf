@@ -17,17 +17,23 @@ revision. A published package release is a separate action.
 
 Install the versioned release (Python 3.12 or later) from the
 [GitHub releases](https://github.com/brainboxemb/lib.py.cad.cbpf/releases).
-The v0.1.0 release uses Stable milestone S0137.
+The v0.2.0 release uses Stable milestone S0185.
+
+**Release notice (2026-12-26):** Do not install v0.2.1. It was
+published with a functional change under the already accepted S0185
+milestone. The maintainer has withdrawn that version from recommended use.
+Use v0.2.0 until a corrected release from a newly qualified milestone is
+published. The historical v0.2.1 tag must not be reused.
 
 ```sh
-python -m pip install 'git+https://github.com/brainboxemb/lib.py.cad.cbpf.git@v0.1.0'
+python -m pip install 'git+https://github.com/brainboxemb/lib.py.cad.cbpf.git@v0.2.0'
 ```
 
-Alternatively, download `cbpf-0.1.0-py3-none-any.whl` from the release,
+Alternatively, download `cbpf-0.2.0-py3-none-any.whl` from the release,
 verify its SHA-256 checksum and install it with:
 
 ```sh
-python -m pip install ./cbpf-0.1.0-py3-none-any.whl
+python -m pip install ./cbpf-0.2.0-py3-none-any.whl
 ```
 
 The source distribution is available alongside the wheel. An external

@@ -4,11 +4,11 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, ScaleIR
+from cbpf.ir.shape import Move3DIR, ScaleIR
 
 
 @pytest.mark.parametrize("uniform", [True, False])
@@ -33,14 +33,14 @@ def test_scale_fixed_pivot_replay(
     if not uniform:
         values.update(fy_n=1 if identity else 0.5, fz_n=1 if identity else 2)
     pivot = (2, -1, 1)
-    stock = ShapeIR(
+    stock = Shape3DIR(
         BoxIR(6, 4, height), position=(0, 3, 0), anchor="bottom", name="Stock"
     )
-    moved = ShapeIR(BodyMoveIR(stock, (position, 0, 0)), name="Stock")
-    scale = ShapeIR(
+    moved = Shape3DIR(Move3DIR(stock, (position, 0, 0)), name="Stock")
+    scale = Shape3DIR(
         ScaleIR(moved, fx if uniform else (fx, fy, fz), pivot), name="Stock"
     )
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
     model = ModelIR((witness, scale))
 
     def verify(backend):
@@ -145,14 +145,14 @@ def test_scale_shared_definition_before_placement(
     fy = ParameterIR("fy_n", LiteralIR(0.5), "")
     fz = ParameterIR("fz_n", LiteralIR(1.5), "")
     offset = ParameterIR("offset_mm", LiteralIR(100), "mm")
-    stock = ShapeIR(
+    stock = Shape3DIR(
         BoxIR(6, 4, height), position=(10, 3, 0), anchor="bottom", name="Stock"
     )
     pivot = (1, 2, 0)
-    root = ShapeIR(ScaleIR(stock, (fx, fy, fz), pivot), name="Stock")
+    root = Shape3DIR(ScaleIR(stock, (fx, fy, fz), pivot), name="Stock")
     part = ComponentIR("Part", (root,))
     linked = OccurrenceIR(part, "Linked", inherit_pose=False)
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
     model = ModelIR(
         (
             witness,

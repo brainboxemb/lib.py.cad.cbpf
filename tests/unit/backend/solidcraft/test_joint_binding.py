@@ -8,7 +8,7 @@ from cbpf.backend.core.assembly import plan_assembly
 from cbpf.backend.solidcraft.joints import realize_joint
 from cbpf.ir.component import ComponentIR, JointIR, PlacementIR
 from cbpf.ir.primitives3d import BoxIR
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.anchor_frame import AnchorFrame
 
@@ -34,8 +34,8 @@ def test_exact_joint_binding_at_nested_world_poses(fault):
     Then: Preserve world origin requests and reject corrupted observed state.
     """
     frame = AnchorFrame((0, 33, 4), (1, 0, 0), (0, 0, -1))
-    fixed = ComponentIR("Fixed", (ShapeIR(BoxIR(40, 30, 3)),))
-    moving = ComponentIR("Moving", (ShapeIR(BoxIR(40, 30, 3)),))
+    fixed = ComponentIR("Fixed", (Shape3DIR(BoxIR(40, 30, 3)),))
+    moving = ComponentIR("Moving", (Shape3DIR(BoxIR(40, 30, 3)),))
     fixed_at = PlacementIR(fixed, "at", (10, 0, 0))
     joint = JointIR(fixed, moving, frame, frame, "Hinge", 60, (0, 180))
     owner = ComponentIR("Group", (fixed, fixed_at, moving, joint), assembly=True)

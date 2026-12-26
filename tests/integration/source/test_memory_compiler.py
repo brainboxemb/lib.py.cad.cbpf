@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+import cbpf.compilation.compiler as compiler
 from cbpf.compilation.compiler import compile_model_source
 from cbpf.forge import Forge
 from cbpf.shared.diagnostics import ForgeError
@@ -210,3 +211,48 @@ ir = Forge().load_model('from cbpf import Box\\nmodel = Box(1, 2, 3)')
 assert ir.objects[0].to_dict()['geometry']['length'] == 1
 """
     subprocess.run([sys.executable, "-c", script], check=True)
+
+
+def test_compiler_retains_exact_authored_objects_and_actions(monkeypatch):
+    """Given: A sketch extrusion in a component with a linked occurrence.
+    When: Compile the source and inspect the completed ModelIR.
+    Then: Retain the exact geometry, operation sources and placement targets.
+    """
+    loaded = []
+    load = compiler.load_source_bytes
+
+    def capture(*args, **kwargs):
+        result = load(*args, **kwargs)
+        loaded.append(result)
+        return result
+
+    monkeypatch.setattr(compiler, "load_source_bytes", capture)
+    source = """
+from cbpf import Circle2D, Component, Sketch
+
+with Component("Part") as part:
+    with Sketch("Profile") as sketch:
+        seed = Circle2D(d=2).move(x=3)
+        grid = sketch.rectangular_pattern(seed, count=(2, 1), spacing=5)
+    body = sketch.extrude(3)
+part.move(x=4)
+linked = part.copy(name="Linked")
+linked.move(x=12)
+"""
+    model = compile_model_source(source, "<memory:identity>")
+    namespace = loaded[0].namespace
+    part = namespace["part"].to_ir()
+    sketch = namespace["sketch"].to_ir()
+    body = namespace["body"].to_ir()
+    linked = namespace["linked"].to_ir()
+    assert len(model.objects) == 4
+    assert model.objects[0] is part
+    assert model.objects[1].target is part
+    assert model.objects[2] is linked
+    assert model.objects[3].target is linked
+    assert linked.source is part
+    assert part.objects[0] is body
+    assert body.geometry.source is sketch
+    assert sketch.entities[0] is namespace["seed"].to_ir()
+    operation = sketch.operations[namespace["grid"]._index]
+    assert sketch.operation_source(operation) is sketch.entities[0]

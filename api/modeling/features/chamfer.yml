@@ -24,7 +24,7 @@ parameters:
   - {name: edges, type: "Edges | Anchor | list[tuple[float, float, float]]", kind: keyword-only, default: Edges.VERTICAL, default_kind: symbol, description: Semantic selection or fixed XYZ picks.}
   - {name: tangent_chain, type: bool, kind: keyword-only, default: false, description: Include tangent continuations of the selected edges.}
   - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional operation name for generated edge selection.}
-returns: Shape
+returns: Shape3D
 return_description: One beveled body.
 examples:
   - name: Vertical edges

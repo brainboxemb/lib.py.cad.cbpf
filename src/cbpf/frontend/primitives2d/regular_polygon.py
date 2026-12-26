@@ -1,8 +1,8 @@
 """Public regular polygon primitive."""
 
-from cbpf.frontend.parameters import Scalar, dimension_value
-from cbpf.frontend.primitives2d.shape import Shape2D
-from cbpf.ir.sketch import RegularPolygon2DIR
+from cbpf.frontend.construction.primitives2d import regular_polygon
+from cbpf.frontend.parameters import Scalar
+from cbpf.frontend.shapes.shape2d import Shape2D
 
 
 class RegularPolygon2D(Shape2D):
@@ -17,9 +17,9 @@ class RegularPolygon2D(Shape2D):
     ) -> None:
         """Specify exactly one opposing flats or corners dimension in mm."""
         super().__init__(
-            RegularPolygon2DIR(
-                sides,
-                None if across_flats is None else dimension_value(across_flats),
-                None if across_corners is None else dimension_value(across_corners),
+            regular_polygon(
+                sides=sides,
+                across_flats=across_flats,
+                across_corners=across_corners,
             )
         )

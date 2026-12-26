@@ -11,7 +11,7 @@ from cbpf import Box, Cylinder, Face, Faces, ForgeError, Sphere
 from cbpf.backend.solidcraft import SolidCraftBackend
 from cbpf.forge import Forge
 from cbpf.ir import ModelIR
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import Shape3DIR
 from forge_dev_tools.native_batch import native_command
 
 STEP = Path(__file__).resolve().parents[2]
@@ -42,7 +42,7 @@ def test_native_faces(case):
             body = body + Box(20, 20, 10).move(x=10, z=10)
         ir = ModelIR((body.to_ir(),))
     source = ir.objects[0]
-    assert isinstance(source, ShapeIR)
+    assert isinstance(source, Shape3DIR)
     observed = []
     with forge:
         result = forge.execute(ir)

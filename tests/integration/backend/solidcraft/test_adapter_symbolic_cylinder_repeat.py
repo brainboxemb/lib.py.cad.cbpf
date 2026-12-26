@@ -4,11 +4,11 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import LiteralIR, add_scalar, scale_scalar
-from cbpf.ir.shape import BodyMoveIR, BodyPatternIR, BooleanIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, Move3DIR
 from cbpf.shared.geometry import Anchor, Axis
 
 
@@ -40,17 +40,17 @@ def test_symbolic_cylinder_repeat(axis, native_case, native_session, native_quer
         )
         for name, value in values.items()
     }
-    plate = ShapeIR(
+    plate = Shape3DIR(
         BoxIR(add_scalar(parameters["length_mm"], 18), parameters["width_mm"], 2),
         anchor=Anchor.BOTTOM,
         name="Plate",
     )
-    seed = ShapeIR(
+    seed = Shape3DIR(
         CylinderIR(parameters["diameter_mm"], parameters["height_mm"], axis),
         anchor=Anchor.BOTTOM,
     )
-    tool = ShapeIR(
-        BodyMoveIR(
+    tool = Shape3DIR(
+        Move3DIR(
             seed,
             (
                 add_scalar(
@@ -62,8 +62,8 @@ def test_symbolic_cylinder_repeat(axis, native_case, native_session, native_quer
             ),
         )
     )
-    joined = ShapeIR(BooleanIR(plate, tool, "join"))
-    root = ShapeIR(
+    joined = Shape3DIR(BooleanIR(plate, tool, "join"))
+    root = Shape3DIR(
         BodyPatternIR(
             joined,
             "rectangular",

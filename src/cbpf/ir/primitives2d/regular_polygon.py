@@ -5,7 +5,7 @@ from typing import Self
 
 from cbpf.ir.dimensions import dimension_dict, positive_scalar_dimension
 from cbpf.ir.primitives2d.profile import (
-    SketchEntityIR,
+    Entity2DIR,
     invalid_contour,
     validate_position,
 )
@@ -13,7 +13,7 @@ from cbpf.ir.scalar import ScalarIR
 
 
 @dataclass(frozen=True)
-class RegularPolygon2DIR(SketchEntityIR):
+class RegularPolygon2DIR(Entity2DIR):
     """Regular polygon with an unambiguous opposite-side or corner dimension."""
 
     sides: int

@@ -1,14 +1,25 @@
 """Validate independent step selection and failure strategy."""
 
+import json
 import os
 import re
-import subprocess
 from dataclasses import dataclass
 from pathlib import Path, PureWindowsPath
 
 import yaml
 
+from forge_dev_tools.build_request import (
+    inherited_override,
+    read_build_request,
+)
+from forge_dev_tools.change_paths import changed_paths, preview_paths_changed
 from forge_dev_tools.layout import active_step_name, discover_steps
+from forge_dev_tools.module_selection import (
+    load_modules,
+    resolve_module_request,
+    resolve_policy_modules,
+    resolve_static_owners,
+)
 from forge_dev_tools.qualification_scope import load_scope
 from forge_dev_tools.test_layout import native_modules
 
@@ -30,6 +41,12 @@ class RunSelection:
     targeted_feedback: bool = False
     automatic_draft: bool = False
     library_tests: tuple[str, ...] = ()
+    module_names: tuple[str, ...] = ()
+    module_mode: str = "source"
+    pages_preview: bool = False
+    request_source: str = "ci.yml"
+    module_policy: bool = False
+    module_static_names: tuple[str, ...] = ()
 
 
 def select(
@@ -87,11 +104,13 @@ def select(
     library_tests: tuple[str, ...] = ()
     risk_reason = ""
     override = root / "build.yml"
+    module_policy = "modules" in config
+    request = None
     # Permanent lanes carry historical issue requests, never draft overrides.
     if auto_focus and (
         branch in {"main", "dev"}
         or not override.exists()
-        or _inherited_override(root, override, branch)
+        or inherited_override(root, override, branch)
     ):
         steps = {
             name: [
@@ -107,19 +126,12 @@ def select(
         selected_strategy = "continue-on-error"
         source = "all-steps default"
     elif focus and not explicit and branch not in {"main", "dev"} and override.exists():
-        data = yaml.safe_load(override.read_text(encoding="utf-8"))
-        required = {"schema", "branch", "steps", "layers"}
-        optional = {"run_strategy", "model_collections", "risk_reason", "library_tests"}
-        if (
-            not isinstance(data, dict)
-            or not required <= set(data) <= required | optional
-        ):
-            raise ValueError("Unknown or missing override keys")
-        if data["schema"] != 1 or data["branch"] != branch:
-            raise ValueError("Override schema or branch mismatch")
-        _validate(data["steps"], tuple(steps))
-        for step in data["steps"]:
-            _validate(data["layers"], tuple(steps[step]))
+        data = read_build_request(root, branch, allow_modules=module_policy)
+        request = data
+        if "steps" in data:
+            _validate(data["steps"], tuple(steps))
+            for step in data["steps"]:
+                _validate(data["layers"], tuple(steps[step]))
         if "run_strategy" in data:
             selected_strategy = data["run_strategy"]
             _validate_strategy(selected_strategy)
@@ -164,7 +176,7 @@ def select(
                 raise ValueError("Invalid model collections or missing risk reason")
             models = tuple(requested)
             risk_reason = reason.strip()
-        steps = {step: data["layers"] for step in data["steps"]}
+        steps = {step: data["layers"] for step in data.get("steps", [])}
     elif focus and not explicit:
         raise ValueError(
             "Focused selection requires a branch-local build.yml or explicit selection"
@@ -225,6 +237,53 @@ def select(
         if mode == "focused"
         else "all-steps"
     )
+    module_names: tuple[str, ...] = ()
+    module_static_names: tuple[str, ...] = ()
+    module_mode = "source"
+    pages_preview = False
+    request_source = "build.yml" if request is not None else "ci.yml"
+    if module_policy:
+        modules = load_modules(root)
+        # A local/manual request has no verified PR comparison. Auto selection
+        # then conservatively selects all; explicit owner lists remain exact.
+        event_name = os.environ.get("GITHUB_EVENT_NAME")
+        paths = None
+        if event_name == "pull_request":
+            event = json.loads(
+                Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8")
+            )
+            paths = changed_paths(root, event)
+        if request is not None:
+            module_names = resolve_module_request(
+                modules, request.get("modules", []), paths
+            )
+            pages_preview = request.get("pages_preview", False)
+        elif auto_focus:
+            module_names = resolve_policy_modules(modules, config, "draft", paths)
+            pages_preview = event_name == "pull_request" and preview_paths_changed(
+                paths
+            )
+        elif not (focus or explicit or all_steps):
+            module_names = resolve_policy_modules(
+                modules,
+                config,
+                "ready" if event_name == "pull_request" else "permanent",
+                paths,
+            )
+            module_mode = "installed"
+            pages_preview = event_name == "pull_request" and preview_paths_changed(
+                paths
+            )
+        static_mode = (
+            ("ready" if event_name == "pull_request" else "permanent")
+            if module_mode == "installed"
+            else "draft"
+        )
+        module_static_names = resolve_static_owners(
+            modules, config, static_mode, module_names
+        )
+        if not steps and not module_names and not module_static_names:
+            raise ValueError("Empty resolved build request")
     return RunSelection(
         steps,
         selected_strategy,
@@ -236,6 +295,12 @@ def select(
         bool(library_tests) or (targeted_feedback and bool(models)),
         auto_focus,
         library_tests,
+        module_names,
+        module_mode,
+        pages_preview,
+        request_source,
+        module_policy,
+        module_static_names,
     )
 
 
@@ -299,31 +364,6 @@ def _library_paths(value: object) -> tuple[str, ...]:
             raise ValueError(f"Duplicate library test path: {canonical}")
         paths.append(canonical)
     return tuple(paths)
-
-
-def _inherited_override(root: Path, override: Path, branch: str) -> bool:
-    """Ignore only a different owner's byte-identical verified base request."""
-    if os.environ.get("GITHUB_EVENT_NAME") != "pull_request":
-        return False
-    try:
-        current = override.read_bytes()
-        data = yaml.safe_load(current)
-        if not isinstance(data, dict):
-            return False
-        owner = data.get("branch")
-        if not isinstance(owner, str) or not owner.strip() or owner == branch:
-            return False
-        parents = subprocess.check_output(
-            ["git", "rev-list", "--parents", "-n1", "HEAD"], cwd=root, text=True
-        ).split()
-        if len(parents) != 3 or not re.fullmatch(r"[0-9a-f]{40}", parents[1]):
-            return False
-        before = subprocess.check_output(
-            ["git", "show", f"{parents[1]}:build.yml"], cwd=root
-        )
-        return before == current
-    except (OSError, subprocess.CalledProcessError, yaml.YAMLError):
-        return False
 
 
 def _validate(values: list[str], allowed: tuple[str, ...]) -> None:

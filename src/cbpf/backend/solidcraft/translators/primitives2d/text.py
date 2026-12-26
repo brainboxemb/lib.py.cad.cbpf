@@ -33,7 +33,7 @@ def require_text_sketch(
     allow_independent: bool = False,
 ) -> None:
     """Reject unqualified text while preserving the calling operation's diagnostic."""
-    if any(isinstance(entity, Text2DIR) for entity in sketch.entities) and (
+    if any(isinstance(entity, Text2DIR) for entity in sketch.entity_geometries()) and (
         len(sketch.entities) != 1
         or sketch.patterns
         or not (

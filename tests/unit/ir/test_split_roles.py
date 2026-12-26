@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR, material_ownership
 from cbpf.ir.operations.history import material_closure
 from cbpf.ir.parameter import ParameterIR
@@ -20,13 +20,13 @@ def test_role_identity_and_serialization(reverse):
     Then: Emit exactly two producer declarations with distinct local indices.
     """
     partitions = tuple(
-        ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, 6)), Plane.YZ)) for _ in range(2)
+        Shape3DIR(SplitIR(Shape3DIR(BoxIR(20, 8, 6)), Plane.YZ)) for _ in range(2)
     )
     assert partitions[0] == partitions[1] and partitions[0] is not partitions[1]
     roots = []
     for producer in partitions:
-        positive = ShapeIR(SplitSideIR(producer, Keep.POSITIVE))
-        negative = ShapeIR(SplitSideIR(producer, Keep.NEGATIVE))
+        positive = Shape3DIR(SplitSideIR(producer, Keep.POSITIVE))
+        negative = Shape3DIR(SplitSideIR(producer, Keep.NEGATIVE))
         sides = (negative, positive) if reverse else (positive, negative)
         roots.extend((sides[0].translated(3, 0, 0), sides[1]))
     model = ModelIR(tuple(roots))
@@ -59,9 +59,9 @@ def test_role_parameter_dependencies():
     """
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     offset = ParameterIR("distance_mm", LiteralIR(15), "mm")
-    producer = ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, height)), Plane.YZ))
-    positive = ShapeIR(SplitSideIR(producer, Keep.POSITIVE))
-    negative = ShapeIR(SplitSideIR(producer, Keep.NEGATIVE))
+    producer = Shape3DIR(SplitIR(Shape3DIR(BoxIR(20, 8, height)), Plane.YZ))
+    positive = Shape3DIR(SplitSideIR(producer, Keep.POSITIVE))
+    negative = Shape3DIR(SplitSideIR(producer, Keep.NEGATIVE))
     moved = positive.translated(0, offset, 0).translated(3, 0, 1)
     model = ModelIR((negative, moved))
     assert {p.name: p.unit for p in model.parameters} == {
@@ -84,11 +84,11 @@ def test_invalid_role_ownership():
     When: Reuse the stock, omit or duplicate a side, or consume the aggregate.
     Then: Reject invalid ownership before any backend execution.
     """
-    stock = ShapeIR(BoxIR(20, 8, 6))
-    producer = ShapeIR(SplitIR(stock, Plane.YZ))
-    positive = ShapeIR(SplitSideIR(producer, Keep.POSITIVE))
-    negative = ShapeIR(SplitSideIR(producer, Keep.NEGATIVE))
-    repeated = ShapeIR(SplitSideIR(producer, Keep.POSITIVE))
+    stock = Shape3DIR(BoxIR(20, 8, 6))
+    producer = Shape3DIR(SplitIR(stock, Plane.YZ))
+    positive = Shape3DIR(SplitSideIR(producer, Keep.POSITIVE))
+    negative = Shape3DIR(SplitSideIR(producer, Keep.NEGATIVE))
+    repeated = Shape3DIR(SplitSideIR(producer, Keep.POSITIVE))
     moved = positive.translated(3, 0, 0)
     for roots in (
         (positive,),
@@ -97,16 +97,16 @@ def test_invalid_role_ownership():
         (positive, negative, producer),
         (positive, negative, stock),
         (positive, moved, negative),
-        (ShapeIR(BooleanIR(moved, ShapeIR(BoxIR(2, 2, 2)))), negative),
+        (Shape3DIR(BooleanIR(moved, Shape3DIR(BoxIR(2, 2, 2)))), negative),
     ):
         with pytest.raises(ForgeError, match="Split"):
             ModelIR(roots)
     with pytest.raises(ForgeError):
         SplitSideIR(producer, Keep.BOTH)
     with pytest.raises(ForgeError):
-        SplitSideIR(ShapeIR(SplitIR(stock, Plane.YZ, Keep.POSITIVE)), Keep.NEGATIVE)
+        SplitSideIR(Shape3DIR(SplitIR(stock, Plane.YZ, Keep.POSITIVE)), Keep.NEGATIVE)
     with pytest.raises(ForgeError):
-        ShapeIR(SplitSideIR(producer, Keep.POSITIVE), name="Side")
+        Shape3DIR(SplitSideIR(producer, Keep.POSITIVE), name="Side")
     component = ComponentIR("Part", (positive, negative))
     with pytest.raises(ForgeError):
         ModelIR((component, ComponentIR("Other", (positive, negative))))
@@ -121,21 +121,21 @@ def test_role_serialization_reuses_source_payload(monkeypatch):
     When: Serialize the owner-local model.
     Then: Serialize each source subtree once per root, not per Move.
     """
-    stock = ShapeIR(BoxIR(20, 8, 6))
-    producer = ShapeIR(SplitIR(stock, Plane.YZ))
-    positive = ShapeIR(SplitSideIR(producer, Keep.POSITIVE))
-    negative = ShapeIR(SplitSideIR(producer, Keep.NEGATIVE))
+    stock = Shape3DIR(BoxIR(20, 8, 6))
+    producer = Shape3DIR(SplitIR(stock, Plane.YZ))
+    positive = Shape3DIR(SplitSideIR(producer, Keep.POSITIVE))
+    negative = Shape3DIR(SplitSideIR(producer, Keep.NEGATIVE))
     moved = positive.translated(3, 0, 0).translated(0, 4, 0)
     model = ModelIR((moved, negative))
     expected = model.to_dict()
-    original = ShapeIR.to_dict
+    original = Shape3DIR.to_dict
     calls: list[int] = []
 
     def observe(shape):
         calls.append(id(shape))
         return original(shape)
 
-    monkeypatch.setattr(ShapeIR, "to_dict", observe)
+    monkeypatch.setattr(Shape3DIR, "to_dict", observe)
     assert model.to_dict() == expected
     assert calls.count(id(positive)) == 1
     assert calls.count(id(producer)) == 2

@@ -18,7 +18,7 @@ from cbpf.backend.solidcraft.translators.extrude import ExtrudePlan
 from cbpf.backend.solidcraft.translators.section_feature import SectionFeaturePlan
 from cbpf.backend.solidcraft.translators.sheet_metal import SheetPlan
 from cbpf.ir.presentation import MaterialIR
-from cbpf.ir.shape import Face, ScalarXYZ, ShapeIR, ShellIR
+from cbpf.ir.shape import Face, ScalarXYZ, Shape3DIR, ShellIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Faces
@@ -54,7 +54,7 @@ class PlannedCommand:
     expected_name: str | None = None
     named_feature: str | None = None
     feature_suppressed: bool = False
-    feature_target: ShapeIR | None = None
+    feature_target: Shape3DIR | None = None
     operation_sources: tuple[int | None, ...] = ()
     face_pairs: tuple[tuple[int | str, int | str] | None, ...] = ()
     pattern_source: bool = False
@@ -68,10 +68,10 @@ class PlannedCommand:
     attachment: AttachmentPlan | None = None
     material: MaterialIR | None = None
     appearance: str | None = None
-    presentation_owner: int | None = None
+    presentation_sources: tuple[int, ...] = ()
     section_feature: SectionFeaturePlan | None = None
     shell: ShellIR | None = None
-    edge_owner: ShapeIR | None = None
+    edge_owner: Shape3DIR | None = None
     join_edges: tuple[JoinEdgePlan | None, ...] = ()
     sheet: SheetPlan | None = None
     sheet_receiver: bool = False
@@ -79,7 +79,7 @@ class PlannedCommand:
     sheet_continuation_sketch: SketchIR | None = None
     projection_sources: tuple[int, ...] = ()
     fixed_targets: tuple[ResultKey, ...] = ()
-    authored_result: ShapeIR | None = field(default=None, compare=False, repr=False)
+    authored_result: Shape3DIR | None = field(default=None, compare=False, repr=False)
 
     def __post_init__(self) -> None:
         """Keep fixed participation distinct from a single material input."""
@@ -183,12 +183,12 @@ class PlannedCommand:
 class PlanContext(Protocol):
     """Only the current plan dependencies needed by operation lowering."""
 
-    def realize(self, shape: ShapeIR, parent: tuple[float, float, float]) -> int:
+    def realize(self, shape: Shape3DIR, parent: tuple[float, float, float]) -> int:
         """Resolve an operand whose command index is required by the planner."""
         ...
 
     def realize_material(
-        self, shape: ShapeIR, parent: tuple[float, float, float]
+        self, shape: Shape3DIR, parent: tuple[float, float, float]
     ) -> ResultKey:
         """Resolve the exact material result, including a selected output role."""
         ...
@@ -205,7 +205,7 @@ class PlanContext(Protocol):
         """Inspect the immutable plan at an existing operation index."""
         ...
 
-    def feature_indices(self, node: ShapeIR) -> tuple[int, ...]:
+    def feature_indices(self, node: Shape3DIR) -> tuple[int, ...]:
         """Get the demanded ordered native feature span of an applied operation."""
         ...
 
@@ -213,25 +213,33 @@ class PlanContext(Protocol):
         """Reserve a deterministic temporary mirror source name."""
         ...
 
-    def is_copy_dependency(self, node: ShapeIR) -> bool:
+    def is_copy_dependency(self, node: Shape3DIR) -> bool:
         """Whether the exact operand must remain independently realizable."""
         ...
 
-    def is_pattern_source(self, node: ShapeIR) -> bool:
+    def is_pattern_source(self, node: Shape3DIR) -> bool:
         """Whether an authored applied operation demands an exact native span."""
         ...
 
-    def record_feature_indices(self, node: ShapeIR, indices: tuple[int, ...]) -> None:
+    def is_additive_pattern_source(self, node: Shape3DIR) -> bool:
+        """Whether a singular immediate applied pattern selects this join."""
+        ...
+
+    def can_apply_primitive(self, shape: Shape3DIR) -> bool:
+        """Whether the primitive can be emitted directly without losing a dependency."""
+        ...
+
+    def record_feature_indices(self, node: Shape3DIR, indices: tuple[int, ...]) -> None:
         """Record the existing ordered native feature span for an applied node."""
         ...
 
-    def attach(self, shape: ShapeIR, support: int) -> int:
+    def attach(self, shape: Shape3DIR, support: int) -> int:
         """Realize the existing observed-support attachment."""
         ...
 
     def apply_primitive(
         self,
-        shape: ShapeIR,
+        shape: Shape3DIR,
         parent: tuple[float, float, float],
         operation: str,
         target: int,
@@ -244,7 +252,7 @@ class PlanContext(Protocol):
 
 
 def authored_source_path(
-    context: PlanContext, source: int, origin: ShapeIR
+    context: PlanContext, source: int, origin: Shape3DIR
 ) -> tuple[int, ...]:
     """Map one resolved authored origin to its exact planned receiver path."""
     path: list[int] = []
@@ -262,7 +270,7 @@ def authored_source_path(
 def resolve_feature_spans(
     context: PlanContext,
     receiver: int,
-    sources: tuple[ShapeIR, ...],
+    sources: tuple[Shape3DIR, ...],
 ) -> tuple[tuple[tuple[int, ...], ...], tuple[int, ...]]:
     """Resolve exact applied spans on a single planned receiver history."""
     spans = tuple(context.feature_indices(node) for node in sources)

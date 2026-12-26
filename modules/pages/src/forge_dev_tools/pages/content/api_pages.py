@@ -166,7 +166,8 @@ def write_modeling_pages(
             ]
         )
         if compact_reference:
-            shared = {"primitives3d": "shape", "primitives2d": "shape2d"}.get(key)
+            solid_route = "shape3d" if "shape3d" in overviews else "shape"
+            shared = {"primitives3d": solid_route, "primitives2d": "shape2d"}.get(key)
             if shared and shared in overviews:
                 title = overviews[shared][0]
                 body = (
@@ -295,7 +296,15 @@ def _api_task_navigation(routes: dict[str, str]) -> str:
         (
             "Work with existing geometry",
             "Position, modify, combine and repeat geometry.",
-            ("shape", "shape2d", "transformations", "features", "booleans", "body"),
+            (
+                "shape3d",
+                "shape",
+                "shape2d",
+                "transformations",
+                "features",
+                "booleans",
+                "body",
+            ),
         ),
         (
             "Model specialized parts",
@@ -443,8 +452,23 @@ def _modeling_guide(
 def _shape_overviews(data: dict[str, Any]) -> dict[str, tuple[str, str]]:
     """Index operations by documented implementation owner, without duplicating them."""
     overviews = {}
+    solid_name = (
+        "Shape3D"
+        if any(
+            item["symbol"].split(".")[-2] == "Shape3D"
+            for op in data["operations"]
+            for item in op.get("implementation", [])
+            if "." in item["symbol"]
+        )
+        else "Shape"
+    )
+    solid_route = (
+        "shape3d"
+        if any(op["id"].startswith("shape3d.") for op in data["operations"])
+        else "shape"
+    )
     for name, slug, primitive in (
-        ("Shape", "shape", "primitives3d"),
+        (solid_name, solid_route, "primitives3d"),
         ("Shape2D", "shape2d", "primitives2d"),
     ):
         operations = [
@@ -466,7 +490,7 @@ def _shape_overviews(data: dict[str, Any]) -> dict[str, tuple[str, str]]:
         description = (
             "Common 3D geometry interface. Primitives and the results of solid "
             "modeling operations are shapes."
-            if name == "Shape"
+            if name == solid_name
             else "Common planar geometry interface. Sketch entities and independent "
             "planar values share operations; their ownership semantics can differ."
         )

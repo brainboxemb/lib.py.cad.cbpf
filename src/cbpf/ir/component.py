@@ -8,12 +8,13 @@ from dataclasses import dataclass, field
 
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, scalar_coordinates
 from cbpf.ir.dimensions import dimension_dict
+from cbpf.ir.geometry import ShapeIR
 from cbpf.ir.operations.history import (
-    AuthoredOperationIR,
     MaterialUse,
     OperandCollection,
     OperandReference,
     OperationCollection,
+    OperationIR,
     OrderedOperationCollection,
     RestrictedMaterial,
     lineage_of,
@@ -26,12 +27,12 @@ from cbpf.ir.pose import OwnerPoses, Pose
 from cbpf.ir.presentation import MaterialIR, rgb_color
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
-    BodyMoveIR,
-    ShapeIR,
+    Shape3DIR,
     SplitSideIR,
+    Translation3DIR,
     split_history,
 )
-from cbpf.ir.sketch import ProfileIR, SketchIR
+from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.anchor import Anchor
 from cbpf.shared.geometry.anchor_frame import AnchorFrame, invalid_joint
@@ -39,7 +40,7 @@ from cbpf.shared.geometry.keep import Keep
 from cbpf.shared.geometry.vector import Vector
 
 
-class OccurrenceOperationIR(AuthoredOperationIR):
+class OccurrenceOperationIR(OperationIR):
     """An authored occurrence action interpreted in its exact local owner."""
 
     @abstractmethod
@@ -61,7 +62,7 @@ class ComponentIR:
     """A local solid definition with one implicit identity occurrence."""
 
     name: str
-    objects: tuple[ShapeIR | ComponentIR | OccurrenceOperationIR, ...]
+    objects: tuple[Shape3DIR | ComponentIR | OccurrenceOperationIR, ...]
     occurrence_name: str | None = None
     material: MaterialIR | None = None
     appearance: str | None = None
@@ -80,7 +81,7 @@ class ComponentIR:
             self, "occurrence_name", occurrence_label(self.occurrence_name)
         )
         if not self.objects or not all(
-            isinstance(obj, (ShapeIR, ComponentIR, OccurrenceOperationIR))
+            isinstance(obj, (Shape3DIR, ComponentIR, OccurrenceOperationIR))
             for obj in self.objects
         ):
             raise ForgeError(
@@ -283,7 +284,7 @@ class OccurrenceDatum:
     """A cardinal datum on one exact body in a semantic occurrence path."""
 
     path: tuple[ComponentIR | OccurrenceIR, ...]
-    shape: ShapeIR
+    shape: Shape3DIR
     anchor: Anchor
 
     def __post_init__(self) -> None:
@@ -300,7 +301,7 @@ class OccurrenceDatum:
         for parent, child in zip(self.path, self.path[1:]):
             if not any(item is child for item in definition_of(parent).objects):
                 raise _invalid_datum("Datum path must identify an exact child.")
-        if not isinstance(self.shape, ShapeIR) or not any(
+        if not isinstance(self.shape, Shape3DIR) or not any(
             item is self.shape for item in definition_of(self.path[-1]).objects
         ):
             raise _invalid_datum("Datum must refer to an exact final owned body.")
@@ -328,7 +329,7 @@ class OccurrenceDatum:
 
 @dataclass(frozen=True)
 class RelativePlacementIR:
-    """Retain the semantic reference provenance of a resolved placement."""
+    """Authored support and child datums for relative occurrence placement."""
 
     mode: str
     support: OccurrenceDatum
@@ -370,7 +371,7 @@ class PlacementIR(OccurrenceOperationIR):
 
     target: ComponentIR | OccurrenceIR
     operation: str
-    xyz: ScalarXYZ
+    xyz: ScalarXYZ | None = None
     rotation: tuple[float, float, float] | None = None
     relative: RelativePlacementIR | None = None
 
@@ -378,20 +379,28 @@ class PlacementIR(OccurrenceOperationIR):
         """Validate semantic action and finite coordinates."""
         if (
             not isinstance(self.target, (ComponentIR, OccurrenceIR))
-            or self.operation not in {"move", "rotate", "at"}
+            or self.operation not in {"move", "rotate", "at", "align", "on"}
             or (self.rotation is not None and self.operation != "at")
             or (
-                self.relative is not None
+                self.operation in {"align", "on"}
                 and (
                     not isinstance(self.relative, RelativePlacementIR)
-                    or self.operation != "at"
+                    or self.relative.mode != self.operation
                     or self.relative.child.path[0] is not self.target
+                    or self.xyz is not None
                 )
+            )
+            or (
+                self.operation in {"move", "rotate", "at"}
+                and (self.relative is not None or self.xyz is None)
             )
         ):
             raise ForgeError(
                 "INVALID_PLACEMENT", "Invalid placement action.", "model_definition"
             )
+        if self.relative is not None:
+            return
+        assert self.xyz is not None
         for values in (self.xyz, self.rotation):
             if values is not None and (
                 not isinstance(values, tuple) or len(values) != 3
@@ -448,16 +457,22 @@ class PlacementIR(OccurrenceOperationIR):
                 raise _invalid_datum(
                     "Relative support must be an earlier root in the same owner."
                 )
-            # Resolve only the validated owner prefix.
-            from cbpf.ir.assembly_placement import validate_relative_snapshot
+            # Validate the authored references against the preceding owner state.
+            self.evaluate(OwnerPoses.from_objects(owner.objects[:before]))
 
-            validate_relative_snapshot(self, owner.objects[:before])
+    def evaluate(self, poses: OwnerPoses) -> Pose:
+        """Calculate this action's pose from the preceding owner state."""
+        if self.target not in poses:
+            raise _invalid_datum("Missing earlier occurrence placement.")
+        if self.relative is not None:
+            from cbpf.ir.assembly_placement import resolve_relative
+
+            return resolve_relative(self.relative, poses)
+        return poses.pose_of(self.target).apply(self)
 
     def update_poses(self, poses: OwnerPoses) -> None:
         """Apply this exact authored action to its earlier occurrence."""
-        if self.target not in poses:
-            raise _invalid_datum("Missing earlier occurrence placement.")
-        poses.set_pose(self.target, poses.pose_of(self.target).apply(self))
+        poses.set_pose(self.target, self.evaluate(poses))
 
     def to_owner_dict(self, indices: dict[int, int]) -> dict[str, object]:
         """Bind the existing placement payload to its target and support."""
@@ -471,8 +486,9 @@ class PlacementIR(OccurrenceOperationIR):
             "type": "placement",
             "target": target_index,
             "operation": self.operation,
-            "xyz": [dimension_dict(value) for value in self.xyz],
         }
+        if self.xyz is not None:
+            result["xyz"] = [dimension_dict(value) for value in self.xyz]
         if self.rotation is not None:
             result["rotation"] = list(self.rotation)
         if self.relative is not None:
@@ -525,7 +541,7 @@ class JointIR(OccurrenceOperationIR):
         ):
             definition = definition_of(endpoint)
             if definition.assembly or any(
-                not isinstance(obj, ShapeIR) for obj in definition.objects
+                not isinstance(obj, Shape3DIR) for obj in definition.objects
             ):
                 raise invalid_joint(
                     "Revolute endpoints must be solid leaf occurrences."
@@ -585,7 +601,7 @@ class JointIR(OccurrenceOperationIR):
         return result
 
 
-OwnerObject = ShapeIR | SketchIR | ProfileIR | ComponentIR | OccurrenceOperationIR
+OwnerObject = ShapeIR | SketchIR | ComponentIR | OccurrenceOperationIR
 
 
 def joint_frame(
@@ -647,7 +663,7 @@ def owner_dict(objects: tuple[OwnerObject, ...]) -> list[dict[str, object]]:
         obj.to_owner_dict(indices)
         if isinstance(obj, OccurrenceOperationIR)
         else _shape_role_dict(obj, producers)
-        if isinstance(obj, ShapeIR)
+        if isinstance(obj, Shape3DIR)
         else obj.to_dict()
         for obj in objects
     ]
@@ -655,10 +671,10 @@ def owner_dict(objects: tuple[OwnerObject, ...]) -> list[dict[str, object]]:
 
 def material_ownership(
     objects: tuple[OwnerObject, ...],
-) -> tuple[dict[int, int], dict[int, ShapeIR], set[int]]:
+) -> tuple[dict[int, int], dict[int, Shape3DIR], set[int]]:
     """Validate exclusive material use and return transient identity accounting."""
     paths: dict[int, int] = {}
-    nodes: dict[int, ShapeIR] = {}
+    nodes: dict[int, Shape3DIR] = {}
     partitions: set[int] = set()
     exclusive: dict[RestrictedMaterial, set[int]] = {
         RestrictedMaterial.JOINT: set(),
@@ -669,7 +685,7 @@ def material_ownership(
     role_uses: dict[int, tuple[int, set[Keep]]] = {}
 
     def visit(
-        node: ShapeIR,
+        node: Shape3DIR,
         *,
         owner: int,
         root: bool = False,
@@ -737,7 +753,7 @@ def material_ownership(
 
     def walk(roots: tuple[OwnerObject, ...], owner: int) -> None:
         for root in roots:
-            if isinstance(root, ShapeIR):
+            if isinstance(root, Shape3DIR):
                 visit(
                     root,
                     owner=owner,
@@ -805,7 +821,7 @@ class _OwnerChronology:
             self.labels.add(label)
 
 
-def _shape_role_dict(shape: ShapeIR, producers: dict[int, int]) -> dict[str, object]:
+def _shape_role_dict(shape: Shape3DIR, producers: dict[int, int]) -> dict[str, object]:
     """Bind role references to deterministic first-use producer declarations."""
     result = shape.to_dict()
     if isinstance(split_history(shape), SplitSideIR):
@@ -814,7 +830,7 @@ def _shape_role_dict(shape: ShapeIR, producers: dict[int, int]) -> dict[str, obj
 
 
 def _bind_role_payload(
-    shape: ShapeIR, result: dict[str, object], producers: dict[int, int]
+    shape: Shape3DIR, result: dict[str, object], producers: dict[int, int]
 ) -> None:
     """Bind role identity without repeating geometry serialization."""
     geometry = shape.geometry
@@ -832,7 +848,7 @@ def _bind_role_payload(
         if first:
             bound["producer"] = payload["producer"]
         result["geometry"] = bound
-    elif isinstance(geometry, BodyMoveIR):
+    elif isinstance(geometry, Translation3DIR):
         source = payload["source"]
         assert isinstance(source, dict)
         _bind_role_payload(geometry.source, source, producers)

@@ -4,14 +4,14 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, Circle2DIR, ModelIR, ShapeIR, SketchIR
+from cbpf.ir import BoxIR, Circle2DIR, ModelIR, Shape3DIR, SketchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.profile_selection import PatternProfileSelectionIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, Face
-from cbpf.ir.sketch_pattern import PatternSourceIR, RectangularPatternIR
+from cbpf.ir.sketch_pattern import LocalSourceIR, RectangularPatternIR
 from cbpf.shared.geometry import Faces, Plane
 
 
@@ -30,11 +30,11 @@ def test_adapter_pattern_one_original_saved_edits(
     output, command = native_case(f"pattern_one_{kind}_{applied}")
     count = ParameterIR("copies_count", LiteralIR(1), "")
     if applied:
-        base = ShapeIR(BoxIR(60, 40, 8), name="Plate")
-        tool = ShapeIR(CylinderIR(4, 20), position=(-15, 0, 0))
-        source = ShapeIR(BooleanIR(base, tool, "cut"))
+        base = Shape3DIR(BoxIR(60, 40, 8), name="Plate")
+        tool = Shape3DIR(CylinderIR(4, 20), position=(-15, 0, 0))
+        source = Shape3DIR(BooleanIR(base, tool, "cut"))
     else:
-        source = ShapeIR(BoxIR(10, 6, 4), name="Seed")
+        source = Shape3DIR(BoxIR(10, 6, 4), name="Seed")
     if kind == "linear":
         pattern = BodyPatternIR(
             source,
@@ -56,7 +56,7 @@ def test_adapter_pattern_one_original_saved_edits(
             reversed=(False, False),
             operation_refs=(0,) if applied else None,
         )
-    model = ModelIR((ShapeIR(pattern),))
+    model = ModelIR((Shape3DIR(pattern),))
     design = output / "model.sc"
     with native_session(output, command, role="build") as backend:
         executed = backend.execute(model)
@@ -138,11 +138,11 @@ def test_adapter_signed_spacing_saved_edits(
     count = ParameterIR("copies_count", LiteralIR(4), "")
     pitch = ParameterIR("pitch_mm", LiteralIR(-15), "mm")
     if applied:
-        base = ShapeIR(BoxIR(200, 80, 8), name="Plate")
-        tool = ShapeIR(CylinderIR(4, 20))
-        source = ShapeIR(BooleanIR(base, tool, "cut"))
+        base = Shape3DIR(BoxIR(200, 80, 8), name="Plate")
+        tool = Shape3DIR(CylinderIR(4, 20))
+        source = Shape3DIR(BooleanIR(base, tool, "cut"))
     else:
-        source = ShapeIR(BoxIR(10, 6, 4), name="Seed")
+        source = Shape3DIR(BoxIR(10, 6, 4), name="Seed")
     omissions = ((1, 0),) if grid else (0,) if centered else (1,)
     pattern = BodyPatternIR(
         source,
@@ -156,7 +156,7 @@ def test_adapter_signed_spacing_saved_edits(
         operation_refs=(0,) if applied else None,
         suppress=omissions if applied else (),
     )
-    model = ModelIR((ShapeIR(pattern),))
+    model = ModelIR((Shape3DIR(pattern),))
     initial = [0, 15, -15, 30] if centered else [0, -15, -30, -45]
     positive = [0, -15, 15, -30] if centered else [0, 15, 30, 45]
 
@@ -268,7 +268,7 @@ def test_adapter_signed_sketch_saved_edits(
     omission = (1, 0) if grid else (0, 0) if centered else (1, 0)
     omitted_slot = (2, 1 if grid else 0)
     pattern = RectangularPatternIR(
-        PatternSourceIR(0),
+        LocalSourceIR("entity", 0),
         count,
         pitch,
         2 if grid else 1,
@@ -381,11 +381,11 @@ def test_adapter_signed_selected_profiles(
     """
     output, command = native_case(f"signed_selected_profiles_{grid}")
     design = output / "model.sc"
-    stock = ShapeIR(BoxIR(200, 80, 8), name="Plate")
+    stock = Shape3DIR(BoxIR(200, 80, 8), name="Plate")
     pitch = ParameterIR("pitch_mm", LiteralIR(-15), "mm")
     second = ParameterIR("second_mm", LiteralIR(-12), "mm") if grid else None
     pattern = RectangularPatternIR(
-        PatternSourceIR(0),
+        LocalSourceIR("entity", 0),
         4,
         pitch,
         2 if grid else 1,
@@ -404,7 +404,7 @@ def test_adapter_signed_selected_profiles(
         patterns=(pattern,),
     )
     indices = ((3, 1), (1, 0)) if grid else ((3, 0), (1, 0))
-    cut = ShapeIR(
+    cut = Shape3DIR(
         ExtrudeIR(
             sketch,
             None,
@@ -412,7 +412,7 @@ def test_adapter_signed_selected_profiles(
             profiles=PatternProfileSelectionIR(0, indices),
         )
     )
-    model = ModelIR((ShapeIR(BooleanIR(stock, cut, "cut")),))
+    model = ModelIR((Shape3DIR(BooleanIR(stock, cut, "cut")),))
 
     def verify(backend, x, y):
         expected = {(0, 0), (x, y)}

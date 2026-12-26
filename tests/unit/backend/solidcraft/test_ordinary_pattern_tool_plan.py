@@ -15,11 +15,11 @@ from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import (
     BodyCopyIR,
-    BodyMoveIR,
     BodyPatternIR,
     BooleanIR,
     Face,
-    ShapeIR,
+    Move3DIR,
+    Shape3DIR,
 )
 from cbpf.ir.sketch import Circle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
@@ -27,9 +27,9 @@ from cbpf.shared.geometry import Faces
 
 
 def _intent(operation="join", count=3):
-    plate = ShapeIR(BoxIR(60, 40, 5), name="Plate")
-    seed = ShapeIR(CylinderIR(4, 8), position=(-20, -5, 4))
-    tool = ShapeIR(
+    plate = Shape3DIR(BoxIR(60, 40, 5), name="Plate")
+    seed = Shape3DIR(CylinderIR(4, 8), position=(-20, -5, 4))
+    tool = Shape3DIR(
         BodyPatternIR(
             seed,
             "rectangular",
@@ -41,7 +41,7 @@ def _intent(operation="join", count=3):
             reversed=(False, False),
         )
     )
-    return ShapeIR(BooleanIR(plate, tool, operation)), tool, seed
+    return Shape3DIR(BooleanIR(plate, tool, operation)), tool, seed
 
 
 @pytest.mark.verifies("VER-SHAPE-PATTERN-TOOL-PLAN", id="TEST-SHAPE-PATTERN-TOOL-PLAN")
@@ -60,8 +60,8 @@ def test_ordinary_pattern_tool_exact_plan(operation, count):
     assert root.geometry.right is tool
     assert tool.geometry.source is seed
     assert not tool.geometry.has_feature_source
-    applied = ShapeIR(BooleanIR(root.geometry.left, seed, operation))
-    equivalent = ShapeIR(
+    applied = Shape3DIR(BooleanIR(root.geometry.left, seed, operation))
+    equivalent = Shape3DIR(
         replace(
             tool.geometry,
             source=applied,
@@ -92,7 +92,7 @@ def test_independent_pattern_and_subsequent_cut():
     root, tool, _ = _intent()
     independent = ShapeTranslator().translate_shape(tool)
     assert independent[-1].result_role == "terminal_pattern"
-    later = ShapeIR(BooleanIR(root, ShapeIR(CylinderIR(2, 20)), "cut"))
+    later = Shape3DIR(BooleanIR(root, Shape3DIR(CylinderIR(2, 20)), "cut"))
     plan = ShapeTranslator().translate_shape(later)
     assert len(plan) == 4
     assert isinstance(plan[-1].command, CylinderCommand)
@@ -112,22 +112,22 @@ def test_independent_tool_uses_are_refused(fault):
     Then: Reject before lowering rather than discard an independent identity.
     """
     root, tool, seed = _intent()
-    other_plate = ShapeIR(BoxIR(60, 40, 5), name="Other")
+    other_plate = Shape3DIR(BoxIR(60, 40, 5), name="Other")
     if fault == "tool-root":
         other = tool
     elif fault == "seed-root":
         other = seed
     elif fault == "tool-reuse":
-        other = ShapeIR(BooleanIR(other_plate, tool, "cut"))
+        other = Shape3DIR(BooleanIR(other_plate, tool, "cut"))
     elif fault == "seed-reuse":
-        other = ShapeIR(BooleanIR(other_plate, seed, "join"))
+        other = Shape3DIR(BooleanIR(other_plate, seed, "join"))
     elif fault == "ancestor":
-        other = ShapeIR(BodyMoveIR(root, (80, 0, 0)))
+        other = Shape3DIR(Move3DIR(root, (80, 0, 0)))
     elif fault == "copy":
-        other = ShapeIR(BodyCopyIR(seed))
+        other = Shape3DIR(BodyCopyIR(seed))
     else:
         sketch = SketchIR("Other", Face(seed, Faces.TOP), (Circle2DIR(2),))
-        other = ShapeIR(ExtrudeIR(sketch, 2))
+        other = Shape3DIR(ExtrudeIR(sketch, 2))
     with pytest.raises(ForgeError, match="exclusive authored use"):
         ShapeTranslator().translate(ModelIR((root, other)))
 
@@ -188,7 +188,7 @@ def test_ordinary_pattern_tool_scope(fault):
     root, tool, seed = _intent("cut")
     pattern = tool.geometry
     if fault == "box":
-        pattern = replace(pattern, source=ShapeIR(BoxIR(4, 4, 8)))
+        pattern = replace(pattern, source=Shape3DIR(BoxIR(4, 4, 8)))
     elif fault == "linear":
         pattern = BodyPatternIR(seed, "linear", (3,), (10,), (1, 0, 0))
     elif fault == "center":
@@ -201,7 +201,7 @@ def test_ordinary_pattern_tool_scope(fault):
         offset = ParameterIR("seed_x_mm", LiteralIR(2), "mm")
         pattern = replace(
             pattern,
-            source=ShapeIR(BodyMoveIR(seed, (offset, 0, 0))),
+            source=Shape3DIR(Move3DIR(seed, (offset, 0, 0))),
             direction=(0, 1, 0),
             direction2=(1, 0, 0),
         )
@@ -221,9 +221,29 @@ def test_ordinary_pattern_tool_scope(fault):
     if fault == "named-cut":
         root = replace(root, feature_name="Pockets")
     if fault == "selected-cut":
-        root = ShapeIR(
+        root = Shape3DIR(
             BodyPatternIR(root, "linear", (2,), (10,), (1, 0, 0), operation_refs=(0,))
         )
     with pytest.raises(ForgeError) as caught:
         ShapeTranslator().translate_shape(root)
     assert caught.value.phase == "backend_translation"
+
+
+@pytest.mark.parametrize("operation", ["join", "cut"])
+def test_literal_moved_cylinder_retains_nondefault_grid_plan(operation):
+    """Given: An ordinary cylinder pattern on a Y/X grid.
+    When: Retain the literal seed translation instead of flattening its position.
+    Then: Preserve the qualified plan and exact authored source chain.
+    """
+    root, tool, seed = _intent(operation)
+    pattern = replace(tool.geometry, direction=(0, 1, 0), direction2=(1, 0, 0))
+    direct = Shape3DIR(BooleanIR(root.geometry.left, Shape3DIR(pattern), operation))
+    original = replace(seed, position=(0, 0, 0))
+    moved = Shape3DIR(Move3DIR(original, seed.position))
+    retained = replace(pattern, source=moved)
+    result = Shape3DIR(BooleanIR(root.geometry.left, Shape3DIR(retained), operation))
+    assert retained.source is moved
+    assert moved.geometry.source is original
+    assert ShapeTranslator().translate_shape(result) == (
+        ShapeTranslator().translate_shape(direct)
+    )

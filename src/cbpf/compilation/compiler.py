@@ -6,7 +6,6 @@ import re
 
 from cbpf.compilation.loader import LoadedSource, WarningSink, load_source_bytes
 from cbpf.frontend.authoring import collect_roots
-from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.components.component import (
     Assembly,
     Component,
@@ -15,8 +14,9 @@ from cbpf.frontend.components.component import (
     ordered_occurrence_roots,
 )
 from cbpf.frontend.parameters import Parameter
-from cbpf.frontend.primitives2d.shape import Shape2D
-from cbpf.frontend.sketch import Sketch
+from cbpf.frontend.shapes.shape import Shape
+from cbpf.frontend.shapes.shape3d import Shape3D
+from cbpf.frontend.sketches.sketch import Sketch
 from cbpf.ir.component import JointIR, PlacementIR, validate_owner
 from cbpf.ir.drawing import DrawingIR
 from cbpf.ir.exploded_view import invalid_exploded
@@ -57,7 +57,7 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
     configured = [
         obj
         for obj in roots.values()
-        if isinstance(obj, (Shape, Component)) and obj._configuration is not None
+        if isinstance(obj, (Shape3D, Component)) and obj._configuration is not None
     ]
     if configured and (
         len(configured) != 1
@@ -74,7 +74,7 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
     edited = [
         obj
         for obj in roots.values()
-        if isinstance(obj, (Shape, Component)) and obj._parameter_edits
+        if isinstance(obj, (Shape3D, Component)) and obj._parameter_edits
     ]
     if edited and (
         len(edited) != 1
@@ -117,7 +117,6 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
                     obj,
                     (
                         Shape,
-                        Shape2D,
                         Sketch,
                         Component,
                         Occurrence,
@@ -138,7 +137,7 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
     if "model" not in namespace:
         raise ForgeError(
             "MODEL_MISSING",
-            "Create a Shape, Shape2D or Sketch object in the model script.",
+            "Create a 2D shape, 3D shape, Sketch or Component object in the model script.",
             "model_load",
         )
     model = namespace["model"]
@@ -200,10 +199,10 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
             "Select the component or use implicit roots for linked copies.",
             "model_load",
         )
-    if not isinstance(model, (Shape, Shape2D, Sketch, Component)):
+    if not isinstance(model, (Shape, Sketch, Component)):
         raise ForgeError(
             "MODEL_INVALID_TYPE",
-            "The variable model must contain a Shape, Shape2D or Sketch object.",
+            "The variable model must contain a 2D shape, 3D shape, Sketch or Component object.",
             "model_load",
             details={"actual_type": type(model).__name__},
         )
@@ -214,9 +213,9 @@ def _compile(data: str | bytes, filename: str, logger: WarningSink | None) -> Mo
             "model_load",
         )
     intent = model.to_ir()
-    if isinstance(model, Shape) and isinstance(model.to_ir().geometry, SplitIR):
+    if isinstance(model, Shape3D) and isinstance(model.to_ir().geometry, SplitIR):
         for root in roots.values():
-            if isinstance(root, Shape):
+            if isinstance(root, Shape3D):
                 side = split_history(root.to_ir())
                 if isinstance(side, SplitSideIR) and side.producer is intent:
                     raise ForgeError(

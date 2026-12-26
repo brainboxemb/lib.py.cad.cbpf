@@ -8,20 +8,20 @@ from cbpf.backend.core.execution import BodyExecution
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.results import ValidatedTransition, validate_transition
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyCopyIR, BodyMoveIR, BodyPatternIR, Face
+from cbpf.ir.shape import BodyCopyIR, BodyPatternIR, Face, Move3DIR
 from cbpf.ir.sketch import Circle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Faces
 
 
 def _pattern(count):
-    seed = ShapeIR(BoxIR(6, 6, 6), position=(20, 5, 3), name="Seed")
-    return ShapeIR(
+    seed = Shape3DIR(BoxIR(6, 6, 6), position=(20, 5, 3), name="Seed")
+    return Shape3DIR(
         BodyPatternIR(
             seed,
             "rectangular",
@@ -45,7 +45,7 @@ def test_complete_set_plan_keeps_ordinary_source_and_terminal_scalar_policy(coun
     Then: Bind the prior producer and request the complete result, not one member.
     """
     first = _pattern(count)
-    root = ShapeIR(BodyPatternIR(first, "circular", (2,), (), (0, 0, 1)))
+    root = Shape3DIR(BodyPatternIR(first, "circular", (2,), (), (0, 0, 1)))
     authored = root.to_dict()
     plan, roots = ShapeTranslator().plan_model(ModelIR((root,)))
     assert root.to_dict() == authored
@@ -79,7 +79,7 @@ def test_complete_set_plan_keeps_ordinary_source_and_terminal_scalar_policy(coun
             execution.operand, execution.operands, execution.fixed_operands
         )
     for source in (first, root):
-        moved = ShapeIR(BodyMoveIR(source, (0, 0, 2)))
+        moved = Shape3DIR(Move3DIR(source, (0, 0, 2)))
         with pytest.raises(ForgeError, match="terminal"):
             ShapeTranslator().translate_shape(moved)
     with pytest.raises(ForgeError, match="terminal"):
@@ -116,7 +116,7 @@ def test_complete_set_repeat_quantity_and_scope(mode, supported):
         "reverse": {"reversed": (True,)},
         "center": {"alignment": ("center",)},
     }
-    root = ShapeIR(replace(pattern, **changes[mode]))
+    root = Shape3DIR(replace(pattern, **changes[mode]))
     if supported:
         plan, roots = ShapeTranslator().plan_model(ModelIR((root,)))
         assert roots == (2,) and plan[2].target_demand == "complete_set"
@@ -141,7 +141,7 @@ def test_complete_set_plan_preserves_symbolic_outer_quantities():
     """
     count = ParameterIR("outer_count", LiteralIR(3), "")
     angle = ParameterIR("sweep_deg", LiteralIR(-180), "deg")
-    root = ShapeIR(
+    root = Shape3DIR(
         BodyPatternIR(_pattern(2), "circular", (count,), (), (0, 0, 1), angle=angle)
     )
     authored = root.to_dict()
@@ -272,18 +272,18 @@ def test_complete_set_rejects_independent_authored_source(use):
     """
     producer = _pattern(2)
     seed = producer.geometry.source
-    root = ShapeIR(BodyPatternIR(producer, "circular", (2,), (), (0, 0, 1)))
+    root = Shape3DIR(BodyPatternIR(producer, "circular", (2,), (), (0, 0, 1)))
     if use == "producer-root":
         other = producer
     elif use == "seed-root":
         other = seed
     elif use == "second-consumer":
-        other = ShapeIR(replace(root.geometry))
+        other = Shape3DIR(replace(root.geometry))
     elif use == "copy":
-        other = ShapeIR(BodyCopyIR(seed))
+        other = Shape3DIR(BodyCopyIR(seed))
     elif use == "face":
         sketch = SketchIR("Other", Face(seed, Faces.TOP), (Circle2DIR(2),))
-        other = ShapeIR(ExtrudeIR(sketch, 2))
+        other = Shape3DIR(ExtrudeIR(sketch, 2))
     else:
         other = ComponentIR("Other", (producer,))
     with pytest.raises(ForgeError, match="complete-set producer.*exclusive"):
@@ -300,7 +300,7 @@ def test_equal_independent_sets_have_distinct_authored_identity():
     """
     left, right = _pattern(2), _pattern(2)
     roots = tuple(
-        ShapeIR(BodyPatternIR(producer, "circular", (2,), (), (0, 0, 1)))
+        Shape3DIR(BodyPatternIR(producer, "circular", (2,), (), (0, 0, 1)))
         for producer in (left, right)
     )
     assert left is not right and left.to_dict() == right.to_dict()
@@ -321,7 +321,7 @@ def test_complete_set_rejects_named_or_annotated_results(target, annotation):
     producer = _pattern(2)
     if target == "producer":
         producer = replace(producer, **kwargs)
-    repeat = ShapeIR(BodyPatternIR(producer, "circular", (2,), (), (0, 0, 1)))
+    repeat = Shape3DIR(BodyPatternIR(producer, "circular", (2,), (), (0, 0, 1)))
     if target == "repeat":
         repeat = replace(repeat, **kwargs)
     with pytest.raises(ForgeError, match="terminal|Presentation"):

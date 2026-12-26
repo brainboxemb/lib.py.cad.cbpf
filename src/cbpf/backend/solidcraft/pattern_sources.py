@@ -7,20 +7,20 @@ from cbpf.ir.operations.history import receiver_history
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.hole import HoleIR
 from cbpf.ir.shape import (
-    BodyMoveIR,
     BodyPatternIR,
     BooleanIR,
     DraftIR,
     EdgeModifierIR,
     Face,
     FeatureMirrorIR,
-    ShapeIR,
+    Shape3DIR,
+    Translation3DIR,
 )
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.geometry import Plane
 
 
-def is_empty_applied_repeat(node: ShapeIR) -> bool:
+def is_empty_applied_repeat(node: Shape3DIR) -> bool:
     """Determine initially empty generated membership from authored quantities."""
     geometry = node.geometry
     if isinstance(geometry, BodyPatternIR) and geometry.has_feature_source:
@@ -59,20 +59,31 @@ def is_cut_or_revolve_pattern(pattern: BodyPatternIR) -> bool:
 
 
 def is_immediate_feature_pattern(pattern: BodyPatternIR) -> bool:
-    """Recognize the supported exact immediate applied-operation subset."""
-    return pattern.feature_source() is pattern.source and (
-        isinstance(pattern.source.geometry, EdgeModifierIR)
-        or is_immediate_additive_pattern(pattern)
-        or is_drafted_join_pattern(pattern)
+    """Identify an immediate modifier or additive application."""
+    sources = pattern.feature_sources()
+    return (
+        len(sources) == 1
+        and sources[0] is pattern.source
+        and (
+            isinstance(pattern.source.geometry, EdgeModifierIR)
+            or is_immediate_additive_pattern(pattern)
+        )
     )
 
 
 def is_immediate_additive_pattern(pattern: BodyPatternIR) -> bool:
-    """Recognize the qualified immediate rectangular additive native seed subset."""
-    return is_eligible_additive_source(pattern, pattern.feature_source())
+    """Identify a singular immediate authored join."""
+    sources = pattern.feature_sources()
+    applied = pattern.source.geometry
+    return (
+        len(sources) == 1
+        and sources[0] is pattern.source
+        and isinstance(applied, BooleanIR)
+        and applied.operation == "join"
+    )
 
 
-def is_eligible_additive_source(pattern: BodyPatternIR, selected: ShapeIR) -> bool:
+def is_eligible_additive_source(pattern: BodyPatternIR, selected: Shape3DIR) -> bool:
     """Apply the existing additive restriction to each selected source."""
     applied = selected.geometry
     if (
@@ -85,7 +96,7 @@ def is_eligible_additive_source(pattern: BodyPatternIR, selected: ShapeIR) -> bo
     if symbolic_cylinder_join_chain(pattern) is not None:
         return True
     tool = applied.right.geometry
-    if isinstance(tool, CylinderIR):
+    if isinstance(applied.right.literal_primitive_geometry(), CylinderIR):
         return True
     if (
         isinstance(tool, ExtrudeIR)
@@ -99,7 +110,9 @@ def is_eligible_additive_source(pattern: BodyPatternIR, selected: ShapeIR) -> bo
     return False
 
 
-def symbolic_cylinder_join_chain(pattern: BodyPatternIR) -> tuple[ShapeIR, ...] | None:
+def symbolic_cylinder_join_chain(
+    pattern: BodyPatternIR,
+) -> tuple[Shape3DIR, ...] | None:
     """Recognize only an immediate singular repeat of a relative cylinder move."""
     if (
         len(pattern.operation_refs or ()) != 1
@@ -118,9 +131,9 @@ def symbolic_cylinder_join_chain(pattern: BodyPatternIR) -> tuple[ShapeIR, ...] 
     return moved_cylinder_chain(applied.right)
 
 
-def moved_cylinder_chain(node: ShapeIR) -> tuple[ShapeIR, ...] | None:
+def moved_cylinder_chain(node: Shape3DIR) -> tuple[Shape3DIR, ...] | None:
     """Recognize an unannotated relative move chain ending in a cylinder."""
-    if not isinstance(node.geometry, BodyMoveIR):
+    if not isinstance(node.geometry, Translation3DIR):
         return None
     chain = []
     for snapshot in node.operations.snapshots():
@@ -133,7 +146,7 @@ def moved_cylinder_chain(node: ShapeIR) -> tuple[ShapeIR, ...] | None:
         ):
             return None
         chain.append(snapshot)
-        if isinstance(snapshot.geometry, BodyMoveIR):
+        if isinstance(snapshot.geometry, Translation3DIR):
             continue
         if isinstance(snapshot.geometry, CylinderIR):
             return tuple(chain)
@@ -141,18 +154,13 @@ def moved_cylinder_chain(node: ShapeIR) -> tuple[ShapeIR, ...] | None:
     return None
 
 
-def is_drafted_join_pattern(pattern: BodyPatternIR) -> bool:
-    """Admit one immediate linear join of a supported detached Draft tool."""
-    return (
-        len(pattern.operation_refs or ()) == 1
-        and pattern.feature_source() is pattern.source
-        and _drafted_linear_row(pattern)
-        and _drafted_application(pattern.source, "join")
-    )
+def is_consuming_join_row(pattern: BodyPatternIR) -> bool:
+    """Allow a consuming join only for the existing default row."""
+    return is_immediate_additive_pattern(pattern) and _default_linear_row(pattern)
 
 
 def is_drafted_cut_row_mirror(
-    mirror: FeatureMirrorIR, sources: tuple[ShapeIR, ...]
+    mirror: FeatureMirrorIR, sources: tuple[Shape3DIR, ...]
 ) -> bool:
     """Admit exactly the consuming cut and its own immediate linear row."""
     if len(sources) != 2 or mirror.plane is not Plane.YZ:
@@ -164,7 +172,7 @@ def is_drafted_cut_row_mirror(
         or not isinstance(pattern, BodyPatternIR)
         or pattern.source is not cut
         or not pattern.has_feature_source
-        or not _drafted_linear_row(pattern)
+        or not _default_linear_row(pattern)
         or not _drafted_application(cut, "cut")
     ):
         return False
@@ -173,14 +181,14 @@ def is_drafted_cut_row_mirror(
 
 
 def is_eligible_additive_group(
-    receiver: ShapeIR, selected: ShapeIR, sources: tuple[ShapeIR, ...]
+    receiver: Shape3DIR, selected: Shape3DIR, sources: tuple[Shape3DIR, ...]
 ) -> bool:
     """Admit a cylinder join followed by its explicitly selected cut group."""
     geometry = selected.geometry
     if (
         not isinstance(geometry, BooleanIR)
         or geometry.operation != "join"
-        or not isinstance(geometry.right.geometry, CylinderIR)
+        or not isinstance(geometry.right.literal_primitive_geometry(), CylinderIR)
     ):
         return False
     members = {id(node) for node in sources}
@@ -200,7 +208,7 @@ def is_eligible_additive_group(
     return False
 
 
-def _drafted_linear_row(pattern: BodyPatternIR) -> bool:
+def _default_linear_row(pattern: BodyPatternIR) -> bool:
     return (
         pattern.kind == "linear"
         and pattern.alignment == ("start",)
@@ -209,7 +217,7 @@ def _drafted_linear_row(pattern: BodyPatternIR) -> bool:
     )
 
 
-def _drafted_application(node: ShapeIR, operation: str) -> bool:
+def _drafted_application(node: Shape3DIR, operation: str) -> bool:
     geometry = node.geometry
     if not isinstance(geometry, BooleanIR) or geometry.operation != operation:
         return False

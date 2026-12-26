@@ -14,7 +14,7 @@ from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.loft import LoftIR
 from cbpf.ir.operations.history import OperationIR
 from cbpf.ir.revolve import RevolveIR
-from cbpf.ir.shape import BooleanIR, Face, ShapeIR
+from cbpf.ir.shape import BooleanIR, Face, Shape3DIR
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
 
@@ -46,7 +46,10 @@ class SectionFeaturePlanner:
         return type(geometry) in self._translators
 
     def standalone(
-        self, shape: ShapeIR, position: tuple[float, float, float], context: PlanContext
+        self,
+        shape: Shape3DIR,
+        position: tuple[float, float, float],
+        context: PlanContext,
     ) -> int:
         """Emit one native feature followed by the shared optional translation."""
         translator = self._translators.get(type(shape.geometry))
@@ -66,7 +69,7 @@ class SectionFeaturePlanner:
 
     def direct(
         self,
-        shape: ShapeIR,
+        shape: Shape3DIR,
         geometry: BooleanIR,
         position: tuple[float, float, float],
         context: PlanContext,
@@ -102,7 +105,7 @@ class SectionFeaturePlanner:
 
 
 def plan_extrusion(
-    shape: ShapeIR,
+    shape: Shape3DIR,
     geometry: ExtrudeIR,
     position: tuple[float, float, float],
     context: PlanContext,

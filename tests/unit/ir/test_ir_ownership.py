@@ -5,28 +5,29 @@ from dataclasses import dataclass
 import pytest
 
 from cbpf.ir import (
-    BodyMoveIR,
     BooleanIR,
     BoxIR,
     ComponentIR,
     ConeIR,
     CylinderIR,
     ModelIR,
-    ShapeIR,
+    Move3DIR,
+    Position3DIR,
+    Shape3DIR,
     SphereIR,
     TorusIR,
 )
 from cbpf.ir.operations.history import (
     Lineage,
     MaterialUse,
-    OperationIR,
     Relation,
     RestrictedMaterial,
+    Shape3DOperationIR,
 )
-from cbpf.ir.operations.origin import AuthoredOriginIR, SourceOperationIR
+from cbpf.ir.operations.origin import DatumPreservingOperationIR, SourceOperationIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
-from cbpf.ir.primitives2d.profile import ProfileIR
+from cbpf.ir.primitives2d.profile import Shape2DIR
 from cbpf.ir.primitives2d.slot import StraightSlot2DIR
 from cbpf.ir.primitives3d import PrimitiveGeometryIR
 from cbpf.ir.scalar import LiteralIR, scalar_value
@@ -55,7 +56,7 @@ def test_primitive_owns_neutral_support(primitive, extent):
     When: Their support, bottom anchor and shape orientation are queried.
     Then: Extents and anchor match the geometric values, with matching frames.
     """
-    shape = ShapeIR(primitive)
+    shape = Shape3DIR(primitive)
 
     assert isinstance(primitive, PrimitiveGeometryIR)
     assert primitive.half_extents() == pytest.approx(extent)
@@ -87,16 +88,18 @@ def test_boolean_and_source_operations_own_authored_origins():
     Then: The union origin is (3, 4, 5); the moved origin is (10, 4, 5),
           with its X coordinate still symbolic.
     """
-    left = ShapeIR(BoxIR(20, 20, 10), position=(3, 4, 5))
-    right = ShapeIR(BoxIR(8, 8, 8), position=(2, 1, 0))
-    joined = ShapeIR(BooleanIR(left, right))
+    left = Shape3DIR(BoxIR(20, 20, 10), position=(3, 4, 5))
+    right = Shape3DIR(BoxIR(8, 8, 8), position=(2, 1, 0))
+    joined = Shape3DIR(BooleanIR(left, right))
     offset = ParameterIR("offset_mm", LiteralIR(7), "mm")
-    moved = ShapeIR(BodyMoveIR(joined, (offset, 0, 0)))
+    moved = Shape3DIR(Move3DIR(joined, (offset, 0, 0)))
 
-    assert isinstance(joined.geometry, AuthoredOriginIR)
-    assert joined.geometry.origin_coordinates() == (3, 4, 5)
-    assert isinstance(moved.geometry, AuthoredOriginIR)
-    xyz = moved.geometry.origin_coordinates()
+    assert left.producer.origin_coordinates() is None
+    assert left.origin_coordinates() == (3, 4, 5)
+    assert joined.producer.origin_coordinates() == (3, 4, 5)
+    assert isinstance(moved.producer, DatumPreservingOperationIR)
+    xyz = moved.producer.origin_coordinates()
+    assert xyz is not None
     assert tuple(scalar_value(v) for v in xyz) == (10, 4, 5)
     assert xyz[0].to_dict()["type"] != "literal"
     assert moved.origin_coordinates() == xyz
@@ -107,8 +110,8 @@ def test_invalid_boolean_ir_operands_and_operator():
     When: Construct the Boolean IR directly.
     Then: Reject both invalid definitions at the IR boundary.
     """
-    box = ShapeIR(BoxIR(1, 2, 3))
-    with pytest.raises(ForgeError, match="two ShapeIR"):
+    box = Shape3DIR(BoxIR(1, 2, 3))
+    with pytest.raises(ForgeError, match="two Shape3DIR"):
         BooleanIR(box, 1)
     with pytest.raises(ForgeError, match="join, cut or intersect"):
         BooleanIR(box, box, "invalid")
@@ -122,12 +125,12 @@ def test_profile_owners_preserve_identity_and_serialization():
     circle = Circle2DIR(8)
     slot = StraightSlot2DIR("center_point", (0, 0), (10, 0), 8)
     assert Circle2DIR is LegacyCircle2DIR
-    assert isinstance(circle, ProfileIR)
-    assert isinstance(slot, ProfileIR)
+    assert isinstance(circle, Shape2DIR)
+    assert isinstance(slot, Shape2DIR)
     sketch = SketchIR("profiles", Plane.XY, (circle, slot))
     assert sketch.to_dict()["entities"] == [circle.to_dict(), slot.to_dict()]
     with pytest.raises(TypeError):
-        ProfileIR()
+        Shape2DIR()
 
 
 @pytest.mark.parametrize(
@@ -144,17 +147,19 @@ def test_exclusive_material_ownership_by_exact_identity(family, code):
     When: Validate roots with independent or shared stock in local owners.
     Then: Admit equal independent objects but reject exact dependency reuse.
     """
-    stock = ShapeIR(BoxIR(20, 8, 6))
-    independent = ShapeIR(BoxIR(20, 8, 6))
+    stock = Shape3DIR(BoxIR(20, 8, 6))
+    independent = Shape3DIR(BoxIR(20, 8, 6))
     assert stock == independent and stock is not independent
     if family == "joint":
-        geometry = JointCutIR((stock, ShapeIR(BoxIR(5, 5, 5))), ShapeIR(BoxIR(2, 2, 2)))
+        geometry = JointCutIR(
+            (stock, Shape3DIR(BoxIR(5, 5, 5))), Shape3DIR(BoxIR(2, 2, 2))
+        )
     elif family == "scale":
         geometry = ScaleIR(stock, 2)
     else:
         keep = Keep.BOTH if family == "complete_split" else Keep.POSITIVE
         geometry = SplitIR(stock, Plane.YZ, keep)
-    result = ShapeIR(geometry)
+    result = Shape3DIR(geometry)
     model = ModelIR((result, independent))
     assert model.objects[0] is result and model.objects[1] is independent
     for roots in (
@@ -181,7 +186,7 @@ def test_result_datum_admission_uses_declared_restriction(restriction, datum_cod
     """
 
     @dataclass(frozen=True)
-    class IndependentRestrictedIR(OperationIR):
+    class IndependentRestrictedIR(Shape3DOperationIR):
         kind: RestrictedMaterial
 
         def material_restriction(self):
@@ -190,7 +195,7 @@ def test_result_datum_admission_uses_declared_restriction(restriction, datum_cod
         def to_dict(self):
             return {"type": "independent", "restriction": self.kind.value}
 
-    shape = ShapeIR(IndependentRestrictedIR(restriction))
+    shape = Shape3DIR(IndependentRestrictedIR(restriction))
     for datum in (
         shape.origin_coordinates,
         shape.center_position,
@@ -220,7 +225,7 @@ def test_absolute_primitive_placement_uses_declared_move_lineage():
 
     @dataclass(frozen=True)
     class IndependentMoveIR(SourceOperationIR):
-        source: ShapeIR
+        source: Shape3DIR
 
         def lineage(self):
             return Lineage(
@@ -234,10 +239,12 @@ def test_absolute_primitive_placement_uses_declared_move_lineage():
         def to_dict(self):
             return {"type": "independent_move", "source": self.source.to_dict()}
 
-    stock = ShapeIR(BoxIR(20, 8, 6), position=(1, 2, 3), anchor=Anchor.BOTTOM)
-    moved = ShapeIR(IndependentMoveIR(stock))
+    stock = Shape3DIR(BoxIR(20, 8, 6), position=(1, 2, 3), anchor=Anchor.BOTTOM)
+    moved = Shape3DIR(IndependentMoveIR(stock))
     placed = moved.positioned(10, 20, 30, Anchor.TOP)
-    assert isinstance(placed.geometry, BodyMoveIR)
+    assert isinstance(placed.geometry, Position3DIR)
     assert placed.geometry.source is moved
-    assert placed.geometry.offset == (5, 18, 21)
+    assert placed.geometry.target == (10, 20, 30)
+    assert placed.geometry.anchor is Anchor.TOP
+    assert placed.geometry.displacement() == (5, 18, 21)
     assert placed.origin_coordinates() == (10, 20, 24)

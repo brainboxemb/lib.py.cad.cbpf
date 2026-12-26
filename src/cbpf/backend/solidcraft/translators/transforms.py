@@ -27,22 +27,24 @@ from cbpf.ir.operations.history import is_applied_repeat
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
     BodyMirrorIR,
-    BodyMoveIR,
     BodyRenameIR,
     BodyRotateIR,
     BooleanIR,
     EdgeModifierIR,
     FeatureMirrorIR,
     HoleIR,
-    ShapeIR,
+    Shape3DIR,
+    Translation3DIR,
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.rotation import about_point
 
 
 def plan_transform(
-    shape: ShapeIR,
-    geometry: BodyMirrorIR | BodyMoveIR | BodyRenameIR | BodyRotateIR | FeatureMirrorIR,
+    shape: Shape3DIR,
+    geometry: (
+        BodyMirrorIR | BodyRenameIR | BodyRotateIR | FeatureMirrorIR | Translation3DIR
+    ),
     position: tuple[float, float, float],
     context: PlanContext,
 ) -> int:
@@ -167,9 +169,9 @@ def plan_transform(
         if position != (0, 0, 0):
             return context.emit(PlannedCommand(MoveCommand(position, None), mirrored))
         return mirrored
-    assert isinstance(geometry, BodyMoveIR)
+    assert isinstance(geometry, Translation3DIR)
     material = context.realize_material(geometry.source, position)
-    dx, dy, dz = geometry.offset
+    dx, dy, dz = geometry.displacement()
     move = MoveCommand((native_scalar(dx), native_scalar(dy), native_scalar(dz)), None)
     return context.emit(PlannedCommand(move, material))
 

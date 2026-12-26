@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
@@ -42,14 +42,14 @@ def test_adapter_attached_pattern_tool(
         name: ParameterIR(name, LiteralIR(value), "" if name in {"nx", "ny"} else "mm")
         for name, value in values.items()
     }
-    plate = ShapeIR(
+    plate = Shape3DIR(
         BoxIR(95, 66, 24) if annulus else BoxIR(60, 40, 5),
         anchor=Anchor.BOTTOM,
         name="Plate",
     )
     if annulus:
-        plate = ShapeIR(EdgeModifierIR(plate, 5, Edges.VERTICAL), name="Plate")
-        plate = ShapeIR(ShellIR(plate, params["wall_mm"], (Faces.TOP,)), name="Plate")
+        plate = Shape3DIR(EdgeModifierIR(plate, 5, Edges.VERTICAL), name="Plate")
+        plate = Shape3DIR(ShellIR(plate, params["wall_mm"], (Faces.TOP,)), name="Plate")
     x0, y0 = (-39, -24.5) if annulus else (-20, -10)
     entities = (
         (Circle2DIR(6, (x0, y0)), Circle2DIR(2.5, (x0, y0)))
@@ -59,8 +59,8 @@ def test_adapter_attached_pattern_tool(
     sketch = SketchIR(
         "Post", Face(plate, Faces.INNER_BOTTOM if annulus else Faces.TOP), entities
     )
-    seed = ShapeIR(ExtrudeIR(sketch, params["height_mm"]))
-    tools = ShapeIR(
+    seed = Shape3DIR(ExtrudeIR(sketch, params["height_mm"]))
+    tools = Shape3DIR(
         BodyPatternIR(
             seed,
             "rectangular",
@@ -72,7 +72,7 @@ def test_adapter_attached_pattern_tool(
             reversed=(False, False),
         )
     )
-    root = ShapeIR(BooleanIR(plate, tools, "join"))
+    root = Shape3DIR(BooleanIR(plate, tools, "join"))
     model = ModelIR((root,))
     before = model.to_dict()
 

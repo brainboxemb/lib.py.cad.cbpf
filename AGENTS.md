@@ -33,8 +33,12 @@ live issues/PRs; resume only the assigned workstream.
 
 ## Non-negotiable rules
 
-- Document the intended change and design impact before implementation;
-  obtain approval for new behavior, contract or architecture changes.
+- A Change (CR) is a Change Request: define the intended change and design
+  impact before implementation, including acceptance criteria. Record progress,
+  CI results and repairs in the existing PR, not the CR; record the final
+  outcome in the completion review. Follow the
+  [Change Request rules](docs/dhf/architecture/development-policy.md#change-requests-and-implementation-records).
+  Obtain approval for new behavior, contract or architecture changes.
   Routine parity and internal implementation within approved scope follow
   the detailed policy without repeated approval.
 - Apply the [architecture acceptance rule](docs/dhf/architecture/development-policy.md#architecture-quality-and-composition)

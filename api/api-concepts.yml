@@ -1,4 +1,4 @@
-modules: [backend.solidcraft, frontend.bodies.shape, cadmath]
+modules: [backend.solidcraft, frontend.shapes.shape3d, cadmath]
 symbols:
   cbpf.DrawingDimension:
     concept: components.drawing-dimension
@@ -143,7 +143,7 @@ symbols:
     ir_evidence: ../examples/joint_cut/ir.json
     execution_evidence: ../examples/joint_cut/execution.json
     verification_evidence: ../examples/joint_cut/verification.json
-  cbpf.frontend.bodies.shape.Shape:
+  cbpf.frontend.shapes.shape3d.Shape3D:
     concept: modeling.boolean-join
     group: Boolean operations
     example: examples/join/model.py
@@ -162,18 +162,31 @@ symbols:
     execution_evidence: ../examples/attach_side/execution.json
     verification_evidence: ../examples/attach_side/verification.json
     stub_evidence: ../examples/stub_attach_side/execution.json
-  cbpf.ir.BodyMoveIR:
-    concept: inspection.body-move-ir
+  cbpf.ir.Move3DIR:
+    concept: inspection.move3d-ir
     group: IR inspection
     example: examples/moved_join/model.py
     ir_evidence: ../examples/moved_join/ir.json
     execution_evidence: ../examples/moved_join/execution.json
     verification_evidence: ../examples/moved_join/verification.json
     stub_evidence: ../examples/stub_moved_join/execution.json
+  cbpf.ir.Position3DIR:
+    concept: inspection.position3d-ir
+    group: IR inspection
+    example: examples/absolute_composite/model.py
+    ir_evidence: ../examples/absolute_composite/ir.json
+    execution_evidence: ../examples/absolute_composite/execution.json
+    verification_evidence: ../examples/absolute_composite/verification.json
   cbpf.ir.BooleanIR:
     concept: inspection.boolean-ir
     group: IR inspection
   cbpf.ir.ShapeIR:
+    concept: inspection.geometry-ir
+    group: IR inspection
+  cbpf.ir.Shape2DIR:
+    concept: inspection.planar-geometry-ir
+    group: IR inspection
+  cbpf.ir.Shape3DIR:
     concept: inspection.placed-shape
     group: IR inspection
     example: examples/move/model.py
@@ -223,16 +236,9 @@ symbols:
   cbpf.ir.SphereIR:
     concept: inspection.sphere-ir
     group: IR inspection
-  cbpf.SketchChain:
+  cbpf.PathBuilder:
     concept: sketch.chain
     group: Sketch
-    example: examples/sheet_contour/model.py
-    ir_evidence: ../examples/sheet_contour/ir.json
-    execution_evidence: ../examples/sheet_contour/execution.json
-    verification_evidence: ../examples/sheet_contour/verification.json
-  cbpf.OpenSketchChain:
-    concept: features.contour-flange
-    group: Features
     example: examples/sheet_contour/model.py
     ir_evidence: ../examples/sheet_contour/ir.json
     execution_evidence: ../examples/sheet_contour/execution.json
@@ -385,7 +391,7 @@ symbols:
     verification_evidence: ../examples/rotate_shape/verification.json
     stub_evidence: ../examples/stub_rotate_shape/execution.json
   cbpf.Face:
-    concept: body.face
+    concept: shape3d.face
     group: Geometric references
     example: examples/face_selection/model.py
     ir_evidence: ../examples/face_selection/ir.json
@@ -399,10 +405,10 @@ symbols:
     execution_evidence: ../examples/polygon/execution.json
     verification_evidence: ../examples/polygon/verification.json
     stub_evidence: ../examples/stub_polygon/execution.json
-  cbpf.ir.ContourIR:
+  cbpf.ir.PathIR:
     concept: inspection.contour-ir
     group: IR inspection
-  cbpf.ir.ContourVertexIR:
+  cbpf.ir.PathVertexIR:
     concept: inspection.contour-vertex-ir
     group: IR inspection
   cbpf.ir.LineSegmentIR:
@@ -611,14 +617,14 @@ symbols:
     ir_evidence: ../examples/parameter_math/ir.json
     execution_evidence: ../examples/parameter_math/execution.json
     verification_evidence: ../examples/parameter_math/verification.json
-  cbpf.SketchPattern:
+  cbpf.OperationReference:
     concept: sketch.rectangular-pattern
     group: Sketch
     example: examples/sketch_pattern_rectangular/model.py
     ir_evidence: ../examples/sketch_pattern_rectangular/ir.json
     execution_evidence: ../examples/sketch_pattern_rectangular/execution.json
     verification_evidence: ../examples/sketch_pattern_rectangular/verification.json
-  cbpf.SketchProfileSelection:
+  cbpf.ProfileSelection:
     concept: sketch.select
     group: Sketch
     example: examples/profile_grid_select/model.py

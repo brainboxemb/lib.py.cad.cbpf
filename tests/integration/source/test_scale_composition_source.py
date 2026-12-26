@@ -4,7 +4,7 @@ import pytest
 
 from cbpf.forge import Forge
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.shape import BodyRotateIR, ShapeIR
+from cbpf.ir.shape import BodyRotateIR, Shape3DIR
 
 SOURCE = """\
 from cbpf import Anchor, Box, Parameter
@@ -30,7 +30,7 @@ def test_scale_composition_file_and_memory(tmp_path):
     model = forge.load_model(SOURCE)
     assert forge.load_file_model(path).to_dict() == model.to_dict()
     (shape,) = model.objects
-    assert isinstance(shape, ShapeIR) and isinstance(shape.geometry, BodyRotateIR)
+    assert isinstance(shape, Shape3DIR) and isinstance(shape.geometry, BodyRotateIR)
     assert tuple(
         scalar_value(value) for value in shape.origin_coordinates()
     ) == pytest.approx((18, -1, 2))

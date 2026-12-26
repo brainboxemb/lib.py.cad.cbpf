@@ -1,6 +1,14 @@
 import pytest
 
-from cbpf import Circle2D, ForgeError, Rectangle2D, Sketch
+from cbpf import (
+    Axis,
+    Circle2D,
+    ForgeError,
+    OperationReference,
+    ProfileSelection,
+    Rectangle2D,
+    Sketch,
+)
 from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
 
 
@@ -31,7 +39,19 @@ def test_pattern_subset_and_complement():
     with Sketch() as sketch:
         seed = Circle2D(d=8)
         grid = sketch.rectangular_pattern(seed, count=(3, 1), spacing=20)
+        selection = grid.select([(0, 0)])
+        mirror = sketch.mirror(grid, Axis.Y)
+        with pytest.raises(ForgeError, match="rectangular single-circle grid"):
+            mirror.select([(0, 0)])
     source = sketch.to_ir()
+    assert isinstance(grid, OperationReference)
+    assert isinstance(selection, ProfileSelection)
+    assert selection._owner is sketch
+    assert sketch._resolve_operation(grid._index) is source.operations[0]
+    assert sketch._resolve_operation(mirror._index) is source.operations[1]
+    assert selection._intent.selected_indices(source) == ((0, 0),)
+    with pytest.raises(ForgeError, match="rectangular single-circle grid"):
+        mirror.exclude([(0, 0)])
     assert grid.select([(0, 0)])._intent.selected_indices(source) == ((0, 0),)
     assert grid.exclude([(0, 0)])._intent.selected_indices(source) == (
         (1, 0),

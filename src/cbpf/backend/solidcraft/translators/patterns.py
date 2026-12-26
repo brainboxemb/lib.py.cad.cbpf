@@ -12,10 +12,11 @@ from cbpf.backend.solidcraft.pattern_alignment import (
     native_grid_skips,
 )
 from cbpf.backend.solidcraft.pattern_sources import (
+    is_consuming_join_row,
     is_cut_or_revolve_pattern,
-    is_drafted_join_pattern,
     is_eligible_additive_group,
     is_eligible_additive_source,
+    is_immediate_additive_pattern,
     is_immediate_feature_pattern,
 )
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
@@ -27,12 +28,12 @@ from cbpf.backend.solidcraft.translators.plan import (
     resolve_feature_spans,
 )
 from cbpf.ir.operations.history import is_applied_repeat
-from cbpf.ir.shape import BodyPatternIR, BooleanIR, ShapeIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR, Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 
 
 def plan_pattern(
-    shape: ShapeIR,
+    shape: Shape3DIR,
     geometry: BodyPatternIR,
     parent: tuple[float, float, float],
     context: PlanContext,
@@ -79,14 +80,16 @@ def plan_pattern(
             ):
                 raise _unqualified_pattern()
             consuming_index = None
-            if is_drafted_join_pattern(geometry):
-                if (
-                    not isinstance(seed.command, CombineCommand)
-                    or seed.command.operation != "join"
-                    or seed.tool is None
-                ):
+            if is_immediate_additive_pattern(geometry):
+                if getattr(seed.command, "operation", None) != "join":
                     raise _unqualified_pattern()
-                consuming_index = feature_indices[0]
+                if seed.tool is not None:
+                    if not (
+                        isinstance(seed.command, CombineCommand)
+                        and is_consuming_join_row(geometry)
+                    ):
+                        raise _unqualified_pattern()
+                    consuming_index = feature_indices[0]
             if not has_applied_feature_targets(
                 context, feature_indices, consuming_index=consuming_index
             ):

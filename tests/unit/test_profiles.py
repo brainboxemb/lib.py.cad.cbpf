@@ -4,7 +4,7 @@ import pytest
 
 from cbpf import Box, Circle2D, ForgeError, Rectangle2D, Sketch
 from cbpf.forge import Forge
-from cbpf.ir.sketch import Boolean2DIR, Circle2DIR, ProfileMoveIR, Rectangle2DIR
+from cbpf.ir.sketch import Boolean2DIR, Circle2DIR, Move2DIR, Rectangle2DIR
 
 
 def test_independent_planar_values_and_operators() -> None:
@@ -25,7 +25,7 @@ def test_independent_move_returns_new_value() -> None:
     circle = Circle2D(d=20)
     shifted = circle.move(x=4, y=8)
     assert shifted is not circle
-    assert shifted.to_ir() == ProfileMoveIR(Circle2DIR(20), (4, 8))
+    assert shifted.to_ir() == Move2DIR(Circle2DIR(20), (4, 8))
     assert circle.to_ir() == Circle2DIR(20)
 
 

@@ -110,7 +110,7 @@ class SketchExecutor:
         boundaries: list[list[str]] = []
         bindings: dict[str, str] = {}
         reversed_arcs: set[str] = set()
-        verify_curves = sketch.open_chain is not None
+        verify_curves = sketch.open_path is not None
         patterns: list[tuple[str, ...]] = []
         construction: set[str] = set()
         constrained_curves: set[str] = set()
@@ -306,7 +306,7 @@ class SketchExecutor:
             or profiles < 0
         ):
             raise invalid_response("Invalid finished sketch identity or profiles.")
-        if sketch.open_chain is not None and profiles != 0:
+        if sketch.open_path is not None and profiles != 0:
             raise invalid_response("Open chain unexpectedly produced a closed profile.")
         if require_single_profile and profiles != 1:
             raise invalid_response("Expected exactly one native closed profile.")
@@ -348,12 +348,12 @@ class SketchExecutor:
                     if not curve.get("construction", False)
                 }
                 if observed != curves - construction or (
-                    not profiles and sketch.open_chain is None
+                    not profiles and sketch.open_path is None
                 ):
                     raise invalid_response(
                         "Sketch did not preserve observed normal curve identities."
                     )
-                if sketch.patterns or construction:
+                if sketch.operations or construction:
                     actual_construction = {
                         curve["id"]
                         for curve in inspected["curves"]

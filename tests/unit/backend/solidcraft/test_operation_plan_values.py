@@ -23,23 +23,28 @@ from cbpf.backend.solidcraft.translators.sketch import SketchTranslator
 from cbpf.ir import ModelIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.loft import LoftIR
-from cbpf.ir.primitives2d.profile import SketchEntityIR
+from cbpf.ir.presentation import MaterialIR
+from cbpf.ir.primitives2d.profile import Entity2DIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.primitives3d.primitive import PrimitiveGeometryIR, ScalarXYZ
 from cbpf.ir.revolve import AxisLineIR, RevolveIR
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
+    AlignmentIR,
+    AttachmentIR,
     BodyCopyIR,
     BodyMirrorIR,
-    BodyMoveIR,
     BodyPatternIR,
     BooleanIR,
     FeatureMirrorIR,
-    ShapeIR,
+    Move3DIR,
+    Position3DIR,
+    Reference,
+    Shape3DIR,
 )
 from cbpf.ir.sketch import Circle2DIR, Rectangle2DIR, SketchIR, Text2DIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Plane
+from cbpf.shared.geometry import Anchor, Plane
 
 
 def test_moved_plan_values_preserve_class_identity():
@@ -58,9 +63,9 @@ def test_named_mirror_plan_preserves_exact_source_and_survivor():
     When: Plan the native reflection followed by a relative move.
     Then: Preserve the historical rename, adjacent removal and survivor index.
     """
-    source = ShapeIR(BoxIR(10, 6, 4), name="Part")
-    mirrored = ShapeIR(BodyMirrorIR(source, Plane.YZ), name="Part")
-    moved = ShapeIR(BodyMoveIR(mirrored, (20, 0, 0)))
+    source = Shape3DIR(BoxIR(10, 6, 4), name="Part")
+    mirrored = Shape3DIR(BodyMirrorIR(source, Plane.YZ), name="Part")
+    moved = Shape3DIR(Move3DIR(mirrored, (20, 0, 0)))
     actual = shape.ShapeTranslator().translate_shape(moved)
     expected = [
         plan.PlannedCommand(
@@ -90,10 +95,10 @@ def test_planned_pattern_results_distinguish_intent(count):
     Then: The whole-body result stays terminal even at count one; the applied
           feature retains its receiver and the old refusal is unchanged.
     """
-    base = ShapeIR(BoxIR(60, 40, 8))
-    whole = ShapeIR(BodyPatternIR(base, "linear", (count,), (15,), (1, 0, 0)))
-    cut = ShapeIR(BooleanIR(base, ShapeIR(CylinderIR(4, 20)), "cut"))
-    applied = ShapeIR(
+    base = Shape3DIR(BoxIR(60, 40, 8))
+    whole = Shape3DIR(BodyPatternIR(base, "linear", (count,), (15,), (1, 0, 0)))
+    cut = Shape3DIR(BooleanIR(base, Shape3DIR(CylinderIR(4, 20)), "cut"))
+    applied = Shape3DIR(
         BodyPatternIR(cut, "linear", (count,), (15,), (1, 0, 0), operation_refs=(0,))
     )
     translator = shape.ShapeTranslator()
@@ -107,10 +112,10 @@ def test_planned_pattern_results_distinguish_intent(count):
         "single",
     ]
     assert applied_plan[-1].command.feature_sources == (1,)
-    moved = ShapeIR(BodyMoveIR(applied, (2, 0, 0)))
+    moved = Shape3DIR(Move3DIR(applied, (2, 0, 0)))
     assert translator.translate_shape(moved)[-1].result_role == "single"
     with pytest.raises(ForgeError) as caught:
-        translator.translate_shape(ShapeIR(BodyMoveIR(whole, (2, 0, 0))))
+        translator.translate_shape(Shape3DIR(Move3DIR(whole, (2, 0, 0))))
     assert caught.value.code == "INVALID_BODY_COPY"
     assert caught.value.phase == "backend_translation"
     assert str(caught.value) == (
@@ -126,8 +131,8 @@ def test_planned_text_result_does_not_predict_glyph_count(letters):
           extrusion is single and the previous terminal restriction is retained.
     """
     translator = shape.ShapeTranslator()
-    normal = ShapeIR(ExtrudeIR(SketchIR("Circle", Plane.XY, (Circle2DIR(6),)), 4))
-    text = ShapeIR(
+    normal = Shape3DIR(ExtrudeIR(SketchIR("Circle", Plane.XY, (Circle2DIR(6),)), 4))
+    text = Shape3DIR(
         ExtrudeIR(
             SketchIR("Letters", Plane.XY, (Text2DIR(letters, 6, "DejaVu Sans"),)), 4
         )
@@ -135,7 +140,7 @@ def test_planned_text_result_does_not_predict_glyph_count(letters):
     assert translator.translate_shape(normal)[-1].result_role == "single"
     assert translator.translate_shape(text)[-1].result_role == "terminal_text"
     with pytest.raises(ForgeError) as caught:
-        translator.translate_shape(ShapeIR(BodyMoveIR(text, (2, 0, 0))))
+        translator.translate_shape(Shape3DIR(Move3DIR(text, (2, 0, 0))))
     assert caught.value.code == "INVALID_BODY_COPY"
     assert caught.value.phase == "backend_translation"
     assert str(caught.value) == (
@@ -151,13 +156,17 @@ def test_planned_boolean_result_retains_variable_material_domain(operation):
           or introducing a dependency based on an assumed observed body count.
     """
     translator = shape.ShapeTranslator()
-    base = ShapeIR(BoxIR(60, 40, 8))
-    primitive = ShapeIR(CylinderIR(4, 20))
-    extrude = ShapeIR(ExtrudeIR(SketchIR("Tool", Plane.XY, (Circle2DIR(4),)), 20))
-    direct = translator.translate_shape(ShapeIR(BooleanIR(base, primitive, operation)))
+    base = Shape3DIR(BoxIR(60, 40, 8))
+    primitive = Shape3DIR(CylinderIR(4, 20))
+    extrude = Shape3DIR(ExtrudeIR(SketchIR("Tool", Plane.XY, (Circle2DIR(4),)), 20))
+    direct = translator.translate_shape(
+        Shape3DIR(BooleanIR(base, primitive, operation))
+    )
     assert [step.result_role for step in direct] == ["single", "variable"]
     assert direct[-1].target == 0 and direct[-1].tool is None
-    separate = translator.translate_shape(ShapeIR(BooleanIR(base, extrude, operation)))
+    separate = translator.translate_shape(
+        Shape3DIR(BooleanIR(base, extrude, operation))
+    )
     assert [step.result_role for step in separate] == ["single", "single", "variable"]
     assert separate[-1].target == 0 and separate[-1].tool == 1
 
@@ -168,16 +177,16 @@ def test_planned_copy_and_feature_mirror_retain_scalar_results():
     Then: Both copy and mirror are scalar results with unchanged dependencies.
     """
     translator = shape.ShapeTranslator()
-    base = ShapeIR(BoxIR(60, 40, 8), name="Plate")
-    copy = ShapeIR(BodyCopyIR(base), name="Copy")
+    base = Shape3DIR(BoxIR(60, 40, 8), name="Plate")
+    copy = Shape3DIR(BodyCopyIR(base), name="Copy")
     steps, roots = translator.plan_model(ModelIR((base, copy)))
     assert roots == (0, 1)
     assert [step.result_role for step in steps] == ["single", "single"]
     assert steps[1].target == 0
-    cut = ShapeIR(
-        BooleanIR(base, ShapeIR(CylinderIR(4, 20), position=(10, 0, 0)), "cut")
+    cut = Shape3DIR(
+        BooleanIR(base, Shape3DIR(CylinderIR(4, 20), position=(10, 0, 0)), "cut")
     )
-    mirror = ShapeIR(FeatureMirrorIR(cut, Plane.YZ, (0,)))
+    mirror = Shape3DIR(FeatureMirrorIR(cut, Plane.YZ, (0,)))
     steps = translator.translate_shape(mirror)
     assert [step.result_role for step in steps] == ["single", "variable", "single"]
     assert steps[-1].target == 1
@@ -198,12 +207,12 @@ def test_unregistered_analytic_primitive_fails_at_backend_boundary(operation):
         def to_dict(self) -> dict[str, object]:
             return {"type": "unregistered_primitive"}
 
-    body = ShapeIR(UnregisteredPrimitive())
-    stock = ShapeIR(BoxIR(30, 30, 30))
+    body = Shape3DIR(UnregisteredPrimitive())
+    stock = Shape3DIR(BoxIR(30, 30, 30))
     root = (
         body
         if operation == "standalone"
-        else ShapeIR(BooleanIR(stock, body, operation))
+        else Shape3DIR(BooleanIR(stock, body, operation))
     )
     with pytest.raises(ForgeError, match="No solid translator") as caught:
         shape.ShapeTranslator().translate(ModelIR((root,)))
@@ -218,7 +227,7 @@ def test_unregistered_sketch_entity_fails_at_backend_boundary():
     """
 
     @dataclass(frozen=True)
-    class IndependentEntity(SketchEntityIR):
+    class IndependentEntity(Entity2DIR):
         position: tuple[float | ScalarIR, float | ScalarIR] = (0, 0)
 
         def with_position(self, position):
@@ -255,7 +264,7 @@ def test_section_feature_shares_standalone_applied_and_binding_path(kind):
         dependencies = (foot, tip)
         identities = (7, 8)
     translator = shape.ShapeTranslator()
-    standalone = ShapeIR(geometry, position=(1, 2, 3), name="Part")
+    standalone = Shape3DIR(geometry, position=(1, 2, 3), name="Part")
     steps = translator.translate(ModelIR((standalone,)))
     feature = steps[0].section_feature
     assert feature is not None
@@ -272,16 +281,16 @@ def test_section_feature_shares_standalone_applied_and_binding_path(kind):
     with pytest.raises(ForgeError):
         feature.validate_command(steps[1].command)
 
-    stock = ShapeIR(BoxIR(30, 30, 30))
-    tool = ShapeIR(geometry)
-    applied = ShapeIR(BooleanIR(stock, tool, "join"), name="Joined")
+    stock = Shape3DIR(BoxIR(30, 30, 30))
+    tool = Shape3DIR(geometry)
+    applied = Shape3DIR(BooleanIR(stock, tool, "join"), name="Joined")
     applied_steps = translator.translate(ModelIR((applied,)))
     assert len(applied_steps) == 2
     assert applied_steps[1].target == 0
     assert applied_steps[1].section_feature == feature
     assert applied_steps[1].expected_name == "Joined"
     with pytest.raises(ForgeError, match=f"Direct {kind} requires"):
-        translator.translate(ModelIR((ShapeIR(BooleanIR(stock, tool, "intersect")),)))
+        translator.translate(ModelIR((Shape3DIR(BooleanIR(stock, tool, "intersect")),)))
 
 
 @pytest.mark.parametrize(
@@ -377,10 +386,10 @@ def test_planned_receiver_history_preserves_identity_and_role_boundary(boundary)
     When: Resolve authored origins and applied spans along that path.
     Then: Preserve exact identity and order without crossing roles or cycles.
     """
-    stock = ShapeIR(BoxIR(10, 6, 4))
-    other = ShapeIR(BoxIR(10, 6, 4))
+    stock = Shape3DIR(BoxIR(10, 6, 4))
+    other = Shape3DIR(BoxIR(10, 6, 4))
     assert stock == other and stock is not other
-    applied = ShapeIR(BooleanIR(stock, ShapeIR(CylinderIR(2, 8)), "cut"))
+    applied = Shape3DIR(BooleanIR(stock, Shape3DIR(CylinderIR(2, 8)), "cut"))
     command = BoxCommand(10, 6, 4, (0, 0, 0), "Stock")
     first_target = {
         "root": None,
@@ -418,3 +427,96 @@ def test_planned_receiver_history_preserves_identity_and_role_boundary(boundary)
         )
     with pytest.raises(ForgeError, match="Missing exact applied operation"):
         plan.resolve_feature_spans(context, 2, (other,))
+
+
+def test_literal_moved_boxes_keep_exact_attachment_plan():
+    """Given: A moved support and moved child as separate authored participants.
+    When: Plan the child placed on the support in the same model.
+    Then: Keep both roots and bind the alignment to the exact moved owners.
+    """
+    support = Shape3DIR(Move3DIR(Shape3DIR(BoxIR(60, 40, 10)), (2, 3, 4)))
+    child = Shape3DIR(Move3DIR(Shape3DIR(BoxIR(4, 6, 8)), (10, 0, 0)))
+    attached = Shape3DIR(
+        AttachmentIR(Reference(support, "top"), Reference(child, "bottom"), (5, 6))
+    )
+    actual, roots = shape.ShapeTranslator().plan_model(ModelIR((support, attached)))
+    assert roots == (0, 3)
+    alignment = actual[2]
+    assert alignment.target == 1
+    assert alignment.attachment.support == 0
+    assert alignment.attachment.target_face.owner is support
+    assert alignment.attachment.child_face.owner is child
+    assert actual[3].command.offset == (5, 6, 0)
+
+
+@pytest.mark.parametrize("operation", [AttachmentIR, AlignmentIR])
+def test_literal_move_after_relative_placement_preserves_command(operation):
+    """Given: A placed analytic child and two relative translations.
+    When: Compare its retained history with the previous position representation.
+    Then: The standalone and applied tool plans have the same commands.
+    """
+    support = Shape3DIR(BoxIR(60, 40, 10))
+    child = Shape3DIR(BoxIR(4, 6, 8))
+    placed = Shape3DIR(operation(Reference(support, "top"), Reference(child, "bottom")))
+    first = placed.translated(2, 3, 4)
+    moved = first.translated(1, -2, 3)
+    old = replace(placed, position=(3, 1, 7))
+    translator = shape.ShapeTranslator()
+    assert translator.translate_shape(moved) == translator.translate_shape(old)
+    assert translator.translate_shape(
+        Shape3DIR(BooleanIR(support, moved, "join"))
+    ) == translator.translate_shape(Shape3DIR(BooleanIR(support, old, "join")))
+    assert moved.relative_placement() is placed.geometry
+    assert moved.geometry.source is first
+    assert first.geometry.source is placed
+
+
+@pytest.mark.parametrize("operation", [AttachmentIR, AlignmentIR])
+def test_absolute_target_after_relative_placement_preserves_support(operation):
+    """Given: A Box placed on the top of an independent support.
+    When: Position its bottom at an explicit absolute coordinate.
+    Then: Preserve both references, datum and the equivalent initial command.
+    """
+    support = Shape3DIR(BoxIR(60, 40, 10))
+    child = Shape3DIR(BoxIR(4, 6, 8))
+    placed = Shape3DIR(operation(Reference(support, "top"), Reference(child, "bottom")))
+    absolute = Position3DIR(placed, (3, 1, 7), Anchor.BOTTOM)
+    result = Shape3DIR(absolute)
+    assert absolute.source is placed
+    assert absolute.displacement() == (3, 1, 2)
+    assert result.relative_placement() is placed.geometry
+    assert Reference(result, "bottom").frame().point == (3, 1, 7)
+    assert result.orientation_frame() == placed.orientation_frame()
+    translator = shape.ShapeTranslator()
+    baseline = replace(placed, position=(3, 1, 2))
+    assert translator.translate_shape(result) == translator.translate_shape(baseline)
+
+
+@pytest.mark.parametrize("operation", [AttachmentIR, AlignmentIR])
+def test_annotated_relative_placement_retains_original_references(operation):
+    """Given: A placed analytic child with material and explicit appearance.
+    When: Move, replace its color and position its bottom at an absolute target.
+    Then: Preserve the original placement and material while replacing only color.
+    """
+    support = Shape3DIR(BoxIR(60, 40, 10))
+    child = Shape3DIR(BoxIR(4, 6, 8))
+    material = MaterialIR("PETG", 1.27)
+    placed = Shape3DIR(
+        operation(Reference(support, "top"), Reference(child, "bottom")),
+        material=material,
+        appearance="#112233",
+    )
+    moved = replace(placed.translated(2, 0, 0), appearance="#334455")
+    result = moved.positioned(3, 1, 7, Anchor.BOTTOM)
+    assert result.geometry.source is moved
+    assert moved.geometry.source is placed
+    assert result.relative_placement() is placed.geometry
+    assert Reference(result, "bottom").frame().point == (3, 1, 7)
+    baseline = replace(placed, position=(3, 1, 2), appearance="#334455")
+    translator = shape.ShapeTranslator()
+    (actual,) = translator.translate_shape(result)
+    (expected,) = translator.translate_shape(baseline)
+    assert actual.command == expected.command
+    assert actual.material is expected.material is material
+    assert actual.appearance == expected.appearance == "#334455"
+    assert actual.presentation_sources == (id(moved), id(placed))

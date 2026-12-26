@@ -1,9 +1,9 @@
 """Production-compatible hollow sections composed from existing solid features."""
 
-from cbpf.frontend.bodies.shape import Shape
 from cbpf.frontend.parameters import Scalar, dimension_value, half
 from cbpf.frontend.primitives3d.box import Box
 from cbpf.frontend.primitives3d.cylinder import Cylinder
+from cbpf.frontend.shapes.shape3d import Shape3D
 from cbpf.ir.dimensions import positive_scalar_dimension
 from cbpf.ir.scalar import scalar_value
 from cbpf.shared.diagnostics import ForgeError
@@ -17,7 +17,7 @@ def Tube(
     h: Scalar,
     axis: Axis = Axis.Z,
     anchor: Anchor | str = Anchor.CENTER,
-) -> Shape:
+) -> Shape3D:
     """Create a round tube using an inward shell with both axial ends open.
 
     Args:
@@ -52,7 +52,7 @@ def RectTube(
     h: Scalar,
     *,
     anchor: Anchor | str = Anchor.CENTER,
-) -> Shape:
+) -> Shape3D:
     """Create a sharp-corner rectangular tube with native inward wall thickness.
 
     Args:
@@ -83,7 +83,7 @@ def OvalTube(
     h: Scalar,
     *,
     anchor: Anchor | str = Anchor.CENTER,
-) -> Shape:
+) -> Shape3D:
     """Create a true elliptical tube with constant inward wall thickness.
 
     Args:
@@ -97,7 +97,7 @@ def OvalTube(
         Exact ellipse, signed or symmetric extrusion and native shell.
     """
     from cbpf.frontend.primitives2d.ellipse import Ellipse2D
-    from cbpf.frontend.sketch import Sketch
+    from cbpf.frontend.sketches.sketch import Sketch
 
     w = _positive(width, "width")
     d = _positive(depth, "depth")

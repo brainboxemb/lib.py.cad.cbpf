@@ -8,9 +8,9 @@ from cbpf.ir.operations.history import (
     Continuity,
     Lineage,
     MaterialUse,
-    OperationIR,
     Relation,
     RestrictedMaterial,
+    Shape3DOperationIR,
     ShapeOperationCollection,
     can_name,
     can_suppress,
@@ -33,7 +33,6 @@ from cbpf.ir.shape import (
     AttachmentIR,
     BodyCopyIR,
     BodyMirrorIR,
-    BodyMoveIR,
     BodyPatternIR,
     BodyRenameIR,
     BooleanIR,
@@ -41,9 +40,11 @@ from cbpf.ir.shape import (
     Face,
     FeatureMirrorIR,
     JointCutIR,
+    Move3DIR,
+    Position3DIR,
     Reference,
     ScaleIR,
-    ShapeIR,
+    Shape3DIR,
     ShellIR,
     SplitIR,
     SplitSideIR,
@@ -58,15 +59,15 @@ def test_receiver_spine_excludes_tool_history():
     When: Inspect the receiver history and immediate material dependencies.
     Then: Retain exact receiver nodes without following the tool's private cut.
     """
-    base = ShapeIR(BoxIR(30, 20, 6))
-    tool = ShapeIR(BoxIR(5, 6, 8))
-    private_cutter = ShapeIR(BoxIR(2, 2, 8))
-    private_cut = ShapeIR(BooleanIR(tool, private_cutter, "cut"))
-    join = ShapeIR(BooleanIR(base, private_cut, "join"))
-    cutter = ShapeIR(BoxIR(3, 3, 10))
-    cut = ShapeIR(BooleanIR(join, cutter, "cut"))
-    shell = ShapeIR(ShellIR(cut, 1, (Faces.TOP,)))
-    renamed = ShapeIR(BodyRenameIR(shell, "Receiver"))
+    base = Shape3DIR(BoxIR(30, 20, 6))
+    tool = Shape3DIR(BoxIR(5, 6, 8))
+    private_cutter = Shape3DIR(BoxIR(2, 2, 8))
+    private_cut = Shape3DIR(BooleanIR(tool, private_cutter, "cut"))
+    join = Shape3DIR(BooleanIR(base, private_cut, "join"))
+    cutter = Shape3DIR(BoxIR(3, 3, 10))
+    cut = Shape3DIR(BooleanIR(join, cutter, "cut"))
+    shell = Shape3DIR(ShellIR(cut, 1, (Faces.TOP,)))
+    renamed = Shape3DIR(BodyRenameIR(shell, "Receiver"))
 
     assert tuple(map(id, receiver_history(renamed))) == tuple(
         map(id, (renamed, shell, cut, join))
@@ -93,11 +94,11 @@ def test_equal_and_reused_boolean_tools_require_exact_identity():
     When: Resolve the selected operand or exact applied result.
     Then: Reject equality and ambiguous reuse but accept a unique result.
     """
-    base = ShapeIR(BoxIR(20, 20, 4))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    equal = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    second = ShapeIR(BooleanIR(cut, tool, "cut"))
+    base = Shape3DIR(BoxIR(20, 20, 4))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    equal = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
+    second = Shape3DIR(BooleanIR(cut, tool, "cut"))
     alias = tool
 
     assert tool == equal and tool is not equal
@@ -116,11 +117,13 @@ def test_native_applications_use_authored_keys_not_dimensions():
     When: Resolve the authored tokens and exact intermediate application.
     Then: Keep neutral CUT/JOIN semantics and reject ambiguous drill identity.
     """
-    base = ShapeIR(BoxIR(20, 20, 4))
+    base = Shape3DIR(BoxIR(20, 20, 4))
     drill_key, boss_key = object(), object()
-    hole = ShapeIR(HoleIR(base, 2, 4, (0, 0, 2), (0, 0, -1), authored_source=drill_key))
-    boss = ShapeIR(PlasticIR(hole, BossIR(6, 3), (5, 0, 2), authored_source=boss_key))
-    repeated = ShapeIR(
+    hole = Shape3DIR(
+        HoleIR(base, 2, 4, (0, 0, 2), (0, 0, -1), authored_source=drill_key)
+    )
+    boss = Shape3DIR(PlasticIR(hole, BossIR(6, 3), (5, 0, 2), authored_source=boss_key))
+    repeated = Shape3DIR(
         HoleIR(boss, 2, 4, (0, 0, 2), (0, 0, -1), authored_source=drill_key)
     )
     hole_relation = lineage_of(hole)
@@ -142,17 +145,17 @@ def test_independent_body_history_stops_at_boundary(kind):
     When: Inspect the new body's receiver history and dependencies.
     Then: Retain the boundary and source dependency but reject the old cut.
     """
-    base = ShapeIR(BoxIR(20, 20, 4))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    base = Shape3DIR(BoxIR(20, 20, 4))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
     if kind == "copy":
         geometry = BodyCopyIR(cut)
     elif kind == "mirror":
         geometry = BodyMirrorIR(cut, Plane.YZ)
     else:
         geometry = BodyPatternIR(cut, "linear", (2,), (30,), (1, 0, 0))
-    boundary = ShapeIR(geometry)
-    moved = ShapeIR(BodyMoveIR(boundary, (2, 0, 0)))
+    boundary = Shape3DIR(geometry)
+    moved = Shape3DIR(Move3DIR(boundary, (2, 0, 0)))
     relation = lineage_of(boundary)
     assert relation is not None and relation.continuity is Continuity.BOUNDARY
     assert tuple(map(id, receiver_history(moved))) == (id(moved), id(boundary))
@@ -173,15 +176,15 @@ def test_placement_retains_two_dependencies_but_stops_receiver_history(kind):
     When: Attach or align the child to its target.
     Then: Expose both dependencies without crossing the placement boundary.
     """
-    target = ShapeIR(BoxIR(20, 20, 4))
-    child = ShapeIR(BoxIR(2, 2, 8))
+    target = Shape3DIR(BoxIR(20, 20, 4))
+    child = Shape3DIR(BoxIR(2, 2, 8))
     target_ref, child_ref = Reference(target, "top"), Reference(child, "bottom")
     geometry = (
         AttachmentIR(target_ref, child_ref)
         if kind == "attachment"
         else AlignmentIR(target_ref, child_ref)
     )
-    placed = ShapeIR(geometry)
+    placed = Shape3DIR(geometry)
     relation = lineage_of(placed)
     assert relation is not None and relation.continuity is Continuity.BOUNDARY
     assert relation.relation is (
@@ -201,10 +204,10 @@ def test_feature_pattern_keeps_continuity_and_exact_repeat_identity():
     When: Inspect the lineage of the resulting receiver.
     Then: Keep the material-only policy and admit the repeat for composition.
     """
-    base = ShapeIR(BoxIR(20, 20, 4))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    pattern = ShapeIR(
+    base = Shape3DIR(BoxIR(20, 20, 4))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
+    pattern = Shape3DIR(
         BodyPatternIR(cut, "linear", (2,), (5,), (1, 0, 0), operation_refs=(0,))
     )
     relation = lineage_of(pattern)
@@ -231,12 +234,12 @@ def test_intersection_is_ancestry_not_an_applied_feature_seed():
     When: Resolve the earlier cut and inspect invalid seed offsets.
     Then: Preserve the receiver chain but exclude intersection and transforms.
     """
-    base = ShapeIR(BoxIR(20, 20, 4))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    mask = ShapeIR(BoxIR(10, 10, 10))
-    intersect = ShapeIR(BooleanIR(cut, mask, "intersect"))
-    moved = ShapeIR(BodyMoveIR(intersect, (1, 0, 0)))
+    base = Shape3DIR(BoxIR(20, 20, 4))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
+    mask = Shape3DIR(BoxIR(10, 10, 10))
+    intersect = Shape3DIR(BooleanIR(cut, mask, "intersect"))
+    moved = Shape3DIR(Move3DIR(intersect, (1, 0, 0)))
     assert resolve_applied(moved, tool) is cut
     assert moved.operations.offsets((cut,)) == (2,)
     assert moved.operations.resolve_refs((2,))[0] is cut
@@ -260,11 +263,11 @@ def test_receiver_walk_rejects_cycles_by_identity():
     When: Walk the receiver history.
     Then: Raise a neutral diagnostic instead of hanging or recursing.
     """
-    base = ShapeIR(BoxIR(20, 20, 4))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    geometry = BodyMoveIR(cut, (1, 0, 0))
-    moved = ShapeIR(geometry)
+    base = Shape3DIR(BoxIR(20, 20, 4))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
+    geometry = Move3DIR(cut, (1, 0, 0))
+    moved = Shape3DIR(geometry)
     object.__setattr__(geometry, "source", moved)
     with pytest.raises(ForgeError, match="Cyclic receiver history"):
         tuple(receiver_history(moved))
@@ -285,9 +288,9 @@ def test_invalid_or_multiple_operation_selectors(selectors):
     When: Construct an invalid offset or malformed reference collection in IR.
     Then: Reject the inconsistent authored intent before backend use.
     """
-    base = ShapeIR(BoxIR(20, 20, 4))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    base = Shape3DIR(BoxIR(20, 20, 4))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
     with pytest.raises(ForgeError) as caught:
         BodyPatternIR(cut, "linear", (2,), (5,), (1, 0, 0), **selectors)
     assert caught.value.code == "INVALID_FEATURE"
@@ -299,11 +302,13 @@ def test_named_operation_policy_does_not_expand_with_generic_selection():
     When: Inspect named provenance and naming/suppression eligibility.
     Then: Keep naming and suppression rules independent of pattern selection.
     """
-    base = ShapeIR(BoxIR(20, 20, 6))
-    modifier = ShapeIR(EdgeModifierIR(base, 1, Edges.VERTICAL), operation_name="Round")
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(modifier, tool, "cut"), feature_name="Bore")
-    join = ShapeIR(BooleanIR(cut, ShapeIR(BoxIR(3, 3, 3)), "join"))
+    base = Shape3DIR(BoxIR(20, 20, 6))
+    modifier = Shape3DIR(
+        EdgeModifierIR(base, 1, Edges.VERTICAL), operation_name="Round"
+    )
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(modifier, tool, "cut"), feature_name="Bore")
+    join = Shape3DIR(BooleanIR(cut, Shape3DIR(BoxIR(3, 3, 3)), "join"))
 
     assert cut.operation_names() == ("Round",)
     assert join.operation_names() == ()
@@ -311,7 +316,7 @@ def test_named_operation_policy_does_not_expand_with_generic_selection():
     assert not can_name(join) and not can_suppress(join)
     assert resolve_applied(join, join) is join
     assert local_features((join,))[0] is cut
-    copy = ShapeIR(BodyCopyIR(join))
+    copy = Shape3DIR(BodyCopyIR(join))
     assert local_features((copy,))[0] is cut
     with pytest.raises(ForgeError):
         resolve_applied(copy, cut)
@@ -323,12 +328,12 @@ def test_operation_identity_is_independent_of_feature_eligibility(kind):
     When: Match the exact earlier modifier independently of its use.
     Then: Identify the modifier but retain existing feature restrictions.
     """
-    base = ShapeIR(BoxIR(20, 20, 6))
-    modifier = ShapeIR(EdgeModifierIR(base, 1, Edges.VERTICAL, kind=kind))
-    equal = ShapeIR(EdgeModifierIR(base, 1, Edges.VERTICAL, kind=kind))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(modifier, tool, "cut"))
-    moved = ShapeIR(BodyMoveIR(cut, (1, 0, 0)))
+    base = Shape3DIR(BoxIR(20, 20, 6))
+    modifier = Shape3DIR(EdgeModifierIR(base, 1, Edges.VERTICAL, kind=kind))
+    equal = Shape3DIR(EdgeModifierIR(base, 1, Edges.VERTICAL, kind=kind))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(modifier, tool, "cut"))
+    moved = Shape3DIR(Move3DIR(cut, (1, 0, 0)))
 
     (matched,) = operation_matches(moved, modifier)
     assert matched is modifier
@@ -343,7 +348,7 @@ def test_operation_identity_is_independent_of_feature_eligibility(kind):
         moved.operations.resolve_refs((2,))
     assert moved.operations.offsets((cut,)) == (1,)
     assert moved.operations.resolve_refs((1,))[0] is cut
-    assert operation_matches(ShapeIR(BodyCopyIR(moved)), modifier) == ()
+    assert operation_matches(Shape3DIR(BodyCopyIR(moved)), modifier) == ()
     assert is_pattern_source(modifier)
     assert resolve_applied(moved, modifier, eligible=is_pattern_source) is modifier
     assert moved.operations.offsets((modifier,), eligible=is_pattern_source) == (2,)
@@ -359,11 +364,11 @@ def test_operation_matches_expose_ambiguous_operand_without_guessing():
     When: Match operands and exact result snapshots.
     Then: Report both applications in history order, without equality fallback.
     """
-    base = ShapeIR(BoxIR(20, 20, 6))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    equal = ShapeIR(BoxIR(2, 2, 8))
-    first = ShapeIR(BooleanIR(base, tool, "cut"))
-    second = ShapeIR(BooleanIR(first, tool, "cut"))
+    base = Shape3DIR(BoxIR(20, 20, 6))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    equal = Shape3DIR(BoxIR(2, 2, 8))
+    first = Shape3DIR(BooleanIR(base, tool, "cut"))
+    second = Shape3DIR(BooleanIR(first, tool, "cut"))
 
     latest, earliest = operation_matches(second, tool)
     assert latest is second
@@ -381,10 +386,10 @@ def test_legacy_policy_filters_matches_before_rejecting_ambiguity():
     When: Match its identity and apply the existing cut/join policy.
     Then: Retain both identity matches but resolve only the eligible cut.
     """
-    base = ShapeIR(BoxIR(20, 20, 6))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"), feature_name="Bore")
-    intersect = ShapeIR(BooleanIR(cut, tool, "intersect"))
+    base = Shape3DIR(BoxIR(20, 20, 6))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"), feature_name="Bore")
+    intersect = Shape3DIR(BooleanIR(cut, tool, "intersect"))
 
     latest, earliest = operation_matches(intersect, tool)
     assert latest is intersect
@@ -405,10 +410,10 @@ def test_dual_role_result_and_operand_remains_ambiguous():
     When: Match that object under the pattern eligibility policy.
     Then: Reject two eligible applications rather than guessing precedence.
     """
-    base = ShapeIR(BoxIR(20, 20, 6))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    first = ShapeIR(BooleanIR(base, tool, "cut"))
-    later = ShapeIR(BooleanIR(first, first, "join"))
+    base = Shape3DIR(BoxIR(20, 20, 6))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    first = Shape3DIR(BooleanIR(base, tool, "cut"))
+    later = Shape3DIR(BooleanIR(first, first, "join"))
 
     latest, earliest = operation_matches(later, first)
     assert latest is later
@@ -435,10 +440,10 @@ def test_invalid_group_selectors(selectors):
     When: Construct invalid group offsets or repeated operations.
     Then: Reject the inconsistent intent before backend execution.
     """
-    base = ShapeIR(BoxIR(20, 20, 4))
-    cutter = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(base, cutter, "cut"))
-    modifier = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    base = Shape3DIR(BoxIR(20, 20, 4))
+    cutter = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(base, cutter, "cut"))
+    modifier = Shape3DIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
     with pytest.raises(ForgeError) as caught:
         BodyPatternIR(modifier, "circular", (3,), (), (0, 0, 1), **selectors)
     assert caught.value.code == "INVALID_FEATURE"
@@ -450,11 +455,11 @@ def test_shared_operation_refs_round_trip(reverse):
     When: Encode the two selected operations in either order and decode them.
     Then: Preserve the exact oldest-first snapshots and their spine offsets.
     """
-    base = ShapeIR(BoxIR(20, 20, 4))
-    cutter = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(base, cutter, "cut"))
-    bevel = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
-    moved = ShapeIR(BodyMoveIR(bevel, (1, 0, 0)))
+    base = Shape3DIR(BoxIR(20, 20, 4))
+    cutter = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(base, cutter, "cut"))
+    bevel = Shape3DIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    moved = Shape3DIR(Move3DIR(bevel, (1, 0, 0)))
     selected = (bevel, cut) if reverse else (cut, bevel)
 
     refs = moved.operations.offsets(selected, eligible=is_pattern_source)
@@ -473,9 +478,9 @@ def test_shared_operation_refs_reject_invalid_offsets(refs):
     When: Decode malformed, duplicate or out-of-range references.
     Then: Raise the neutral model-definition diagnostic.
     """
-    base = ShapeIR(BoxIR(20, 20, 4))
-    cut = ShapeIR(BooleanIR(base, ShapeIR(BoxIR(2, 2, 8)), "cut"))
-    bevel = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    base = Shape3DIR(BoxIR(20, 20, 4))
+    cut = Shape3DIR(BooleanIR(base, Shape3DIR(BoxIR(2, 2, 8)), "cut"))
+    bevel = Shape3DIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
     with pytest.raises(ForgeError) as caught:
         bevel.operations.resolve_refs(refs, eligible=is_pattern_source)
     assert caught.value.code == "INVALID_FEATURE"
@@ -488,12 +493,12 @@ def test_shared_operation_offsets_reject_invalid_identity(case):
     When: Encode an invalid selection or use an ineligible operation policy.
     Then: Reject it without substituting equal geometry or crossing history.
     """
-    base = ShapeIR(BoxIR(20, 20, 4))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    equal = ShapeIR(BooleanIR(base, tool, "cut"))
-    bevel = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
-    receiver = ShapeIR(BodyCopyIR(bevel)) if case == "boundary" else bevel
+    base = Shape3DIR(BoxIR(20, 20, 4))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
+    equal = Shape3DIR(BooleanIR(base, tool, "cut"))
+    bevel = Shape3DIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    receiver = Shape3DIR(BodyCopyIR(bevel)) if case == "boundary" else bevel
     targets = {
         "empty": (),
         "duplicate": (cut, cut),
@@ -515,10 +520,10 @@ def test_shared_operation_refs_respect_policy_and_body_boundary():
     When: Decode the modifier with cut-only policy or an offset past the copy.
     Then: Reject both, while the applied-feature policy admits the modifier.
     """
-    base = ShapeIR(BoxIR(20, 20, 4))
-    cut = ShapeIR(BooleanIR(base, ShapeIR(BoxIR(2, 2, 8)), "cut"))
-    bevel = ShapeIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
-    copied = ShapeIR(BodyCopyIR(bevel))
+    base = Shape3DIR(BoxIR(20, 20, 4))
+    cut = Shape3DIR(BooleanIR(base, Shape3DIR(BoxIR(2, 2, 8)), "cut"))
+    bevel = Shape3DIR(EdgeModifierIR(cut, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    copied = Shape3DIR(BodyCopyIR(bevel))
     with pytest.raises(ForgeError):
         bevel.operations.resolve_refs((0,))
     with pytest.raises(ForgeError):
@@ -530,14 +535,14 @@ def test_shared_operation_refs_respect_policy_and_body_boundary():
 def test_move_authoring_preserves_existing_placement_boundary(kind):
     """Given: A placed primitive or an ordered material history.
     When: Author literal and symbolic displacements through both paths.
-    Then: Preserve placement or exact ordered source, as appropriate.
+    Then: All four owners retain the exact source and displacement.
     """
-    base = ShapeIR(BoxIR(20, 20, 4))
-    child = ShapeIR(BoxIR(2, 2, 8))
+    base = Shape3DIR(BoxIR(20, 20, 4))
+    child = Shape3DIR(BoxIR(2, 2, 8))
     if kind == "primitive":
         owner = base
     elif kind == "cut":
-        owner = ShapeIR(BooleanIR(base, child, "cut"))
+        owner = Shape3DIR(BooleanIR(base, child, "cut"))
     else:
         target_ref = Reference(base, "top")
         child_ref = Reference(child, "bottom")
@@ -546,28 +551,28 @@ def test_move_authoring_preserves_existing_placement_boundary(kind):
             if kind == "attachment"
             else AlignmentIR(target_ref, child_ref)
         )
-        owner = ShapeIR(geometry)
+        owner = Shape3DIR(geometry)
     literal = owner.translated(3, -2, 4)
-    if kind == "cut":
-        assert isinstance(literal.geometry, BodyMoveIR)
-        assert literal.geometry.source is owner
-        assert literal.geometry == BodyMoveIR(owner, (3, -2, 4))
-        assert owner.translated(0, 0, 0) is owner
-    else:
-        assert literal.geometry is owner.geometry
-        assert literal.position == (3, -2, 4)
-        with pytest.raises(ForgeError, match="Expected a composite body"):
-            BodyMoveIR(owner, (3, -2, 4))
+    assert isinstance(literal.geometry, Move3DIR)
+    assert literal.geometry.source is owner
+    assert literal.geometry == Move3DIR(owner, (3, -2, 4))
+    assert owner.translated(0, 0, 0) is owner
+    if kind == "primitive":
+        assert literal.primitive_geometry() is owner.geometry
+        assert literal.origin_coordinates() == (3, -2, 4)
+    elif kind in ("attachment", "alignment"):
+        assert literal.relative_placement() is owner.geometry
+        assert literal.origin_coordinates() == (3, -2, 10)
     offset = ParameterIR("offset_mm", LiteralIR(-5), "mm")
     symbolic = owner.translated(offset, 0, 0)
-    assert isinstance(symbolic.geometry, BodyMoveIR)
+    assert isinstance(symbolic.geometry, Move3DIR)
     assert symbolic.geometry.source is owner
     assert symbolic.geometry.offset[0] is offset
-    assert symbolic.geometry == BodyMoveIR(owner, (offset, 0, 0))
+    assert symbolic.geometry == Move3DIR(owner, (offset, 0, 0))
     with pytest.raises(
         ForgeError, match="Expected nonzero offset|Expected a composite body"
     ):
-        BodyMoveIR(owner, (0, 0, 0))
+        Move3DIR(owner, (0, 0, 0))
 
 
 @pytest.mark.verifies("VER-SHAPE-OPERATION-OBJECTS", id="TEST-SHAPE-OPERATION-OBJECTS")
@@ -576,15 +581,15 @@ def test_shape_owns_original_operations_and_operands():
     When: Inspect the operation collection and exact participants.
     Then: Retain the original objects, ordered receiver history and tool boundary.
     """
-    base = ShapeIR(BoxIR(30, 20, 6))
-    tool = ShapeIR(BoxIR(3, 3, 10))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    drill = ShapeIR(HoleIR(cut, 2, 4, (5, 0, 3), (0, 0, -1)))
-    pattern = ShapeIR(
+    base = Shape3DIR(BoxIR(30, 20, 6))
+    tool = Shape3DIR(BoxIR(3, 3, 10))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
+    drill = Shape3DIR(HoleIR(cut, 2, 4, (5, 0, 3), (0, 0, -1)))
+    pattern = Shape3DIR(
         BodyPatternIR(drill, "linear", (2,), (5,), (1, 0, 0), operation_refs=(0,))
     )
-    bevel = ShapeIR(EdgeModifierIR(pattern, 0.5, Edges.HORIZONTAL, kind="chamfer"))
-    moved = ShapeIR(BodyMoveIR(bevel, (2, 0, 0)))
+    bevel = Shape3DIR(EdgeModifierIR(pattern, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    moved = Shape3DIR(Move3DIR(bevel, (2, 0, 0)))
     expected = (base, cut, drill, pattern, bevel, moved)
     operations = moved.operations.ordered()
     assert len(operations) == len(expected)
@@ -592,7 +597,7 @@ def test_shape_owns_original_operations_and_operands():
         operation is node.geometry
         for operation, node in zip(operations, expected, strict=True)
     )
-    assert all(isinstance(operation, OperationIR) for operation in operations)
+    assert all(isinstance(operation, Shape3DOperationIR) for operation in operations)
     assert tuple(map(id, moved.operations.snapshots())) == tuple(
         map(id, reversed(expected))
     )
@@ -606,7 +611,7 @@ def test_shape_owns_original_operations_and_operands():
     assert pattern.producer.operands().by_role("operation")[0] is drill
     assert bevel.producer.operands().by_role("selection")[0] is bevel.geometry.edges
     assert all(operation is not tool.producer for operation in operations)
-    copied = ShapeIR(BodyCopyIR(moved))
+    copied = Shape3DIR(BodyCopyIR(moved))
     assert copied.operations.ordered() == (copied.producer,)
     assert copied.producer.operands().by_role("receiver")[0] is moved
     assert len(base.operations.ordered()) == 1
@@ -619,10 +624,10 @@ def test_operation_roles_do_not_duplicate_partition_producer():
     When: Inspect operand and producer identities.
     Then: Keep target order and one shared partition operation, not two copies.
     """
-    first = ShapeIR(BoxIR(20, 20, 4))
-    second = ShapeIR(BoxIR(20, 20, 4))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    joint = ShapeIR(JointCutIR((first, second), tool))
+    first = Shape3DIR(BoxIR(20, 20, 4))
+    second = Shape3DIR(BoxIR(20, 20, 4))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    joint = Shape3DIR(JointCutIR((first, second), tool))
     operands = joint.producer.operands()
     assert tuple(map(id, operands.by_role("target"))) == (id(first), id(second))
     assert operands.by_role("tool")[0] is tool
@@ -632,9 +637,9 @@ def test_operation_roles_do_not_duplicate_partition_producer():
         id(second),
         id(tool),
     )
-    split = ShapeIR(SplitIR(first, Plane.YZ))
-    positive = ShapeIR(SplitSideIR(split, Keep.POSITIVE))
-    negative = ShapeIR(SplitSideIR(split, Keep.NEGATIVE))
+    split = Shape3DIR(SplitIR(first, Plane.YZ))
+    positive = Shape3DIR(SplitSideIR(split, Keep.POSITIVE))
+    negative = Shape3DIR(SplitSideIR(split, Keep.NEGATIVE))
     assert positive.producer is negative.producer is split.geometry
     assert positive.operations.ordered() == (split.geometry,)
     assert negative.operations.ordered() == (split.geometry,)
@@ -644,27 +649,27 @@ def test_operation_roles_do_not_duplicate_partition_producer():
 @pytest.mark.verifies("VER-SHAPE-GENERIC-PRODUCER", id="TEST-SHAPE-GENERIC-PRODUCER")
 def test_shape_accepts_a_new_operation_without_a_concrete_type_list():
     """Given: A neutral producer outside the existing concrete operation families.
-    When: Construct and translate its authored ShapeIR and inspect placement.
-    Then: The common contract works without changing ShapeIR's type dispatch.
+    When: Construct and translate its authored Shape3DIR and inspect placement.
+    Then: The common contract works without changing Shape3DIR's type dispatch.
     """
 
-    class IndependentProducer(OperationIR):
+    class IndependentProducer(Shape3DOperationIR):
         def to_dict(self):
             return {"type": "independent_producer"}
 
     operation = IndependentProducer()
-    body = ShapeIR(operation)
+    body = Shape3DIR(operation)
     assert body.producer is operation
     assert body.operations.ordered() == (operation,)
     assert body.to_dict()["geometry"] == {"type": "independent_producer"}
     assert body.center_position() == (0, 0, 0)
     moved = body.translated(1, 2, 3)
-    assert isinstance(moved.geometry, BodyMoveIR)
+    assert isinstance(moved.geometry, Move3DIR)
     assert moved.geometry.source is body
     with pytest.raises(ForgeError, match="Composite references"):
         body.orientation_frame()
     with pytest.raises(ForgeError, match="Expected typed geometry"):
-        ShapeIR(object())
+        Shape3DIR(object())
 
 
 def test_operation_policies_dispatch_without_concrete_family_checks():
@@ -673,7 +678,7 @@ def test_operation_policies_dispatch_without_concrete_family_checks():
     Then: Dispatch to the original object without expanding type lists.
     """
 
-    class IndependentOperation(OperationIR):
+    class IndependentOperation(Shape3DOperationIR):
         def __init__(self, source):
             self.source = source
 
@@ -689,8 +694,8 @@ def test_operation_policies_dispatch_without_concrete_family_checks():
         def allows_feature_pattern(self):
             return True
 
-    base = ShapeIR(BoxIR(20, 20, 4))
-    body = ShapeIR(IndependentOperation(base), feature_name="Custom")
+    base = Shape3DIR(BoxIR(20, 20, 4))
+    body = Shape3DIR(IndependentOperation(base), feature_name="Custom")
     assert can_name(body)
     assert is_pattern_source(body)
     assert not can_suppress(body)
@@ -702,10 +707,10 @@ def test_restricted_origin_retains_exact_selected_partition_role():
     When: Move the role and query its continuation restriction.
     Then: Resolve the selected snapshot, not the complete producer.
     """
-    base = ShapeIR(BoxIR(20, 20, 4))
-    split = ShapeIR(SplitIR(base, Plane.YZ))
-    side = ShapeIR(SplitSideIR(split, Keep.POSITIVE))
-    moved = ShapeIR(BodyMoveIR(side, (2, 0, 0)))
+    base = Shape3DIR(BoxIR(20, 20, 4))
+    split = Shape3DIR(SplitIR(base, Plane.YZ))
+    side = Shape3DIR(SplitSideIR(split, Keep.POSITIVE))
+    moved = Shape3DIR(Move3DIR(side, (2, 0, 0)))
     complete = restricted_origin(split)
     retained = restricted_origin(moved)
     assert complete is not None
@@ -723,18 +728,18 @@ def test_join_operand_history_uses_the_producer_contract():
     Then: Preserve exact operand identities and order without a family list.
     """
 
-    class IndependentProducer(OperationIR):
+    class IndependentProducer(Shape3DOperationIR):
         def to_dict(self):
             return {"type": "independent_producer"}
 
         def allows_join_operand_reference(self):
             return True
 
-    base = ShapeIR(IndependentProducer())
-    first = ShapeIR(BoxIR(2, 2, 8))
-    second = ShapeIR(BodyMoveIR(ShapeIR(BodyCopyIR(base)), (3, 0, 0)))
-    joined = ShapeIR(BooleanIR(base, first, "join"))
-    final = ShapeIR(BooleanIR(joined, second, "join"))
+    base = Shape3DIR(IndependentProducer())
+    first = Shape3DIR(BoxIR(2, 2, 8))
+    second = Shape3DIR(Move3DIR(Shape3DIR(BodyCopyIR(base)), (3, 0, 0)))
+    joined = Shape3DIR(BooleanIR(base, first, "join"))
+    final = Shape3DIR(BooleanIR(joined, second, "join"))
     assert tuple(map(id, final.join_operands())) == tuple(
         map(id, (base, first, second))
     )
@@ -748,12 +753,12 @@ def test_pattern_references_include_intervening_operations_in_offsets():
     Then: Preserve the intervening operations and reject the intersection
           as a pattern source without renumbering the eligible operations.
     """
-    base = ShapeIR(BoxIR(20, 20, 6))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    join = ShapeIR(BooleanIR(cut, tool, "join"))
-    intersect = ShapeIR(BooleanIR(join, tool, "intersect"))
-    hole = ShapeIR(HoleIR(intersect, 2, 4, (5, 0, 3), (0, 0, -1)))
+    base = Shape3DIR(BoxIR(20, 20, 6))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
+    join = Shape3DIR(BooleanIR(cut, tool, "join"))
+    intersect = Shape3DIR(BooleanIR(join, tool, "intersect"))
+    hole = Shape3DIR(HoleIR(intersect, 2, 4, (5, 0, 3), (0, 0, -1)))
     assert tuple(map(id, receiver_history(hole))) == (
         id(hole),
         id(intersect),
@@ -778,7 +783,7 @@ def test_pattern_and_mirror_resolve_unknown_neutral_cut_by_same_reference():
     Then: Pattern and Mirror resolve the same exact ordered snapshots.
     """
 
-    class OtherCut(OperationIR):
+    class OtherCut(Shape3DOperationIR):
         def __init__(self, source):
             self.source = source
 
@@ -788,10 +793,10 @@ def test_pattern_and_mirror_resolve_unknown_neutral_cut_by_same_reference():
         def lineage(self):
             return Lineage(self.source, relation=Relation.CUT)
 
-    base = ShapeIR(BoxIR(20, 20, 6))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    result = ShapeIR(OtherCut(cut))
+    base = Shape3DIR(BoxIR(20, 20, 6))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
+    result = Shape3DIR(OtherCut(cut))
     refs = result.operations.offsets((result, cut), eligible=is_pattern_source)
     pattern = BodyPatternIR(
         result, "linear", (2,), (5,), (1, 0, 0), operation_refs=refs
@@ -810,18 +815,18 @@ def test_reference_constructors_share_material_restriction_policy():
     Then: Both retain the exact ordinary owner or report the same expected
           scale, split or joint diagnostic.
     """
-    base = ShapeIR(BoxIR(20, 20, 6))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
+    base = Shape3DIR(BoxIR(20, 20, 6))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
     for owner in (base, cut):
         assert Face(owner, Faces.TOP).owner is owner
         assert Reference(owner, "top").owner is owner
 
-    scaled = ShapeIR(ScaleIR(base, 2))
-    complete = ShapeIR(SplitIR(base, Plane.YZ))
-    retained = ShapeIR(SplitIR(base, Plane.YZ, Keep.POSITIVE))
-    side = ShapeIR(SplitSideIR(complete, Keep.NEGATIVE))
-    joint = ShapeIR(JointCutIR((base, cut), tool))
+    scaled = Shape3DIR(ScaleIR(base, 2))
+    complete = Shape3DIR(SplitIR(base, Plane.YZ))
+    retained = Shape3DIR(SplitIR(base, Plane.YZ, Keep.POSITIVE))
+    side = Shape3DIR(SplitSideIR(complete, Keep.NEGATIVE))
+    joint = Shape3DIR(JointCutIR((base, cut), tool))
     cases = (
         (scaled, "INVALID_SCALE"),
         (scaled.translated(3, 0, 0), "INVALID_SCALE"),
@@ -851,7 +856,7 @@ def test_operation_name_uses_the_declared_exact_receiver():
           name fails and an independent primitive cannot receive a name.
     """
 
-    class NamedOperation(OperationIR):
+    class NamedOperation(Shape3DOperationIR):
         def __init__(self, source):
             self.source = source
 
@@ -864,20 +869,20 @@ def test_operation_name_uses_the_declared_exact_receiver():
         def operation_name_receiver(self):
             return self.source
 
-    base = ShapeIR(BoxIR(20, 20, 6))
+    base = Shape3DIR(BoxIR(20, 20, 6))
     modifier = EdgeModifierIR(base, 1, Edges.VERTICAL)
-    first = ShapeIR(modifier, operation_name="First")
+    first = Shape3DIR(modifier, operation_name="First")
     assert modifier.operation_name_receiver() is base
     named = NamedOperation(first)
-    second = ShapeIR(named, operation_name="Second")
+    second = Shape3DIR(named, operation_name="Second")
     assert second.producer is named
     assert second.named_operations()[0][1] is second
     assert second.named_operations()[1][1] is first
     assert second.to_dict()["operation_name"] == "Second"
     with pytest.raises(ForgeError, match="Duplicate operation name"):
-        ShapeIR(named, operation_name="First")
+        Shape3DIR(named, operation_name="First")
     with pytest.raises(ForgeError, match="exact nonempty modifier operation name"):
-        ShapeIR(base.geometry, operation_name="Invalid")
+        Shape3DIR(base.geometry, operation_name="Invalid")
 
 
 def test_restricted_result_metadata_uses_exact_receiver_and_role():
@@ -889,7 +894,7 @@ def test_restricted_result_metadata_uses_exact_receiver_and_role():
           roles; reject each extra field with the original diagnostic.
     """
 
-    class OtherMove(OperationIR):
+    class OtherMove(Shape3DOperationIR):
         def __init__(self, source):
             self.source = source
 
@@ -901,16 +906,16 @@ def test_restricted_result_metadata_uses_exact_receiver_and_role():
                 self.source, relation=Relation.TRANSFORM, use=MaterialUse.MOVE
             )
 
-    base = ShapeIR(BoxIR(20, 20, 6), name="Stock")
-    scaled = ShapeIR(ScaleIR(base, 2), name="Stock")
-    complete = ShapeIR(SplitIR(base, Plane.YZ))
-    retained = ShapeIR(SplitIR(base, Plane.YZ, Keep.POSITIVE))
-    side = ShapeIR(SplitSideIR(complete, Keep.NEGATIVE))
+    base = Shape3DIR(BoxIR(20, 20, 6), name="Stock")
+    scaled = Shape3DIR(ScaleIR(base, 2), name="Stock")
+    complete = Shape3DIR(SplitIR(base, Plane.YZ))
+    retained = Shape3DIR(SplitIR(base, Plane.YZ, Keep.POSITIVE))
+    side = Shape3DIR(SplitSideIR(complete, Keep.NEGATIVE))
     cases = (
         (scaled, "Stock", "INVALID_SCALE"),
         (scaled.translated(3, 0, 0), "Stock", "INVALID_SCALE"),
         (scaled.rotated(0, 0, 30), "Stock", "INVALID_SCALE"),
-        (ShapeIR(OtherMove(scaled), name="Stock"), "Stock", "INVALID_SCALE"),
+        (Shape3DIR(OtherMove(scaled), name="Stock"), "Stock", "INVALID_SCALE"),
         (complete, None, "INVALID_SPLIT"),
         (retained, None, "INVALID_SPLIT"),
         (side, None, "INVALID_SPLIT"),
@@ -918,9 +923,9 @@ def test_restricted_result_metadata_uses_exact_receiver_and_role():
     )
     for owner, name, code in cases:
         assert owner.name == name
-        assert ShapeIR(owner.geometry, name=name).geometry is owner.geometry
+        assert Shape3DIR(owner.geometry, name=name).geometry is owner.geometry
         with pytest.raises(ForgeError) as renamed:
-            ShapeIR(owner.geometry, name="Other")
+            Shape3DIR(owner.geometry, name="Other")
         assert renamed.value.code == code
         for fields in (
             {"feature_name": "Feature"},
@@ -931,7 +936,7 @@ def test_restricted_result_metadata_uses_exact_receiver_and_role():
             {"position": (1, 0, 0)},
         ):
             with pytest.raises(ForgeError) as extra:
-                ShapeIR(owner.geometry, name=name, **fields)
+                Shape3DIR(owner.geometry, name=name, **fields)
             assert extra.value.code == code
             assert extra.value.phase == "model_definition"
 
@@ -941,11 +946,11 @@ def test_group_offset_queries_each_walk_receiver_once(monkeypatch):
     When: Encode and decode the two original operation snapshots.
     Then: Walk the exact receiver only once per query and retain both identities.
     """
-    base = ShapeIR(BoxIR(20, 20, 6))
-    tool = ShapeIR(BoxIR(2, 2, 8))
-    cut = ShapeIR(BooleanIR(base, tool, "cut"))
-    moved = ShapeIR(BodyMoveIR(cut, (2, 0, 0)))
-    bevel = ShapeIR(EdgeModifierIR(moved, 0.5, Edges.HORIZONTAL, kind="chamfer"))
+    base = Shape3DIR(BoxIR(20, 20, 6))
+    tool = Shape3DIR(BoxIR(2, 2, 8))
+    cut = Shape3DIR(BooleanIR(base, tool, "cut"))
+    moved = Shape3DIR(Move3DIR(cut, (2, 0, 0)))
+    bevel = Shape3DIR(EdgeModifierIR(moved, 0.5, Edges.HORIZONTAL, kind="chamfer"))
     original = ShapeOperationCollection.snapshots
     walks = []
 
@@ -967,12 +972,12 @@ def test_placement_and_occurrence_datum_use_one_restriction_walk(monkeypatch):
     When: Request absolute placement and a cardinal occurrence datum.
     Then: Preserve the diagnostics and resolve each restriction only once.
     """
-    base = ShapeIR(BoxIR(20, 20, 6))
-    scaled = ShapeIR(ScaleIR(base, 2))
-    complete = ShapeIR(SplitIR(base, Plane.YZ))
-    retained = ShapeIR(SplitIR(base, Plane.YZ, Keep.POSITIVE))
-    side = ShapeIR(SplitSideIR(complete, Keep.NEGATIVE))
-    other = ShapeIR(SplitSideIR(complete, Keep.POSITIVE))
+    base = Shape3DIR(BoxIR(20, 20, 6))
+    scaled = Shape3DIR(ScaleIR(base, 2))
+    complete = Shape3DIR(SplitIR(base, Plane.YZ))
+    retained = Shape3DIR(SplitIR(base, Plane.YZ, Keep.POSITIVE))
+    side = Shape3DIR(SplitSideIR(complete, Keep.NEGATIVE))
+    other = Shape3DIR(SplitSideIR(complete, Keep.POSITIVE))
     cases = (
         (scaled, (), "INVALID_SCALE"),
         (scaled.translated(3, 0, 0), (), "INVALID_SCALE"),
@@ -988,7 +993,11 @@ def test_placement_and_occurrence_datum_use_one_restriction_walk(monkeypatch):
         for shape, siblings, code in cases
     ]
     ordinary = ComponentIR("Ordinary", (base,))
-    assert base.positioned(7, 8, 9).position == (7, 8, 9)
+    placed = base.positioned(7, 8, 9)
+    assert placed.origin_position() == (7, 8, 9)
+    assert isinstance(placed.geometry, Position3DIR)
+    assert placed.geometry.source is base
+    assert placed.geometry.target == (7, 8, 9)
     assert OccurrenceDatum((ordinary,), base, Anchor.TOP).shape is base
 
     original = ShapeOperationCollection.restricted_origin

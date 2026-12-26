@@ -22,7 +22,7 @@ from cbpf.backend.solidcraft.translators.sketch_pattern import translate_pattern
 from cbpf.ir.model import ModelIR
 from cbpf.ir.primitives2d.circle import Circle2DIR
 from cbpf.ir.sketch import SketchIR
-from cbpf.ir.sketch_pattern import PatternSourceIR, SketchMirrorIR, SketchOperationIR
+from cbpf.ir.sketch_pattern import LocalSourceIR, SketchMirrorIR, SketchOperationIR
 
 
 @pytest.mark.verifies("VER-SKPAT-GRID-COUNT", id="TEST-SKPAT-GRID-COUNT")
@@ -58,10 +58,14 @@ def test_circular_and_mirror_chain_retains_source():
     with Sketch() as sketch:
         seed = Circle2D(d=8).move(x=30)
         row = sketch.circular_pattern(seed, count=3, angle=angle)
+        seed.move(x=5)
         sketch.mirror(row, Axis.X)
     ir = sketch.to_ir()
-    assert ir.patterns[1].source.pattern
+    assert ir.patterns[1].source.kind == "operation"
     assert ir.patterns[1].source.index == 0
+    assert len(ir.operations) == 2
+    assert ir.operation_source(ir.operations[0]) is ir.entities[0]
+    assert ir.operation_source(ir.operations[1]) is ir.operations[0]
     assert ModelIR((ir,)).parameters[0].unit == "deg"
     mirror = translate_pattern(ir.patterns[1]).bind_source([["a"]], [("a", "b", "c")])
     assert mirror.to_dict()["params"]["entities"] == ["a", "b", "c"]
@@ -154,25 +158,27 @@ def test_sketch_operation_contract_accepts_an_independent_neutral_subtype():
 
     @dataclass(frozen=True)
     class IndependentOperation(SketchOperationIR):
-        source: PatternSourceIR
+        source: LocalSourceIR
 
         def to_dict(self):
             return {"type": "independent", "source": self.source.to_dict()}
 
     seed = Circle2DIR(10)
-    first = IndependentOperation(PatternSourceIR(0))
-    second = SketchMirrorIR(PatternSourceIR(0, True), "X")
+    first = IndependentOperation(LocalSourceIR("entity", 0))
+    second = SketchMirrorIR(LocalSourceIR("operation", 0), "X")
     sketch = SketchIR("Owner", Plane.XY, (seed,), (first, second))
     assert sketch.operations[0] is first and sketch.operations[1] is second
     assert sketch.operation_source(first) is seed
     assert sketch.operation_source(second) is first
     with pytest.raises(ForgeError, match="exact operation"):
-        sketch.operation_source(IndependentOperation(PatternSourceIR(0)))
+        sketch.operation_source(IndependentOperation(LocalSourceIR("entity", 0)))
     with pytest.raises(ForgeError, match="No SolidCraft translation"):
         translate_pattern(first)
 
 
-@pytest.mark.parametrize("source", [PatternSourceIR(1), PatternSourceIR(0, True)])
+@pytest.mark.parametrize(
+    "source", [LocalSourceIR("entity", 1), LocalSourceIR("operation", 0)]
+)
 def test_sketch_operation_source_requires_an_earlier_local_participant(source):
     """Given: An invalid entity address or a forward operation address.
     When: Construct the immutable owner.

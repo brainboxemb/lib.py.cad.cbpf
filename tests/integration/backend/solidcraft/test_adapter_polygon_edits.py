@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import ExtrudeIR, ModelIR, ShapeIR
+from cbpf.ir import ExtrudeIR, ModelIR, Shape3DIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.sketch import RegularPolygon2DIR
@@ -50,7 +50,7 @@ def test_polygon_center_after_reopen(
         size if convention == "corners" else None,
         (x, y),
     )
-    model = ModelIR((ShapeIR(ExtrudeIR(polygon, 5)),))
+    model = ModelIR((Shape3DIR(ExtrudeIR(polygon, 5)),))
     path = output / "model.sc"
     with native_session(output, command) as backend:
         executed = backend.execute(model)

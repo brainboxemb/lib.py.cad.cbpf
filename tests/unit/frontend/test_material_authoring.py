@@ -4,8 +4,7 @@ from functools import partial
 
 import pytest
 
-import cbpf.frontend.bodies.shape as authoring
-import cbpf.frontend.operations.creation as creation
+import cbpf.frontend.shapes.shape3d as authoring
 from cbpf import (
     Axis,
     Box,
@@ -20,8 +19,8 @@ from cbpf import (
     feature,
 )
 from cbpf.frontend.authoring import collect_component, collect_roots, register
-from cbpf.frontend.bodies.shape import Shape
-from cbpf.ir import BooleanIR, BoxIR, ShapeIR
+from cbpf.frontend.shapes.shape3d import Shape3D
+from cbpf.ir import BooleanIR, BoxIR, Shape3DIR
 from cbpf.ir.operations.history import MaterialUse, RestrictedMaterial
 from cbpf.ir.shape import SplitSideIR
 
@@ -49,7 +48,6 @@ def test_material_commit_is_shared_and_atomic(operation, monkeypatch):
     with collect_roots() as roots:
         participants = ()
         if operation in ("profile", "sketch", "revolve", "loft"):
-            owner = creation
             witness = Box(1, 2, 3)
             remaining = (witness,)
             height = Parameter("height_mm", 10)
@@ -72,7 +70,6 @@ def test_material_commit_is_shared_and_atomic(operation, monkeypatch):
                     action = partial(first.extrude, height, name="Result")
                     participants = (first,)
         else:
-            owner = authoring
             stock = Box(20, 8, 6)
             witness = Box(2, 2, 2)
             remaining = (witness,)
@@ -97,7 +94,7 @@ def test_material_commit_is_shared_and_atomic(operation, monkeypatch):
                     remaining = ()
         before = tuple(roots.values())
         sources = tuple(participant.to_ir() for participant in participants)
-        commit = owner._commit_application
+        commit = authoring._commit_application
         calls = []
 
         def observe(steps, *operands):
@@ -109,7 +106,7 @@ def test_material_commit_is_shared_and_atomic(operation, monkeypatch):
             if not isinstance(result.to_ir().geometry, SplitSideIR):
                 raise RuntimeError("registration failed")
 
-        monkeypatch.setattr(owner, "_commit_application", observe)
+        monkeypatch.setattr(authoring, "_commit_application", observe)
         with monkeypatch.context() as patch:
             patch.setattr(authoring, "register", fail)
             with pytest.raises(RuntimeError, match="registration failed"):
@@ -264,18 +261,18 @@ def test_frontend_consults_shared_continuation_policy(monkeypatch):
 def test_composite_preserves_order() -> None:
     """Given: Three independent Boxes.
     When: Join with both operators and alternate grouping.
-    Then: The operands are unchanged and the new Shape preserves grouping.
+    Then: The operands are unchanged and the new Shape3D preserves grouping.
     """
     a, b, c = Box(1, 2, 3), Box(2, 3, 4), Box(3, 4, 5)
     joined = a + b
-    assert type(joined) is Shape
-    assert joined.to_ir() == ShapeIR(BooleanIR(a.to_ir(), b.to_ir()))
+    assert type(joined) is Shape3D
+    assert joined.to_ir() == Shape3DIR(BooleanIR(a.to_ir(), b.to_ir()))
     assert (a | b).to_ir() == joined.to_ir()
-    assert a.to_ir() == ShapeIR(BoxIR(1, 2, 3))
-    assert b.to_ir() == ShapeIR(BoxIR(2, 3, 4))
-    assert c.to_ir() == ShapeIR(BoxIR(3, 4, 5))
-    assert (a + b + c).to_ir() == ShapeIR(BooleanIR(joined.to_ir(), c.to_ir()))
-    assert (a + (b + c)).to_ir() == ShapeIR(BooleanIR(a.to_ir(), (b + c).to_ir()))
+    assert a.to_ir() == Shape3DIR(BoxIR(1, 2, 3))
+    assert b.to_ir() == Shape3DIR(BoxIR(2, 3, 4))
+    assert c.to_ir() == Shape3DIR(BoxIR(3, 4, 5))
+    assert (a + b + c).to_ir() == Shape3DIR(BooleanIR(joined.to_ir(), c.to_ir()))
+    assert (a + (b + c)).to_ir() == Shape3DIR(BooleanIR(a.to_ir(), (b + c).to_ir()))
     assert (b + a).to_ir() != joined.to_ir()
 
 
@@ -300,9 +297,9 @@ def test_ordered_cut_and_intersection() -> None:
     Then: The operators, grouping and operand order are retained.
     """
     a, b, c = Box(60, 40, 10), Box(20, 10, 20), Box(10, 10, 20)
-    assert (a - b).to_ir() == ShapeIR(BooleanIR(a.to_ir(), b.to_ir(), "cut"))
+    assert (a - b).to_ir() == Shape3DIR(BooleanIR(a.to_ir(), b.to_ir(), "cut"))
     assert (a - b).to_ir() != (b - a).to_ir()
-    assert (a & (b + c)).to_ir() == ShapeIR(
+    assert (a & (b + c)).to_ir() == Shape3DIR(
         BooleanIR(a.to_ir(), (b + c).to_ir(), "intersect")
     )
     assert ((a + b) - c).to_ir() != (a + (b - c)).to_ir()

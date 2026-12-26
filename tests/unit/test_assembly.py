@@ -6,6 +6,8 @@ import pytest
 
 from cbpf import ForgeError
 from cbpf.forge import Forge
+from cbpf.ir.pose import OwnerPoses
+from cbpf.ir.scalar import scalar_value
 
 PART = """from cbpf import Assembly, Box, component, assembly
 
@@ -190,9 +192,13 @@ with Assembly("Fixture") as model:
     model = Forge().load_model(source)
     (group,) = model.objects
     action = group.objects[-1]
-    assert action.xyz[2].evaluate() == pytest.approx(8)
+    pose = OwnerPoses.from_objects(group.objects).pose_of(action.target)
+    assert scalar_value(pose.position[2]) == pytest.approx(8)
+    assert action.xyz is None
     assert {p.name: p.evaluate() for p in model.parameters} == {"height_mm": 10}
     result = model.to_dict()["objects"][0]["objects"][-1]
+    assert result["operation"] == "align"
+    assert "xyz" not in result and "rotation" not in result
     assert result["relative"] == {
         "mode": "align",
         "support": {"path": [0, 0], "body": 0, "anchor": "top"},
@@ -211,10 +217,14 @@ part.at(x=50, y=8, rotation=(0, 0, 90))
 part.align(base.datum(Anchor.TOP), part.datum(Anchor.BOTTOM))
 model = base + part
 """
-    model = Forge().load_model(source).to_dict()
-    action = model["objects"][-1]
-    assert action["xyz"] == pytest.approx([50, 8, 8])
-    assert "rotation" not in action
+    model = Forge().load_model(source)
+    action = model.objects[-1]
+    pose = OwnerPoses.from_objects(model.objects).pose_of(action.target)
+    assert pose.position == pytest.approx([50, 8, 8])
+    assert pose.rotation == ((0, -1, 0), (1, 0, 0), (0, 0, 1))
+    serialized = model.to_dict()["objects"][-1]
+    assert serialized["operation"] == "align"
+    assert "xyz" not in serialized and "rotation" not in serialized
 
 
 def test_on_side_mates_frames_with_local_offsets():
@@ -227,10 +237,14 @@ with Component("Part") as part:
 part.on(base.datum(Anchor.RIGHT), x=8, y=4)
 model = base + part
 """
-    model = Forge().load_model(source).to_dict()
-    action = model["objects"][-1]
-    assert action["xyz"] == pytest.approx([33, 8, 4])
-    assert action["relative"]["mode"] == "on"
+    model = Forge().load_model(source)
+    action = model.objects[-1]
+    pose = OwnerPoses.from_objects(model.objects).pose_of(action.target)
+    assert pose.position == pytest.approx([33, 8, 4])
+    serialized = model.to_dict()["objects"][-1]
+    assert serialized["operation"] == "on"
+    assert serialized["relative"]["mode"] == "on"
+    assert "xyz" not in serialized and "rotation" not in serialized
 
 
 @pytest.mark.parametrize(

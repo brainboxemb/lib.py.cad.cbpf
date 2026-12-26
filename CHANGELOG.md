@@ -14,7 +14,45 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-21
+
+Second packaged release, based on the accepted Stable S0185 milestone and
+subsequent reviewed changes. The individual S0138–S0185 entries below
+retain the detailed feature history and limitations.
+
 ### Public API and behavior
+
+- **Added:** Parametric extrusion intervals, reference-plane start and end
+  limits, open-ended support cuts and To Next. Use the supported
+  `Sketch.extrude(...)`, `Shape2D.extrude(...)` and `ToObject` contracts.
+- **Added:** Linear and rectangular pattern distance modes, including
+  count/extent, cyclic spacing lists and supported end-station placement.
+  Feature repeats, mirrors and supported omission retain their authored
+  identities through saved edits.
+- **Added:** Selected-face Draft, named straight-profile flank selection,
+  linked component linear patterns, multi-body cutting, supported Scale
+  and Split compositions, independent lettering and blind hole drill points.
+- **Fixed:** Editable slot dimensions and polygon positions, selected
+  hole/cut rim and revolution edge treatments, and drawing view behavior.
+  SolidCraft now determines direction for supported `Hole.at(...)` calls
+  without an explicit direction, including supported boundary entries.
+
+### Compatibility
+
+- **Changed:** Common shape, sketch and component construction contracts
+  preserve authored object and operation identity. Ordinary existing
+  modeling calls retain their documented behavior; consumers using
+  explicit imports or serialized IR must review the changes below.
+- **Changed:** Sketch path construction now uses `PathBuilder` and `Path2D`
+  for both open and closed paths. The existing `Sketch.chain(...)` modeling
+  method remains available. Replace explicit imports of `SketchChain` and
+  `OpenSketchChain` with the applicable new types.
+- **Changed:** Sketch patterns return `OperationReference`; selected or
+  excluded profiles are represented by `ProfileSelection`. Existing
+  `select(...)` and `exclude(...)` modeling calls remain available. Replace
+  explicit imports of `SketchPattern` and `SketchProfileSelection`.
+  Direct consumers of serialized IR must account for open paths in the
+  entity list and operation-index references with `kind: operation`.
 
 - **Changed:** `Hole.at(x, y, z)` with omitted `direction` delegates
   drilling direction and entry validity to SolidCraft in both Desktop and
@@ -41,6 +79,15 @@ and API of the step in which they appear.
   including saved parameter edits. A recess or threaded hole at a boundary also
   depends on whether SolidCraft can build that particular geometry.
 
+### Internal implementation
+
+- **Changed:** Common 2D and 3D geometry contracts retain authored
+  operations and object identity. Sketch and Component construction have
+  temporary scopes separate from completed definitions. Solid operations
+  share typed construction and registration functions; linked occurrences
+  retain their original definitions. Retired internal modules are not
+  compatibility aliases. No new CAD capability or runtime upgrade.
+
 ### Known limitations
 
 - **Known limitation:** Point-selected shell-floor `Boss.on(...)`
@@ -48,6 +95,82 @@ and API of the step in which they appear.
   0.62.0 return viewport observations for the exact ray request, which
   cannot establish that membership. The resulting Boss failure has not
   yet been reproduced on Desktop; the query mismatch is confirmed.
+
+### Dependencies and delivery
+
+- **Changed:** Qualified SolidCraft CLI 0.61.0, supplied separately
+  (repository runtime image v0.3.14). Existing saved models and drawings
+  are not guaranteed compatible with older SolidCraft versions.
+- Python 3.12 or later; no mandatory Python dependencies. MIT license.
+  MitCAD remains experimental. General public sketch constraint authoring,
+  arbitrary operation combinations and complete production Forge parity
+  are not established.
+- Wheel and source distribution, verified in separate clean environments,
+  with SHA-256 checksums.
+
+### Documentation
+
+- **Changed:** The model authoring guide now follows design intent,
+  parameters, coordinate frames, sketches, solid features, assemblies
+  and verification in thirteen chapters. Detailed API contracts and
+  executable examples remain separate.
+- Current API reference and Stable milestone history through S0185.
+
+## [Step 0186] - 2026-12-26
+
+### Public API and behavior
+
+- **Fixed:** `Shape.linear_pattern(source, ...)`,
+  `rectangular_pattern(source, ...)`, `circular_pattern(source, ...)`
+  and `path_pattern(source, ...)` select the immediate applied join
+  using the operation that added material to the receiving solid.
+  Previously, some joins were rejected because of the geometry of the
+  tool used to create the feature.
+
+  Linear rows support joined boxes, cylinders and finite straight or
+  rounded closed Path2D sketch extrusions on a displaced sketch plane.
+  Direct cylindrical joins are also verified in rectangular, circular
+  and path patterns.
+
+  For example, add one rounded key to a plate and repeat it along X:
+
+  ```python
+  from cbpf import Anchor, Axis, Box, Close, LineTo, Path2D, Plane, Sketch, Start
+
+  copies_count = 3
+  pitch_mm = 15
+  length_mm = 6
+
+  plate = Box(100, 60, 2, anchor=Anchor.BOTTOM, name="Plate")
+
+  with Sketch("Key", plane=Plane.YZ, offset=-20) as sketch:
+      Path2D([
+          Start(-12, 2), LineTo(-8, 2), LineTo(-8, 6),
+          LineTo(-12, 6, radius=1), Close(),
+      ])
+
+  key = sketch.extrude(length_mm)
+  plate = plate + key
+  plate = plate.linear_pattern(
+      key, count=copies_count, spacing=pitch_mm, direction=Axis.X
+  )
+  ```
+
+  The result is one solid with three keys, including the original.
+  Count and pitch remain editable after saving and reopening in SolidCraft.
+
+- **Fixed:** Supported separately moved or drafted tools can be joined
+  to a solid and their join repeated in a linear row. The original tool
+  is consumed, not retained as another body. This requires start
+  alignment, no reversal and no omitted instances.
+
+  Select the newly applied join immediately after adding the feature.
+  Earlier joins after intervening operations, existing group and mirror
+  restrictions and Boss patterns are outside this correction. Other
+  seed and pattern-mode combinations are not yet independently measured.
+
+  Public method signatures and neutral IR remain unchanged. Existing
+  model source needs no migration. SolidCraft 0.61.0 remains pinned.
 
 ## [Step 0185] - 2026-12-19
 

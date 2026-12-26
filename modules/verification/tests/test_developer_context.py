@@ -50,7 +50,7 @@ def context_query():
             "features.shell",
             "features/shell",
             (6, 3, 13, 13),
-            "src/cbpf/frontend/bodies/shape.py",
+            "src/cbpf/frontend/shapes/shape3d.py",
         ),
         (
             "components.at-occurrence",

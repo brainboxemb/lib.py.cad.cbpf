@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 
 from cbpf.backend.solidcraft.commands.command import Command
 from cbpf.backend.solidcraft.sketch_grid import GridBinding
-from cbpf.ir.sketch_pattern import PatternSourceIR
+from cbpf.ir.sketch_pattern import LocalSourceIR
 
 
 @dataclass(frozen=True)
@@ -12,7 +12,7 @@ class SketchPatternCommand(Command):
     """Native pattern command with owner-local source until execution."""
 
     kind: str
-    source: PatternSourceIR
+    source: LocalSourceIR
     params: dict[str, object]
     copies: int
     entities: tuple[str, ...] = ()
@@ -24,7 +24,7 @@ class SketchPatternCommand(Command):
         """Resolve the actual curves of the source, including prior copies."""
         source = (
             patterns[self.source.index]
-            if self.source.pattern
+            if self.source.kind == "operation"
             else tuple(boundaries[self.source.index])
         )
         if not source:

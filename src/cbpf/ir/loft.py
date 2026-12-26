@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from cbpf.ir.coordinates import ScalarValue, ScalarXYZ, add_xyz, scale_xyz
-from cbpf.ir.operations.history import OperandReference, OperationIR
+from cbpf.ir.operations.history import OperandReference, Shape3DOperationIR
 from cbpf.ir.scalar import maximum_scalar, scalar_value, scale_scalar
 from cbpf.ir.sketch import SketchIR, Text2DIR
 from cbpf.shared.diagnostics import ForgeError
@@ -12,11 +12,11 @@ from cbpf.shared.geometry.frame import XYZ, Frame, dot
 from cbpf.shared.geometry.plane import Plane
 
 if TYPE_CHECKING:
-    from cbpf.ir.shape import ShapeIR
+    from cbpf.ir.shape import Shape3DIR
 
 
 @dataclass(frozen=True)
-class LoftIR(OperationIR):
+class LoftIR(Shape3DOperationIR):
     """Two distinct standalone closed sections in their authored order."""
 
     def has_associative_datum(self) -> bool:
@@ -24,7 +24,7 @@ class LoftIR(OperationIR):
         return True
 
     def associative_datum(
-        self, owner: "ShapeIR", normal: XYZ
+        self, owner: "Shape3DIR", normal: XYZ
     ) -> tuple[ScalarXYZ, Frame]:
         """Resolve the exact authored support of the loft sections."""
         support = self.support_extent(normal)
@@ -58,9 +58,10 @@ class LoftIR(OperationIR):
             or any(
                 s.origin is not None
                 or s.rotation is not None
+                or s.open_path is not None
                 or len(s.entities) != 1
                 or s.patterns
-                or isinstance(s.entities[0], Text2DIR)
+                or isinstance(s.entity_geometry(0), Text2DIR)
                 for s in self.sections
             )
         ):

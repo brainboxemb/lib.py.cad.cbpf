@@ -5,6 +5,7 @@ import math
 import pytest
 
 from cbpf import Box, ForgeError, Parameter, Plane, Rectangle2D, Sketch
+from cbpf.frontend.construction_plane import plane_intent
 from cbpf.ir.model import ModelIR
 from cbpf.ir.parameter_units import resolve_parameters
 from cbpf.ir.scalar import ScalarIR, scalar_value
@@ -99,3 +100,38 @@ def test_reusable_plane_rejects_duplicate_frame(kwargs):
     """
     with pytest.raises(ForgeError):
         Sketch(plane=Plane.XY.move(z=4), **kwargs)
+
+
+def test_reusable_plane_retains_individual_move_arguments():
+    """Given: Two editable translations and an intervening rotation.
+    When: Convert the public reference and use it in a sketch.
+    Then: Retain both length expressions and the rotation independently.
+    """
+    height = Parameter("height_mm", 7)
+    clearance = Parameter("clearance_mm", 2)
+    original = Plane.XZ.move(x=2, z=height)
+    tilted = original.rotate(y=30).move(y=3, z=clearance)
+    plane = plane_intent(tilted)
+    assert plane.moves == ((2, 0, height.ir), (0, 3, clearance.ir))
+    assert plane.moves[0][2] is height.ir
+    assert plane.moves[1][2] is clearance.ir
+    assert plane.rotations == ((0, 30, 0),)
+    assert tuple(map(scalar_value, plane.origin)) == (2, 3, 9)
+    assert plane_intent(original).moves == ((2, 0, height.ir),)
+    assert plane.to_dict() == {
+        "type": "construction_plane",
+        "base": "XZ",
+        "moves": [[2, 0, height.ir.to_dict()], [0, 3, clearance.ir.to_dict()]],
+        "rotations": [[0, 30, 0]],
+    }
+    combined = plane_intent(Plane.XZ.move(x=2, y=3, z=height + clearance).rotate(y=30))
+    assert combined.moves != plane.moves
+    assert combined.frame_key() == plane.frame_key()
+    with Sketch("Shared", plane=tilted) as sketch:
+        Rectangle2D(12, 6)
+    assert sketch.to_ir().plane.moves == plane.moves
+    model = ModelIR((sketch.to_ir(),))
+    assert [(item.name, item.unit) for item in model.parameters] == [
+        ("height_mm", "mm"),
+        ("clearance_mm", "mm"),
+    ]

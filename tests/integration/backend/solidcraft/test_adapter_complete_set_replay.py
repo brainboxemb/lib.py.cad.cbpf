@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import CylinderIR
@@ -28,8 +28,8 @@ def test_adapter_complete_set_count_replay(
     )
     design = output / "model.sc"
     side = ParameterIR("side_mm", LiteralIR(6), "mm")
-    seed = ShapeIR(BoxIR(side, side, side), position=(20, 5, 3), name="Seed")
-    sentinel = ShapeIR(BoxIR(4, 4, 4), position=(0, 100, 2), name="Sentinel")
+    seed = Shape3DIR(BoxIR(side, side, side), position=(20, 5, 3), name="Seed")
+    sentinel = Shape3DIR(BoxIR(4, 4, 4), position=(0, 100, 2), name="Sentinel")
     initial_values = {
         "nx_count": initial[0],
         "ny_count": initial[1],
@@ -95,7 +95,7 @@ def test_adapter_complete_set_count_replay(
         ny = ParameterIR("ny_count", LiteralIR(initial[1]), "")
         dx = ParameterIR("pitch_x_mm", LiteralIR(10), "mm")
         dy = ParameterIR("pitch_y_mm", LiteralIR(10), "mm")
-        first = ShapeIR(
+        first = Shape3DIR(
             BodyPatternIR(
                 seed,
                 "rectangular",
@@ -107,7 +107,7 @@ def test_adapter_complete_set_count_replay(
                 reversed=(False, False),
             )
         )
-        root = ShapeIR(BodyPatternIR(first, "circular", (2,), (), (0, 0, 1)))
+        root = Shape3DIR(BodyPatternIR(first, "circular", (2,), (), (0, 0, 1)))
         model = ModelIR((sentinel, root))
         authored = model.to_dict()
         result = backend.execute(model)
@@ -181,8 +181,8 @@ def test_independent_complete_set_replays(native_case, native_session, native_qu
     design = output / "model.sc"
 
     def root(name, z, count):
-        seed = ShapeIR(BoxIR(6, 6, 6), position=(20, 5, z), name=name)
-        grid = ShapeIR(
+        seed = Shape3DIR(BoxIR(6, 6, 6), position=(20, 5, z), name=name)
+        grid = Shape3DIR(
             BodyPatternIR(
                 seed,
                 "rectangular",
@@ -194,7 +194,7 @@ def test_independent_complete_set_replays(native_case, native_session, native_qu
                 reversed=(False, False),
             )
         )
-        return ShapeIR(BodyPatternIR(grid, "circular", (2,), (), (0, 0, 1)))
+        return Shape3DIR(BodyPatternIR(grid, "circular", (2,), (), (0, 0, 1)))
 
     counts = {"a_count": 2, "b_count": 1}
     model = ModelIR(
@@ -291,12 +291,12 @@ def test_complete_set_replays_asymmetric_cut_seed(
     pitch = ParameterIR("pitch_x_mm", LiteralIR(16), "mm")
     diameter = ParameterIR("hole_mm", LiteralIR(2), "mm")
     origin = (60, 15, 30) if vertical else (20, 5, 3)
-    plate = ShapeIR(BoxIR(10, 6, 4), position=origin, name="Seed")
-    tool = ShapeIR(
+    plate = Shape3DIR(BoxIR(10, 6, 4), position=origin, name="Seed")
+    tool = Shape3DIR(
         CylinderIR(diameter, 12), position=(origin[0] + 3, origin[1] + 1, origin[2])
     )
-    seed = ShapeIR(BooleanIR(plate, tool, "cut"))
-    grid = ShapeIR(
+    seed = Shape3DIR(BooleanIR(plate, tool, "cut"))
+    grid = Shape3DIR(
         BodyPatternIR(
             seed,
             "rectangular",
@@ -308,7 +308,7 @@ def test_complete_set_replays_asymmetric_cut_seed(
             reversed=(True, False) if vertical else (False, False),
         )
     )
-    root = ShapeIR(BodyPatternIR(grid, "circular", (2,), (), (0, 0, 1)))
+    root = Shape3DIR(BodyPatternIR(grid, "circular", (2,), (), (0, 0, 1)))
     model = ModelIR((root,))
     values = {"nx_count": 1, "pitch_x_mm": 16, "hole_mm": 2}
 
@@ -406,8 +406,8 @@ def test_root_complete_set_preserves_completed_groups(
     output, command = native_case("complete_set_completed_groups")
     design = output / "model.sc"
     count = ParameterIR("nx_count", LiteralIR(1), "")
-    seed = ShapeIR(BoxIR(6, 6, 6), position=(20, 5, 3), name="Seed")
-    grid = ShapeIR(
+    seed = Shape3DIR(BoxIR(6, 6, 6), position=(20, 5, 3), name="Seed")
+    grid = Shape3DIR(
         BodyPatternIR(
             seed,
             "rectangular",
@@ -419,16 +419,16 @@ def test_root_complete_set_preserves_completed_groups(
             reversed=(False, False),
         )
     )
-    root = ShapeIR(BodyPatternIR(grid, "circular", (2,), (), (0, 0, 1)))
-    before = ShapeIR(BoxIR(4, 4, 4), position=(0, 80, 2), name="RootBefore")
-    after = ShapeIR(BoxIR(4, 4, 4), position=(0, -80, 2), name="RootAfter")
+    root = Shape3DIR(BodyPatternIR(grid, "circular", (2,), (), (0, 0, 1)))
+    before = Shape3DIR(BoxIR(4, 4, 4), position=(0, 80, 2), name="RootBefore")
+    after = Shape3DIR(BoxIR(4, 4, 4), position=(0, -80, 2), name="RootAfter")
     first = ComponentIR(
         "First",
-        (ShapeIR(BoxIR(4, 4, 4), position=(0, 100, 2), name="LocalBefore"),),
+        (Shape3DIR(BoxIR(4, 4, 4), position=(0, 100, 2), name="LocalBefore"),),
     )
     second = ComponentIR(
         "Second",
-        (ShapeIR(BoxIR(4, 4, 4), position=(0, -100, 2), name="LocalAfter"),),
+        (Shape3DIR(BoxIR(4, 4, 4), position=(0, -100, 2), name="LocalAfter"),),
     )
     model = ModelIR((before, first, root, second, after))
     component_members = {}
@@ -536,9 +536,9 @@ def test_complete_set_replays_symbolic_outer_quantities(
         for key, value in values.items()
     }
     side = parameters["side_mm"]
-    seed = ShapeIR(BoxIR(side, side, side), position=(120, 5, 3), name="Seed")
-    sentinel = ShapeIR(BoxIR(4, 4, 4), position=(0, 250, 2), name="Sentinel")
-    grid = ShapeIR(
+    seed = Shape3DIR(BoxIR(side, side, side), position=(120, 5, 3), name="Seed")
+    sentinel = Shape3DIR(BoxIR(4, 4, 4), position=(0, 250, 2), name="Sentinel")
+    grid = Shape3DIR(
         BodyPatternIR(
             seed,
             "rectangular",
@@ -550,7 +550,7 @@ def test_complete_set_replays_symbolic_outer_quantities(
             reversed=(False, False),
         )
     )
-    root = ShapeIR(
+    root = Shape3DIR(
         BodyPatternIR(
             grid,
             "circular",

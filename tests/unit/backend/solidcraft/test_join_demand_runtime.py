@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
-from cbpf.ir import BooleanIR, BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BooleanIR, BoxIR, ModelIR, Shape3DIR
 
 
 @pytest.mark.verifies("VER-JOINEDGE-DEMAND-RUNTIME", id="TEST-JOINEDGE-DEMAND-RUNTIME")
@@ -15,11 +15,11 @@ def test_ordinary_combine_does_not_query_join_provenance():
     When: Execute an ordinary neutral join over a strict native script.
     Then: Consume only the tool and issue no topology observation requests.
     """
-    base = ShapeIR(BoxIR(10, 10, 10), name="Base")
-    lip = ShapeIR(BoxIR(4, 4, 4), position=(5, 0, 0), name="Lip")
-    extension = ShapeIR(BoxIR(4, 4, 4), position=(8, 0, 0))
-    tool = ShapeIR(BooleanIR(lip, extension), name="Lip")
-    model = ModelIR((ShapeIR(BooleanIR(base, tool), name="Base"),))
+    base = Shape3DIR(BoxIR(10, 10, 10), name="Base")
+    lip = Shape3DIR(BoxIR(4, 4, 4), position=(5, 0, 0), name="Lip")
+    extension = Shape3DIR(BoxIR(4, 4, 4), position=(8, 0, 0))
+    tool = Shape3DIR(BooleanIR(lip, extension), name="Lip")
+    model = ModelIR((Shape3DIR(BooleanIR(base, tool), name="Base"),))
 
     # Explicit wire expectations, independent of the translator's output.
     commands = [

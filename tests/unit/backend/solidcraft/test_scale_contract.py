@@ -9,7 +9,7 @@ from cbpf.backend.solidcraft.results import (
     validate_transition,
 )
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
-from cbpf.ir import BoxIR, ConeIR, CylinderIR, ModelIR, ShapeIR, SphereIR, TorusIR
+from cbpf.ir import BoxIR, ConeIR, CylinderIR, ModelIR, Shape3DIR, SphereIR, TorusIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BooleanIR, ScaleIR
@@ -23,10 +23,10 @@ def test_scale_plan_preserves_exact_binding(uniform):
     When: Plan uniform or XYZ scaling.
     Then: Emit one managed scale preserving expressions and owner-local pivot.
     """
-    source = ShapeIR(BoxIR(20, 10, 4), name="Stock")
+    source = Shape3DIR(BoxIR(20, 10, 4), name="Stock")
     factor = ParameterIR("factor_n", LiteralIR(1), "")
     value = factor if uniform else (factor, 0.5, 2)
-    result = ShapeIR(ScaleIR(source, value, (3, -2, 0)), name="Stock")
+    result = Shape3DIR(ScaleIR(source, value, (3, -2, 0)), name="Stock")
     commands, roots = ShapeTranslator().plan_model(ModelIR((result,)))
     assert roots == (1,)
     assert commands[-1].target == 0
@@ -48,7 +48,7 @@ def test_scale_adapter_rejects_numeric_limits(factor):
     When: Plan the scale.
     Then: Refuse before executing any CAD commands.
     """
-    result = ShapeIR(ScaleIR(ShapeIR(BoxIR(20, 10, 4)), factor))
+    result = Shape3DIR(ScaleIR(Shape3DIR(BoxIR(20, 10, 4)), factor))
     with pytest.raises(ForgeError, match="1e-9"):
         ShapeTranslator().plan_model(ModelIR((result,)))
 
@@ -59,8 +59,10 @@ def test_scale_adapter_rejects_unverified_source():
     When: Plan with the first bounded adapter.
     Then: Explicitly refuse the unverified source history.
     """
-    source = ShapeIR(BooleanIR(ShapeIR(BoxIR(8, 8, 8)), ShapeIR(BoxIR(2, 2, 2)), "cut"))
-    result = ShapeIR(ScaleIR(source, 2))
+    source = Shape3DIR(
+        BooleanIR(Shape3DIR(BoxIR(8, 8, 8)), Shape3DIR(BoxIR(2, 2, 2)), "cut")
+    )
+    result = Shape3DIR(ScaleIR(source, 2))
     with pytest.raises(ForgeError, match="stable unannotated analytic primitive"):
         ShapeTranslator().plan_model(ModelIR((result,)))
 
@@ -77,8 +79,8 @@ def test_scale_preserves_analytic_source_operation(primitive):
     When: Plan an anisotropic scale about an offset point.
     Then: Preserve the original primitive command and one managed scale.
     """
-    source = ShapeIR(primitive, name="Stock")
-    authored = ShapeIR(ScaleIR(source, (2, 0.5, 1), (2, -1, 0)), name="Stock")
+    source = Shape3DIR(primitive, name="Stock")
+    authored = Shape3DIR(ScaleIR(source, (2, 0.5, 1), (2, -1, 0)), name="Stock")
     model = ModelIR((authored,))
     original = model.to_dict()
     commands, roots = ShapeTranslator().plan_model(model)

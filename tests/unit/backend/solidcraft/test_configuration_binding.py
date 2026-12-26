@@ -10,7 +10,7 @@ from cbpf.backend.solidcraft.configuration import (
     apply_configuration,
     record_suppressed_extrusion,
 )
-from cbpf.ir import BoxIR, ShapeIR
+from cbpf.ir import BoxIR, Shape3DIR
 from cbpf.ir.configuration import ConfigurationIR, DriveIR, SuppressionSwitchIR
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
@@ -46,8 +46,8 @@ def test_configuration_observed_native_binding(fault, message, count):
     """
     size = ParameterIR("size_mm", LiteralIR(80), "mm")
     installed = ParameterIR("installed", LiteralIR(0), "")
-    cut = ShapeIR(
-        BooleanIR(ShapeIR(BoxIR(size, 20, 4)), ShapeIR(BoxIR(4, 4, 10)), "cut"),
+    cut = Shape3DIR(
+        BooleanIR(Shape3DIR(BoxIR(size, 20, 4)), Shape3DIR(BoxIR(4, 4, 10)), "cut"),
         feature_name="pin",
     )
     config = ConfigurationIR(
@@ -219,14 +219,14 @@ def test_fixed_sheet_switch_does_not_create_native_configuration(depth):
     When: Verify the observed native feature binding.
     Then: Send only an identity observation, never a table or rule command.
     """
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, depth),)),
             SheetRuleIR("Rule", 2, 2),
         )
     )
     sketch = SketchIR("Optional", Plane.XY, (Circle2DIR(4, (-15, 35)),), offset=2)
-    cut = ShapeIR(BooleanIR(blank, ShapeIR(ExtrudeIR(sketch, -4)), "cut"))
+    cut = Shape3DIR(BooleanIR(blank, Shape3DIR(ExtrudeIR(sketch, -4)), "cut"))
     config = ConfigurationIR.automatic((SuppressionSwitchIR(cut, depth, 100),))
     calls = []
 

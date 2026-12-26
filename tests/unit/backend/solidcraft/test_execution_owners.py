@@ -18,7 +18,7 @@ from cbpf.backend.solidcraft.executors.topology import TopologyExecutor
 from cbpf.backend.solidcraft.session import SolidCraftSession
 from cbpf.backend.solidcraft.translators import ShapeTranslator, SketchTranslator
 from cbpf.backend.solidcraft.translators.plan import PlannedCommand
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR, OccurrenceIR, OccurrencePatternIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.parameter_edits import ParameterEditIR
@@ -74,7 +74,7 @@ def test_solid_executor_without_backend():
         context, ShapeTranslator(), SketchExecutor(context, SketchTranslator())
     )
     try:
-        result = executor.execute(ModelIR((ShapeIR(BoxIR(60, 40, 10)),)))
+        result = executor.execute(ModelIR((Shape3DIR(BoxIR(60, 40, 10)),)))
     finally:
         context.session.close()
     assert result == (("FixtureBody",), (), ())
@@ -96,11 +96,11 @@ def test_assembly_executor_without_backend():
     bracket = ComponentIR(
         "Bracket",
         (
-            ShapeIR(BoxIR(60, 40, 10)),
-            ShapeIR(CylinderIR(10, 20), position=(45, 0, 0)),
+            Shape3DIR(BoxIR(60, 40, 10)),
+            Shape3DIR(CylinderIR(10, 20), position=(45, 0, 0)),
         ),
     )
-    model = ModelIR((bracket, ShapeIR(BoxIR(10, 10, 10), position=(-50, 0, 0))))
+    model = ModelIR((bracket, Shape3DIR(BoxIR(10, 10, 10), position=(-50, 0, 0))))
     try:
         result = executor.execute(model, "direct-assembly")
     finally:
@@ -154,7 +154,7 @@ def test_parameter_executor_without_backend(fails):
     )
     width = ParameterIR("width_mm", LiteralIR(60), "mm")
     model = ModelIR(
-        (ShapeIR(BoxIR(width, 40, 10)),),
+        (Shape3DIR(BoxIR(width, 40, 10)),),
         parameter_edits=(ParameterEditIR((("width_mm", LiteralIR(80)),)),),
     )
     context = _context(exchanges)
@@ -206,7 +206,7 @@ def test_sheet_executor_binds_rule_and_sketch():
     context = _context(exchanges)
     executor = SheetMetalExecutor(context, SketchExecutor(context, SketchTranslator()))
     blank = SketchIR("Plate", Plane.XY, (Rectangle2DIR(60, 40),))
-    sheet = ShapeIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)), name="Sheet")
+    sheet = Shape3DIR(SheetBaseIR(blank, SheetRuleIR("Rule", 2, 2)), name="Sheet")
     (step,) = ShapeTranslator().translate(ModelIR((sheet,)))
     assert step.sheet is not None
     try:
@@ -277,13 +277,13 @@ def test_solid_reuses_only_current_edge_binding_faces():
     When: Execute neutral IR with strict pre/post-mutation native exchanges.
     Then: The first pre-state is queried once and the second binds fresh edges.
     """
-    base = ShapeIR(BoxIR(10, 10, 10), name="Body")
-    first = ShapeIR(
+    base = Shape3DIR(BoxIR(10, 10, 10), name="Body")
+    first = Shape3DIR(
         EdgeModifierIR(base, 1, Edges.ALL, kind="chamfer"),
         name="Body",
         operation_name="outer",
     )
-    second = ShapeIR(
+    second = Shape3DIR(
         EdgeModifierIR(first, 0.5, Edges.from_operation("outer"), kind="chamfer"),
         name="Body",
     )
@@ -496,8 +496,8 @@ def test_assembly_preflight_ordinary_pattern_tool(shared):
         context, translator, SketchExecutor(context, SketchTranslator())
     )
     executor = AssemblyExecutor(context, translator, solid, simulated=True)
-    seed = ShapeIR(CylinderIR(4, 8), position=(-20, -5, 4))
-    pattern = ShapeIR(
+    seed = Shape3DIR(CylinderIR(4, 8), position=(-20, -5, 4))
+    pattern = Shape3DIR(
         BodyPatternIR(
             seed,
             "rectangular",
@@ -509,8 +509,8 @@ def test_assembly_preflight_ordinary_pattern_tool(shared):
             reversed=(False, False),
         )
     )
-    plate = ShapeIR(BoxIR(60, 40, 5))
-    joined = ShapeIR(BooleanIR(plate, pattern, "join"))
+    plate = Shape3DIR(BoxIR(60, 40, 5))
+    joined = Shape3DIR(BooleanIR(plate, pattern, "join"))
     definition = ComponentIR("First", (joined,))
     second = ComponentIR("Second", (seed,)) if shared else OccurrenceIR(definition)
     model = ModelIR((definition, second))
@@ -531,8 +531,8 @@ def test_occurrence_pattern_preflight_rejects_unmanaged_sources(kind):
     When: Execute the assembly plan.
     Then: Reject the unsupported producer before any CAD command.
     """
-    part = ComponentIR("Part", (ShapeIR(BoxIR(6, 4, 4)),))
-    other = ComponentIR("Other", (ShapeIR(BoxIR(3, 5, 2)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(6, 4, 4)),))
+    other = ComponentIR("Other", (Shape3DIR(BoxIR(3, 5, 2)),))
     linked = OccurrenceIR(part)
     row = OccurrencePatternIR(part, 3, 15, (1, 0, 0))
     if kind == "linked":

@@ -7,7 +7,7 @@ import pytest
 
 from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
 from cbpf.forge import Forge
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import Shape3DIR
 from cbpf.ir.sheet_metal import SheetBaseIR, SheetEdgeFlangeIR, SheetHemIR
 
 FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "s122_bracket.py.txt"
@@ -22,7 +22,7 @@ def test_actual_bracket_selection_intent(tmp_path, semantic):
     path = _bracket_source(tmp_path, semantic)
     model = Forge().load_file_model(path)
     (root,) = model.objects
-    assert isinstance(root, ShapeIR)
+    assert isinstance(root, Shape3DIR)
     hem = root.geometry
     assert isinstance(hem, SheetHemIR)
     end = hem.source.geometry

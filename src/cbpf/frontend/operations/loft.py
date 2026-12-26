@@ -1,14 +1,13 @@
 """Author a solid loft from two completed sketch sections."""
 
 from cbpf.frontend.authoring import require_owned
-from cbpf.frontend.bodies.shape import Shape
-from cbpf.frontend.operations.creation import create_solid
-from cbpf.frontend.sketch import Sketch
+from cbpf.frontend.shapes.shape3d import Shape3D, create_solid
+from cbpf.frontend.sketches.sketch import Sketch
 from cbpf.ir.loft import LoftIR
 from cbpf.shared.diagnostics import ForgeError
 
 
-def Loft(sections: list[Sketch], *, name: str | None = None) -> Shape:
+def Loft(sections: list[Sketch], *, name: str | None = None) -> Shape3D:
     """Connect two completed closed profiles with one solid loft.
 
     Args:
@@ -16,7 +15,7 @@ def Loft(sections: list[Sketch], *, name: str | None = None) -> Shape:
         name: Optional name of a standalone new body.
 
     Returns:
-        One Shape with ordered section dependencies, usable in a join or cut.
+        One Shape3D with ordered section dependencies, usable in a join or cut.
     """
     if (
         not isinstance(sections, list)

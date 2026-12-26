@@ -1,0 +1,119 @@
+name: Module Tests
+run-name: >-
+  ${{ inputs.parent_run != '' &&
+      format('Packages after {0}', inputs.parent_run) ||
+      format('Manual packages: {0}', github.ref_name) }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      parent_run:
+        description: Completed software run and attempt (id:attempt); empty uses build.yml
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ inputs.parent_run != '' && format('package-tests-{0}', inputs.parent_run) || format('manual-package-tests-{0}', github.ref) }}
+  cancel-in-progress: false
+
+jobs:
+  module-select:
+    name: Select affected modules
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      source: ${{ steps.selection.outputs.source }}
+      plan_digest: ${{ steps.selection.outputs.plan_digest }}
+      matrix: ${{ steps.selection.outputs.matrix }}
+      followup: ${{ steps.context.outputs.followup }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Resolve verified parent plan
+        id: context
+        if: inputs.parent_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARENT_RUN: ${{ inputs.parent_run }}
+          PYTHONPATH: modules/common/src:modules/ci/src
+        run: python3 -m forge_dev_ci.pr_followup plan-context
+      - uses: actions/checkout@v4
+        if: inputs.parent_run != ''
+        with:
+          ref: ${{ steps.context.outputs.source }}
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare selection source tooling
+        run: python -I modules/common/src/forge_dev_tools/source_setup.py --github-env "$GITHUB_ENV" modules/{common,ci}
+      - id: selection
+        env:
+          MODULE_PLAN_MODE: resolved
+          PARENT_RUN: ${{ inputs.parent_run }}
+          PARENT_PLAN_DIGEST: ${{ steps.context.outputs.plan_digest }}
+        run: python -m forge_dev_ci.module_selection
+      - uses: actions/upload-artifact@v4
+        with:
+          name: module-plan-a${{ github.run_attempt }}
+          path: build/module-plan.json
+          if-no-files-found: error
+
+  module-tests:
+    needs: module-select
+    name: ${{ matrix.module }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.module-select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.module-select.outputs.source }}
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: tool_test — ${{ matrix.mode }} module
+        env:
+          MODULE: ${{ matrix.module }}
+          MODULE_MODE: ${{ matrix.mode }}
+          PACKAGES: ${{ matrix.packages }}
+          RUNNER: ${{ matrix.runner }}
+          PARENT_RUN: ${{ inputs.parent_run }}
+          MODULE_SOURCE: ${{ needs.module-select.outputs.source }}
+          MODULE_PLAN_DIGEST: ${{ needs.module-select.outputs.plan_digest }}
+          MODULE_SUITE: ${{ matrix.suite }}
+          MODULE_STATIC: ${{ matrix.static }}
+        run: python modules/ci/src/forge_dev_ci/workflow.py module-test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: module-${{ matrix.module }}-a${{ github.run_attempt }}
+          path: build/module-tests/
+          if-no-files-found: error
+
+  dispatch-next:
+    needs: [module-select, module-tests]
+    if: inputs.parent_run != '' && needs.module-select.outputs.followup == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Notify trusted dispatcher
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PRODUCER_RUN: ${{ format('{0}:{1}', github.run_id, github.run_attempt) }}
+          SOURCE_SHA: ${{ needs.module-select.outputs.source }}
+        run: gh workflow run pr-follow-up.yml --ref main -f producer_run="$PRODUCER_RUN" -f source_sha="$SOURCE_SHA"

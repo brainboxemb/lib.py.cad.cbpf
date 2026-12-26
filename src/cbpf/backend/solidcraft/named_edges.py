@@ -11,11 +11,11 @@ from typing import TYPE_CHECKING, Any
 from cbpf.backend.solidcraft.edges import adjacent_faces
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.history import MaterialUse, Relation, lineage_of
-from cbpf.ir.primitives2d.contour import LineSegmentIR
+from cbpf.ir.primitives2d.path import LineSegmentIR
 from cbpf.ir.revolve import RevolveIR
 from cbpf.ir.scalar import ScalarIR, scalar_value
-from cbpf.ir.shape import ShapeIR
-from cbpf.ir.sketch import ContourIR, SketchIR
+from cbpf.ir.shape import Shape3DIR
+from cbpf.ir.sketch import PathIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges, Plane
 from cbpf.shared.geometry.frame import XYZ, Frame, add, cross, dot, sub
@@ -180,7 +180,7 @@ class CircularBoundary(ContourBoundary):
 
 
 def plan_named_member(
-    source: ShapeIR,
+    source: Shape3DIR,
     selection: Edges,
     position: XYZ,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
@@ -224,7 +224,7 @@ def plan_named_member(
 
 
 def plan_named_edges(
-    source: ShapeIR,
+    source: Shape3DIR,
     selection: Edges,
     position: XYZ,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
@@ -245,6 +245,8 @@ def plan_named_edges(
                 "backend_translation",
             )
         vertex = contour.vertices[index]
+        if vertex.name is None:
+            raise _unsupported()
         names = (vertex.name,)
     elif selection.kind in ("at_start", "at_end"):
         (segment,) = names
@@ -256,7 +258,10 @@ def plan_named_edges(
                 "backend_translation",
             )
         index = (matches[0] + (selection.kind == "at_end")) % len(contour.vertices)
-        names = (contour.vertices[index].name,)
+        vertex_name = contour.vertices[index].name
+        if vertex_name is None:
+            raise _unsupported()
+        names = (vertex_name,)
     for name in names:
         if not isinstance(name, str):
             raise _unsupported()
@@ -287,9 +292,10 @@ def plan_sheet_profile(
     """Plan a single original skin of straight named blank segments."""
     if selection.kind != "profile":
         return ()
+    contour = sketch.entity_geometry(0) if len(sketch.entities) == 1 else None
     if (
-        len(sketch.entities) != 1
-        or not isinstance(sketch.entities[0], ContourIR)
+        not isinstance(contour, PathIR)
+        or not contour.closed
         or selection.sides not in ("top", "bottom")
     ):
         raise ForgeError(
@@ -297,7 +303,6 @@ def plan_sheet_profile(
             "Named sheet selection requires an exact straight base segment and one skin.",
             "backend_translation",
         )
-    contour = sketch.entities[0]
     result = []
     for name in selection.names:
         if not isinstance(name, str):
@@ -430,10 +435,10 @@ def bind_named_edges(
 
 
 def _material_contour(
-    source: ShapeIR,
+    source: Shape3DIR,
     position: XYZ,
     translate: Callable[[ExtrudeIR], ExtrudePlan],
-) -> tuple[ContourIR, ContourBoundary]:
+) -> tuple[PathIR, ContourBoundary]:
     """Resolve the same bounded material history for all named selectors."""
     path = source.operations.source_path("profile")
     if not path or any(node.position != (0, 0, 0) for node in path):
@@ -447,6 +452,7 @@ def _material_contour(
     geometry = source.geometry
     if isinstance(geometry, RevolveIR):
         sketch = geometry.source
+        contour = sketch.entity_geometry(0) if len(sketch.entities) == 1 else None
         if (
             scalar_value(geometry.angle) != 360
             or isinstance(geometry.angle, ScalarIR)
@@ -456,10 +462,11 @@ def _material_contour(
             or not isinstance(sketch.plane, Plane)
             or sketch.patterns
             or len(sketch.entities) != 1
-            or not isinstance(sketch.entities[0], ContourIR)
+            or not isinstance(contour, PathIR)
+            or not contour.closed
         ):
             raise _unsupported()
-        return sketch.entities[0], CircularBoundary(
+        return contour, CircularBoundary(
             _axis_origin(geometry), geometry.axis.direction
         )
     if (
@@ -472,14 +479,16 @@ def _material_contour(
     ):
         raise _unsupported()
     plan = translate(geometry)
+    contour = plan.sketch.entity_geometry(0) if len(plan.sketch.entities) == 1 else None
     if (
         len(plan.sketch.entities) != 1
         or plan.sketch.patterns
         or not isinstance(plan.sketch.plane, Plane)
-        or not isinstance(plan.sketch.entities[0], ContourIR)
+        or not isinstance(contour, PathIR)
+        or not contour.closed
     ):
         raise _unsupported()
-    return plan.sketch.entities[0], LinearBoundary(*geometry.bounds())
+    return contour, LinearBoundary(*geometry.bounds())
 
 
 def _axis_origin(geometry: RevolveIR) -> XYZ:

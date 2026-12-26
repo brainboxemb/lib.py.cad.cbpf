@@ -15,7 +15,9 @@ description: |
 
   **Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
 
-  **Limitations.** Open paths and other orientation modes are not supported. Arbitrary histories, unsupported composite tool types, body or sheet omission, additive joins and Boss patterns are not qualified.
+  **Applied joins.** Select the tool immediately after joining it to the receiver. A direct cylinder join has been verified in this mode, including saved count and pitch edits. Other direct join geometries are not yet measured in this mode. Separate-tool consuming joins remain limited to the supported linear row.
+
+  **Limitations.** Open paths and other orientation modes are not supported. Arbitrary histories, unsupported composite tool types, body or sheet omission, earlier or grouped additive joins and Boss patterns are not qualified.
 usage:
   - description: Repeat a hole along a turning path, leaving one empty position.
     code: |
@@ -40,13 +42,13 @@ usage:
       seed = Box(10, 6, 4)
       seed = seed.path_pattern(path=path, count=count_count, spacing=pitch_mm)
 parameters:
-  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None", default: null, description: "Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body."}
+  - {name: source, type: "Shape3D | PlacedHole | PlacedPlasticFeature | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature] | None", default: null, description: "Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body."}
   - {name: path, type: Sketch, kind: keyword-only, description: Completed one-contour path sketch.}
   - {name: count, type: Scalar, kind: keyword-only, description: Number of instances including the original.}
   - {name: spacing, type: Scalar, kind: keyword-only, description: Pitch along the path in mm.}
   - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional completed named Feature reference; mutually exclusive with source.}
   - {name: suppress, type: "list[int] | None", kind: keyword-only, default: null, description: Initial zero-based feature positions to omit.}
-returns: Shape
+returns: Shape3D
 return_description: The repeated bodies or features.
 examples:
   - name: Closed contour pattern

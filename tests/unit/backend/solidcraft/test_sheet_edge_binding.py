@@ -9,7 +9,7 @@ import pytest
 from cbpf.backend.solidcraft.edges import select_sheet_edge_points
 from cbpf.backend.solidcraft.executors.topology import TopologyExecutor
 from cbpf.backend.solidcraft.translators.sheet_metal import translate_sheet_continuation
-from cbpf.ir import ShapeIR
+from cbpf.ir import Shape3DIR
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetEdgeFlangeIR,
@@ -102,7 +102,7 @@ def _context(faces, edges, body="Sheet"):
 
 
 def _stage(stage):
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(120, 60),)),
             SheetRuleIR("Rule", 2, 2),
@@ -112,9 +112,9 @@ def _stage(stage):
     front = Edges.from_anchor(Anchor.TOP + Anchor.FRONT)
     back = Edges.from_anchor(Anchor.TOP + Anchor.BACK)
     long = SheetEdgeFlangeIR(blank, front + back + front, 30)
-    first = ShapeIR(long)
+    first = Shape3DIR(long)
     right = SheetEdgeFlangeIR(first, Edges.from_anchor(Anchor.TOP + Anchor.RIGHT), 20)
-    end = ShapeIR(right)
+    end = Shape3DIR(right)
     if stage == 0:
         operation, name, points = long, "sheet.flange", [[60, 0, 2], [60, 60, 2]]
     elif stage == 1:

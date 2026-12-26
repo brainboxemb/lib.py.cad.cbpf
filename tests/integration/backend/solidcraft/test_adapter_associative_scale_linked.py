@@ -5,7 +5,7 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
@@ -45,22 +45,22 @@ def test_associated_scale_shared_definition(
     length, height = parameter("length_mm"), parameter("height_mm")
     angle, first = parameter("angle_deg"), parameter("first_n")
     factor, pose = parameter("factor_n"), parameter("pose_mm")
-    stock = ShapeIR(
+    stock = Shape3DIR(
         BoxIR(length, 4, height),
         position=(10, 3, 0),
         anchor="bottom",
         name="Stock",
     )
-    rotated = ShapeIR(BodyRotateIR(stock, (0, 0, angle)), name="Stock")
-    scaled = ShapeIR(ScaleIR(rotated, (first, 0.5, 2), (2, -1, 1)), name="Stock")
+    rotated = Shape3DIR(BodyRotateIR(stock, (0, 0, angle)), name="Stock")
+    scaled = Shape3DIR(ScaleIR(rotated, (first, 0.5, 2), (2, -1, 1)), name="Stock")
     pivot = ScalePivot.vertex(Anchor.BACK_TOP_RIGHT) if vertex else ScalePivot.center()
-    associated = ShapeIR(ScaleIR(scaled, factor, pivot), name="Stock")
-    root = ShapeIR(
+    associated = Shape3DIR(ScaleIR(scaled, factor, pivot), name="Stock")
+    root = Shape3DIR(
         BodyRotateIR(associated, (0, parameter("last_deg"), 0)), name="Stock"
     )
     part = ComponentIR("Part", (root,))
     linked = OccurrenceIR(part, "Linked", inherit_pose=False)
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Stock")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Stock")
     model = ModelIR(
         (
             witness,

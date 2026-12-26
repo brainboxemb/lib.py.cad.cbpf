@@ -8,11 +8,14 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import TYPE_CHECKING, Generic, TypeVar, overload
 
+from cbpf.ir.coordinates import ScalarValue
+from cbpf.ir.dimensions import dimension_dict
 from cbpf.shared.diagnostics import ForgeError
 
 if TYPE_CHECKING:
     from cbpf.ir.coordinates import ScalarXYZ
-    from cbpf.ir.shape import ShapeIR
+    from cbpf.ir.geometry import ShapeIR
+    from cbpf.ir.shape import Shape3DIR
     from cbpf.shared.geometry import Anchor
     from cbpf.shared.geometry.frame import XYZ, Frame
     from cbpf.shared.geometry.scale_pivot import ScalePivot
@@ -77,8 +80,8 @@ class RestrictedMaterial(Enum):
 class Lineage:
     """Exact authored receiver, dependencies and operation relationship."""
 
-    receiver: ShapeIR
-    tools: tuple[ShapeIR, ...] = ()
+    receiver: Shape3DIR
+    tools: tuple[Shape3DIR, ...] = ()
     source_keys: tuple[object, ...] = field(default=(), compare=False, repr=False)
     relation: Relation = Relation.MODIFIER
     continuity: Continuity = Continuity.SAME
@@ -118,7 +121,7 @@ class OperandCollection:
         return tuple(item.value for item in self.items if item.role == role)
 
 
-class AuthoredOperationIR(ABC):
+class OperationIR(ABC):
     """Common participant contract for authored operations in any domain."""
 
     @abstractmethod
@@ -127,7 +130,22 @@ class AuthoredOperationIR(ABC):
         ...
 
 
-OperationT = TypeVar("OperationT", bound=AuthoredOperationIR, covariant=True)
+MoveSourceT = TypeVar("MoveSourceT", bound="ShapeIR")
+MoveOffsetT = TypeVar("MoveOffsetT", bound=tuple[ScalarValue, ...])
+
+
+class MoveIR(OperationIR, Generic[MoveSourceT, MoveOffsetT]):
+    """Relative translation retaining the exact source and displacement."""
+
+    source: MoveSourceT
+    offset: MoveOffsetT
+
+    def offset_dict(self) -> list[float | dict[str, object]]:
+        """Inspect the original displacement without evaluating parameters."""
+        return [dimension_dict(value) for value in self.offset]
+
+
+OperationT = TypeVar("OperationT", bound=OperationIR, covariant=True)
 
 
 class OperationCollection(Generic[OperationT], ABC):
@@ -156,7 +174,7 @@ class OperationCollection(Generic[OperationT], ABC):
         """Inspect original operation identity in authored order."""
         return self.ordered()[index]
 
-    def index_of(self, operation: AuthoredOperationIR) -> int:
+    def index_of(self, operation: OperationIR) -> int:
         """Resolve one exact operation; equal or ambiguous objects do not match."""
         matches = [index for index, item in enumerate(self) if item is operation]
         if len(matches) != 1:
@@ -175,7 +193,7 @@ class OrderedOperationCollection(OperationCollection[OperationT]):
         return self.items
 
 
-class OperationIR(AuthoredOperationIR):
+class Shape3DOperationIR(OperationIR):
     """Common neutral solid operation; concrete geometry owns its inputs."""
 
     @abstractmethod
@@ -187,12 +205,16 @@ class OperationIR(AuthoredOperationIR):
         """Creation has no earlier material receiver by default."""
         return None
 
+    def origin_coordinates(self) -> ScalarXYZ | None:
+        """Return an operand-derived origin, or use the result's own position."""
+        return None
+
     def has_associative_datum(self) -> bool:
         """Identify a producer or history initiating authored datum resolution."""
         return False
 
     def associative_datum(
-        self, owner: ShapeIR, normal: XYZ
+        self, owner: Shape3DIR, normal: XYZ
     ) -> tuple[ScalarXYZ, Frame] | None:
         """Resolve authored support, or declare that this producer has none."""
         return None
@@ -214,7 +236,7 @@ class OperationIR(AuthoredOperationIR):
         lineage = self.lineage()
         return lineage is not None and lineage.relation is Relation.CUT
 
-    def operation_name_receiver(self) -> ShapeIR | None:
+    def operation_name_receiver(self) -> Shape3DIR | None:
         """Return the exact receiver eligible for an authored operation name."""
         return None
 
@@ -253,41 +275,41 @@ class OperationIR(AuthoredOperationIR):
             )
         return OperandCollection((*material, *self.auxiliary_operands()))
 
-    def material_dependencies(self) -> tuple[ShapeIR, ...]:
+    def material_dependencies(self) -> tuple[Shape3DIR, ...]:
         """Expose exact material dependencies without resolving selectors."""
         lineage = self.lineage()
         return () if lineage is None else (lineage.receiver, *lineage.tools)
 
 
-def lineage_of(node: ShapeIR) -> Lineage | None:
+def lineage_of(node: Shape3DIR) -> Lineage | None:
     """Read the exact operation or output-role relationship."""
     return node.geometry.lineage()
 
 
-def restricted_origin(node: ShapeIR) -> tuple[RestrictedMaterial, ShapeIR] | None:
+def restricted_origin(node: Shape3DIR) -> tuple[RestrictedMaterial, Shape3DIR] | None:
     """Find the exact restricted result along its permitted continuation."""
     return node.operations.restricted_origin()
 
 
-def restricted_material(node: ShapeIR) -> RestrictedMaterial | None:
+def restricted_material(node: Shape3DIR) -> RestrictedMaterial | None:
     """Identify the existing bounded material history, not its body count."""
     origin = restricted_origin(node)
     return origin[0] if origin is not None else None
 
 
-def is_material_application(node: ShapeIR) -> bool:
+def is_material_application(node: Shape3DIR) -> bool:
     """Identify the existing applied material cut/join subset."""
     lineage = lineage_of(node)
     return lineage is not None and lineage.is_material_application()
 
 
 @dataclass(frozen=True, eq=False)
-class ShapeOperationCollection(OperationCollection[OperationIR]):
+class ShapeOperationCollection(OperationCollection[Shape3DOperationIR]):
     """A read-only receiver-history view over one immutable material result."""
 
-    result: ShapeIR
+    result: Shape3DIR
 
-    def snapshots(self, *, include_creation: bool = True) -> Iterator[ShapeIR]:
+    def snapshots(self, *, include_creation: bool = True) -> Iterator[Shape3DIR]:
         """Yield exact result snapshots newest first, stopping at boundaries."""
         for node, lineage in self._walk(
             lambda link: link.continuity is Continuity.SAME
@@ -295,15 +317,15 @@ class ShapeOperationCollection(OperationCollection[OperationIR]):
             if lineage is not None or include_creation:
                 yield node
 
-    def ordered(self) -> tuple[OperationIR, ...]:
+    def ordered(self) -> tuple[Shape3DOperationIR, ...]:
         """Return the original operation objects in oldest-first order."""
         return tuple(node.producer for node in reversed(tuple(self.snapshots())))
 
     def offsets(
         self,
-        targets: tuple[ShapeIR, ...],
+        targets: tuple[Shape3DIR, ...],
         *,
-        eligible: Callable[[ShapeIR], bool] = is_material_application,
+        eligible: Callable[[Shape3DIR], bool] = is_material_application,
     ) -> tuple[int, ...]:
         """Encode distinct original results in their authored timeline order."""
         if not targets:
@@ -326,8 +348,8 @@ class ShapeOperationCollection(OperationCollection[OperationIR]):
         self,
         refs: tuple[int, ...],
         *,
-        eligible: Callable[[ShapeIR], bool] = is_material_application,
-    ) -> tuple[ShapeIR, ...]:
+        eligible: Callable[[Shape3DIR], bool] = is_material_application,
+    ) -> tuple[Shape3DIR, ...]:
         """Resolve distinct receiver offsets to exact results, oldest first."""
         if (
             not isinstance(refs, tuple)
@@ -345,7 +367,7 @@ class ShapeOperationCollection(OperationCollection[OperationIR]):
 
     def source_path(
         self, role: str, *, include_definition: bool = False
-    ) -> tuple[ShapeIR, ...]:
+    ) -> tuple[Shape3DIR, ...]:
         """Locate an authored source role along its declared receiver links."""
 
         def follows(link: Lineage) -> bool:
@@ -354,14 +376,14 @@ class ShapeOperationCollection(OperationCollection[OperationIR]):
                 and link.source_continuity is SourceContinuity.DEFINITION
             )
 
-        path: list[ShapeIR] = []
+        path: list[Shape3DIR] = []
         for node, _ in self._walk(follows):
             path.append(node)
             if node.producer.operands().by_role(role):
                 return tuple(path)
         return ()
 
-    def named_operations(self) -> tuple[tuple[str, ShapeIR], ...]:
+    def named_operations(self) -> tuple[tuple[str, Shape3DIR], ...]:
         """Resolve exact named snapshots without crossing reference boundaries."""
 
         def follows(link: Lineage) -> bool:
@@ -377,7 +399,7 @@ class ShapeOperationCollection(OperationCollection[OperationIR]):
                 or (link.relation is Relation.JOIN and not link.tools)
             )
 
-        names: list[tuple[str, ShapeIR]] = []
+        names: list[tuple[str, Shape3DIR]] = []
         for node, lineage in self._walk(follows):
             if node.operation_name is not None:
                 names.append((node.operation_name, node))
@@ -391,7 +413,7 @@ class ShapeOperationCollection(OperationCollection[OperationIR]):
                 names.append((node.feature_name, node))
         return tuple(names)
 
-    def join_operands(self) -> tuple[ShapeIR, ...]:
+    def join_operands(self) -> tuple[Shape3DIR, ...]:
         """Resolve the ordered independent operands of a pure join spine."""
 
         def follows_join(link: Lineage) -> bool:
@@ -404,7 +426,7 @@ class ShapeOperationCollection(OperationCollection[OperationIR]):
                 Relation.TRANSFORM,
             )
 
-        tools: list[ShapeIR] = []
+        tools: list[Shape3DIR] = []
         receiver = self.result
         for node, lineage in self._walk(follows_join):
             receiver = node
@@ -427,7 +449,7 @@ class ShapeOperationCollection(OperationCollection[OperationIR]):
             )
         return operands
 
-    def restricted_origin(self) -> tuple[RestrictedMaterial, ShapeIR] | None:
+    def restricted_origin(self) -> tuple[RestrictedMaterial, Shape3DIR] | None:
         """Apply continuation rules to the common receiver walk."""
         allowed = frozenset(RestrictedMaterial)
         for node, lineage in self._walk(
@@ -449,7 +471,7 @@ class ShapeOperationCollection(OperationCollection[OperationIR]):
 
     def _walk(
         self, follow: Callable[[Lineage], bool]
-    ) -> Iterator[tuple[ShapeIR, Lineage | None]]:
+    ) -> Iterator[tuple[Shape3DIR, Lineage | None]]:
         """Own one identity-safe walk with an explicit continuation policy."""
         seen: set[int] = set()
         current = self.result
@@ -464,21 +486,21 @@ class ShapeOperationCollection(OperationCollection[OperationIR]):
             current = lineage.receiver
 
 
-def receiver_history(node: ShapeIR) -> Iterator[ShapeIR]:
+def receiver_history(node: Shape3DIR) -> Iterator[Shape3DIR]:
     """Retain legacy operation offsets, excluding the creation snapshot."""
     return node.operations.snapshots(include_creation=False)
 
 
-def material_dependencies(node: ShapeIR) -> tuple[ShapeIR, ...]:
+def material_dependencies(node: Shape3DIR) -> tuple[Shape3DIR, ...]:
     """Read dependencies from the exact operation or output-role object."""
     return node.geometry.material_dependencies()
 
 
-def material_closure(node: ShapeIR) -> tuple[ShapeIR, ...]:
+def material_closure(node: Shape3DIR) -> tuple[Shape3DIR, ...]:
     """Return unique material dependencies in first-use order, by identity."""
-    members: dict[int, ShapeIR] = {}
+    members: dict[int, Shape3DIR] = {}
 
-    def visit(current: ShapeIR) -> None:
+    def visit(current: Shape3DIR) -> None:
         key = id(current)
         if key in members:
             return
@@ -490,7 +512,7 @@ def material_closure(node: ShapeIR) -> tuple[ShapeIR, ...]:
     return tuple(members.values())
 
 
-def operation_matches(receiver: ShapeIR, source_key: object) -> tuple[ShapeIR, ...]:
+def operation_matches(receiver: Shape3DIR, source_key: object) -> tuple[Shape3DIR, ...]:
     """Find exact authored applications, newest first, independently of use.
 
     A result snapshot identifies itself; an operand key may match several
@@ -506,23 +528,23 @@ def operation_matches(receiver: ShapeIR, source_key: object) -> tuple[ShapeIR, .
     return tuple(matches)
 
 
-def is_applied_repeat(node: ShapeIR) -> bool:
+def is_applied_repeat(node: Shape3DIR) -> bool:
     """Distinguish same-receiver repetition from independent body results."""
     lineage = lineage_of(node)
     return lineage is not None and lineage.is_applied_repeat()
 
 
-def is_pattern_source(node: ShapeIR) -> bool:
+def is_pattern_source(node: Shape3DIR) -> bool:
     """Identify eligible neutral applied sources, not CAD capability."""
     return node.producer.allows_feature_pattern()
 
 
 def resolve_applied(
-    receiver: ShapeIR,
+    receiver: Shape3DIR,
     source_key: object,
     *,
-    eligible: Callable[[ShapeIR], bool] = is_material_application,
-) -> ShapeIR:
+    eligible: Callable[[Shape3DIR], bool] = is_material_application,
+) -> Shape3DIR:
     """Resolve exactly one application under the requesting use's policy."""
     matches = [
         node for node in operation_matches(receiver, source_key) if eligible(node)
@@ -532,12 +554,12 @@ def resolve_applied(
     return matches[0]
 
 
-def can_name(node: ShapeIR) -> bool:
+def can_name(node: Shape3DIR) -> bool:
     """Ask the producing operation whether it permits an authored name."""
     return node.producer.allows_feature_name()
 
 
-def can_suppress(node: ShapeIR) -> bool:
+def can_suppress(node: Shape3DIR) -> bool:
     """Only material cut operations are eligible for suppression."""
     lineage = lineage_of(node)
     return lineage is not None and lineage.relation is Relation.CUT

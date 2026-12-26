@@ -18,7 +18,7 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.pose import OwnerPoses, Pose
 from cbpf.ir.primitives3d import BoxIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.anchor_frame import AnchorFrame
 
@@ -29,7 +29,7 @@ def test_copy_pose_is_snapshotted_before_later_source_motion():
     When: Plan the authored moves, including later moves of the source.
     Then: Each copy keeps its copy-time pose and independent later motion.
     """
-    part = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(10, 6, 4)),))
     at = PlacementIR(part, "at", (10, 20, 0), (0, 0, 90))
     linked = OccurrenceIR(part)
     source_move = PlacementIR(part, "move", (30, 0, 0))
@@ -59,11 +59,11 @@ def test_nested_owner_placements_are_in_one_document_plan():
     When: Collect placements in authored traversal order.
     Then: Retain owner-local poses, copy snapshots and exact target identities.
     """
-    left = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
+    left = ComponentIR("Part", (Shape3DIR(BoxIR(10, 6, 4)),))
     left_at = PlacementIR(left, "at", (-20, 0, 0))
     left_group = ComponentIR("Left", (left, left_at), assembly=True)
     group_at = PlacementIR(left_group, "at", (100, 0, 0))
-    right = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
+    right = ComponentIR("Part", (Shape3DIR(BoxIR(10, 6, 4)),))
     right_at = PlacementIR(right, "at", (20, 0, 0))
     copy = OccurrenceIR(right)
     right_group = ComponentIR("Right", (right, right_at, copy), assembly=True)
@@ -93,7 +93,7 @@ def test_identity_copies_need_no_synthetic_native_placement():
     When: Plan the resulting assembly placements.
     Then: Only the authored placement is scheduled, retaining its exact action.
     """
-    part = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(10, 6, 4)),))
     first = OccurrenceIR(part)
     second = OccurrenceIR(first)
     action = PlacementIR(second, "at", (25, 0, 0), (0, 0, 45))
@@ -109,7 +109,7 @@ def test_first_editable_placement_keeps_exact_parameter_expression():
     When: Fold its initial pose for deferred placement.
     Then: Retain the original symbolic expression for native lowering.
     """
-    part = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(10, 6, 4)),))
     linked = OccurrenceIR(part)
     spacing = ParameterIR("spacing_mm", LiteralIR(30), "mm")
     action = PlacementIR(linked, "at", (spacing, 0, 0))
@@ -127,7 +127,7 @@ def test_fresh_instance_does_not_inherit_source_pose():
     When: Plan a fresh instance, a relative move and a normal copy.
     Then: The fresh instance starts at identity; the copy retains its source pose.
     """
-    part = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(10, 6, 4)),))
     at = PlacementIR(part, "at", (10, 20, 0), (0, 0, 90))
     fresh = OccurrenceIR(part, "Fresh", inherit_pose=False)
     move = PlacementIR(fresh, "move", (5, 0, 0))
@@ -157,7 +157,7 @@ def test_fresh_instance_after_editable_source_has_independent_expression():
     When: Plan independent editable translations.
     Then: Retain both expressions and never add a synthetic inherited move.
     """
-    part = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(10, 6, 4)),))
     first_x = ParameterIR("first_x_mm", LiteralIR(30), "mm")
     fresh_x = ParameterIR("fresh_x_mm", LiteralIR(60), "mm")
     first = PlacementIR(part, "at", (first_x, 0, 0))
@@ -177,7 +177,7 @@ def test_component_uses_original_ordered_occurrence_operations():
     When: Inspect the owner and produce its assembly plan.
     Then: Preserve the original actions, operands and exact local indices.
     """
-    part = ComponentIR("Part", (ShapeIR(BoxIR(6, 4, 4)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(6, 4, 4)),))
     at = PlacementIR(part, "at", (10, 0, 0))
     linked = OccurrenceIR(part)
     row = OccurrencePatternIR(linked, 3, 15, (1, 0, 0))
@@ -202,8 +202,8 @@ def test_joint_retains_original_occurrence_participants_and_anchor_identity():
     When: Inspect its participants and build the assembly plan.
     Then: Retain exact endpoints, anchors and local indices.
     """
-    parent = ComponentIR("Part", (ShapeIR(BoxIR(6, 4, 4)),))
-    child = ComponentIR("Part", (ShapeIR(BoxIR(6, 4, 4)),))
+    parent = ComponentIR("Part", (Shape3DIR(BoxIR(6, 4, 4)),))
+    child = ComponentIR("Part", (Shape3DIR(BoxIR(6, 4, 4)),))
     anchor = AnchorFrame((0, 0, 0), (0, 0, 1), (1, 0, 0))
     joint = JointIR(parent, child, anchor, anchor, "Hinge")
     owner = ComponentIR("Assembly", (parent, child, joint), assembly=True)
@@ -241,7 +241,7 @@ def test_independent_occurrence_operation_is_not_silently_ignored_by_planning():
         def to_owner_dict(self, indices):
             return {"type": "independent_action", "source": indices[id(self.source)]}
 
-    part = ComponentIR("Part", (ShapeIR(BoxIR(6, 4, 4)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(6, 4, 4)),))
     action = IndependentAction(part)
     owner = ComponentIR("Assembly", (part, action), assembly=True)
     assert owner.operations[0] is action
@@ -262,7 +262,7 @@ def test_assembly_planning_uses_the_same_authored_pose_state():
     When: Compare final neutral poses with the scheduled backend placements.
     Then: Keep exact copy-time, relative and symbolic placement semantics.
     """
-    part = ComponentIR("Part", (ShapeIR(BoxIR(10, 6, 4)),))
+    part = ComponentIR("Part", (Shape3DIR(BoxIR(10, 6, 4)),))
     at = PlacementIR(part, "at", (10, 20, 0), (0, 0, 90))
     linked = OccurrenceIR(part)
     move = PlacementIR(part, "move", (30, 0, 0))

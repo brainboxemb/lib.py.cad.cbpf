@@ -3,10 +3,10 @@
 import pytest
 
 from cbpf.backend.mitcad.plan import Plan
-from cbpf.ir import BoxIR, ExtrudeIR, ModelIR, Rectangle2DIR, ShapeIR, SketchIR
+from cbpf.ir import BoxIR, ExtrudeIR, ModelIR, Rectangle2DIR, Shape3DIR, SketchIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, JointCutIR, ScaleIR, SplitIR
+from cbpf.ir.shape import JointCutIR, Move3DIR, ScaleIR, SplitIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Plane
 
@@ -21,11 +21,11 @@ def test_other_adapter_refuses_neutral_joint_cut():
     """
     depth = ParameterIR("depth_mm", LiteralIR(2), "mm")
     width = ParameterIR("width_mm", LiteralIR(5), "mm")
-    left = ShapeIR(BoxIR(width, 5, 10), position=(2.5, 2.5, 5), name="A")
-    right = ShapeIR(BoxIR(5, 5, 10), position=(12.5, 2.5, 5), name="B")
+    left = Shape3DIR(BoxIR(width, 5, 10), position=(2.5, 2.5, 5), name="A")
+    right = Shape3DIR(BoxIR(5, 5, 10), position=(12.5, 2.5, 5), name="B")
     sketch = SketchIR("Cutters", Plane.XY, (Rectangle2DIR(40, 7, (18, 2.5)),))
-    tool = ShapeIR(ExtrudeIR(sketch, depth))
-    model = ModelIR((ShapeIR(JointCutIR((left, right), tool)),))
+    tool = Shape3DIR(ExtrudeIR(sketch, depth))
+    model = ModelIR((Shape3DIR(JointCutIR((left, right), tool)),))
     authored = model.to_dict()
     with pytest.raises(ForgeError) as error:
         Plan.from_model(model)
@@ -39,7 +39,7 @@ def test_scale_is_not_lowered_on_mitcad():
     When: Request a MitCAD plan.
     Then: Refuse without changing the authored geometry.
     """
-    model = ModelIR((ShapeIR(ScaleIR(ShapeIR(BoxIR(20, 10, 4)), 2)),))
+    model = ModelIR((Shape3DIR(ScaleIR(Shape3DIR(BoxIR(20, 10, 4)), 2)),))
     authored = model.to_dict()
     with pytest.raises(ForgeError) as caught:
         Plan.from_model(model)
@@ -55,7 +55,7 @@ def test_partition_is_not_lowered_as_scalar_on_mitcad():
     When: Request a MitCAD plan.
     Then: Refuse without selecting a member.
     """
-    model = ModelIR((ShapeIR(SplitIR(ShapeIR(BoxIR(20, 8, 6)), Plane.YZ)),))
+    model = ModelIR((Shape3DIR(SplitIR(Shape3DIR(BoxIR(20, 8, 6)), Plane.YZ)),))
     authored = model.to_dict()
     with pytest.raises(ForgeError) as caught:
         Plan.from_model(model)
@@ -72,8 +72,8 @@ def test_scale_chain_refused_by_mitcad():
     When: Request the other backend.
     Then: Refuse the unsupported scale without changing the model.
     """
-    scaled = ShapeIR(ScaleIR(ShapeIR(BoxIR(6, 4, 6)), 2))
-    moved = ShapeIR(BodyMoveIR(scaled, (1, 0, 0)))
+    scaled = Shape3DIR(ScaleIR(Shape3DIR(BoxIR(6, 4, 6)), 2))
+    moved = Shape3DIR(Move3DIR(scaled, (1, 0, 0)))
     model = ModelIR((moved,))
     authored = model.to_dict()
     with pytest.raises(ForgeError) as caught:

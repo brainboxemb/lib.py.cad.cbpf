@@ -14,12 +14,12 @@ from cbpf.ir import (
     OccurrenceIR,
     PlacementIR,
     Rectangle2DIR,
-    ShapeIR,
+    Shape3DIR,
     SketchIR,
 )
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, JointCutIR
+from cbpf.ir.shape import JointCutIR, Move3DIR
 from cbpf.shared.geometry import Plane
 
 
@@ -43,7 +43,7 @@ def test_joint_cut_adapter_replay(
     if include_sentinel:
         sources += (("Sentinel", 30),)
     roots = tuple(
-        ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
+        Shape3DIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
         for name, x in sources
     )
 
@@ -90,8 +90,8 @@ def test_joint_cut_adapter_replay(
         Plane.XY,
         (first, Rectangle2DIR(7, 7, (12.5, 2.5)), Rectangle2DIR(7, 7, (32.5, 2.5))),
     )
-    tool = ShapeIR(ExtrudeIR(sketch, depth))
-    root = ShapeIR(JointCutIR((roots[1], roots[0]), tool))
+    tool = Shape3DIR(ExtrudeIR(sketch, depth))
+    root = Shape3DIR(JointCutIR((roots[1], roots[0]), tool))
     model = ModelIR((*roots[2:], root))
 
     with native_session(output, command, role="build") as backend:
@@ -156,13 +156,13 @@ def test_joint_cut_adapter_without_initial_contact(
     shift = ParameterIR("shift_mm", LiteralIR(30), "mm")
     targets = []
     for name, x in (("A", 0), ("B", 10)):
-        seed = ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
-        targets.append(ShapeIR(BodyMoveIR(seed, (shift, 0, 0)), name=name))
-    sentinel = ShapeIR(BoxIR(2, 2, 4), position=(7.5, 2.5, 2), name="Sentinel")
+        seed = Shape3DIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
+        targets.append(Shape3DIR(Move3DIR(seed, (shift, 0, 0)), name=name))
+    sentinel = Shape3DIR(BoxIR(2, 2, 4), position=(7.5, 2.5, 2), name="Sentinel")
     depth = ParameterIR("depth_mm", LiteralIR(3), "mm")
     sketch = SketchIR("Cutter", Plane.XY, (Rectangle2DIR(19, 7, (8.5, 2.5)),))
-    tool = ShapeIR(ExtrudeIR(sketch, depth))
-    model = ModelIR((sentinel, ShapeIR(JointCutIR(tuple(targets), tool))))
+    tool = Shape3DIR(ExtrudeIR(sketch, depth))
+    model = ModelIR((sentinel, Shape3DIR(JointCutIR(tuple(targets), tool))))
     values = {"shift_mm": 30, "depth_mm": 3}
     feature = None
     feature_name = None
@@ -250,9 +250,9 @@ def test_joint_cut_mixed_primitive_families(
     design = output / "model.sc"
     side = ParameterIR("box_side_mm", LiteralIR(10), "mm")
     diameter = ParameterIR("cylinder_diameter_mm", LiteralIR(10), "mm")
-    a = ShapeIR(BoxIR(side, side, 10), position=(0, 0, 5), name="A")
-    b = ShapeIR(CylinderIR(diameter, 10), position=(20, 0, 5), name="B")
-    sentinel = ShapeIR(CylinderIR(10, 10), position=(40, 0, 5), name="Sentinel")
+    a = Shape3DIR(BoxIR(side, side, 10), position=(0, 0, 5), name="A")
+    b = Shape3DIR(CylinderIR(diameter, 10), position=(20, 0, 5), name="B")
+    sentinel = Shape3DIR(CylinderIR(10, 10), position=(40, 0, 5), name="Sentinel")
     first = Rectangle2DIR(4, 4) if mixed_profiles else Circle2DIR(4)
     sketch = SketchIR(
         "Cutters",
@@ -260,8 +260,8 @@ def test_joint_cut_mixed_primitive_families(
         (first, Circle2DIR(4, (20, 0)), Circle2DIR(4, (40, 0))),
     )
     cut_depth = ParameterIR("depth_mm", LiteralIR(3), "mm")
-    tool = ShapeIR(ExtrudeIR(sketch, cut_depth))
-    model = ModelIR((sentinel, ShapeIR(JointCutIR((b, a), tool))))
+    tool = Shape3DIR(ExtrudeIR(sketch, cut_depth))
+    model = ModelIR((sentinel, Shape3DIR(JointCutIR((b, a), tool))))
     values = {"box_side_mm": 10, "cylinder_diameter_mm": 10, "depth_mm": 3}
     feature = None
     feature_name = None
@@ -350,7 +350,7 @@ def test_joint_cut_three_participants_and_completed_owners(
     design = output / "model.sc"
 
     def box(name, x):
-        return ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
+        return Shape3DIR(BoxIR(5, 5, 10), position=(x + 2.5, 2.5, 5), name=name)
 
     a, b, c = box("A", 0), box("B", 10), box("C", 20)
     before, after = box("RootBefore", -20), box("RootAfter", 60)
@@ -367,8 +367,8 @@ def test_joint_cut_three_participants_and_completed_owners(
             Rectangle2DIR(7, 7, (-17.5, 2.5)),
         ),
     )
-    tool = ShapeIR(ExtrudeIR(sketch, depth))
-    root = ShapeIR(JointCutIR((c, b, a), tool))
+    tool = Shape3DIR(ExtrudeIR(sketch, depth))
+    root = Shape3DIR(JointCutIR((c, b, a), tool))
     model = ModelIR((before, first, root, second, after))
     component_members = {}
     feature = None
@@ -477,9 +477,9 @@ def test_component_local_joint_cut_replays(
     """
     output, command = native_case(f"component_joint_adapter_{initial_depth}_{split}")
     design = output / "model.sc"
-    a = ShapeIR(BoxIR(5, 5, 10), position=(2.5, 2.5, 5), name="A")
-    b = ShapeIR(BoxIR(5, 5, 10), position=(12.5, 2.5, 5), name="B")
-    sentinel = ShapeIR(BoxIR(5, 5, 10), position=(32.5, 2.5, 5), name="Sentinel")
+    a = Shape3DIR(BoxIR(5, 5, 10), position=(2.5, 2.5, 5), name="A")
+    b = Shape3DIR(BoxIR(5, 5, 10), position=(12.5, 2.5, 5), name="B")
+    sentinel = Shape3DIR(BoxIR(5, 5, 10), position=(32.5, 2.5, 5), name="Sentinel")
     first = (
         Rectangle2DIR(1, 7, (2.5, 2.5)) if split else Rectangle2DIR(7, 7, (2.5, 2.5))
     )
@@ -489,8 +489,8 @@ def test_component_local_joint_cut_replays(
         (first, Rectangle2DIR(7, 7, (12.5, 2.5)), Rectangle2DIR(7, 7, (32.5, 2.5))),
     )
     depth = ParameterIR("cut_depth_mm", LiteralIR(initial_depth), "mm")
-    tool = ShapeIR(ExtrudeIR(sketch, depth))
-    part = ComponentIR("Part", (ShapeIR(JointCutIR((b, a), tool)),))
+    tool = Shape3DIR(ExtrudeIR(sketch, depth))
+    part = ComponentIR("Part", (Shape3DIR(JointCutIR((b, a), tool)),))
     link = OccurrenceIR(part, "Linked")
     model = ModelIR((sentinel, part, link, PlacementIR(link, "at", (60, 0, 0))))
     component_id = None
@@ -618,7 +618,7 @@ def test_nested_joint_cut_uses_actual_owner_local_body_identities(
     design = output / "model.sc"
 
     def box(name, x, y=0):
-        return ShapeIR(BoxIR(5, 5, 10), position=(x + 2.5, y + 2.5, 5), name=name)
+        return Shape3DIR(BoxIR(5, 5, 10), position=(x + 2.5, y + 2.5, 5), name=name)
 
     first = ComponentIR("First", (box("A", 0, 100), box("B", 10, 100)))
     a, b = box("A", 0), box("B", 10)
@@ -628,8 +628,8 @@ def test_nested_joint_cut_uses_actual_owner_local_body_identities(
         Plane.XY,
         (Rectangle2DIR(7, 7, (2.5, 2.5)), Rectangle2DIR(7, 7, (12.5, 2.5))),
     )
-    tool = ShapeIR(ExtrudeIR(sketch, depth))
-    part = ComponentIR("Part", (ShapeIR(JointCutIR((b, a), tool)),))
+    tool = Shape3DIR(ExtrudeIR(sketch, depth))
+    part = ComponentIR("Part", (Shape3DIR(JointCutIR((b, a), tool)),))
     link = OccurrenceIR(part, "Linked")
     assembly = ComponentIR(
         "Assembly", (part, link, PlacementIR(link, "at", (60, 0, 0))), assembly=True
@@ -734,7 +734,7 @@ def test_joint_cut_retains_nested_sketch_material_selection(
     output, command = native_case("joint_cut_annular_material")
     design = output / "model.sc"
     a, b, sentinel = (
-        ShapeIR(BoxIR(10, 10, 10), position=(x, 0, 5), name=name)
+        Shape3DIR(BoxIR(10, 10, 10), position=(x, 0, 5), name=name)
         for x, name in ((0, "A"), (20, "B"), (40, "Sentinel"))
     )
     sketch = SketchIR(
@@ -743,8 +743,8 @@ def test_joint_cut_retains_nested_sketch_material_selection(
         tuple(Circle2DIR(diameter, (x, 0)) for x in (0, 20, 40) for diameter in (6, 2)),
     )
     depth = ParameterIR("depth_mm", LiteralIR(2), "mm")
-    tool = ShapeIR(ExtrudeIR(sketch, depth))
-    model = ModelIR((sentinel, ShapeIR(JointCutIR((b, a), tool))))
+    tool = Shape3DIR(ExtrudeIR(sketch, depth))
+    model = ModelIR((sentinel, Shape3DIR(JointCutIR((b, a), tool))))
     feature = feature_name = None
 
     def verify(backend, height):

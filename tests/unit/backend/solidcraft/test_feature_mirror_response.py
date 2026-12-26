@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from cbpf.backend.solidcraft import SolidCraftBackend, StubConnector
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR, FeatureMirrorIR
 from cbpf.shared.diagnostics import ForgeError
@@ -22,10 +22,10 @@ def test_direct_cut_mirror_uses_observed_feature_identity(fault):
     When: Mirror that cut across YZ through the existing scripted connector.
     Then: Bind the observed feature name, retain one receiver, reject bad effects.
     """
-    base = ShapeIR(BoxIR(60, 40, 8), name="Plate")
-    cutter = ShapeIR(CylinderIR(5, 20), position=(-10, 0, 0))
-    cut = ShapeIR(BooleanIR(base, cutter, "cut"))
-    model = ModelIR((ShapeIR(FeatureMirrorIR(cut, Plane.YZ, (0,))),))
+    base = Shape3DIR(BoxIR(60, 40, 8), name="Plate")
+    cutter = Shape3DIR(CylinderIR(5, 20), position=(-10, 0, 0))
+    cut = Shape3DIR(BooleanIR(base, cutter, "cut"))
+    model = ModelIR((Shape3DIR(FeatureMirrorIR(cut, Plane.YZ, (0,))),))
 
     box = {
         "command": "solid.box",
@@ -133,15 +133,15 @@ def test_recursive_mirror_binds_observed_repeat_name(prior, fault):
     When: Mirror only the generated features.
     Then: Bind the observed repeat name, not the original cut or a guessed name.
     """
-    base = ShapeIR(BoxIR(60, 40, 8), name="Plate")
-    cutter = ShapeIR(CylinderIR(5, 20), position=(-10, -5, 0))
-    cut = ShapeIR(BooleanIR(base, cutter, "cut"))
-    previous = ShapeIR(
+    base = Shape3DIR(BoxIR(60, 40, 8), name="Plate")
+    cutter = Shape3DIR(CylinderIR(5, 20), position=(-10, -5, 0))
+    cut = Shape3DIR(BooleanIR(base, cutter, "cut"))
+    previous = Shape3DIR(
         BodyPatternIR(cut, "linear", (2,), (5,), (1, 0, 0), operation_refs=(0,))
         if prior == "pattern"
         else FeatureMirrorIR(cut, Plane.YZ, (0,))
     )
-    model = ModelIR((ShapeIR(FeatureMirrorIR(previous, Plane.XZ, (0,))),))
+    model = ModelIR((Shape3DIR(FeatureMirrorIR(previous, Plane.XZ, (0,))),))
     box = {
         "command": "solid.box",
         "params": {
@@ -260,14 +260,14 @@ def test_mirror_complete_logical_span_binds_all_observed_features(fault):
     When: Mirror the group through controlled transport replies.
     Then: Bind the whole span in order or reject malformed member evidence.
     """
-    base = ShapeIR(BoxIR(60, 40, 8), name="Plate")
-    a = ShapeIR(CylinderIR(6, 20), position=(10, 5, 0))
-    b = ShapeIR(CylinderIR(4, 20), position=(20, 5, 0))
-    cut = ShapeIR(BooleanIR(base, ShapeIR(BooleanIR(a, b, "join")), "cut"))
-    bevel = ShapeIR(
+    base = Shape3DIR(BoxIR(60, 40, 8), name="Plate")
+    a = Shape3DIR(CylinderIR(6, 20), position=(10, 5, 0))
+    b = Shape3DIR(CylinderIR(4, 20), position=(20, 5, 0))
+    cut = Shape3DIR(BooleanIR(base, Shape3DIR(BooleanIR(a, b, "join")), "cut"))
+    bevel = Shape3DIR(
         EdgeModifierIR(cut, 0.5, Edges("points", points=((13, 5, 4),)), kind="chamfer")
     )
-    model = ModelIR((ShapeIR(FeatureMirrorIR(bevel, Plane.YZ, (1, 0))),))
+    model = ModelIR((Shape3DIR(FeatureMirrorIR(bevel, Plane.YZ, (1, 0))),))
     box = {
         "command": "solid.box",
         "params": {

@@ -2,9 +2,20 @@
 
 import pytest
 
-from cbpf import Anchor, Axis, Box, Component, ForgeError
+from cbpf import (
+    Anchor,
+    Axis,
+    Box,
+    Component,
+    Cone,
+    Cylinder,
+    ForgeError,
+    Sphere,
+    Torus,
+)
 from cbpf.frontend.authoring import collect_roots
 from cbpf.ir import BodyRotateIR, ModelIR, PlacementIR
+from cbpf.ir.shape import Move3DIR
 
 
 def test_rotation_preserves_authored_origin_and_name():
@@ -129,3 +140,44 @@ def test_invalid_placement_rotation_angles(kind, args, kwargs):
         with pytest.raises(ForgeError):
             receiver.rotate(*args, **kwargs)
         assert tuple(map(id, roots.values())) == before
+
+
+@pytest.mark.parametrize(
+    "factory",
+    [
+        lambda: Box(10, 12, 8, name="Part"),
+        lambda: Cylinder(d=6, h=10, name="Part"),
+        lambda: Cone(d=6, h=10, name="Part"),
+        lambda: Sphere(5, name="Part"),
+        lambda: Torus(major=10, minor=2, name="Part"),
+    ],
+)
+def test_public_primitive_moves_keep_exact_source(factory):
+    """Given: A named analytic primitive.
+    When: Author two relative translations and one zero displacement.
+    Then: Keep both operations, original source, name and computed center.
+    """
+    with collect_roots() as roots:
+        source = factory()
+        first = source.move(x=5)
+        second = first.move(y=3, z=2)
+        assert tuple(roots.values()) == (second,)
+        assert second.move().to_ir() is second.to_ir()
+    original = source.to_ir()
+    first_ir = first.to_ir()
+    second_ir = second.to_ir()
+    assert isinstance(first_ir.geometry, Move3DIR)
+    assert isinstance(second_ir.geometry, Move3DIR)
+    assert first_ir.geometry.source is original
+    assert second_ir.geometry.source is first_ir
+    assert first_ir.geometry.offset == (5, 0, 0)
+    assert second_ir.geometry.offset == (0, 3, 2)
+    assert second_ir.operations.ordered() == (
+        original.geometry,
+        first_ir.geometry,
+        second_ir.geometry,
+    )
+    assert second_ir.primitive_geometry() is original.geometry
+    assert second_ir.center_position() == (5, 3, 2)
+    assert original.center_position() == (0, 0, 0)
+    assert second.name == "Part"

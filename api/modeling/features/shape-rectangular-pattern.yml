@@ -13,7 +13,7 @@ description: |
 
   **Alignment.** Use start, center or end to place the original within the pattern without moving it. Reversal changes the direction of the copies and the side containing the extra copy for an even centered count. Alignment and reversal can be set independently for the two axes.
 
-  **Supported additive features.** The immediate direct join of a cylinder or a sketch extrusion attached to an actual face can be repeated without creating temporary tool bodies. A complete explicitly selected cylinder join followed by cut(s) and optional modifiers can also be repeated; unrelated intervening operations remain excluded.
+  **Supported additive features.** The immediate direct join of a cylinder or a sketch extrusion attached to an actual face can be repeated without creating temporary tool bodies. The planner also accepts immediate receiver-bound box and detached finite sketch extrusion joins; the measured grid cases are cylinder and face-attached sketch extrusion. A complete explicitly selected cylinder join followed by cut(s) and optional modifiers can also be repeated; unrelated intervening operations remain excluded. Separate-tool consuming joins are limited to the supported linear row.
 
   An immediate join of an exclusive unnamed and unannotated cylinder placed by parameter-dependent relative moves may be repeated by selecting that exact applied tool. This case requires a singular source, default XY grid, start alignment, no reversal and no omissions. Count one remains editable. Grouped or named selection of the moved tool is outside this applied-feature extension.
 
@@ -95,7 +95,7 @@ usage:
           extent=(None, 80), copy_at_end=(False, True),
       )
 parameters:
-  - {name: source, type: "Shape | PlacedHole | PlacedPlasticFeature | Sequence[Shape | PlacedHole | PlacedPlasticFeature] | None", default: null, description: "Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body."}
+  - {name: source, type: "Shape3D | PlacedHole | PlacedPlasticFeature | Sequence[Shape3D | PlacedHole | PlacedPlasticFeature] | None", default: null, description: "Previously applied tool, exact operation result or sequence of distinct sources; omit to repeat the whole body."}
   - {name: count, type: "tuple[Scalar | None, Scalar | None] | None", kind: keyword-only, default: null, description: "Original-inclusive counts; None for a derived-count direction."}
   - {name: spacing, type: "Scalar | tuple[Scalar | None, Scalar | None] | None", kind: keyword-only, default: null, description: Shared pitch or independent pitches in mm.}
   - {name: extent, type: "tuple[Scalar | None, Scalar | None] | None", kind: keyword-only, default: null, description: Independent total spans in mm.}
@@ -106,7 +106,7 @@ parameters:
   - {name: reversed, type: "bool | tuple[bool, bool]", kind: keyword-only, default: false, description: Reverse direction.}
   - {name: feature, type: "Feature | None", kind: keyword-only, default: null, description: Optional completed named Feature reference; mutually exclusive with source.}
   - {name: suppress, type: "list[tuple[int, int]] | None", kind: keyword-only, default: null, description: Initial physical grid positions to omit.}
-returns: Shape
+returns: Shape3D
 return_description: Pattern result.
 examples:
   - name: rectangular pattern

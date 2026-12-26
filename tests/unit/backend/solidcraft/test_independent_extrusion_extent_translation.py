@@ -3,7 +3,7 @@
 import pytest
 
 from cbpf.backend.solidcraft.translators.extrude import ExtrudeTranslator
-from cbpf.ir import BoxIR, Circle2DIR, ShapeIR, SketchIR
+from cbpf.ir import BoxIR, Circle2DIR, Shape3DIR, SketchIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.extrude import ExtrudeIR, ToObjectIR
 from cbpf.ir.parameter import ParameterIR
@@ -23,7 +23,7 @@ def test_independent_extent_lowering(side):
     Then: Preserve the independent expressions and primary open direction.
     """
     finite = ParameterIR("finite_mm", LiteralIR(0), "mm")
-    stock = ShapeIR(BoxIR(40, 40, 20))
+    stock = Shape3DIR(BoxIR(40, 40, 20))
     source = SketchIR("Bore", Face(stock, Faces.TOP), (Circle2DIR(10),))
     bounds = {
         "finite": (scale_scalar(finite, -1), 10),
@@ -57,7 +57,7 @@ def test_reference_start_and_next_lowering():
     """
     source = SketchIR("Profile", Plane.XY, (Circle2DIR(10),))
     offset = ParameterIR("offset_mm", LiteralIR(3), "mm")
-    upper = ConstructionPlaneIR(Plane.XY, origin=(0, 0, 20))
+    upper = ConstructionPlaneIR(Plane.XY, moves=((0, 0, 20),))
     translator = ExtrudeTranslator()
     plan = translator.translate(ExtrudeIR(source, (0, ToObjectIR(upper, offset))))
     assert plan.to_plane is upper

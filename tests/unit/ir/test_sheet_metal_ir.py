@@ -6,7 +6,7 @@ from cbpf.ir.model import ModelIR
 from cbpf.ir.operations.history import is_pattern_source, operation_matches
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import ShapeIR
+from cbpf.ir.shape import Shape3DIR
 from cbpf.ir.sheet_metal import (
     SheetBaseIR,
     SheetEdgeFlangeIR,
@@ -16,7 +16,7 @@ from cbpf.ir.sheet_metal import (
     SheetPerforateIR,
     SheetRuleIR,
 )
-from cbpf.ir.sketch import LineSegmentIR, OpenChainIR, Rectangle2DIR, SketchIR
+from cbpf.ir.sketch import LineSegmentIR, PathIR, PathVertexIR, Rectangle2DIR, SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Edges, Faces, Plane
 
@@ -32,7 +32,7 @@ def test_sheet_rule_parameter_roles_and_identity():
     blank = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
     rule = SheetRuleIR("Rule", t, r, k)
     sheet = SheetBaseIR(blank, rule)
-    model = ModelIR((ShapeIR(sheet),))
+    model = ModelIR((Shape3DIR(sheet),))
     assert sheet.blank is blank
     assert rule.thickness is t
     assert rule.bend_radius is r
@@ -78,7 +78,7 @@ def test_sheet_continuation_angle_and_height_units():
     When: Build a neutral fold and edge flange history.
     Then: Keep the receiver chain and degree/length roles.
     """
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
             SheetRuleIR("Rule", 2, 2),
@@ -86,12 +86,12 @@ def test_sheet_continuation_angle_and_height_units():
     )
     angle = ParameterIR("angle_deg", LiteralIR(90))
     height = ParameterIR("height_mm", LiteralIR(20))
-    folded = ShapeIR(SheetFoldIR(blank, ((20, -20), (20, 20)), angle))
+    folded = Shape3DIR(SheetFoldIR(blank, ((20, -20), (20, 20)), angle))
     flange = SheetEdgeFlangeIR(folded, ((20, 0, 20),), height, angle)
-    model = ModelIR((ShapeIR(flange),))
+    model = ModelIR((Shape3DIR(flange),))
     assert flange.source is folded
     assert not is_pattern_source(folded)
-    assert not is_pattern_source(ShapeIR(flange))
+    assert not is_pattern_source(Shape3DIR(flange))
     assert flange.angle is angle
     assert [(p.name, p.unit) for p in model.parameters] == [
         ("angle_deg", "deg"),
@@ -105,7 +105,7 @@ def test_sheet_fold_invalid_angle(angle):
     When: Author a fixed-point fold.
     Then: Reject the invalid domain before native execution.
     """
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
             SheetRuleIR("Rule", 2, 2),
@@ -121,7 +121,7 @@ def test_sheet_edge_flange_requires_fixed_xyz(edges):
     When: Construct edge flange intent.
     Then: Reject missing or nonnumeric XYZ coordinates.
     """
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
             SheetRuleIR("Rule", 2, 2),
@@ -136,7 +136,7 @@ def test_sheet_additional_continuations_keep_scalar_roles():
     When: Author hem and perforation operations.
     Then: Preserve positive dimension identities and length roles.
     """
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
             SheetRuleIR("Rule", 2, 2),
@@ -144,11 +144,11 @@ def test_sheet_additional_continuations_keep_scalar_roles():
     )
     length = ParameterIR("length_mm", LiteralIR(12))
     diameter = ParameterIR("diameter_mm", LiteralIR(5))
-    hem = ShapeIR(SheetHemIR(blank, ((40, 0, 2),), length))
+    hem = Shape3DIR(SheetHemIR(blank, ((40, 0, 2),), length))
     intent = SheetPerforateIR(hem, diameter, 10)
-    model = ModelIR((ShapeIR(intent),))
+    model = ModelIR((Shape3DIR(intent),))
     assert intent.source is hem
-    perforated = ShapeIR(intent)
+    perforated = Shape3DIR(intent)
     (matched,) = operation_matches(perforated, hem)
     assert matched is hem
     assert not is_pattern_source(hem)
@@ -168,7 +168,7 @@ def test_sheet_path_rejects_closed_profile():
     Then: Reject before backend lowering.
     """
     profile = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
-    blank = ShapeIR(SheetBaseIR(profile, SheetRuleIR("Rule", 2, 2)))
+    blank = Shape3DIR(SheetBaseIR(profile, SheetRuleIR("Rule", 2, 2)))
     with pytest.raises(ForgeError, match="line-only"):
         SheetPathFlangeIR(blank, (40, 0, 2), profile)
 
@@ -179,7 +179,7 @@ def test_sheet_perforate_rejects_invalid_pattern(pattern):
     When: Construct manufacturing perforation intent.
     Then: Reject the invalid pattern without a native operation.
     """
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(60, 40),)),
             SheetRuleIR("Rule", 2, 2),
@@ -194,7 +194,7 @@ def test_sheet_cardinal_edge_intent():
     When: Author flange and hem without native topology.
     Then: Preserve the selector union and exact receiver chain.
     """
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
             SheetRuleIR("Rule", 2, 2),
@@ -203,7 +203,7 @@ def test_sheet_cardinal_edge_intent():
     pair = Edges.from_anchor(Anchor.TOP + Anchor.RIGHT)
     union = pair + Edges.between(Faces.TOP, Faces.LEFT)
     flange = SheetEdgeFlangeIR(blank, union, 20)
-    folded = ShapeIR(flange)
+    folded = Shape3DIR(flange)
     hem = SheetHemIR(folded, pair, 12)
     assert flange.edges is union
     assert hem.edges is pair
@@ -225,7 +225,7 @@ def test_sheet_rejects_unqualified_edge_kinds(edges):
     When: Author flange or hem.
     Then: Reject before native translation instead of guessing an edge.
     """
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
             SheetRuleIR("Rule", 2, 2),
@@ -241,7 +241,7 @@ def test_sheet_path_flange_identity_does_not_imply_pattern_eligibility():
     When: Match its exact operation result.
     Then: Identify the operation without admitting it as a pattern seed.
     """
-    blank = ShapeIR(
+    blank = Shape3DIR(
         SheetBaseIR(
             SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),)),
             SheetRuleIR("Rule", 2, 2),
@@ -250,10 +250,18 @@ def test_sheet_path_flange_identity_does_not_imply_pattern_eligibility():
     path = SketchIR(
         "Path",
         Plane.XZ,
-        (),
-        open_chain=OpenChainIR(((40, 2), (40, 14)), (LineSegmentIR("path1"),)),
+        (
+            PathIR(
+                (
+                    PathVertexIR((40, 2)),
+                    PathVertexIR((40, 14)),
+                ),
+                (LineSegmentIR("path1"),),
+                closed=False,
+            ),
+        ),
     )
-    flange = ShapeIR(SheetPathFlangeIR(blank, (40, 0, 2), path, 3))
+    flange = Shape3DIR(SheetPathFlangeIR(blank, (40, 0, 2), path, 3))
     (matched,) = operation_matches(flange, flange)
     assert matched is flange
     assert not is_pattern_source(flange)
@@ -267,12 +275,12 @@ def test_sheet_origin_uses_common_operation_collection():
     """
     profile = SketchIR("Blank", Plane.XY, (Rectangle2DIR(80, 40),))
     rule = SheetRuleIR("Rule", 2, 2)
-    blank = ShapeIR(SheetBaseIR(profile, rule))
-    folded = ShapeIR(SheetFoldIR(blank, ((20, -20), (20, 20)), 90))
+    blank = Shape3DIR(SheetBaseIR(profile, rule))
+    folded = Shape3DIR(SheetFoldIR(blank, ((20, -20), (20, 20)), 90))
     edges = Edges.from_anchor(Anchor.TOP + Anchor.RIGHT)
-    flange = ShapeIR(SheetEdgeFlangeIR(folded, edges, 20))
-    hem = ShapeIR(SheetHemIR(flange, edges, 12))
-    result = ShapeIR(SheetPerforateIR(hem, 5, 10))
+    flange = Shape3DIR(SheetEdgeFlangeIR(folded, edges, 20))
+    hem = Shape3DIR(SheetHemIR(flange, edges, 12))
+    result = Shape3DIR(SheetPerforateIR(hem, 5, 10))
     snapshots = (blank, folded, flange, hem, result)
     assert tuple(map(id, result.operations.source_path("profile"))) == tuple(
         map(id, reversed(snapshots))

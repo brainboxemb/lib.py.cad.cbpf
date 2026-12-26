@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 
 
 @pytest.mark.verifies("VER-BOX-NATIVE-GEOMETRY", id="TEST-BOX-NATIVE-GEOMETRY")
@@ -14,7 +14,7 @@ def test_adapter_box_geometry(native_backend, native_query):
     Then: One closed body has volume 24000 mm³, the stated bounds
           and six planar faces at the corresponding face centers.
     """
-    model = ModelIR((ShapeIR(BoxIR(60, 40, 10)),))
+    model = ModelIR((Shape3DIR(BoxIR(60, 40, 10)),))
     result = native_backend.execute(model)
     (body,) = native_backend.measure()
 

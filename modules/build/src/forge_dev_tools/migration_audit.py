@@ -121,6 +121,7 @@ def validate_primary_receipt(
     expected_checks: dict[str, str],
     *,
     expected_plan: dict[str, dict[str, Any]] | None = None,
+    separate_modules: bool = False,
 ) -> dict[str, Any]:
     """Validate retained full active-step evidence, without accepting or rerunning it.
 
@@ -143,7 +144,8 @@ def validate_primary_receipt(
         or manifest.get("docs_scope") != "evidence"
         or manifest.get("contract_scope") != "active"
         or manifest.get("source_feedback") is not False
-        or manifest.get("aggregate_tooling") is not True
+        or manifest.get("aggregate_tooling") is not (not separate_modules)
+        or manifest.get("separate_modules", False) is not separate_modules
     ):
         raise ValueError("Expected exact complete active-step summary")
     checks = manifest["checks"]
@@ -191,7 +193,7 @@ def validate_primary_receipt(
         or not selected["selected"]
     ):
         raise ValueError("Expected full native selection")
-    suites = _suites(output, {}, require_counts=True)
+    suites = _suites(output, {}, require_counts=True, separate_modules=separate_modules)
     if "api_contract" in expected_checks and "docs-contract.xml" not in suites:
         raise ValueError("Missing source documentation contract report")
     if any(
@@ -250,6 +252,7 @@ def validate_adoption_receipt(
     current_environment: dict[str, Any],
     current_runtime: dict[str, Any],
     expected_plan: dict[str, dict[str, Any]] | None = None,
+    separate_modules: bool = False,
 ) -> dict[str, Any]:
     """Validate original evidence against an independently trusted binding.
 
@@ -297,6 +300,7 @@ def validate_adoption_receipt(
         binding["head_ref"],
         expected_checks,
         expected_plan=expected_plan,
+        separate_modules=separate_modules,
     )
     validate_squash_environment(
         _read(output / "qualification-environment.json"),
@@ -448,7 +452,11 @@ def _junit_name(name: str, moves: dict[str, str]) -> str:
 
 
 def _suites(
-    root: Path, moves: dict[str, str], *, require_counts: bool = False
+    root: Path,
+    moves: dict[str, str],
+    *,
+    require_counts: bool = False,
+    separate_modules: bool = False,
 ) -> dict[str, dict[str, str]]:
     result = {}
     for report in sorted((root / "tests").glob("*.xml")):
@@ -490,8 +498,13 @@ def _suites(
                 "passed",
             )
         result[report.name] = cases
-    if not _REQUIRED_REPORTS <= result.keys():
+    required = (
+        _REQUIRED_REPORTS - {"tooling.xml"} if separate_modules else _REQUIRED_REPORTS
+    )
+    if not required <= result.keys():
         raise ValueError("Missing required full-primary JUnit report")
+    if separate_modules and "tooling.xml" in result:
+        raise ValueError("Unexpected aggregate tooling report in product-only evidence")
     return result
 
 

@@ -15,7 +15,7 @@ from cbpf.ir import (
     ExtrudeIR,
     ModelIR,
     Rectangle2DIR,
-    ShapeIR,
+    Shape3DIR,
     SketchIR,
 )
 from cbpf.ir.parameter import ParameterIR
@@ -33,7 +33,7 @@ def test_detached_multi_profile_cut_targets_receiver(select_points):
     """
     height = ParameterIR("height_mm", LiteralIR(10), "mm")
     depth = ParameterIR("depth_mm", LiteralIR(3), "mm")
-    plate = ShapeIR(BoxIR(40, 30, height), anchor=Anchor.BOTTOM, name="Plate")
+    plate = Shape3DIR(BoxIR(40, 30, height), anchor=Anchor.BOTTOM, name="Plate")
     sketch = SketchIR(
         "Recesses",
         Plane.XY,
@@ -42,8 +42,8 @@ def test_detached_multi_profile_cut_targets_receiver(select_points):
     )
     points = ((-10, 0), (10, 0))
     selection = PointProfileSelectionIR(points) if select_points else None
-    tool = ShapeIR(ExtrudeIR(sketch, depth, Direction.NEGATIVE, profiles=selection))
-    model = ModelIR((ShapeIR(BooleanIR(plate, tool, "cut"), name="Plate"),))
+    tool = Shape3DIR(ExtrudeIR(sketch, depth, Direction.NEGATIVE, profiles=selection))
+    model = ModelIR((Shape3DIR(BooleanIR(plate, tool, "cut"), name="Plate"),))
 
     plan, roots = ShapeTranslator().plan_model(model)
 
@@ -83,12 +83,12 @@ def test_detached_cut_preserves_other_tool_histories(case):
     When: Plan the existing single-body or non-cut history.
     Then: It retains new-body extrusion and explicit combine where applicable.
     """
-    plate = ShapeIR(BoxIR(40, 30, 10), name="Plate")
+    plate = Shape3DIR(BoxIR(40, 30, 10), name="Plate")
     entities = (Rectangle2DIR(6, 4, (-10, 0)), Rectangle2DIR(8, 3, (10, 0)))
     if case == "single":
         entities = entities[:1]
     sketch = SketchIR("Recesses", Plane.XY, entities)
-    tool = ShapeIR(ExtrudeIR(sketch, 3))
+    tool = Shape3DIR(ExtrudeIR(sketch, 3))
     if case == "named":
         tool = replace(tool, name="Tool")
     if case == "shifted":
@@ -97,10 +97,10 @@ def test_detached_cut_preserves_other_tool_histories(case):
         model = ModelIR((tool,))
     else:
         operation = case if case in {"join", "intersect"} else "cut"
-        result = ShapeIR(BooleanIR(plate, tool, operation), name="Plate")
+        result = Shape3DIR(BooleanIR(plate, tool, operation), name="Plate")
         objects = (result,)
         if case == "copied":
-            objects += (ShapeIR(BodyCopyIR(tool), name="Copy"),)
+            objects += (Shape3DIR(BodyCopyIR(tool), name="Copy"),)
         model = ModelIR(objects)
 
     plan = ShapeTranslator().translate(model)

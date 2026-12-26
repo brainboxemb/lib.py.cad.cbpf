@@ -4,12 +4,12 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, SplitIR
+from cbpf.ir.shape import Move3DIR, SplitIR
 from cbpf.shared.geometry import Keep, Plane
 
 
@@ -28,14 +28,16 @@ def test_retain_oriented_convex_side(
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     section = ParameterIR("section_mm", LiteralIR(2), "mm")
     angle = ParameterIR("angle_deg", LiteralIR(30), "deg")
-    stock = ShapeIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
+    stock = Shape3DIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
     if moved:
         shift = ParameterIR("stock_x_mm", LiteralIR(1), "mm")
-        stock = ShapeIR(BodyMoveIR(stock, (shift, 0, 0)), name="Stock")
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
-    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
+        stock = Shape3DIR(Move3DIR(stock, (shift, 0, 0)), name="Stock")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    plane = ConstructionPlaneIR(
+        Plane.YZ, moves=((section, 0, 0),), rotations=((0, 0, angle),)
+    )
     keep = Keep.POSITIVE if side > 0 else Keep.NEGATIVE
-    model = ModelIR((witness, ShapeIR(SplitIR(stock, plane, keep))))
+    model = ModelIR((witness, Shape3DIR(SplitIR(stock, plane, keep))))
     values = {"height_mm": 6, "section_mm": 2, "angle_deg": 30}
     if moved:
         values["stock_x_mm"] = 1
@@ -169,17 +171,19 @@ def test_retain_convex_side_in_shared_definition(
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     section = ParameterIR("section_mm", LiteralIR(7), "mm")
     angle = ParameterIR("angle_deg", LiteralIR(0), "deg")
-    stock = ShapeIR(
+    stock = Shape3DIR(
         BoxIR(20, 8, height), position=(10, 0, 0), anchor="bottom", name="Stock"
     )
-    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
+    plane = ConstructionPlaneIR(
+        Plane.YZ, moves=((section, 0, 0),), rotations=((0, 0, angle),)
+    )
     keep = Keep.POSITIVE if side > 0 else Keep.NEGATIVE
-    retained = ShapeIR(SplitIR(stock, plane, keep))
+    retained = Shape3DIR(SplitIR(stock, plane, keep))
     if moved:
         distance = ParameterIR("move_y_mm", LiteralIR(15), "mm")
         retained = retained.translated(0, distance, 0)
     part = ComponentIR("Part", (retained,))
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Stock")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Stock")
     pose = ParameterIR("pose_mm", LiteralIR(100), "mm")
     linked = OccurrenceIR(part, "Linked", inherit_pose=False)
     model = ModelIR(
@@ -334,12 +338,14 @@ def test_move_retained_convex_side(side, native_case, native_session, native_que
     section = ParameterIR("section_mm", LiteralIR(2), "mm")
     angle = ParameterIR("angle_deg", LiteralIR(0), "deg")
     shift = ParameterIR("stock_x_mm", LiteralIR(1), "mm")
-    stock = ShapeIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
-    stock = ShapeIR(BodyMoveIR(stock, (shift, 0, 0)), name="Stock")
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
-    plane = ConstructionPlaneIR(Plane.YZ, (section, 0, 0), ((0, 0, angle),))
+    stock = Shape3DIR(BoxIR(20, 8, height), anchor="bottom", name="Stock")
+    stock = Shape3DIR(Move3DIR(stock, (shift, 0, 0)), name="Stock")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(50, 0, 1), name="Sentinel")
+    plane = ConstructionPlaneIR(
+        Plane.YZ, moves=((section, 0, 0),), rotations=((0, 0, angle),)
+    )
     keep = Keep.POSITIVE if side > 0 else Keep.NEGATIVE
-    retained = ShapeIR(SplitIR(stock, plane, keep))
+    retained = Shape3DIR(SplitIR(stock, plane, keep))
     distance = ParameterIR("move_y_mm", LiteralIR(15), "mm")
     model = ModelIR((witness, retained.translated(0, distance, 0).translated(3, 0, 1)))
     values = {

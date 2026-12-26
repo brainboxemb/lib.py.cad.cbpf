@@ -5,11 +5,11 @@ import math
 
 import pytest
 
-from cbpf.ir import BoxIR, ModelIR, ShapeIR
+from cbpf.ir import BoxIR, ModelIR, Shape3DIR
 from cbpf.ir.component import ComponentIR, OccurrenceIR, PlacementIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.scalar import LiteralIR
-from cbpf.ir.shape import BodyMoveIR, BodyRotateIR, ScaleIR
+from cbpf.ir.shape import BodyRotateIR, Move3DIR, ScaleIR
 
 
 @pytest.mark.parametrize("uniform", [True, False])
@@ -29,14 +29,14 @@ def test_scale_then_move_rotate_replay(
     design = output / "model.sc"
     height = ParameterIR("height_mm", LiteralIR(6), "mm")
     position = ParameterIR("position_mm", LiteralIR(10), "mm")
-    stock = ShapeIR(
+    stock = Shape3DIR(
         BoxIR(6, 4, height),
         position=(0, 3, 0),
         anchor="bottom",
         name="Stock",
     )
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
-    moved = ShapeIR(BodyMoveIR(stock, (position, 0, 0)), name="Stock")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
+    moved = Shape3DIR(Move3DIR(stock, (position, 0, 0)), name="Stock")
     values = {
         "height_mm": 6,
         "position_mm": 10,
@@ -57,15 +57,15 @@ def test_scale_then_move_rotate_replay(
 
     fx = parameter("fx_n")
     factors = fx if uniform else (fx, parameter("fy_n"), parameter("fz_n"))
-    scaled = ShapeIR(ScaleIR(moved, factors, pivot), name="Stock")
-    translated = ShapeIR(
-        BodyMoveIR(scaled, (parameter("move_mm"), -2, 3)), name="Stock"
+    scaled = Shape3DIR(ScaleIR(moved, factors, pivot), name="Stock")
+    translated = Shape3DIR(
+        Move3DIR(scaled, (parameter("move_mm"), -2, 3)), name="Stock"
     )
     if repeat_scale:
-        translated = ShapeIR(
+        translated = Shape3DIR(
             ScaleIR(translated, parameter("repeat_n"), second_pivot), name="Stock"
         )
-    root = ShapeIR(
+    root = Shape3DIR(
         BodyRotateIR(translated, (0, 0, parameter("angle_deg"))), name="Stock"
     )
     model = ModelIR((witness, root))
@@ -193,19 +193,19 @@ def test_rotate_before_scale_preserves_affine_geometry(
     """
     output, command = native_case(f"rotate_before_scale_{uniform}")
     design = output / "model.sc"
-    stock = ShapeIR(BoxIR(6, 4, 8), position=(10, 3, 0), name="Stock")
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
+    stock = Shape3DIR(BoxIR(6, 4, 8), position=(10, 3, 0), name="Stock")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
     values = {"first_deg": 30, "last_deg": -20, "factor_n": 1.5}
     pivot = (2, -1, 1)
     origin = (10, 3, 0)
     first = ParameterIR("first_deg", LiteralIR(30), "deg")
     last = ParameterIR("last_deg", LiteralIR(-20), "deg")
     factor = ParameterIR("factor_n", LiteralIR(1.5), "")
-    rotated = ShapeIR(BodyRotateIR(stock, (0, 0, first)), name="Stock")
-    scaled = ShapeIR(
+    rotated = Shape3DIR(BodyRotateIR(stock, (0, 0, first)), name="Stock")
+    scaled = Shape3DIR(
         ScaleIR(rotated, factor if uniform else (factor, 0.5, 2), pivot), name="Stock"
     )
-    root = ShapeIR(BodyRotateIR(scaled, (0, 0, last)), name="Stock")
+    root = Shape3DIR(BodyRotateIR(scaled, (0, 0, last)), name="Stock")
     model = ModelIR((root, witness))
 
     def rotate(point, about, angle):
@@ -322,14 +322,14 @@ def test_scale_transform_chain_shared_definition(
     factor = ParameterIR("factor_n", LiteralIR(1.5), "")
     angle = ParameterIR("angle_deg", LiteralIR(30), "deg")
     pose = ParameterIR("pose_mm", LiteralIR(100), "mm")
-    stock = ShapeIR(BoxIR(6, 4, 8), position=(0, 3, 0), name="Stock")
-    moved = ShapeIR(BodyMoveIR(stock, (x, 0, 0)), name="Stock")
-    scaled = ShapeIR(ScaleIR(moved, (factor, 0.5, 2), (2, -1, 0)), name="Stock")
-    translated = ShapeIR(BodyMoveIR(scaled, (4, -2, 0)), name="Stock")
-    root = ShapeIR(BodyRotateIR(translated, (0, 0, angle)), name="Stock")
+    stock = Shape3DIR(BoxIR(6, 4, 8), position=(0, 3, 0), name="Stock")
+    moved = Shape3DIR(Move3DIR(stock, (x, 0, 0)), name="Stock")
+    scaled = Shape3DIR(ScaleIR(moved, (factor, 0.5, 2), (2, -1, 0)), name="Stock")
+    translated = Shape3DIR(Move3DIR(scaled, (4, -2, 0)), name="Stock")
+    root = Shape3DIR(BodyRotateIR(translated, (0, 0, angle)), name="Stock")
     part = ComponentIR("Part", (root,))
     linked = OccurrenceIR(part, "Linked", inherit_pose=False)
-    witness = ShapeIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
+    witness = Shape3DIR(BoxIR(2, 2, 2), position=(70, 0, 1), name="Sentinel")
     model = ModelIR(
         (
             witness,

@@ -40,6 +40,7 @@ def test_candidate_lookup_falls_back_without_inventing_evidence(
     (tmp_path / "docs/dhf/specifications").mkdir(parents=True)
     monkeypatch.setenv("RUNNER_TEMP", str(tmp_path / "temp"))
     monkeypatch.setenv("PR_HEAD_SHA", "a" * 40)
+    monkeypatch.delenv("PARENT_RUN", raising=False)
     monkeypatch.setattr(workflow, "step_name", lambda root: "step0133")
     result = subprocess.CompletedProcess(["gh"], 0, stdout="123\n")
     download = subprocess.CompletedProcess(["gh"], 0)
@@ -53,6 +54,20 @@ def test_candidate_lookup_falls_back_without_inventing_evidence(
     if outcome == "oserror":
         run.side_effect = OSError("gh unavailable")
     monkeypatch.setattr(workflow.subprocess, "run", run)
+    metadata = Mock(
+        return_value=json.dumps(
+            {
+                "id": 123,
+                "run_attempt": 1,
+                "path": ".github/workflows/ci.yml",
+                "head_sha": "a" * 40,
+                "head_repository": {"full_name": REPO},
+                "event": "pull_request",
+                "status": "completed",
+            }
+        )
+    )
+    monkeypatch.setattr(workflow.subprocess, "check_output", metadata)
     preview = Mock()
     monkeypatch.setattr(workflow, "_specification", preview)
 
@@ -79,6 +94,12 @@ def test_candidate_lookup_falls_back_without_inventing_evidence(
     command = run.call_args_list[0].args[0]
     assert command[command.index("--commit") + 1] == "a" * 40
     assert command[command.index("--workflow") + 1] == "ci.yml"
+    if outcome in {"exact", "download"}:
+        metadata.assert_called_once_with(
+            ["gh", "api", f"repos/{REPO}/actions/runs/123"], cwd=tmp_path, text=True
+        )
+    else:
+        metadata.assert_not_called()
 
 
 def test_no_specifications_skips_candidate_lookup(tmp_path, monkeypatch):
