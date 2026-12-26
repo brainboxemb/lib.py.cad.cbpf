@@ -10,8 +10,8 @@ from cbpf.backend.core.execution import (
     result_producer,
     valid_result_key,
 )
-from cbpf.backend.solidcraft.commands.command import Command, ResultRole, TargetDemand
 from cbpf.backend.solidcraft.commands.combine import CombineCommand
+from cbpf.backend.solidcraft.commands.command import Command, ResultRole, TargetDemand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.named_edges import NamedPick
