@@ -7,7 +7,7 @@ title: "Booleans"
 
 Step: **step0186** · Qualification: **passed**
 
-Source revision: `5e0a0f4f2f20578c2dedc39b7efbfc532195847f`
+Source revision: `824feb8da72ef0340e55e20b1313a0e03070466c`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -86,10 +86,10 @@ model = cut(targets=(a, b), tool=sketch.extrude(2))
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/joint_cut/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/joint_cut/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/joint_cut/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.joint_cut/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/joint_cut/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/joint_cut/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/joint_cut/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.joint_cut/1.json)
 
 {{< /forge-details >}}
 
@@ -176,12 +176,12 @@ model = plate + Hole(d=6).on(plate.top, x=10, y=5)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/join/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/join/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/join/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/stub_join/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.add/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.add/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/join/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/join/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/join/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/stub_join/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.add/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.add/2.json)
 
 {{< /forge-details >}}
 
@@ -319,15 +319,15 @@ model = Box(60, 40, 10) - Cylinder(d=10, h=20)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/cut/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/cut/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/cut/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/stub_cut/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.cut/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.cut/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.cut/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.cut/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.cut/5.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/cut/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/cut/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/cut/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/stub_cut/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.cut/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.cut/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.cut/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.cut/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.cut/5.json)
 
 {{< /forge-details >}}
 
@@ -392,7 +392,7 @@ model = rectangle - circle
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.cut2d/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.cut2d/1.json)
 
 {{< /forge-details >}}
 
@@ -503,14 +503,14 @@ model = Cylinder(d=30, h=10) & Sphere(10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/intersect/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/intersect/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/intersect/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/stub_intersect/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.intersect/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.intersect/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.intersect/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.intersect/4.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/intersect/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/intersect/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/intersect/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/stub_intersect/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.intersect/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.intersect/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.intersect/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.intersect/4.json)
 
 {{< /forge-details >}}
 
@@ -575,7 +575,7 @@ model = rectangle & circle
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.intersect2d/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.intersect2d/1.json)
 
 {{< /forge-details >}}
 
@@ -735,15 +735,15 @@ model = Box(60, 40, 10) + Cylinder(d=10, h=20).move(z=10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/join/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/join/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/join/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/examples/stub_join/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.union/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.union/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.union/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.union/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.union/5.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/join/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/join/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/join/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/examples/stub_join/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.union/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.union/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.union/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.union/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.union/5.json)
 
 {{< /forge-details >}}
 
@@ -809,7 +809,7 @@ model = rectangle + circle
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/78d32728f7f8f756dd8db7a649cff6840fcfa64c/step0186/api-examples/booleans.union2d/1.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/9959d1429f2f45ac98280cd3e1ca537f0d381a3b/current/step0186/api-examples/booleans.union2d/1.json)
 
 {{< /forge-details >}}
 
