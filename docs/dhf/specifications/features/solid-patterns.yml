@@ -31,7 +31,7 @@ specifications:
   - id: SPEC-SOLPAT-RECURSIVE
     statement: An applied feature pattern or feature mirror result may be selected as one exact operation on the same receiver. It denotes only its generated members, not its original sources. Include original operations explicitly when required; preserve original-inclusive quantities, omitted members, owner continuity and symbolic dependencies. An initially empty generated set remains an editable repeat, without implicitly repeating the seed.
   - id: SPEC-SOLPAT-SPAN
-    statement: An explicitly selected logical operation may contribute multiple ordered applied features to one group. Preserve every selected member in timeline order on the exact receiver. Reject unsupported tool families, independent bodies, missing or overlapping spans. A complete selected cylinder join followed by cut(s) and optional modifiers supports rectangular pattern and feature mirror.
+    statement: An explicitly selected logical operation may contribute multiple ordered applied features to one group. Preserve every selected member in timeline order on the exact receiver. Reject unsupported native feature spans, independent bodies, and missing or overlapping spans. A complete selected receiver-bound join followed by cuts and optional modifiers supports rectangular pattern and feature mirror; the original geometry producer does not determine group eligibility.
   - id: SPEC-CUT-RIM
     statement: An unsuppressed named direct sketch-extrusion cut on the same receiver can be referenced by Edges.from_operation and Faces.TOP. Select its exact generated upper boundary and exclude unrelated and lower edges. Reject missing, duplicate, suppressed, stale and independent history.
   - id: SPEC-DRAFT-REPEAT-JOIN
