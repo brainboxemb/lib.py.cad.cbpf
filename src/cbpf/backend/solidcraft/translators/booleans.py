@@ -209,32 +209,10 @@ def plan_boolean(
         return context.emit(
             PlannedCommand(command, left, extrusion=extrusion, expected_name=shape.name)
         )
-    if (
-        geometry.operation == "join"
-        and context.is_additive_pattern_source(shape)
-        and isinstance(right_geometry, ExtrudeIR)
-        and isinstance(right_geometry.source, SketchIR)
-        and isinstance(right_geometry.source.plane, (Plane, ConstructionPlaneIR))
-        and not right_geometry.is_unbounded
-        and not right_geometry.has_extended_extent
-        and position == (0, 0, 0)
-        and geometry.right.position == (0, 0, 0)
-        and geometry.right.name is None
-        and geometry.right.feature_name is None
-        and geometry.right.operation_name is None
-        and geometry.right.material is None
-        and geometry.right.appearance is None
-        and not context.is_copy_dependency(geometry.right)
-    ):
-        left = context.realize(geometry.left, position)
-        return _emit_face_extrusion(
-            right_geometry, geometry.operation, left, shape.name, context, translate
-        )
     # A union can use its completed right subtree as the native target.
     # This preserves the authored grouping without a temporary primitive body.
     if (
         geometry.operation == "join"
-        and not context.is_additive_pattern_source(shape)
         and shape.name is None
         and context.can_apply_primitive(geometry.left)
         and isinstance(geometry.right.geometry, BooleanIR)

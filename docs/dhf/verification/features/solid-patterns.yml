@@ -152,31 +152,15 @@ verifications:
   - id: VER-SOLPAT-ADDITIVE-SCOPE
     verifies: [BKS-SC-SOLPAT-ADDITIVE]
     owner: unit.backend
-    method: Plan exact immediate direct joins and a separate-tool consuming join; check unsupported earlier cylinder and Boss selectors.
+    method: "Translate new selectors for a box join, a linear cylinder pattern, an earlier cylinder after a move and a Boss."
     criteria:
-      - Direct box, cylinder and sketch joins bind exactly one receiver-bound command with no independent tool across the four pattern modes.
-      - An immediate default linear row of a separate tool selects the consuming Combine, not the tool creation.
-      - Earlier cylinder after a move and Boss raise BACKEND_UNSUPPORTED_OPERATION before SolidCraft execution.
+      - "Each raises BACKEND_UNSUPPORTED_OPERATION in backend translation before native execution."
   - id: VER-SOLPAT-NATIVE-ADDITIVE
     verifies: [SPEC-SOLPAT-ADDITIVE, BKS-SC-SOLPAT-ADDITIVE, SPEC-SOLPAT-EDIT]
     owner: integration.forge
     method: "Repeat a direct cylinder, rectangle extrusion, plate annulus and rounded shell inner-floor annulus; reopen and independently edit height and both pitches, plus shell wall thickness."
     criteria:
       - "One native target-bound join and one pattern use the exact observed seed name, not body copies or combine; one closed receiver has exact independent volume, bounds and four stations including blind annular bores; saved edits regenerate and restore."
-  - id: VER-SOLPAT-ADDITIVE-ROW-EDIT
-    verifies: [SPEC-SOLPAT-ADDITIVE, BKS-SC-SOLPAT-ADDITIVE, SPEC-SOLPAT-EDIT]
-    owner: integration.forge
-    method: Repeat a box, cylinder, straight and rounded closed Path2D on an offset YZ plane, and a separately moved extrusion in a linear row. Reopen, edit count and pitch, and restore.
-    criteria:
-      - One closed receiver has independently calculated volume and bounds, with the correct measured station heights after each edit.
-      - Direct joins create no tool body or Combine; the moved extrusion selects its consuming Combine. The pattern selects one applied feature, not a body set.
-  - id: VER-SOLPAT-ADDITIVE-MODES-EDIT
-    verifies: [SPEC-SOLPAT-ADDITIVE, BKS-SC-SOLPAT-ADDITIVE, SPEC-SOLPAT-EDIT]
-    owner: integration.forge
-    method: Repeat a direct cylinder join in a grid, around an axis and along a turning path; reopen, edit count and pitch or angle, and restore.
-    criteria:
-      - One closed receiver has the independent analytic volume, bounds and expected cylinder centers at every edit.
-      - Each repeat binds the exact observed applied join feature, not a body set.
   - id: VER-SOLPAT-RESULT-EFFECT
     verifies: [BKS-SC-SOLPAT-BODY, BKS-SC-SOLPAT-FEATURE]
     owner: unit.backend
