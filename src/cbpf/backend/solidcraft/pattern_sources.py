@@ -59,28 +59,17 @@ def is_cut_or_revolve_pattern(pattern: BodyPatternIR) -> bool:
 
 
 def is_immediate_feature_pattern(pattern: BodyPatternIR) -> bool:
-    """Identify an immediate modifier or additive application."""
-    sources = pattern.feature_sources()
-    return (
-        len(sources) == 1
-        and sources[0] is pattern.source
-        and (
-            isinstance(pattern.source.geometry, EdgeModifierIR)
-            or is_immediate_additive_pattern(pattern)
-        )
+    """Recognize the supported exact immediate applied-operation subset."""
+    return pattern.feature_source() is pattern.source and (
+        isinstance(pattern.source.geometry, EdgeModifierIR)
+        or is_immediate_additive_pattern(pattern)
+        or is_drafted_join_pattern(pattern)
     )
 
 
 def is_immediate_additive_pattern(pattern: BodyPatternIR) -> bool:
-    """Identify a singular immediate authored join."""
-    sources = pattern.feature_sources()
-    applied = pattern.source.geometry
-    return (
-        len(sources) == 1
-        and sources[0] is pattern.source
-        and isinstance(applied, BooleanIR)
-        and applied.operation == "join"
-    )
+    """Recognize the qualified immediate rectangular additive native seed subset."""
+    return is_eligible_additive_source(pattern, pattern.feature_source())
 
 
 def is_eligible_additive_source(pattern: BodyPatternIR, selected: Shape3DIR) -> bool:
@@ -154,9 +143,14 @@ def moved_cylinder_chain(node: Shape3DIR) -> tuple[Shape3DIR, ...] | None:
     return None
 
 
-def is_consuming_join_row(pattern: BodyPatternIR) -> bool:
-    """Allow a consuming join only for the existing default row."""
-    return is_immediate_additive_pattern(pattern) and _default_linear_row(pattern)
+def is_drafted_join_pattern(pattern: BodyPatternIR) -> bool:
+    """Admit one immediate linear join of a supported detached Draft tool."""
+    return (
+        len(pattern.operation_refs or ()) == 1
+        and pattern.feature_source() is pattern.source
+        and _drafted_linear_row(pattern)
+        and _drafted_application(pattern.source, "join")
+    )
 
 
 def is_drafted_cut_row_mirror(
@@ -172,7 +166,7 @@ def is_drafted_cut_row_mirror(
         or not isinstance(pattern, BodyPatternIR)
         or pattern.source is not cut
         or not pattern.has_feature_source
-        or not _default_linear_row(pattern)
+        or not _drafted_linear_row(pattern)
         or not _drafted_application(cut, "cut")
     ):
         return False
@@ -208,7 +202,7 @@ def is_eligible_additive_group(
     return False
 
 
-def _default_linear_row(pattern: BodyPatternIR) -> bool:
+def _drafted_linear_row(pattern: BodyPatternIR) -> bool:
     return (
         pattern.kind == "linear"
         and pattern.alignment == ("start",)

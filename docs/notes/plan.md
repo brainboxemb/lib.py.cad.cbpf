@@ -5,6 +5,15 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
+## Release recovery — 2026-12-26
+
+Restore the last correctly released v0.2.0 source on DEV and MAIN before
+accepting any new functional step. Do not reuse the published v0.2.1 tag
+or rewrite snapshot/step0185. Reapply the reviewed pattern fix only as a
+new S186 candidate, then qualify and archive it before a replacement
+release. Broader geometry-independent composition remains a separate
+scope under #475. See [CR 0466](../dhf/changes/0466-restore-s0185-boundary.md).
+
 ## Active priority — functional input and object-model consistency (2026-12-15)
 
 The maintainer confirmed the architecture-first priority after the renewed
@@ -229,9 +238,12 @@ S184 blind-hole drill points (Change 0453, #1126) is accepted on DEV
 f902da01, permanent 50003789148, archive eda3921b verified, Extended
 50004938551 passed. [Completion review](../dhf/history/reviews/step0184-blind-hole-drill-points.md).
 S185 semantic revolved edges and R6 common producer/source identity
-(Change 0454 / #1128) are accepted and archived. S186 Sweep/Pipe/Coil
-remains the next functional package, reusing the accepted operation
-contracts. The [design PR #1119](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1119)
+(Change 0454 / #1128) are accepted and archived. The maintainer correction of 2026-12-26 requires S186 to contain the
+applied pattern replay correction (CR 0464 / #475), after restoration of
+S185 under [CR 0466](../dhf/changes/0466-restore-s0185-boundary.md).
+Sweep/Pipe/Coil is deferred to the next available functional step; it
+reuses the accepted operation contracts. Its design and research remain
+unchanged. The [design PR #1119](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1119)
 is reconciled with exact S185 DEV. Independent [research #1131](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/50474966426)
 passed 19/19 direct cases, including ordered tangent guides and all
 three Coil quantity pairs for both measured section modes. Review the
