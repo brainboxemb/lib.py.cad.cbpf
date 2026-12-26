@@ -1,0 +1,1631 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow). Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build in a few `batch` calls (all-or-nothing; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one, checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box`, `solid.cylinder`, `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle. Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.61.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "pcb_length_mm",
+            "expression": 64.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 64.0,\n  \"name\": \"pcb_length_mm\",\n  \"unit\": \"mm\",\n  \"value\": 64.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "spacer_height_mm",
+            "expression": 2.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"name\": \"spacer_height_mm\",\n  \"unit\": \"mm\",\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.create",
+          "params": {
+            "name": "Owner",
+            "parent": 0,
+            "activate": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"component\": 1,\n  \"grounded\": true,\n  \"name\": \"Owner\",\n  \"occurrence\": 2,\n  \"parent\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": "(pcb_length_mm + 18 mm)",
+            "width": 25.0,
+            "height": 2.0,
+            "center": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "operation": "new",
+            "body_name": "Plate"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Plate\"\n  ],\n  \"feature\": 3,\n  \"ms\": 3.612194,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": 8.0,
+            "height": "spacer_height_mm",
+            "base": [
+              "(-((pcb_length_mm / 2) - 4 mm))",
+              -0.5,
+              "((2 mm + (-(-(spacer_height_mm * 0.5)))) + (spacer_height_mm * -0.5))"
+            ],
+            "axis": "Z",
+            "operation": "join",
+            "targets": [
+              "Plate"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [\n    \"Plate\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 11.606237,\n  \"name\": \"Cylinder1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"base\": [\n      \"(-((pcb_length_mm / 2) - 4 mm))\",\n      -0.5,\n      \"((2 mm + (-(-(spacer_height_mm * 0.5)))) + (spacer_height_mm * -0.5))\"\n    ],\n    \"component\": 1,\n    \"height\": \"spacer_height_mm\",\n    \"operation\": \"join\",\n    \"participants\": [\n      \"Plate\"\n    ],\n    \"radius\": \"(8 mm) / 2\"\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"(8 mm) / 2\",\n      \"label\": \"Radius\",\n      \"param\": \"d4\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"spacer_height_mm\",\n      \"label\": \"Height\",\n      \"param\": \"d5\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Cylinder1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"cylinder\",\n  \"type_name\": \"CylinderFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.pattern.rectangular",
+          "params": {
+            "alignment": "right",
+            "reversed": false,
+            "count1": 2,
+            "spacing1": "(2 * ((pcb_length_mm / 2) - 4 mm))",
+            "dir1": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "count2": 1,
+            "spacing2": 12,
+            "dir2": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "alignment2": "right",
+            "reversed2": false,
+            "features": [
+              "Cylinder1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [\n    \"Plate\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 10.629061,\n  \"name\": \"RectangularPattern1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": 7.0,
+            "height": "spacer_height_mm",
+            "base": [
+              "(-((pcb_length_mm / 2) + 4 mm))",
+              -6.0,
+              "((2 mm + (-(-(spacer_height_mm * 0.5)))) + (spacer_height_mm * -0.5))"
+            ],
+            "axis": "Z",
+            "operation": "join",
+            "targets": [
+              "Plate"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [\n    \"Plate\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 6,\n  \"ms\": 10.094461,\n  \"name\": \"Cylinder2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"base\": [\n      \"(-((pcb_length_mm / 2) + 4 mm))\",\n      -6.0,\n      \"((2 mm + (-(-(spacer_height_mm * 0.5)))) + (spacer_height_mm * -0.5))\"\n    ],\n    \"component\": 1,\n    \"height\": \"spacer_height_mm\",\n    \"operation\": \"join\",\n    \"participants\": [\n      \"Plate\"\n    ],\n    \"radius\": \"(7 mm) / 2\"\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"(7 mm) / 2\",\n      \"label\": \"Radius\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"spacer_height_mm\",\n      \"label\": \"Height\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Cylinder2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"cylinder\",\n  \"type_name\": \"CylinderFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.pattern.rectangular",
+          "params": {
+            "alignment": "right",
+            "reversed": false,
+            "count1": 2,
+            "spacing1": "(2 * ((pcb_length_mm / 2) + 4 mm))",
+            "dir1": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "count2": 2,
+            "spacing2": 12,
+            "dir2": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "alignment2": "right",
+            "reversed2": false,
+            "features": [
+              "Cylinder2"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [\n    \"Plate\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 7,\n  \"ms\": 40.389807,\n  \"name\": \"RectangularPattern2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": 3.4,
+            "height": "(spacer_height_mm + 2 mm)",
+            "base": [
+              0.0,
+              0.0,
+              "((-(-((spacer_height_mm + 2 mm) * 0.5))) + ((spacer_height_mm + 2 mm) * -0.5))"
+            ],
+            "axis": "Z",
+            "operation": "new",
+            "body_name": "Cylinder6"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\",\n    \"Cylinder6\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Cylinder6\"\n  ],\n  \"feature\": 8,\n  \"ms\": 4.156956,\n  \"name\": \"Cylinder3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Cylinder6"
+            ],
+            "translate": [
+              "(-((pcb_length_mm / 2) - 4 mm))",
+              -0.5,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\",\n    \"Cylinder6\"\n  ],\n  \"changed_bodies\": [\n    \"Cylinder6\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 9,\n  \"ms\": 0.050834000000000004,\n  \"name\": \"Move1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.combine",
+          "params": {
+            "operation": "cut",
+            "target": "Plate",
+            "tools": [
+              "Cylinder6"
+            ],
+            "keep_tools": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [\n    \"Plate\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 10,\n  \"ms\": 14.596262000000001,\n  \"name\": \"Combine1\",\n  \"removed_bodies\": [\n    \"Cylinder6\"\n  ],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": 3.4,
+            "height": "(spacer_height_mm + 2 mm)",
+            "base": [
+              0.0,
+              0.0,
+              "((-(-((spacer_height_mm + 2 mm) * 0.5))) + ((spacer_height_mm + 2 mm) * -0.5))"
+            ],
+            "axis": "Z",
+            "operation": "new",
+            "body_name": "Cylinder9"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\",\n    \"Cylinder9\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Cylinder9\"\n  ],\n  \"feature\": 11,\n  \"ms\": 4.143184000000001,\n  \"name\": \"Cylinder4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Cylinder9"
+            ],
+            "translate": [
+              "((pcb_length_mm / 2) - 4 mm)",
+              -0.5,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\",\n    \"Cylinder9\"\n  ],\n  \"changed_bodies\": [\n    \"Cylinder9\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 12,\n  \"ms\": 0.049744,\n  \"name\": \"Move2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.combine",
+          "params": {
+            "operation": "cut",
+            "target": "Plate",
+            "tools": [
+              "Cylinder9"
+            ],
+            "keep_tools": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [\n    \"Plate\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 13,\n  \"ms\": 13.211554,\n  \"name\": \"Combine2\",\n  \"removed_bodies\": [\n    \"Cylinder9\"\n  ],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": 3.4,
+            "height": "(spacer_height_mm + 2 mm)",
+            "base": [
+              0.0,
+              0.0,
+              "((-(-((spacer_height_mm + 2 mm) * 0.5))) + ((spacer_height_mm + 2 mm) * -0.5))"
+            ],
+            "axis": "Z",
+            "operation": "new",
+            "body_name": "Cylinder12"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\",\n    \"Cylinder12\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Cylinder12\"\n  ],\n  \"feature\": 14,\n  \"ms\": 3.50893,\n  \"name\": \"Cylinder5\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Cylinder12"
+            ],
+            "translate": [
+              "(-((pcb_length_mm / 2) + 4 mm))",
+              -6.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\",\n    \"Cylinder12\"\n  ],\n  \"changed_bodies\": [\n    \"Cylinder12\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 15,\n  \"ms\": 0.06543399999999999,\n  \"name\": \"Move3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.combine",
+          "params": {
+            "operation": "cut",
+            "target": "Plate",
+            "tools": [
+              "Cylinder12"
+            ],
+            "keep_tools": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [\n    \"Plate\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 16,\n  \"ms\": 14.887177999999999,\n  \"name\": \"Combine3\",\n  \"removed_bodies\": [\n    \"Cylinder12\"\n  ],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": 3.4,
+            "height": "(spacer_height_mm + 2 mm)",
+            "base": [
+              0.0,
+              0.0,
+              "((-(-((spacer_height_mm + 2 mm) * 0.5))) + ((spacer_height_mm + 2 mm) * -0.5))"
+            ],
+            "axis": "Z",
+            "operation": "new",
+            "body_name": "Cylinder15"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\",\n    \"Cylinder15\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Cylinder15\"\n  ],\n  \"feature\": 17,\n  \"ms\": 2.9561100000000002,\n  \"name\": \"Cylinder6\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Cylinder15"
+            ],
+            "translate": [
+              "(-((pcb_length_mm / 2) + 4 mm))",
+              6.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\",\n    \"Cylinder15\"\n  ],\n  \"changed_bodies\": [\n    \"Cylinder15\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 18,\n  \"ms\": 0.050608,\n  \"name\": \"Move4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.combine",
+          "params": {
+            "operation": "cut",
+            "target": "Plate",
+            "tools": [
+              "Cylinder15"
+            ],
+            "keep_tools": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [\n    \"Plate\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 19,\n  \"ms\": 13.120984,\n  \"name\": \"Combine4\",\n  \"removed_bodies\": [\n    \"Cylinder15\"\n  ],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": 3.4,
+            "height": "(spacer_height_mm + 2 mm)",
+            "base": [
+              0.0,
+              0.0,
+              "((-(-((spacer_height_mm + 2 mm) * 0.5))) + ((spacer_height_mm + 2 mm) * -0.5))"
+            ],
+            "axis": "Z",
+            "operation": "new",
+            "body_name": "Cylinder18"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\",\n    \"Cylinder18\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Cylinder18\"\n  ],\n  \"feature\": 20,\n  \"ms\": 3.286489,\n  \"name\": \"Cylinder7\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Cylinder18"
+            ],
+            "translate": [
+              "((pcb_length_mm / 2) + 4 mm)",
+              -6.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\",\n    \"Cylinder18\"\n  ],\n  \"changed_bodies\": [\n    \"Cylinder18\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 21,\n  \"ms\": 0.046761000000000004,\n  \"name\": \"Move5\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.combine",
+          "params": {
+            "operation": "cut",
+            "target": "Plate",
+            "tools": [
+              "Cylinder18"
+            ],
+            "keep_tools": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [\n    \"Plate\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 22,\n  \"ms\": 13.574411,\n  \"name\": \"Combine5\",\n  \"removed_bodies\": [\n    \"Cylinder18\"\n  ],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.cylinder",
+          "params": {
+            "diameter": 3.4,
+            "height": "(spacer_height_mm + 2 mm)",
+            "base": [
+              0.0,
+              0.0,
+              "((-(-((spacer_height_mm + 2 mm) * 0.5))) + ((spacer_height_mm + 2 mm) * -0.5))"
+            ],
+            "axis": "Z",
+            "operation": "new",
+            "body_name": "Cylinder21"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 27,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\",\n    \"Cylinder21\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Cylinder21\"\n  ],\n  \"feature\": 23,\n  \"ms\": 2.872886,\n  \"name\": \"Cylinder8\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 28,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Cylinder21"
+            ],
+            "translate": [
+              "((pcb_length_mm / 2) + 4 mm)",
+              6.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 28,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\",\n    \"Cylinder21\"\n  ],\n  \"changed_bodies\": [\n    \"Cylinder21\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 24,\n  \"ms\": 0.0625,\n  \"name\": \"Move6\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.combine",
+          "params": {
+            "operation": "cut",
+            "target": "Plate",
+            "tools": [
+              "Cylinder21"
+            ],
+            "keep_tools": false
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 29,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Plate\"\n  ],\n  \"changed_bodies\": [\n    \"Plate\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 25,\n  \"ms\": 14.362756000000001,\n  \"name\": \"Combine6\",\n  \"removed_bodies\": [\n    \"Cylinder21\"\n  ],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.activate",
+          "params": {
+            "component": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 30,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 31,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Owner:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Plate\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Cylinder1\",\n        \"RectangularPattern1\",\n        \"Cylinder2\",\n        \"RectangularPattern2\",\n        \"Cylinder3\",\n        \"Move1\",\n        \"Combine1\",\n        \"Cylinder4\",\n        \"Move2\",\n        \"Combine2\",\n        \"Cylinder5\",\n        \"Move3\",\n        \"Combine3\",\n        \"Cylinder6\",\n        \"Move4\",\n        \"Combine4\",\n        \"Cylinder7\",\n        \"Move5\",\n        \"Combine5\",\n        \"Cylinder8\",\n        \"Move6\",\n        \"Combine6\"\n      ],\n      \"id\": 1,\n      \"name\": \"Owner\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": true,\n          \"id\": 2,\n          \"name\": \"Owner:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 32,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          41.0,\n          12.5,\n          4.0\n        ],\n        \"min\": [\n          -41.0,\n          -12.5,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 24,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 4391.037143428561\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"volume_mm3\": 4391.037143428561\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  -28.0,
+                  2.0,
+                  20
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  28.0,
+                  2.0,
+                  20
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -36.0,
+                  -3.5,
+                  20
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  -36.0,
+                  8.5,
+                  20
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  36.0,
+                  -3.5,
+                  20
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              },
+              {
+                "origin": [
+                  36.0,
+                  8.5,
+                  20
+                ],
+                "dir": [
+                  0,
+                  0,
+                  -1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 33,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 16.0,\n      \"face\": 7,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -28.0,\n          2.0,\n          20\n        ]\n      },\n      \"point\": [\n        -28.0,\n        2.0,\n        4.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 16.0,\n      \"face\": 9,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          28.0,\n          2.0,\n          20\n        ]\n      },\n      \"point\": [\n        28.0,\n        2.0,\n        4.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 16.0,\n      \"face\": 11,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -36.0,\n          -3.5,\n          20\n        ]\n      },\n      \"point\": [\n        -36.0,\n        -3.5,\n        4.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 16.0,\n      \"face\": 13,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          -36.0,\n          8.5,\n          20\n        ]\n      },\n      \"point\": [\n        -36.0,\n        8.5,\n        4.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 16.0,\n      \"face\": 15,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          36.0,\n          -3.5,\n          20\n        ]\n      },\n      \"point\": [\n        36.0,\n        -3.5,\n        4.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 16.0,\n      \"face\": 17,\n      \"normal\": [\n        0.0,\n        -0.0,\n        1.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          0,\n          0,\n          -1\n        ],\n        \"origin\": [\n          36.0,\n          8.5,\n          20\n        ]\n      },\n      \"point\": [\n        36.0,\n        8.5,\n        4.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 34,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "view.pick",
+          "params": {
+            "bodies": [
+              "Plate"
+            ],
+            "clouds": false,
+            "rays": [
+              {
+                "origin": [
+                  -28.0,
+                  -0.5,
+                  1
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  -28.0,
+                  -0.5,
+                  3.0
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  28.0,
+                  -0.5,
+                  1
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  28.0,
+                  -0.5,
+                  3.0
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  -36.0,
+                  -6,
+                  1
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  -36.0,
+                  -6,
+                  3.0
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  -36.0,
+                  6,
+                  1
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  -36.0,
+                  6,
+                  3.0
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  36.0,
+                  -6,
+                  1
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  36.0,
+                  -6,
+                  3.0
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  36.0,
+                  6,
+                  1
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "origin": [
+                  36.0,
+                  6,
+                  3.0
+                ],
+                "dir": [
+                  1,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 34,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"frame\": \"rays\",\n  \"hits\": [\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 1.7000000000000004,\n      \"face\": 18,\n      \"normal\": [\n        -1.0,\n        4.2416318827620076e-16,\n        -0.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          1,\n          0,\n          0\n        ],\n        \"origin\": [\n          -28.0,\n          -0.5,\n          1\n        ]\n      },\n      \"point\": [\n        -26.3,\n        -0.5,\n        1.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 1.7000000000000004,\n      \"face\": 18,\n      \"normal\": [\n        -1.0,\n        1.696652753104803e-15,\n        -0.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          1,\n          0,\n          0\n        ],\n        \"origin\": [\n          -28.0,\n          -0.5,\n          3.0\n        ]\n      },\n      \"point\": [\n        -26.3,\n        -0.5,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 1.7000000000000044,\n      \"face\": 19,\n      \"normal\": [\n        -1.0,\n        2.5449791296572044e-15,\n        -0.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          1,\n          0,\n          0\n        ],\n        \"origin\": [\n          28.0,\n          -0.5,\n          1\n        ]\n      },\n      \"point\": [\n        29.700000000000003,\n        -0.5,\n        1.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 1.7000000000000044,\n      \"face\": 19,\n      \"normal\": [\n        -1.0,\n        5.089958259314408e-15,\n        -0.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          1,\n          0,\n          0\n        ],\n        \"origin\": [\n          28.0,\n          -0.5,\n          3.0\n        ]\n      },\n      \"point\": [\n        29.700000000000003,\n        -0.5,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 1.7000000000000055,\n      \"face\": 20,\n      \"normal\": [\n        -1.0,\n        8.483263765524015e-16,\n        -0.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          1,\n          0,\n          0\n        ],\n        \"origin\": [\n          -36.0,\n          -6,\n          1\n        ]\n      },\n      \"point\": [\n        -34.3,\n        -6.0,\n        1.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 1.7000000000000055,\n      \"face\": 20,\n      \"normal\": [\n        -1.0,\n        -0.0,\n        -0.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          1,\n          0,\n          0\n        ],\n        \"origin\": [\n          -36.0,\n          -6,\n          3.0\n        ]\n      },\n      \"point\": [\n        -34.3,\n        -6.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 1.7000000000000046,\n      \"face\": 21,\n      \"normal\": [\n        -1.0,\n        3.393305506209606e-15,\n        -0.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          1,\n          0,\n          0\n        ],\n        \"origin\": [\n          -36.0,\n          6,\n          1\n        ]\n      },\n      \"point\": [\n        -34.3,\n        6.0,\n        1.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 1.7000000000000046,\n      \"face\": 21,\n      \"normal\": [\n        -1.0,\n        1.6966527531048027e-15,\n        -0.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          1,\n          0,\n          0\n        ],\n        \"origin\": [\n          -36.0,\n          6,\n          3.0\n        ]\n      },\n      \"point\": [\n        -34.3,\n        6.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 1.7000000000000033,\n      \"face\": 22,\n      \"normal\": [\n        -1.0,\n        2.5449791296572024e-15,\n        -0.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          1,\n          0,\n          0\n        ],\n        \"origin\": [\n          36.0,\n          -6,\n          1\n        ]\n      },\n      \"point\": [\n        37.7,\n        -6.0,\n        1.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 1.7000000000000033,\n      \"face\": 22,\n      \"normal\": [\n        -1.0,\n        3.3933055062096045e-15,\n        -0.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          1,\n          0,\n          0\n        ],\n        \"origin\": [\n          36.0,\n          -6,\n          3.0\n        ]\n      },\n      \"point\": [\n        37.7,\n        -6.0,\n        3.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 1.7000000000000035,\n      \"face\": 23,\n      \"normal\": [\n        -1.0,\n        2.5449791296572044e-15,\n        -0.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          1,\n          0,\n          0\n        ],\n        \"origin\": [\n          36.0,\n          6,\n          1\n        ]\n      },\n      \"point\": [\n        37.7,\n        6.0,\n        1.0\n      ]\n    },\n    {\n      \"body\": \"Plate\",\n      \"component\": \"Owner\",\n      \"depth\": 1.7000000000000035,\n      \"face\": 23,\n      \"normal\": [\n        -1.0,\n        3.3933055062096053e-15,\n        -0.0\n      ],\n      \"occurrence\": [\n        2\n      ],\n      \"occurrence_name\": \"Owner:1\",\n      \"pixel\": {\n        \"dir\": [\n          1,\n          0,\n          0\n        ],\n        \"origin\": [\n          36.0,\n          6,\n          3.0\n        ]\n      },\n      \"point\": [\n        37.7,\n        6.0,\n        3.0\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 35,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/public_symbolic_cylinder_repeat/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 35,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 113760,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/public_symbolic_cylinder_repeat/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

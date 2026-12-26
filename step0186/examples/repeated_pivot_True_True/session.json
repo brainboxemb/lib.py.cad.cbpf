@@ -1,0 +1,1907 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 347,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 347,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"55e095b52d723fbea8da7d51c1e6e999-8\",\n  \"revision\": 962313303106344\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 348,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 348,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 349,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 349,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"55e095b52d723fbea8da7d51c1e6e999-9\",\n  \"revision\": 962313303106346\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 350,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 350,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 351,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 351,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 352,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 352,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 353,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 353,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 354,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "length_mm",
+            "expression": 6.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 354,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 6.0,\n  \"name\": \"length_mm\",\n  \"unit\": \"mm\",\n  \"value\": 6.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 355,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "width_mm",
+            "expression": 4.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 355,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 4.0,\n  \"name\": \"width_mm\",\n  \"unit\": \"mm\",\n  \"value\": 4.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 356,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "height_mm",
+            "expression": 8.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 356,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 8.0,\n  \"name\": \"height_mm\",\n  \"unit\": \"mm\",\n  \"value\": 8.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 357,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "position_mm",
+            "expression": 10.0,
+            "unit": "mm"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 357,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 10.0,\n  \"name\": \"position_mm\",\n  \"unit\": \"mm\",\n  \"value\": 10.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 358,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "rx_deg",
+            "expression": 20.0,
+            "unit": "deg"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 358,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 20.0,\n  \"name\": \"rx_deg\",\n  \"unit\": \"deg\",\n  \"value\": 20.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 359,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "ry_deg",
+            "expression": -35.0,
+            "unit": "deg"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 359,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": -35.0,\n  \"name\": \"ry_deg\",\n  \"unit\": \"deg\",\n  \"value\": -35.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 360,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "rz_deg",
+            "expression": 30.0,
+            "unit": "deg"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 360,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 30.0,\n  \"name\": \"rz_deg\",\n  \"unit\": \"deg\",\n  \"value\": 30.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 361,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "first_n",
+            "expression": 1.5,
+            "unit": ""
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 361,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 1.5,\n  \"name\": \"first_n\",\n  \"unit\": \"\",\n  \"value\": 1.5\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 362,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "second_n",
+            "expression": 0.75,
+            "unit": ""
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 362,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 0.75,\n  \"name\": \"second_n\",\n  \"unit\": \"\",\n  \"value\": 0.75\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 363,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "middle_deg",
+            "expression": 25.0,
+            "unit": "deg"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 363,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 25.0,\n  \"name\": \"middle_deg\",\n  \"unit\": \"deg\",\n  \"value\": 25.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 364,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "third_n",
+            "expression": 1.2,
+            "unit": ""
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 364,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 1.2,\n  \"name\": \"third_n\",\n  \"unit\": \"\",\n  \"value\": 1.2\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 365,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.add",
+          "params": {
+            "name": "last_deg",
+            "expression": -40.0,
+            "unit": "deg"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 365,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": -40.0,\n  \"name\": \"last_deg\",\n  \"unit\": \"deg\",\n  \"value\": -40.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 366,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": 2.0,
+            "width": 2.0,
+            "height": 2.0,
+            "corner": [
+              69.0,
+              -1.0,
+              0.0
+            ],
+            "operation": "new",
+            "body_name": "Sentinel"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 366,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sentinel\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Sentinel\"\n  ],\n  \"feature\": 1,\n  \"ms\": 2.1338,\n  \"name\": \"Box1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 367,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.box",
+          "params": {
+            "length": "length_mm",
+            "width": "width_mm",
+            "height": "height_mm",
+            "center": [
+              "(-(-(length_mm * 0.5)))",
+              "(3 mm + (-(-(width_mm * 0.5))))",
+              "(-2 mm + (-(-(height_mm * 0.5))))"
+            ],
+            "operation": "new",
+            "body_name": "Stock"
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 367,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sentinel\",\n    \"Stock\"\n  ],\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Stock\"\n  ],\n  \"feature\": 2,\n  \"ms\": 1.9577660000000001,\n  \"name\": \"Box2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 368,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Stock"
+            ],
+            "translate": [
+              "position_mm",
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 368,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sentinel\",\n    \"Stock\"\n  ],\n  \"changed_bodies\": [\n    \"Stock\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 3,\n  \"ms\": 0.055627,\n  \"name\": \"Move1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 369,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Stock"
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "angle": "rx_deg",
+            "origin": [
+              "position_mm",
+              3.0,
+              -2.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 369,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sentinel\",\n    \"Stock\"\n  ],\n  \"changed_bodies\": [\n    \"Stock\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 4,\n  \"ms\": 0.040111,\n  \"name\": \"Move2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 370,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Stock"
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "angle": "ry_deg",
+            "origin": [
+              "position_mm",
+              3.0,
+              -2.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 370,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sentinel\",\n    \"Stock\"\n  ],\n  \"changed_bodies\": [\n    \"Stock\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 5,\n  \"ms\": 0.038314,\n  \"name\": \"Move3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 371,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Stock"
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "angle": "rz_deg",
+            "origin": [
+              "position_mm",
+              3.0,
+              -2.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 371,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sentinel\",\n    \"Stock\"\n  ],\n  \"changed_bodies\": [\n    \"Stock\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 6,\n  \"ms\": 0.039613999999999996,\n  \"name\": \"Move4\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 372,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 372,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Box2\",\n        \"Move1\",\n        \"Move2\",\n        \"Move3\",\n        \"Move4\"\n      ],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 373,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.scale",
+          "params": {
+            "bodies": [
+              "Stock"
+            ],
+            "origin": [
+              2.0,
+              -1.0,
+              1.0
+            ],
+            "factors": [
+              "first_n",
+              0.5,
+              2.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 373,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sentinel\",\n    \"Stock\"\n  ],\n  \"changed_bodies\": [\n    \"Stock\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 7,\n  \"ms\": 0.060622999999999996,\n  \"name\": \"Scale1\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 374,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 374,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Box2\",\n        \"Move1\",\n        \"Move2\",\n        \"Move3\",\n        \"Move4\",\n        \"Scale1\"\n      ],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 375,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.edges",
+          "params": {
+            "body": "Stock"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 375,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Stock\",\n  \"edges\": [\n    {\n      \"end\": [\n        10.450818772204599,\n        -1.2627636202956074,\n        7.316018101120916\n      ],\n      \"index\": 0,\n      \"length\": 4.669699183653098,\n      \"mid\": [\n        8.531603032757255,\n        -0.5470532864307391,\n        8.436684099493856\n      ],\n      \"name\": \"F2:+z|F2:-x\",\n      \"start\": [\n        6.61238729330991,\n        0.16865704743412935,\n        9.557350097866799\n      ]\n    },\n    {\n      \"end\": [\n        16.8354770914506,\n        -0.03403555386211976,\n        14.19893533733347\n      ],\n      \"index\": 1,\n      \"length\": 9.468272503224144,\n      \"mid\": [\n        13.643147931827599,\n        -0.6483995870788637,\n        10.757476719227192\n      ],\n      \"name\": \"F2:+z|F2:-y\",\n      \"start\": [\n        10.450818772204599,\n        -1.2627636202956074,\n        7.316018101120916\n      ]\n    },\n    {\n      \"end\": [\n        12.997045612555914,\n        1.397385113867617,\n        16.44026733407935\n      ],\n      \"index\": 2,\n      \"length\": 4.669699183653093,\n      \"mid\": [\n        14.916261352003257,\n        0.6816747800027486,\n        15.31960133570641\n      ],\n      \"name\": \"F2:+x|F2:+z\",\n      \"start\": [\n        16.8354770914506,\n        -0.03403555386211976,\n        14.19893533733347\n      ]\n    },\n    {\n      \"end\": [\n        6.61238729330991,\n        0.16865704743412935,\n        9.557350097866799\n      ],\n      \"index\": 3,\n      \"length\": 9.468272503224146,\n      \"mid\": [\n        9.804716452932912,\n        0.7830210806508733,\n        12.998808715973075\n      ],\n      \"name\": \"F2:+y|F2:+z\",\n      \"start\": [\n        12.997045612555914,\n        1.397385113867617,\n        16.44026733407935\n      ]\n    },\n    {\n      \"end\": [\n        12.997045612555914,\n        1.397385113867617,\n        16.44026733407935\n      ],\n      \"index\": 4,\n      \"length\": 13.015417336997174,\n      \"mid\": [\n        14.771636226453616,\n        2.5287669240154207,\n        10.282258283518892\n      ],\n      \"name\": \"F2:+x|F2:+y\",\n      \"start\": [\n        16.546226840351316,\n        3.660148734163224,\n        4.1242492329584355\n      ]\n    },\n    {\n      \"end\": [\n        10.161568521105313,\n        2.431420667729737,\n        -2.758668003254117\n      ],\n      \"index\": 5,\n      \"length\": 9.468272503224146,\n      \"mid\": [\n        13.353897680728315,\n        3.0457847009464807,\n        0.6827906148521596\n      ],\n      \"name\": \"F2:+y|F2:-z\",\n      \"start\": [\n        16.546226840351316,\n        3.660148734163224,\n        4.1242492329584355\n      ]\n    },\n    {\n      \"end\": [\n        6.61238729330991,\n        0.16865704743412957,\n        9.557350097866799\n      ],\n      \"index\": 6,\n      \"length\": 13.015417336997174,\n      \"mid\": [\n        8.386977907207612,\n        1.3000388575819335,\n        3.3993410473063403\n      ],\n      \"name\": \"F2:+y|F2:-x\",\n      \"start\": [\n        10.161568521105313,\n        2.431420667729737,\n        -2.7586680032541167\n      ]\n    },\n    {\n      \"end\": [\n        14.0,\n        1.0,\n        -5.0\n      ],\n      \"index\": 7,\n      \"length\": 4.669699183653096,\n      \"mid\": [\n        12.080784260552656,\n        1.7157103338648687,\n        -3.879334001627058\n      ],\n      \"name\": \"F2:-x|F2:-z\",\n      \"start\": [\n        10.161568521105313,\n        2.431420667729737,\n        -2.7586680032541167\n      ]\n    },\n    {\n      \"end\": [\n        10.450818772204599,\n        -1.2627636202956074,\n        7.316018101120916\n      ],\n      \"index\": 8,\n      \"length\": 13.015417336997174,\n      \"mid\": [\n        12.2254093861023,\n        -0.1313818101478037,\n        1.1580090505604579\n      ],\n      \"name\": \"F2:-x|F2:-y\",\n      \"start\": [\n        14.0,\n        1.0,\n        -5.0\n      ]\n    },\n    {\n      \"end\": [\n        20.384658319246,\n        2.228728066433488,\n        1.8829172362125526\n      ],\n      \"index\": 9,\n      \"length\": 9.468272503224144,\n      \"mid\": [\n        17.192329159623,\n        1.6143640332167442,\n        -1.5585413818937233\n      ],\n      \"name\": \"F2:-y|F2:-z\",\n      \"start\": [\n        14.0,\n        1.0,\n        -5.0\n      ]\n    },\n    {\n      \"end\": [\n        16.8354770914506,\n        -0.03403555386211954,\n        14.19893533733347\n      ],\n      \"index\": 10,\n      \"length\": 13.015417336997176,\n      \"mid\": [\n        18.6100677053483,\n        1.0973462562856842,\n        8.040926286773011\n      ],\n      \"name\": \"F2:+x|F2:-y\",\n      \"start\": [\n        20.384658319246,\n        2.228728066433488,\n        1.8829172362125526\n      ]\n    },\n    {\n      \"end\": [\n        16.546226840351316,\n        3.660148734163224,\n        4.1242492329584355\n      ],\n      \"index\": 11,\n      \"length\": 4.669699183653092,\n      \"mid\": [\n        18.46544257979866,\n        2.9444384002983557,\n        3.003583234585494\n      ],\n      \"name\": \"F2:+x|F2:-z\",\n      \"start\": [\n        20.384658319246,\n        2.228728066433488,\n        1.8829172362125526\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 376,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 376,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Box2\",\n        \"Move1\",\n        \"Move2\",\n        \"Move3\",\n        \"Move4\",\n        \"Scale1\"\n      ],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 377,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.scale",
+          "params": {
+            "bodies": [
+              "Stock"
+            ],
+            "about": {
+              "type": "vertex",
+              "at": [
+                16.8354770914506,
+                -0.034035553862120205,
+                14.198935337333467
+              ],
+              "edges": [
+                "F2:+z|F2:-y",
+                "F2:+x|F2:+z",
+                "F2:+x|F2:-y"
+              ]
+            },
+            "factor": "second_n"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 377,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sentinel\",\n    \"Stock\"\n  ],\n  \"changed_bodies\": [\n    \"Stock\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 8,\n  \"ms\": 0.544139,\n  \"name\": \"Scale2\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 378,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 378,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Box2\",\n        \"Move1\",\n        \"Move2\",\n        \"Move3\",\n        \"Move4\",\n        \"Scale1\",\n        \"Scale2\"\n      ],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 379,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Stock"
+            ],
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "angle": "middle_deg",
+            "origin": [
+              "((2 mm + ((position_mm + -2 mm) * first_n)) + ((((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * sin(ry_deg)) + (((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * cos(ry_deg))) * cos(rz_deg)) + (-(((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * cos(rx_deg)) + (-(((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * sin(rx_deg)))) * sin(rz_deg)))) * first_n) * (1 + (-second_n))))",
+              "(1 mm + ((((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * sin(ry_deg)) + (((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * cos(ry_deg))) * sin(rz_deg)) + (((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * cos(rx_deg)) + (-(((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * sin(rx_deg)))) * cos(rz_deg))) * 0.5) * (1 + (-second_n))))",
+              "(-5 mm + ((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * cos(ry_deg)) + (-(((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * sin(ry_deg)))) * 2) * (1 + (-second_n))))"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 379,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sentinel\",\n    \"Stock\"\n  ],\n  \"changed_bodies\": [\n    \"Stock\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 9,\n  \"ms\": 0.092186,\n  \"name\": \"Move5\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 380,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 380,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Box2\",\n        \"Move1\",\n        \"Move2\",\n        \"Move3\",\n        \"Move4\",\n        \"Scale1\",\n        \"Scale2\",\n        \"Move5\"\n      ],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 381,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.scale",
+          "params": {
+            "bodies": [
+              "Stock"
+            ],
+            "about": "centre",
+            "factors": [
+              0.8,
+              "third_n",
+              1.25
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 381,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sentinel\",\n    \"Stock\"\n  ],\n  \"changed_bodies\": [\n    \"Stock\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 10,\n  \"ms\": 0.29621200000000003,\n  \"name\": \"Scale3\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 382,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 382,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Box2\",\n        \"Move1\",\n        \"Move2\",\n        \"Move3\",\n        \"Move4\",\n        \"Scale1\",\n        \"Scale2\",\n        \"Move5\",\n        \"Scale3\"\n      ],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 383,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "solid.move",
+          "params": {
+            "bodies": [
+              "Stock"
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "angle": "last_deg",
+            "origin": [
+              "(((2 mm + ((position_mm + -2 mm) * first_n)) + ((((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * sin(ry_deg)) + (((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * cos(ry_deg))) * cos(rz_deg)) + (-(((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * cos(rx_deg)) + (-(((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * sin(rx_deg)))) * sin(rz_deg)))) * first_n) * (1 + (-second_n)))) + ((((((((((-(-(width_mm * 0.5))) * sin(rx_deg)) + ((-(-(height_mm * 0.5))) * cos(rx_deg))) * cos(ry_deg)) + (-((-(-(length_mm * 0.5))) * sin(ry_deg)))) * 2) * second_n) * sin(middle_deg)) + ((((((((((-(-(width_mm * 0.5))) * sin(rx_deg)) + ((-(-(height_mm * 0.5))) * cos(rx_deg))) * sin(ry_deg)) + ((-(-(length_mm * 0.5))) * cos(ry_deg))) * cos(rz_deg)) + (-((((-(-(width_mm * 0.5))) * cos(rx_deg)) + (-((-(-(height_mm * 0.5))) * sin(rx_deg)))) * sin(rz_deg)))) * first_n) * second_n) * cos(middle_deg))) * 0.19999999999999996))",
+              "((1 mm + ((((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * sin(ry_deg)) + (((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * cos(ry_deg))) * sin(rz_deg)) + (((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * cos(rx_deg)) + (-(((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * sin(rx_deg)))) * cos(rz_deg))) * 0.5) * (1 + (-second_n)))) + ((((((((((-(-(width_mm * 0.5))) * sin(rx_deg)) + ((-(-(height_mm * 0.5))) * cos(rx_deg))) * sin(ry_deg)) + ((-(-(length_mm * 0.5))) * cos(ry_deg))) * sin(rz_deg)) + ((((-(-(width_mm * 0.5))) * cos(rx_deg)) + (-((-(-(height_mm * 0.5))) * sin(rx_deg)))) * cos(rz_deg))) * 0.5) * second_n) * (1 + (-third_n))))",
+              "((-5 mm + ((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * cos(ry_deg)) + (-(((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * sin(ry_deg)))) * 2) * (1 + (-second_n)))) + ((((((((((-(-(width_mm * 0.5))) * sin(rx_deg)) + ((-(-(height_mm * 0.5))) * cos(rx_deg))) * cos(ry_deg)) + (-((-(-(length_mm * 0.5))) * sin(ry_deg)))) * 2) * second_n) * cos(middle_deg)) + (-((((((((((-(-(width_mm * 0.5))) * sin(rx_deg)) + ((-(-(height_mm * 0.5))) * cos(rx_deg))) * sin(ry_deg)) + ((-(-(length_mm * 0.5))) * cos(ry_deg))) * cos(rz_deg)) + (-((((-(-(width_mm * 0.5))) * cos(rx_deg)) + (-((-(-(height_mm * 0.5))) * sin(rx_deg)))) * sin(rz_deg)))) * first_n) * second_n) * sin(middle_deg)))) * -0.25))"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 383,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    \"Sentinel\",\n    \"Stock\"\n  ],\n  \"changed_bodies\": [\n    \"Stock\"\n  ],\n  \"created_bodies\": [],\n  \"feature\": 11,\n  \"ms\": 0.130751,\n  \"name\": \"Move6\",\n  \"removed_bodies\": [],\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 384,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 384,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"rx_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      -2.0\n    ],\n    \"rotate_axis\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d12\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"rx_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d13\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 385,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 385,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"ry_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      -2.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"ry_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 386,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 386,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"rz_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      -2.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d18\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d19\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d20\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"rz_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d21\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move4\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 387,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 387,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"1\",\n    \"factors\": [\n      \"first_n\",\n      \"0.5\",\n      \"2.0\"\n    ],\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d22\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"first_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d23\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"0.5\",\n      \"label\": \"Y scale\",\n      \"param\": \"d24\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"2.0\",\n      \"label\": \"Z scale\",\n      \"param\": \"d25\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 388,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 8
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 388,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"about\": {\n      \"at\": {\n        \"at\": [\n          16.8354770914506,\n          -0.034035553862120205,\n          14.198935337333467\n        ],\n        \"edges\": [\n          \"F2:+z|F2:-y\",\n          \"F2:+x|F2:+z\",\n          \"F2:+x|F2:-y\"\n        ],\n        \"type\": \"vertex\"\n      },\n      \"type\": \"pick\"\n    },\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"second_n\",\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 8,\n  \"inputs\": [\n    {\n      \"expression\": \"second_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d26\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 389,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 9
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 389,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"middle_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"((2 mm + ((position_mm + -2 mm) * first_n)) + ((((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * sin(ry_deg)) + (((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * cos(ry_deg))) * cos(rz_deg)) + (-(((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * cos(rx_deg)) + (-(((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * sin(rx_deg)))) * sin(rz_deg)))) * first_n) * (1 + (-second_n))))\",\n      \"(1 mm + ((((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * sin(ry_deg)) + (((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * cos(ry_deg))) * sin(rz_deg)) + (((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * cos(rx_deg)) + (-(((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * sin(rx_deg)))) * cos(rz_deg))) * 0.5) * (1 + (-second_n))))\",\n      \"(-5 mm + ((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * cos(ry_deg)) + (-(((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * sin(ry_deg)))) * 2) * (1 + (-second_n))))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 9,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d27\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d28\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d29\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"middle_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d30\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move5\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 390,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 10
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 390,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"about\": {\n      \"type\": \"centre\"\n    },\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"1\",\n    \"factors\": [\n      \"0.8\",\n      \"third_n\",\n      \"1.25\"\n    ],\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 10,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d31\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"0.8\",\n      \"label\": \"X scale\",\n      \"param\": \"d32\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"third_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d33\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"1.25\",\n      \"label\": \"Z scale\",\n      \"param\": \"d34\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 391,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 11
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 391,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(((2 mm + ((position_mm + -2 mm) * first_n)) + ((((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * sin(ry_deg)) + (((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * cos(ry_deg))) * cos(rz_deg)) + (-(((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * cos(rx_deg)) + (-(((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * sin(rx_deg)))) * sin(rz_deg)))) * first_n) * (1 + (-second_n)))) + ((((((((((-(-(width_mm * 0.5))) * sin(rx_deg)) + ((-(-(height_mm * 0.5))) * cos(rx_deg))) * cos(ry_deg)) + (-((-(-(length_mm * 0.5))) * sin(ry_deg)))) * 2) * second_n) * sin(middle_deg)) + ((((((((((-(-(width_mm * 0.5))) * sin(rx_deg)) + ((-(-(height_mm * 0.5))) * cos(rx_deg))) * sin(ry_deg)) + ((-(-(length_mm * 0.5))) * cos(ry_deg))) * cos(rz_deg)) + (-((((-(-(width_mm * 0.5))) * cos(rx_deg)) + (-((-(-(height_mm * 0.5))) * sin(rx_deg)))) * sin(rz_deg)))) * first_n) * second_n) * cos(middle_deg))) * 0.19999999999999996))\",\n      \"((1 mm + ((((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * sin(ry_deg)) + (((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * cos(ry_deg))) * sin(rz_deg)) + (((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * cos(rx_deg)) + (-(((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * sin(rx_deg)))) * cos(rz_deg))) * 0.5) * (1 + (-second_n)))) + ((((((((((-(-(width_mm * 0.5))) * sin(rx_deg)) + ((-(-(height_mm * 0.5))) * cos(rx_deg))) * sin(ry_deg)) + ((-(-(length_mm * 0.5))) * cos(ry_deg))) * sin(rz_deg)) + ((((-(-(width_mm * 0.5))) * cos(rx_deg)) + (-((-(-(height_mm * 0.5))) * sin(rx_deg)))) * cos(rz_deg))) * 0.5) * second_n) * (1 + (-third_n))))\",\n      \"((-5 mm + ((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * cos(ry_deg)) + (-(((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * sin(ry_deg)))) * 2) * (1 + (-second_n)))) + ((((((((((-(-(width_mm * 0.5))) * sin(rx_deg)) + ((-(-(height_mm * 0.5))) * cos(rx_deg))) * cos(ry_deg)) + (-((-(-(length_mm * 0.5))) * sin(ry_deg)))) * 2) * second_n) * cos(middle_deg)) + (-((((((((((-(-(width_mm * 0.5))) * sin(rx_deg)) + ((-(-(height_mm * 0.5))) * cos(rx_deg))) * sin(ry_deg)) + ((-(-(length_mm * 0.5))) * cos(ry_deg))) * cos(rz_deg)) + (-((((-(-(width_mm * 0.5))) * cos(rx_deg)) + (-((-(-(height_mm * 0.5))) * sin(rx_deg)))) * sin(rz_deg)))) * first_n) * second_n) * sin(middle_deg)))) * -0.25))\"\n    ],\n    \"rotate_axis\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 11,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d35\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d36\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d37\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d38\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move6\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 392,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 392,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          71.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          69.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Sentinel\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          21.730455396896755,\n          12.95075891953532,\n          11.967853269090483\n        ],\n        \"min\": [\n          13.801330504279571,\n          0.7116872279943992,\n          -2.0617050482463632\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 145.79999999999995\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"volume_mm3\": 153.79999999999995\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 393,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.edges",
+          "params": {
+            "body": "Stock"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 393,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Stock\",\n  \"edges\": [\n    {\n      \"end\": [\n        16.513268154672218,\n        6.781969432071156,\n        8.340787327304936\n      ],\n      \"index\": 0,\n      \"length\": 3.9621617229852015,\n      \"mid\": [\n        15.753796402608128,\n        8.37624116402172,\n        9.238663533856995\n      ],\n      \"name\": \"F2:+z|F2:-x\",\n      \"start\": [\n        14.994324650544035,\n        9.970512895972282,\n        10.136539740409054\n      ]\n    },\n    {\n      \"end\": [\n        21.730455396896755,\n        9.762215455634193,\n        10.172100855986361\n      ],\n      \"index\": 1,\n      \"length\": 6.281291134928024,\n      \"mid\": [\n        19.121861775784488,\n        8.272092443852674,\n        9.25644409164565\n      ],\n      \"name\": \"F2:+z|F2:-y\",\n      \"start\": [\n        16.513268154672218,\n        6.781969432071156,\n        8.340787327304936\n      ]\n    },\n    {\n      \"end\": [\n        20.211511892768574,\n        12.95075891953532,\n        11.967853269090483\n      ],\n      \"index\": 2,\n      \"length\": 3.9621617229852024,\n      \"mid\": [\n        20.970983644832664,\n        11.356487187584756,\n        11.069977062538422\n      ],\n      \"name\": \"F2:+x|F2:+z\",\n      \"start\": [\n        21.730455396896755,\n        9.762215455634193,\n        10.172100855986361\n      ]\n    },\n    {\n      \"end\": [\n        14.994324650544035,\n        9.970512895972282,\n        10.136539740409054\n      ],\n      \"index\": 3,\n      \"length\": 6.281291134928026,\n      \"mid\": [\n        17.602918271656304,\n        11.460635907753801,\n        11.05219650474977\n      ],\n      \"name\": \"F2:+y|F2:+z\",\n      \"start\": [\n        20.211511892768574,\n        12.95075891953532,\n        11.967853269090483\n      ]\n    },\n    {\n      \"end\": [\n        20.211511892768574,\n        12.95075891953532,\n        11.967853269090483\n      ],\n      \"index\": 4,\n      \"length\": 12.103033036952153,\n      \"mid\": [\n        19.615014819636343,\n        9.91561781749694,\n        6.766607081314835\n      ],\n      \"name\": \"F2:+x|F2:+y\",\n      \"start\": [\n        19.01851774650411,\n        6.880476715458561,\n        1.5653608935391832\n      ]\n    },\n    {\n      \"end\": [\n        13.801330504279571,\n        3.9002306918955254,\n        -0.2659526351422432\n      ],\n      \"index\": 5,\n      \"length\": 6.281291134928024,\n      \"mid\": [\n        16.40992412539184,\n        5.390353703677043,\n        0.6497041291984702\n      ],\n      \"name\": \"F2:+y|F2:-z\",\n      \"start\": [\n        19.01851774650411,\n        6.880476715458561,\n        1.5653608935391832\n      ]\n    },\n    {\n      \"end\": [\n        14.994324650544035,\n        9.970512895972282,\n        10.136539740409054\n      ],\n      \"index\": 6,\n      \"length\": 12.103033036952148,\n      \"mid\": [\n        14.397827577411803,\n        6.935371793933904,\n        4.935293552633405\n      ],\n      \"name\": \"F2:+y|F2:-x\",\n      \"start\": [\n        13.801330504279571,\n        3.9002306918955254,\n        -0.2659526351422432\n      ]\n    },\n    {\n      \"end\": [\n        15.320274008407752,\n        0.7116872279943993,\n        -2.0617050482463632\n      ],\n      \"index\": 7,\n      \"length\": 3.9621617229852015,\n      \"mid\": [\n        14.560802256343662,\n        2.305958959944962,\n        -1.1638288416943032\n      ],\n      \"name\": \"F2:-x|F2:-z\",\n      \"start\": [\n        13.801330504279571,\n        3.9002306918955254,\n        -0.2659526351422432\n      ]\n    },\n    {\n      \"end\": [\n        16.513268154672218,\n        6.781969432071156,\n        8.340787327304936\n      ],\n      \"index\": 8,\n      \"length\": 12.10303303695215,\n      \"mid\": [\n        15.916771081539984,\n        3.7468283300327774,\n        3.1395411395292854\n      ],\n      \"name\": \"F2:-x|F2:-y\",\n      \"start\": [\n        15.320274008407752,\n        0.7116872279943992,\n        -2.0617050482463632\n      ]\n    },\n    {\n      \"end\": [\n        20.53746125063229,\n        3.691933251557437,\n        -0.2303915195649351\n      ],\n      \"index\": 9,\n      \"length\": 6.281291134928026,\n      \"mid\": [\n        17.92886762952002,\n        2.201810239775918,\n        -1.1460482839056492\n      ],\n      \"name\": \"F2:-y|F2:-z\",\n      \"start\": [\n        15.320274008407752,\n        0.7116872279943992,\n        -2.0617050482463632\n      ]\n    },\n    {\n      \"end\": [\n        21.730455396896755,\n        9.762215455634193,\n        10.172100855986361\n      ],\n      \"index\": 10,\n      \"length\": 12.103033036952148,\n      \"mid\": [\n        21.133958323764524,\n        6.727074353595816,\n        4.9708546682107135\n      ],\n      \"name\": \"F2:+x|F2:-y\",\n      \"start\": [\n        20.53746125063229,\n        3.691933251557437,\n        -0.2303915195649352\n      ]\n    },\n    {\n      \"end\": [\n        19.01851774650411,\n        6.880476715458561,\n        1.5653608935391832\n      ],\n      \"index\": 11,\n      \"length\": 3.962161722985199,\n      \"mid\": [\n        19.7779894985682,\n        5.286204983507998,\n        0.6674846869871238\n      ],\n      \"name\": \"F2:+x|F2:-z\",\n      \"start\": [\n        20.53746125063229,\n        3.691933251557437,\n        -0.2303915195649352\n      ]\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 394,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 394,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Sentinel\",\n        \"Stock\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Box2\",\n        \"Move1\",\n        \"Move2\",\n        \"Move3\",\n        \"Move4\",\n        \"Scale1\",\n        \"Scale2\",\n        \"Move5\",\n        \"Scale3\",\n        \"Move6\"\n      ],\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 395,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 395,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"rx_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      -2.0\n    ],\n    \"rotate_axis\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 4,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d10\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d12\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"rx_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d13\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 396,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 5
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 396,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"ry_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      -2.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 5,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d14\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d15\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d16\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"ry_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d17\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 397,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 397,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"rz_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"position_mm\",\n      3.0,\n      -2.0\n    ],\n    \"rotate_axis\": [\n      0.0,\n      0.0,\n      1.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d18\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d19\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d20\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"rz_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d21\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move4\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 398,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 398,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"1\",\n    \"factors\": [\n      \"first_n\",\n      \"0.5\",\n      \"2.0\"\n    ],\n    \"origin\": [\n      2.0,\n      -1.0,\n      1.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d22\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"first_n\",\n      \"label\": \"X scale\",\n      \"param\": \"d23\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"0.5\",\n      \"label\": \"Y scale\",\n      \"param\": \"d24\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"2.0\",\n      \"label\": \"Z scale\",\n      \"param\": \"d25\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 399,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 8
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 399,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"about\": {\n      \"at\": {\n        \"at\": [\n          16.8354770914506,\n          -0.034035553862120205,\n          14.198935337333467\n        ],\n        \"edges\": [\n          \"F2:+z|F2:-y\",\n          \"F2:+x|F2:+z\",\n          \"F2:+x|F2:-y\"\n        ],\n        \"type\": \"vertex\"\n      },\n      \"type\": \"pick\"\n    },\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"second_n\",\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 8,\n  \"inputs\": [\n    {\n      \"expression\": \"second_n\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d26\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale2\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 400,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 9
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 400,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"middle_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"((2 mm + ((position_mm + -2 mm) * first_n)) + ((((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * sin(ry_deg)) + (((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * cos(ry_deg))) * cos(rz_deg)) + (-(((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * cos(rx_deg)) + (-(((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * sin(rx_deg)))) * sin(rz_deg)))) * first_n) * (1 + (-second_n))))\",\n      \"(1 mm + ((((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * sin(ry_deg)) + (((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * cos(ry_deg))) * sin(rz_deg)) + (((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * cos(rx_deg)) + (-(((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * sin(rx_deg)))) * cos(rz_deg))) * 0.5) * (1 + (-second_n))))\",\n      \"(-5 mm + ((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * cos(ry_deg)) + (-(((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * sin(ry_deg)))) * 2) * (1 + (-second_n))))\"\n    ],\n    \"rotate_axis\": [\n      0.0,\n      1.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 9,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d27\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d28\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d29\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"middle_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d30\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move5\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 401,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 10
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 401,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"about\": {\n      \"type\": \"centre\"\n    },\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"factor\": \"1\",\n    \"factors\": [\n      \"0.8\",\n      \"third_n\",\n      \"1.25\"\n    ],\n    \"origin\": [\n      0.0,\n      0.0,\n      0.0\n    ]\n  },\n  \"error\": null,\n  \"id\": 10,\n  \"inputs\": [\n    {\n      \"expression\": \"1\",\n      \"label\": \"Scale factor\",\n      \"param\": \"d31\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"0.8\",\n      \"label\": \"X scale\",\n      \"param\": \"d32\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"third_n\",\n      \"label\": \"Y scale\",\n      \"param\": \"d33\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"1.25\",\n      \"label\": \"Z scale\",\n      \"param\": \"d34\",\n      \"unit\": \"\"\n    }\n  ],\n  \"name\": \"Scale3\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"scale\",\n  \"type_name\": \"ScaleFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 402,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 11
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 402,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"angle\": \"last_deg\",\n    \"bodies\": [\n      \"Stock\"\n    ],\n    \"origin\": [\n      \"(((2 mm + ((position_mm + -2 mm) * first_n)) + ((((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * sin(ry_deg)) + (((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * cos(ry_deg))) * cos(rz_deg)) + (-(((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * cos(rx_deg)) + (-(((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * sin(rx_deg)))) * sin(rz_deg)))) * first_n) * (1 + (-second_n)))) + ((((((((((-(-(width_mm * 0.5))) * sin(rx_deg)) + ((-(-(height_mm * 0.5))) * cos(rx_deg))) * cos(ry_deg)) + (-((-(-(length_mm * 0.5))) * sin(ry_deg)))) * 2) * second_n) * sin(middle_deg)) + ((((((((((-(-(width_mm * 0.5))) * sin(rx_deg)) + ((-(-(height_mm * 0.5))) * cos(rx_deg))) * sin(ry_deg)) + ((-(-(length_mm * 0.5))) * cos(ry_deg))) * cos(rz_deg)) + (-((((-(-(width_mm * 0.5))) * cos(rx_deg)) + (-((-(-(height_mm * 0.5))) * sin(rx_deg)))) * sin(rz_deg)))) * first_n) * second_n) * cos(middle_deg))) * 0.19999999999999996))\",\n      \"((1 mm + ((((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * sin(ry_deg)) + (((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * cos(ry_deg))) * sin(rz_deg)) + (((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * cos(rx_deg)) + (-(((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * sin(rx_deg)))) * cos(rz_deg))) * 0.5) * (1 + (-second_n)))) + ((((((((((-(-(width_mm * 0.5))) * sin(rx_deg)) + ((-(-(height_mm * 0.5))) * cos(rx_deg))) * sin(ry_deg)) + ((-(-(length_mm * 0.5))) * cos(ry_deg))) * sin(rz_deg)) + ((((-(-(width_mm * 0.5))) * cos(rx_deg)) + (-((-(-(height_mm * 0.5))) * sin(rx_deg)))) * cos(rz_deg))) * 0.5) * second_n) * (1 + (-third_n))))\",\n      \"((-5 mm + ((((((((-(-(width_mm * 0.5))) + (-(width_mm * 0.5))) * sin(rx_deg)) + (((-(-(height_mm * 0.5))) + (height_mm * 0.5)) * cos(rx_deg))) * cos(ry_deg)) + (-(((-(-(length_mm * 0.5))) + (length_mm * 0.5)) * sin(ry_deg)))) * 2) * (1 + (-second_n)))) + ((((((((((-(-(width_mm * 0.5))) * sin(rx_deg)) + ((-(-(height_mm * 0.5))) * cos(rx_deg))) * cos(ry_deg)) + (-((-(-(length_mm * 0.5))) * sin(ry_deg)))) * 2) * second_n) * cos(middle_deg)) + (-((((((((((-(-(width_mm * 0.5))) * sin(rx_deg)) + ((-(-(height_mm * 0.5))) * cos(rx_deg))) * sin(ry_deg)) + ((-(-(length_mm * 0.5))) * cos(ry_deg))) * cos(rz_deg)) + (-((((-(-(width_mm * 0.5))) * cos(rx_deg)) + (-((-(-(height_mm * 0.5))) * sin(rx_deg)))) * sin(rz_deg)))) * first_n) * second_n) * sin(middle_deg)))) * -0.25))\"\n    ],\n    \"rotate_axis\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"translate\": [\n      \"0\",\n      \"0\",\n      \"0\"\n    ]\n  },\n  \"error\": null,\n  \"id\": 11,\n  \"inputs\": [\n    {\n      \"expression\": \"0\",\n      \"label\": \"X distance\",\n      \"param\": \"d35\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Y distance\",\n      \"param\": \"d36\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"0\",\n      \"label\": \"Z distance\",\n      \"param\": \"d37\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"last_deg\",\n      \"label\": \"Angle\",\n      \"param\": \"d38\",\n      \"unit\": \"deg\"\n    }\n  ],\n  \"name\": \"Move6\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"move\",\n  \"type_name\": \"MoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 403,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-3/examples/repeated_pivot_True_True/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 403,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 26562,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-3/examples/repeated_pivot_True_True/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
