@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index, follow" />
+  <link rel="icon shortcut" href="/lib.py.cad.cbpf/dev/history/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/lib.py.cad.cbpf/dev/history/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/lib.py.cad.cbpf/dev/history/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/lib.py.cad.cbpf/dev/history/site.webmanifest" rel="manifest" />
+<title>Model Authoring Guide – CBPF history</title>
+  <meta name="description" content="1. Purpose and reading order This handbook explains how to turn mechanical design intent into a maintainable parametric CBPF model. It is for model designers and agents writing models, not for developers implementing the CAD adapter.
+Start with the design method in chapters 2–5. Use chapters 6–12 to choose the construction appropriate to the part. Chapter 13 explains how to establish that the resulting model works." /><link rel="canonical" href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0186/model-authoring/" itemprop="url" />
+
+<meta property="og:title" content="Model Authoring Guide">
+<meta
+  property="og:description"
+  content="
+    
+      1. Purpose and reading order
+    This handbook explains how to turn mechanical design intent into a
+maintainable parametric CBPF model. It is for model designers and agents
+writing models, not for developers implementing the CAD adapter.
+Start with the design method in chapters 2–5. Use chapters 6–12 to choose
+the construction appropriate to the part. Chapter 13 explains how to
+establish that the resulting model works.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/history/step0186/model-authoring/"><meta property="article:section" content="step0186">
+
+
+
+
+	<meta itemprop="name" content="Model Authoring Guide">
+	<meta itemprop="description" content="1. Purpose and reading order This handbook explains how to turn mechanical design intent into a maintainable parametric CBPF model. It is for model designers and agents writing models, not for developers implementing the CAD adapter.
+Start with the design method in chapters 2–5. Use chapters 6–12 to choose the construction appropriate to the part. Chapter 13 explains how to establish that the resulting model works.">
+	<meta itemprop="wordCount" content="3183">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Model Authoring Guide">
+	<meta name="twitter:description" content="1. Purpose and reading order This handbook explains how to turn mechanical design intent into a maintainable parametric CBPF model. It is for model designers and agents writing models, not for developers implementing the CAD adapter.
+Start with the design method in chapters 2–5. Use chapters 6–12 to choose the construction appropriate to the part. Chapter 13 explains how to establish that the resulting model works.">
+
+    <link rel="preload" href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" as="style" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
+    <link href="/lib.py.cad.cbpf/dev/history/css/compiled/main.min.7eb6bb4d3cb98c206c208dbe0aba3090321a04c7a5362cc141fc40d46d9faf91.css" rel="stylesheet" integrity="sha256-fra7TTy5jCBsII2&#43;CrowkDIaBMelNizBQfxA1G2fr5E=" />
+
+  
+
+
+
+
+
+
+<script src="/lib.py.cad.cbpf/dev/history/js/main-head.min.2af169268bdbd71475da0b4c30f443604e43a5b3abd3fa24691aada97fab46cf.js" integrity="sha256-KvFpJovb1xR12gtMMPRDYE5DpbOr0/okaRqtqX&#43;rRs8="></script>
+
+  
+  
+  </head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-1 hx:md:gap-2 hx:h-[var(--hextra-navbar-height)] hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/lib.py.cad.cbpf/dev/history/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">CBPF history</span>
+</a>
+<a
+  title=""
+  href="/lib.py.cad.cbpf/dev/history/"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">History overview</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current stable documentation</span>
+</a><a
+  title=""
+  href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+  target="_blank" rel="noreferrer"
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Current development documentation</span>
+</a><button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-1 hx:rounded-sm hx:p-1 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    <aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-[var(--hextra-navbar-height)] hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] hx:md:hidden hx:xl:block">
+  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--hextra-navbar-height)-var(--menu-height))]">
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      
+      
+              <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:ltr:pr-8 hx:rtl:pl-8 hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/lib.py.cad.cbpf/dev/history/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">History overview</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="true"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current stable documentation</span>
+    </a>
+  </div></li><li><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:hextra-focus-visible-inset hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="https://brainboxemb.github.io/lib.py.cad.cbpf/dev/"
+      target="_blank" rel="noreferrer"
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Current development documentation</span>
+    </a>
+  </div></li>
+    </ul>
+
+    <div class="hx:max-xl:hidden hx:h-0 hx:w-64 hx:shrink-0"></div></div>
+  
+  
+    <div class="hx:md:hidden  hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:shadow-[0_-12px_16px_#fff] hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:dark:shadow-[0_-12px_16px_#111] hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:shadow-none hx:border-t" data-toggle-animation="show"><div class="hx:flex hx:grow hx:flex-col"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div></div></aside>
+    
+<nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
+    <div class="hextra-scrollbar hx:sticky hx:top-[var(--hextra-navbar-height)] hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--hextra-navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#1-purpose-and-reading-order">1. Purpose and reading order
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#2-modeling-principles">2. Modeling principles
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#design-before-coding">Design before coding
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#express-intent-not-the-cad-command-stream">Express intent, not the CAD command stream
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#3-model-structure">3. Model structure
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#a-small-standalone-model">A small standalone model
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#functions-classes-and-reuse">Functions, classes and reuse
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#reusable-files-and-host-setup">Reusable files and host setup
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#4-parameters-and-units">4. Parameters and units
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#independent-inputs-and-derived-values">Independent inputs and derived values
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#keep-saved-edits-associative">Keep saved edits associative
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#5-coordinate-systems-and-references">5. Coordinate systems and references
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#standard-sketch-planes">Standard sketch planes
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#references-and-placement">References and placement
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#positioning-a-single-sketch">Positioning a single sketch
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#6-sketch-modeling">6. Sketch modeling
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#choose-a-profile">Choose a profile
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#curves-dimensions-and-repetition">Curves, dimensions and repetition
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#7-solid-modeling">7. Solid modeling
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#choose-the-material-producing-operation">Choose the material-producing operation
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#extrusion-direction-and-extent">Extrusion direction and extent
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#revolution-and-composition">Revolution and composition
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#8-feature-modeling">8. Feature modeling
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#manufacturing-features">Manufacturing features
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#edge-selection-and-finishing-order">Edge selection and finishing order
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#9-repetition-and-symmetry">9. Repetition and symmetry
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#repeat-an-applied-operation-not-a-body">Repeat an applied operation, not a body
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#10-components-and-assemblies">10. Components and assemblies
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#physical-identity">Physical identity
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#appearance-drawings-and-exploded-views">Appearance, drawings and exploded views
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#11-configurations-and-feature-suppression">11. Configurations and feature suppression
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#12-specialized-modeling">12. Specialized modeling
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#sheet-metal">Sheet metal
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#plastic-parts">Plastic parts
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#manufacturing-compensation">Manufacturing compensation
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#13-model-verification">13. Model verification
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#establish-independent-expectations">Establish independent expectations
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#check-the-selected-revision">Check the selected revision
+        </a>
+      </li></ul>
+      <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
+        <button id="backToTop" tabindex="-1" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
+          <span>Scroll to top</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:inline hx:ltr:ml-1 hx:rtl:mr-1 hx:h-3.5 hx:w-3.5 hx:rounded-full hx:border hx:border-gray-500 hx:hover:border-gray-900 hx:dark:border-gray-400 hx:dark:hover:border-gray-100 hx:contrast-more:border-gray-800 hx:contrast-more:dark:border-gray-50">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--hextra-navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8 hx:pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+      <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-4 hx:md:px-12">
+        
+        
+        <br class="hx:mt-1.5 hx:text-sm" />
+        <h1 class="hx:text-center hx:mt-2 hx:text-4xl hx:font-bold hx:tracking-tight hx:text-slate-900 hx:dark:text-slate-100">Model Authoring Guide</h1>
+        <div class="hx:mb-16"></div>
+        <div class="content">
+          <nav class="forge-history-nav" aria-label="Step documentation">
+      <a href="/lib.py.cad.cbpf/dev/history/">History overview</a>
+      <a href="/lib.py.cad.cbpf/dev/history/step0186/">step0186 overview</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0186/api/">API Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0186/cheatsheet/">Cheatsheet</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0186/concepts/">Developer Concepts</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0186/reference/">Developer Reference</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0186/model-authoring/" aria-current="page">Model Authoring Guide</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0186/modeling-guide/">Modeling Guide</a>
+        <a href="/lib.py.cad.cbpf/dev/history/step0186/specifications/">Specifications</a>
+    </nav>
+          <h2 data-hextra-search-id="1-purpose-and-reading-order">1. Purpose and reading order<span class="hx:absolute hx:-mt-20" id="1-purpose-and-reading-order"></span>
+    <a href="#1-purpose-and-reading-order" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>This handbook explains how to turn mechanical design intent into a
+maintainable parametric CBPF model. It is for model designers and agents
+writing models, not for developers implementing the CAD adapter.</p>
+<p>Start with the design method in chapters 2–5. Use chapters 6–12 to choose
+the construction appropriate to the part. Chapter 13 explains how to
+establish that the resulting model works.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Resource</th>
+					<th>Use it to answer</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>This guide</td>
+					<td>How should I construct the model?</td>
+			</tr>
+			<tr>
+					<td><a href="../../api/modeling/">Public API</a></td>
+					<td>Which operations, arguments and limitations apply?</td>
+			</tr>
+			<tr>
+					<td><a href="../../examples/">Examples</a></td>
+					<td>What does an executable model look like?</td>
+			</tr>
+			<tr>
+					<td><a href="specifications/">Specifications</a></td>
+					<td>What behavior is required?</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/docs/dhf/verification/authoring.md" target="_blank" rel="noopener">Verification</a></td>
+					<td>How is that behavior checked?</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></td>
+					<td>What changed between revisions?</td>
+			</tr>
+	</tbody>
+</table>
+<p>Use the API, examples and evidence for the <strong>same revision</strong> as the
+installed library. SolidCraft is the established CAD backend; MitCAD is
+experimental. The API can describe an operation without establishing
+that every combination is supported by a particular backend.</p>
+<h2 data-hextra-search-id="2-modeling-principles">2. Modeling principles<span class="hx:absolute hx:-mt-20" id="2-modeling-principles"></span>
+    <a href="#2-modeling-principles" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="design-before-coding">Design before coding<span class="hx:absolute hx:-mt-20" id="design-before-coding"></span>
+    <a href="#design-before-coding" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ol>
+<li>Identify the physical part, its function and manufacturing process.</li>
+<li>Choose functional datums, contact surfaces and independent dimensions.</li>
+<li>Establish clearance, fit, minimum thickness and the material envelope.</li>
+<li>Choose the simplest construction that preserves those relationships.</li>
+<li>Define finishing features and repetition after the base geometry.</li>
+<li>Verify the default part and representative parameter changes.</li>
+</ol>
+<p>For an adjustable mounting plate, for example, the mating face and
+mounting-hole pitch matter more than the absolute positions of every
+corner. Derive corner coordinates from the plate dimensions and place
+holes from the mating datum. A change to the width should not require
+editing several unrelated coordinates.</p>
+<h3 data-hextra-search-id="express-intent-not-the-cad-command-stream">Express intent, not the CAD command stream<span class="hx:absolute hx:-mt-20" id="express-intent-not-the-cad-command-stream"></span>
+    <a href="#express-intent-not-the-cad-command-stream" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Use a primitive for a simple block or cylinder, a sketch for a
+dimensioned section, a feature for a manufacturing operation, and a
+component for a separate physical part. Use the existing placement,
+reference and pattern operations instead of reimplementing them as
+coordinate calculations. A separate construction plane must serve a
+reference purpose; it is not a mandatory intermediate step.</p>
+<p>CBPF executes trusted Python once to construct the model intent. The
+library resolves parameters and produces CAD operations. The CAD backend
+owns topology. Do not write raw SolidCraft commands, guess face indices
+or use private library objects in an ordinary model.</p>
+<p>Prefer a clear construction order. Fewer commands alone do not prove a
+better design; the resulting geometry, editability and readability
+matter. When a requested construction is unsupported, report the exact
+limitation instead of silently freezing dimensions or approximating
+the part.</p>
+<h2 data-hextra-search-id="3-model-structure">3. Model structure<span class="hx:absolute hx:-mt-20" id="3-model-structure"></span>
+    <a href="#3-model-structure" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="a-small-standalone-model">A small standalone model<span class="hx:absolute hx:-mt-20" id="a-small-standalone-model"></span>
+    <a href="#a-small-standalone-model" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Declare independent dimensions first, derive dependent values next, and
+then construct the part. Keep composing the same body as material is
+added or removed.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Hole</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">length_mm</span> <span class="o">=</span> <span class="mi">100</span>
+</span></span><span class="line"><span class="cl"><span class="n">width_mm</span> <span class="o">=</span> <span class="mi">60</span>
+</span></span><span class="line"><span class="cl"><span class="n">thickness_mm</span> <span class="o">=</span> <span class="mi">10</span>
+</span></span><span class="line"><span class="cl"><span class="n">bore_diameter_mm</span> <span class="o">=</span> <span class="mi">8</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="n">length_mm</span><span class="p">,</span> <span class="n">width_mm</span><span class="p">,</span> <span class="n">thickness_mm</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">BOTTOM</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">+</span> <span class="n">Hole</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">bore_diameter_mm</span><span class="p">,</span> <span class="n">through_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">plate</span><span class="o">.</span><span class="n">top</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>The plate and bore dimensions are separate design inputs. The hole
+belongs to the current plate, not an unrelated cylinder at a calculated
+height. A constructor creates geometry, a placement method positions
+it, and a Boolean operation combines material. These are distinct
+decisions. Use parentheses for nontrivial Boolean expressions.</p>
+<p>Forge collects the final unconsumed geometry roots. Use an explicit
+<code>model = ...</code> when selecting a particular function or component root.</p>
+<h3 data-hextra-search-id="functions-classes-and-reuse">Functions, classes and reuse<span class="hx:absolute hx:-mt-20" id="functions-classes-and-reuse"></span>
+    <a href="#functions-classes-and-reuse" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Use functions for small parameterized constructions. An explicitly
+selected function call supports automatic binding of its reachable
+numeric inputs. Use a component class when the part has a physical
+identity, reusable construction and a meaningful set of parameters.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Box</span><span class="p">,</span> <span class="n">component</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nd">@component</span>
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Plate</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">width_mm</span> <span class="o">=</span> <span class="mi">60</span>
+</span></span><span class="line"><span class="cl">    <span class="n">thickness_mm</span> <span class="o">=</span> <span class="mi">6</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">Box</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width_mm</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width_mm</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">thickness_mm</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">Plate</span><span class="p">()</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Read the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/components/decorator.yml" target="_blank" rel="noopener">component factory contract</a>
+for root binding, linked definitions and property variants. Use meaningful
+names for physical parts; helper names should describe a construction
+step. Reuse an existing model only when it represents the same physical
+design, not merely because the shapes resemble each other.</p>
+<h3 data-hextra-search-id="reusable-files-and-host-setup">Reusable files and host setup<span class="hx:absolute hx:-mt-20" id="reusable-files-and-host-setup"></span>
+    <a href="#reusable-files-and-host-setup" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Separate reusable parts and assemblies into ordinary Python modules.
+A flat model library can use a single file per component without a
+package installation. Configure the host&rsquo;s import paths before loading:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf.forge</span> <span class="kn">import</span> <span class="n">Forge</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">forge</span> <span class="o">=</span> <span class="n">Forge</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">forge</span><span class="o">.</span><span class="n">set_import_paths</span><span class="p">([</span><span class="s2">&#34;models/**/cbpf&#34;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="n">model</span> <span class="o">=</span> <span class="n">forge</span><span class="o">.</span><span class="n">load_file_model</span><span class="p">(</span><span class="s2">&#34;model.py&#34;</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Use distinct module names. Search follows the configured order; avoid
+collisions and do not depend on accidental import paths. Host paths are
+relative to the configuration working directory unless absolute.
+The host executes trusted Python, not sandboxed or concurrent project
+isolation. Embedded source-only compilation does not gain filesystem
+access. For installation and CLI usage, see the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/README.md" target="_blank" rel="noopener">repository README</a>.</p>
+<h2 data-hextra-search-id="4-parameters-and-units">4. Parameters and units<span class="hx:absolute hx:-mt-20" id="4-parameters-and-units"></span>
+    <a href="#4-parameters-and-units" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="independent-inputs-and-derived-values">Independent inputs and derived values<span class="hx:absolute hx:-mt-20" id="independent-inputs-and-derived-values"></span>
+    <a href="#independent-inputs-and-derived-values" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Expose dimensions a designer genuinely needs to change. Derive other
+values rather than making them independent CAD parameters.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Form</th>
+					<th>Intent</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>width_mm = 60</code></td>
+					<td>Reachable public numeric input</td>
+			</tr>
+			<tr>
+					<td><code>radius_mm = width_mm / 2</code></td>
+					<td>Dependent expression</td>
+			</tr>
+			<tr>
+					<td><code>Parameter(&quot;radius_mm&quot;, width_mm / 2)</code></td>
+					<td>Explicit named dependent parameter</td>
+			</tr>
+			<tr>
+					<td><code>WALL_MM = 2</code></td>
+					<td>Fixed design constant</td>
+			</tr>
+			<tr>
+					<td><code>_count = 3</code></td>
+					<td>Internal Python value</td>
+			</tr>
+			<tr>
+					<td><code>num(width_mm)</code></td>
+					<td>Concrete value at authoring time; dependency lost at this use</td>
+			</tr>
+	</tbody>
+</table>
+<p>Use unit-bearing names: mm for lengths, deg for angles and count or
+ratio for dimensionless quantities. The canonical geometry units are
+millimeters and degrees. See <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/parameters/parameter.yml" target="_blank" rel="noopener">Parameter</a>
+and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/parameters/num.yml" target="_blank" rel="noopener">num</a> for explicit binding,
+conversion and evaluation.</p>
+<p>For an imported component, the selected root&rsquo;s reachable public numeric
+fields or constructor inputs may become editable. Ordinary numeric
+child defaults stay fixed; passed parent expressions remain linked.
+Explicit Parameter inputs can expose independent child dimensions.
+Imported plain numbers have ordinary Python semantics, not automatic
+suffix-based conversion in the selected source.</p>
+<h3 data-hextra-search-id="keep-saved-edits-associative">Keep saved edits associative<span class="hx:absolute hx:-mt-20" id="keep-saved-edits-associative"></span>
+    <a href="#keep-saved-edits-associative" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A saved CAD parameter change does not rerun Python control flow.
+Do not use float, int or num to make a geometric dependency fit a
+Python loop or condition. Use symbolic arithmetic and the supported
+<a href="../../api/modeling/cadmath/">cadmath operations</a>. A variable pattern
+count belongs in a CAD pattern, not a Python loop over a computed count.</p>
+<p>Use ordinary Python Enum choices for construction-time alternatives
+such as choosing a round or beveled corner. The choice is not an
+editable CAD parameter. For changes within a saved model, use the
+configuration and suppression mechanisms in chapter 11.</p>
+<h2 data-hextra-search-id="5-coordinate-systems-and-references">5. Coordinate systems and references<span class="hx:absolute hx:-mt-20" id="5-coordinate-systems-and-references"></span>
+    <a href="#5-coordinate-systems-and-references" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="standard-sketch-planes">Standard sketch planes<span class="hx:absolute hx:-mt-20" id="standard-sketch-planes"></span>
+    <a href="#standard-sketch-planes" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Choose a consistent owner coordinate system. In a sketch, the first
+coordinate is local u (right) and the second is local v (up).
+The right-handed normal is u cross v.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Plane</th>
+					<th>Right (+u)</th>
+					<th>Up (+v)</th>
+					<th>Positive extrusion</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>XY</td>
+					<td>+X</td>
+					<td>+Y</td>
+					<td>+Z</td>
+			</tr>
+			<tr>
+					<td>XZ</td>
+					<td>+X</td>
+					<td>+Z</td>
+					<td>-Y</td>
+			</tr>
+			<tr>
+					<td>YZ</td>
+					<td>+Y</td>
+					<td>+Z</td>
+					<td>+X</td>
+			</tr>
+	</tbody>
+</table>
+<p>Left and Down reverse local directions, not global 3D axes.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">XZ sketch
+</span></span><span class="line"><span class="cl">       +v / +Z
+</span></span><span class="line"><span class="cl">       ^
+</span></span><span class="line"><span class="cl">       |     +---+
+</span></span><span class="line"><span class="cl">       |     |   |
+</span></span><span class="line"><span class="cl">       +-----+---+--&gt; +u / +X
+</span></span><span class="line"><span class="cl">normal: -Y</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Use an <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/geometry/anchor.yml" target="_blank" rel="noopener">Anchor</a> to locate a
+primitive relative to a functional datum. Distinguish the relative
+displacement of <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/transformations/move.yml" target="_blank" rel="noopener">move</a>
+from the absolute placement of <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/transformations/at.yml" target="_blank" rel="noopener">at</a>.
+Rotation uses the authored origin as its pivot, not an arbitrary
+geometric center.</p>
+<h3 data-hextra-search-id="references-and-placement">References and placement<span class="hx:absolute hx:-mt-20" id="references-and-placement"></span>
+    <a href="#references-and-placement" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Choose the reference that represents the intended physical relationship.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Intended relationship</th>
+					<th>Preferred construction</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Place geometry at a known coordinate</td>
+					<td><code>at</code> or <code>move</code></td>
+			</tr>
+			<tr>
+					<td>Place a part against a support</td>
+					<td><code>on</code></td>
+			</tr>
+			<tr>
+					<td>Match parallel datums</td>
+					<td><code>align</code></td>
+			</tr>
+			<tr>
+					<td>Mate two authored reference frames</td>
+					<td><code>attach</code></td>
+			</tr>
+			<tr>
+					<td>Select an actual planar face</td>
+					<td><code>face(Faces.TOP)</code>, or another face direction</td>
+			</tr>
+	</tbody>
+</table>
+<p>A cardinal <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/geometry/reference.yml" target="_blank" rel="noopener">Reference</a>
+belongs to the exact authored body version. A historical reference
+can deliberately retain the original extrusion datum after a later
+join or cut. A current-body reference can instead follow supported
+outer extents. A Face selects actual topology and may fail if several
+faces match. Do not substitute one for the other without checking the
+coordinate frame.</p>
+<p>Use the actual current support rather than adding up stack heights.
+For example, after joining a hub to a flange, drill the current
+<code>flange.top</code> if that is the intended support. The
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/geometry/reference.yml" target="_blank" rel="noopener">reference contract</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/shape3d/face.yml" target="_blank" rel="noopener">Face selection</a> and
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/primitives3d/hole-on.yml" target="_blank" rel="noopener">Hole placement</a> describe
+the supported body histories. Do not assume arbitrary rotated or cut
+bodies have qualified extrema or automatically reselect competing faces.</p>
+<h3 data-hextra-search-id="positioning-a-single-sketch">Positioning a single sketch<span class="hx:absolute hx:-mt-20" id="positioning-a-single-sketch"></span>
+    <a href="#positioning-a-single-sketch" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A standard sketch plane, an offset, an explicit origin and an actual
+body reference cover many construction tasks. Choose a reusable
+ConstructionPlane only when the design requires a separate datum.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Need</th>
+					<th>Choose</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Principal section at origin</td>
+					<td>Standard Plane</td>
+			</tr>
+			<tr>
+					<td>Parallel section at signed normal distance</td>
+					<td>Sketch offset</td>
+			</tr>
+			<tr>
+					<td>One section at owner XYZ, optionally rotated by fixed angles</td>
+					<td>Sketch origin and rotation</td>
+			</tr>
+			<tr>
+					<td>Section follows existing body geometry</td>
+					<td>Supported body Reference or Face</td>
+			</tr>
+			<tr>
+					<td>Shared datum for independent features, mirror or extrusion end</td>
+					<td>ConstructionPlane</td>
+			</tr>
+			<tr>
+					<td>Editable oblique section orientation, when required</td>
+					<td>ConstructionPlane</td>
+			</tr>
+	</tbody>
+</table>
+<p>For a radial section away from the origin:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Axis</span><span class="p">,</span> <span class="n">Plane</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Radial section&#34;</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="n">Plane</span><span class="o">.</span><span class="n">XZ</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="k">as</span> <span class="n">section</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">revolve</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="n">Axis</span><span class="o">.</span><span class="n">Z</span><span class="p">)</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>The axis passes through the sketch origin. Direct sketch origins can be
+symbolic; direct rotation angles must be fixed. If a diagonal feature
+does not intrinsically require an editable sketch frame, consider
+constructing its section on a standard plane, extruding it and
+positioning the completed solid with an associative rotation. Verify
+that the same geometry and edits are preserved; this can trade
+reference features for body placement operations.</p>
+<p>See <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/sketch/sketch.yml" target="_blank" rel="noopener">Sketch</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/geometry/constructionplane.yml" target="_blank" rel="noopener">ConstructionPlane</a>
+and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/transformations/rotate.yml" target="_blank" rel="noopener">body rotation</a>.
+Do not combine a custom plane with the separate origin, rotation or
+offset arguments.</p>
+<h2 data-hextra-search-id="6-sketch-modeling">6. Sketch modeling<span class="hx:absolute hx:-mt-20" id="6-sketch-modeling"></span>
+    <a href="#6-sketch-modeling" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="choose-a-profile">Choose a profile<span class="hx:absolute hx:-mt-20" id="choose-a-profile"></span>
+    <a href="#choose-a-profile" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A sketch is a work area for planar geometry; it is not material.
+Use rectangles, circles and slots where they describe the section
+directly. Use Path2D for connected dimension-driven profiles, and
+Polygon2D for genuinely point-defined contours. Name significant
+segments and vertices when later operations depend on them.</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Circle2D</span><span class="p">,</span> <span class="n">Rectangle2D</span><span class="p">,</span> <span class="n">Sketch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="n">Sketch</span><span class="p">(</span><span class="s2">&#34;Plate section&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">section</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rectangle2D</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Circle2D</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">body</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">profiles</span><span class="o">=</span><span class="p">[(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>The point (-20, 0) identifies the plate material outside the bore.
+For nested regions, check which material region is selected; do not
+assume that every arrangement of closed curves is supported. Use
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/sketch/select.yml" target="_blank" rel="noopener">profile selection</a> and the
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/extrude-sketch.yml" target="_blank" rel="noopener">extrusion contract</a>.
+Complete a sketch before applying an operation; do not nest or reopen
+sketch contexts.</p>
+<h3 data-hextra-search-id="curves-dimensions-and-repetition">Curves, dimensions and repetition<span class="hx:absolute hx:-mt-20" id="curves-dimensions-and-repetition"></span>
+    <a href="#curves-dimensions-and-repetition" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Keep relationships in symbolic dimensions rather than expanding every
+vertex by hand. A connected contour should be understandable from its
+straight sections, arcs and corner treatments. Select the construction
+that expresses the design without introducing unnecessary constraints
+or geometry.</p>
+<p>Use the documented <a href="../../api/modeling/primitives2d/">2D primitives</a>
+and <a href="../../api/modeling/sketch/">sketch operations</a>. Do not assume an
+arbitrary geometric constraint, open chain or patterned profile is
+supported merely because an equivalent SolidCraft UI operation exists.</p>
+<h2 data-hextra-search-id="7-solid-modeling">7. Solid modeling<span class="hx:absolute hx:-mt-20" id="7-solid-modeling"></span>
+    <a href="#7-solid-modeling" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="choose-the-material-producing-operation">Choose the material-producing operation<span class="hx:absolute hx:-mt-20" id="choose-the-material-producing-operation"></span>
+    <a href="#choose-the-material-producing-operation" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Design</th>
+					<th>Construction</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Basic rectangular or cylindrical part</td>
+					<td>Box or Cylinder</td>
+			</tr>
+			<tr>
+					<td>Constant cross-section</td>
+					<td>Extrude</td>
+			</tr>
+			<tr>
+					<td>Turned or axisymmetric part</td>
+					<td>Revolve</td>
+			</tr>
+			<tr>
+					<td>Transition between two parallel sections</td>
+					<td>Loft</td>
+			</tr>
+			<tr>
+					<td>Combination or removal of material</td>
+					<td>Boolean join, cut or intersection</td>
+			</tr>
+	</tbody>
+</table>
+<p>See <a href="../../api/modeling/primitives3d/">solid primitives</a> and
+<a href="../../api/modeling/features/">solid features</a>. Use Tube, RectTube or
+OvalTube for their intended hollow sections rather than manually
+approximating the wall. OvalTube uses a true ellipse and constant wall.</p>
+<h3 data-hextra-search-id="extrusion-direction-and-extent">Extrusion direction and extent<span class="hx:absolute hx:-mt-20" id="extrusion-direction-and-extent"></span>
+    <a href="#extrusion-direction-and-extent" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Measure extrusion distances along the sketch normal. Direction.BOTH
+means total thickness, divided equally about the sketch. For example,
+10 mm in BOTH extends 5 mm on each side.</p>
+<p>Choose a finite, symmetric, interval or supported reference-bound
+extent according to the actual material relationship. For through
+cuts, use the supported current receiver datum or face and subtract
+the exact through-all tool. Do not create an arbitrary long solid
+where a through cut expresses the intent. See the full
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/extrude-sketch.yml" target="_blank" rel="noopener">extent and region contract</a>
+for start offsets, ToObject, To Next, profile selection and taper.</p>
+<h3 data-hextra-search-id="revolution-and-composition">Revolution and composition<span class="hx:absolute hx:-mt-20" id="revolution-and-composition"></span>
+    <a href="#revolution-and-composition" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Use a principal axis when it lies in the profile plane and represents
+the intended turning axis. Use an AxisLine for a genuinely offset
+axis. The <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/revolve.yml" target="_blank" rel="noopener">revolve contract</a>
+defines coplanarity and supported angles.</p>
+<p>Keep independent physical parts separate. A Boolean union creates
+one material result, not a mechanical assembly. An extruded slot
+profile can be a positive key or a negative cutting tool; the
+operation determines which. See the <a href="../../api/modeling/booleans/">Boolean contracts</a>.</p>
+<h2 data-hextra-search-id="8-feature-modeling">8. Feature modeling<span class="hx:absolute hx:-mt-20" id="8-feature-modeling"></span>
+    <a href="#8-feature-modeling" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="manufacturing-features">Manufacturing features<span class="hx:absolute hx:-mt-20" id="manufacturing-features"></span>
+    <a href="#manufacturing-features" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Select Hole for a hole feature, Shell for a hollow wall, Draft for
+inclined faces and fillet or chamfer for an edge treatment. Prefer
+their documented intent over reconstructing the equivalent solid.</p>
+<p>Apply a placed Hole using <code>+</code>; it is target-dependent, not a solid
+cutter. Subtract an ordinary cylinder or extruded tool using <code>-</code>.
+Use the correct hole subtype for a counterbore, countersink or
+thread. See the <a href="../../api/modeling/primitives3d/">Hole family</a>.</p>
+<p>For repeated compound drilling, compose the placed Hole intents,
+then position or copy the group before application. The first entry
+is the pivot. A group is not an independent body or a single pattern
+source. See <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/primitives3d/hole-compose.yml" target="_blank" rel="noopener">hole composition</a>.</p>
+<h3 data-hextra-search-id="edge-selection-and-finishing-order">Edge selection and finishing order<span class="hx:absolute hx:-mt-20" id="edge-selection-and-finishing-order"></span>
+    <a href="#edge-selection-and-finishing-order" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Select the geometry that represents the functional edge. Prefer
+semantic face/axis selectors, original named profile segments or
+named feature boundaries over fixed points. Do not guess backend
+indices. A feature must act on the surviving geometry of the actual
+receiver; ambiguous selections must fail rather than choose an
+unrelated edge.</p>
+<p>Use <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/geometry/edges.yml" target="_blank" rel="noopener">Edges</a> to choose supported
+compositions of selectors. Use the name of a modifier when a later
+operation depends on its generated boundary. The name belongs to the
+operation, not the body. An original profile selector and a generated
+edge selector express different relationships.</p>
+<p>By default, fillet and chamfer modify the selected edges only.
+Request tangent_chain explicitly when smooth continuations are part
+of the intended treatment. Sharp joins stop that propagation.
+See <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/fillet.yml" target="_blank" rel="noopener">Fillet</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/chamfer.yml" target="_blank" rel="noopener">Chamfer</a> and
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/draft.yml" target="_blank" rel="noopener">Draft</a> for applicable limits.</p>
+<h2 data-hextra-search-id="9-repetition-and-symmetry">9. Repetition and symmetry<span class="hx:absolute hx:-mt-20" id="9-repetition-and-symmetry"></span>
+    <a href="#9-repetition-and-symmetry" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="repeat-an-applied-operation-not-a-body">Repeat an applied operation, not a body<span class="hx:absolute hx:-mt-20" id="repeat-an-applied-operation-not-a-body"></span>
+    <a href="#repeat-an-applied-operation-not-a-body" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Decide what repeats before selecting a pattern.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Repeated object</th>
+					<th>Intent</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Sketch entities</td>
+					<td>Repeated planar geometry</td>
+			</tr>
+			<tr>
+					<td>Applied feature or tool</td>
+					<td>Repeat material addition or removal on one body</td>
+			</tr>
+			<tr>
+					<td>Entire body</td>
+					<td>Independent copies of solid geometry</td>
+			</tr>
+			<tr>
+					<td>Component occurrence</td>
+					<td>Linked part placement in an assembly</td>
+			</tr>
+	</tbody>
+</table>
+<p>For four mounting holes, define and apply one hole, then repeat
+that exact source:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">cbpf</span> <span class="kn">import</span> <span class="n">Anchor</span><span class="p">,</span> <span class="n">Box</span><span class="p">,</span> <span class="n">Hole</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">Anchor</span><span class="o">.</span><span class="n">BOTTOM</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">hole</span> <span class="o">=</span> <span class="n">Hole</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">through_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">plate</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">x</span><span class="o">=-</span><span class="mi">35</span><span class="p">,</span> <span class="n">y</span><span class="o">=-</span><span class="mi">15</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">plate</span> <span class="o">+</span> <span class="n">hole</span>
+</span></span><span class="line"><span class="cl"><span class="n">plate</span> <span class="o">=</span> <span class="n">plate</span><span class="o">.</span><span class="n">rectangular_pattern</span><span class="p">(</span><span class="n">hole</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">30</span><span class="p">))</span></span></span></code></pre></div></div><div class="hextra-code-copy-btn-container  hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>The count includes the seed. Without a source argument, a body
+pattern copies the entire body. Retain the exact source handle;
+an equivalent newly created tool is not the applied operation.
+For a vent, define and subtract one sketch extrusion and repeat
+the same tool rather than drawing a grid of separate rectangles
+when a feature pattern is intended.</p>
+<p>Use a dimension-derived count or extent when the design requires
+editable repetition. The mounting rail example demonstrates how to
+count complete openings rather than complete repeat units. See the
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/shape-rectangular-pattern.yml" target="_blank" rel="noopener">rectangular pattern contract</a>
+and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/examples/mounting_rail_m8/model.py" target="_blank" rel="noopener">mounting rail example</a>.</p>
+<p>Mirror when the design has a symmetry reference. Distinguish the
+reflected copies from a pattern containing the seed and copies.
+Use the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/transformations/mirror.yml" target="_blank" rel="noopener">mirror contract</a>
+and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/sketch/mirror.yml" target="_blank" rel="noopener">sketch mirror</a> for the
+supported receivers and resulting handles. Do not infer support for
+an arbitrary feature from a successful body pattern.</p>
+<h2 data-hextra-search-id="10-components-and-assemblies">10. Components and assemblies<span class="hx:absolute hx:-mt-20" id="10-components-and-assemblies"></span>
+    <a href="#10-components-and-assemblies" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="physical-identity">Physical identity<span class="hx:absolute hx:-mt-20" id="physical-identity"></span>
+    <a href="#physical-identity" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>A component defines a reusable part; an occurrence places that
+definition in an assembly. Independent factory calls create
+independent definitions. Use instance() for compatible linked
+placements starting at their own origin, or copy() when starting
+from an existing occurrence pose is appropriate.</p>
+<p>Choose an assembly for distinct physical parts. Use local part
+coordinates and place the occurrences from functional datums.
+Do not model assembly gaps by modifying the shape of the part.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Operation</th>
+					<th>Solid geometry</th>
+					<th>Component or occurrence</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>at / move / rotate</td>
+					<td>New positioned shape</td>
+					<td>Placement of the instance</td>
+			</tr>
+			<tr>
+					<td>on / align</td>
+					<td>Geometric datum placement</td>
+					<td>Occurrence datum placement</td>
+			</tr>
+			<tr>
+					<td>attach</td>
+					<td>Geometric frame mating</td>
+					<td>Supported mechanical joint</td>
+			</tr>
+			<tr>
+					<td>copy</td>
+					<td>Independent solid</td>
+					<td>Linked occurrence</td>
+			</tr>
+	</tbody>
+</table>
+<p>See <a href="../../api/modeling/components/">component and assembly contracts</a>
+for ownership, supported linked placements and mechanical joints.
+A supported revolute joint is a mechanical relationship, not simply
+a convenient way to locate another part. Use on or align if no
+joint is intended.</p>
+<h3 data-hextra-search-id="appearance-drawings-and-exploded-views">Appearance, drawings and exploded views<span class="hx:absolute hx:-mt-20" id="appearance-drawings-and-exploded-views"></span>
+    <a href="#appearance-drawings-and-exploded-views" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Select material and appearance through the supported component or
+shape properties. Keep drawing views and annotations distinct from
+the model&rsquo;s geometry. An exploded view is presentation, not an
+alternative physical assembly: create the assembled model first,
+then select its named exploded view.</p>
+<p>See <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/components/with-exploded-view.yml" target="_blank" rel="noopener">exploded views</a>
+and the <a href="../../api/modeling/components/">drawing operations</a>.</p>
+<h2 data-hextra-search-id="11-configurations-and-feature-suppression">11. Configurations and feature suppression<span class="hx:absolute hx:-mt-20" id="11-configurations-and-feature-suppression"></span>
+    <a href="#11-configurations-and-feature-suppression" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Choose a saved configuration when variants belong to the same
+parametric model. Choose a Python Enum when the construction itself
+changes before the model is built. Keep those two mechanisms separate.</p>
+<p>Define a configuration on the completed root. Its columns identify
+actual parameters or named history features. In a feature column,
+True means suppressed and False means enabled. Drives override their
+associated parameter when enabled; selecting a row does not rerun
+Python.</p>
+<p>See the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/shape3d/configure.yml" target="_blank" rel="noopener">shape configuration contract</a>
+and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/components/configure.yml" target="_blank" rel="noopener">component configuration contract</a>
+for executable usage and supported histories. Linked occurrences share
+the definition&rsquo;s feature history; independent suppression requires
+independent definitions.</p>
+<p>If a short part cannot contain an opening, suppress the applied cut
+below the required length rather than request a zero-instance pattern.
+Use the exact cut source and the supported threshold input. See
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/shape3d/feature-suppress-when.yml" target="_blank" rel="noopener">feature_suppress_when</a>
+for threshold direction and combination limits.</p>
+<h2 data-hextra-search-id="12-specialized-modeling">12. Specialized modeling<span class="hx:absolute hx:-mt-20" id="12-specialized-modeling"></span>
+    <a href="#12-specialized-modeling" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="sheet-metal">Sheet metal<span class="hx:absolute hx:-mt-20" id="sheet-metal"></span>
+    <a href="#sheet-metal" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Construct the initial sheet blank from a completed, unshifted and
+unrotated XY sketch containing one closed profile. Define thickness and bend radius before flanges, folds or hems.
+A sheet blank and an ordinary extrusion have different intent.
+Preserve the manufacturing features needed for a flat pattern.
+See <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/sheet-metal.yml" target="_blank" rel="noopener">sheet metal</a> and
+the related <a href="../../api/modeling/features/">features</a>.</p>
+<h3 data-hextra-search-id="plastic-parts">Plastic parts<span class="hx:absolute hx:-mt-20" id="plastic-parts"></span>
+    <a href="#plastic-parts" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Establish wall thickness, support surfaces, assembly clearance and
+manufacturing direction first. Use Boss, Lip, Rest or SnapFit for
+their supported purposes. Apply each feature to the intended current
+receiver. Do not assume that every feature supports arbitrary
+face-local placement or symbolic coordinates. See
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/plastic-on.yml" target="_blank" rel="noopener">plastic placement</a> and
+the individual feature contracts.</p>
+<h3 data-hextra-search-id="manufacturing-compensation">Manufacturing compensation<span class="hx:absolute hx:-mt-20" id="manufacturing-compensation"></span>
+    <a href="#manufacturing-compensation" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Keep nominal dimensions, design clearance and process correction
+separate. grow and shrink adjust scalar dimensions per affected side,
+not the complete shape. A 0.1 mm correction on two sides changes
+the total dimension by 0.2 mm. Do not prescribe a universal printer
+compensation.</p>
+<p>For a reusable component, declare its property profile explicitly
+and apply compensation only to dimensions that require it. Selecting
+a profile does not automatically offset geometry or propagate a
+correction to children. See
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/parameters/compensation.yml" target="_blank" rel="noopener">Compensation</a>,
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/components/component-properties.yml" target="_blank" rel="noopener">component properties</a>
+and the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/examples/compensated_pin_socket/model.py" target="_blank" rel="noopener">pin/socket</a>
+and <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/examples/compensated_dovetail/model.py" target="_blank" rel="noopener">dovetail</a> examples.</p>
+<h2 data-hextra-search-id="13-model-verification">13. Model verification<span class="hx:absolute hx:-mt-20" id="13-model-verification"></span>
+    <a href="#13-model-verification" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3 data-hextra-search-id="establish-independent-expectations">Establish independent expectations<span class="hx:absolute hx:-mt-20" id="establish-independent-expectations"></span>
+    <a href="#establish-independent-expectations" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Verify the physical design, not just successful execution.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Check</th>
+					<th>Expected evidence</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Source and construction</td>
+					<td>Understandable operations, correct receiver and reference ownership</td>
+			</tr>
+			<tr>
+					<td>Parameters</td>
+					<td>Exactly the intended independent inputs and derived dependencies</td>
+			</tr>
+			<tr>
+					<td>Geometry</td>
+					<td>Independent dimensions, volume, body count and closed solids</td>
+			</tr>
+			<tr>
+					<td>Relationships</td>
+					<td>Functional fit, datums, contact and clearance</td>
+			</tr>
+			<tr>
+					<td>Editable model</td>
+					<td>Representative size/count/configuration changes and restoration</td>
+			</tr>
+			<tr>
+					<td>Persistence</td>
+					<td>Save and reopen without losing geometry or relationships</td>
+			</tr>
+	</tbody>
+</table>
+<p>Choose expected values from the design, measurements or independent
+reference geometry. Do not copy observed model values into the
+acceptance criteria simply to make a test pass. CAD validation is
+not proof of physical fit, load capacity or manufacturing quality.</p>
+<p>Use the <a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/docs/dhf/verification/authoring.md" target="_blank" rel="noopener">verification guidance</a> and
+executable examples for the selected revision. Successful source
+compilation or simulated execution alone does not establish measured
+SolidCraft geometry. A new combination may require its own evidence.</p>
+<h3 data-hextra-search-id="check-the-selected-revision">Check the selected revision<span class="hx:absolute hx:-mt-20" id="check-the-selected-revision"></span>
+    <a href="#check-the-selected-revision" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Pin an accepted revision or snapshot. Review the matching API and
+examples before using a feature; do not silently repin an old model.
+Historical XZ conventions changed after S65. If maintaining such an
+older model, use the
+<a href="https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c2ed817eb0546ad54f677dcaccca1d9f979dae20/docs/dhf/model-authoring.md#standard-sketch-planes" target="_blank" rel="noopener">previous guide&rsquo;s migration instructions</a>
+and verify the geometry and saved edits. Historical migration is not
+part of current sketch semantics.</p>
+
+          
+        </div>
+        <div class="hx:mt-16"></div>
+        
+        
+      </main>
+    </article>
+  </div>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hx:mx-auto hx:flex hx:gap-2 hx:py-2 hx:px-4 hextra-max-footer-width"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div><hr class="hx:border-gray-200 hx:dark:border-neutral-800" /><div class="hextra-custom-footer hextra-max-footer-width hx:mx-auto hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div></footer>
+    
+    
+    <script defer src="/lib.py.cad.cbpf/dev/history/js/main.min.242b7f7c54e85fa407fd319256a2776da69234c4cf27cde3876528992a10e2a9.js" integrity="sha256-JCt/fFToX6QH/TGSVqJ3baaSNMTPJ83jh2UomSoQ4qk="></script>
+
+  </body>
+</html>
