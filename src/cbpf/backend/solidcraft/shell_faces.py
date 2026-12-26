@@ -4,13 +4,15 @@ import math
 from typing import Any
 
 from cbpf.backend.solidcraft.faces import select_face
-from cbpf.backend.solidcraft.pattern_sources import (
-    is_cut_or_revolve_pattern,
-    is_eligible_additive_source,
+from cbpf.backend.solidcraft.translators.primitives3d.primitive import (
+    repeat_join_placement_chain,
 )
-from cbpf.ir.operations.history import Continuity, Relation, lineage_of
+from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.operations.history import Continuity, Relation, lineage_of, receiver_history
+from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.shape import BodyPatternIR, BodyRotateIR, Face, Shape3DIR, ShellIR
+from cbpf.ir.shape import BodyPatternIR, BodyRotateIR, BooleanIR, Face, HoleIR, Shape3DIR, ShellIR
+from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.faces import CARDINAL_FACES, Faces
 from cbpf.shared.geometry.frame import XYZ, dot
@@ -112,8 +114,8 @@ def _shell_source(owner: Shape3DIR) -> ShellIR | None:
             and (
                 len(geometry.operation_refs or ()) != 1
                 or not (
-                    is_cut_or_revolve_pattern(geometry)
-                    or is_eligible_additive_source(geometry, geometry.feature_source())
+                    _retains_shell_cut_lineage(geometry)
+                    or _retains_shell_join_lineage(geometry, geometry.feature_source())
                 )
             )
         ):
@@ -127,6 +129,56 @@ def _shell_source(owner: Shape3DIR) -> ShellIR | None:
         ):
             return None
     return None
+
+
+def _retains_shell_cut_lineage(pattern: BodyPatternIR) -> bool:
+    """Retain the measured shell lineage of singular cuts and revolve joins.
+
+    This checks adapter capability, not a separate source index.
+    Intervening rigid transforms and other feature families are outside
+    the existing singular cut/revolve replay coverage.
+    """
+    sources = pattern.feature_sources()
+    if len(sources) != 1:
+        return False
+    selected = sources[0]
+    for node in receiver_history(pattern.source):
+        geometry = node.geometry
+        if node is selected:
+            return isinstance(geometry, HoleIR) or (
+                isinstance(geometry, BooleanIR)
+                and (geometry.operation == "cut" or geometry.is_direct_revolve_join())
+            )
+        if not isinstance(geometry, (BooleanIR, HoleIR)):
+            return False
+    return False
+
+
+def _retains_shell_join_lineage(pattern: BodyPatternIR, selected: Shape3DIR) -> bool:
+    """Retain the measured shell topology contract for a joined feature."""
+    applied = selected.geometry
+    if (
+        pattern.kind != "rectangular"
+        or selected is not pattern.source
+        or not isinstance(applied, BooleanIR)
+        or applied.operation != "join"
+    ):
+        return False
+    if repeat_join_placement_chain(pattern) is not None:
+        return True
+    tool = applied.right.geometry
+    if isinstance(applied.right.literal_primitive_geometry(), CylinderIR):
+        return True
+    if (
+        isinstance(tool, ExtrudeIR)
+        and not tool.through_all
+        and not tool.has_extended_extent
+        and isinstance(tool.source, SketchIR)
+        and isinstance(tool.source.plane, Face)
+        and tool.source.plane.owner is applied.left
+    ):
+        return True
+    return False
 
 
 def _on_plane(face: dict[str, Any], normal: XYZ, offset: float) -> bool:

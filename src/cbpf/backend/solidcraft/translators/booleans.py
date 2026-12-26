@@ -11,6 +11,9 @@ from cbpf.backend.solidcraft.translators.plan import (
     PlannedCommand,
     planning_error,
 )
+from cbpf.backend.solidcraft.translators.primitives3d.primitive import (
+    moved_primitive_center,
+)
 from cbpf.backend.solidcraft.translators.sketch_features import SectionFeaturePlanner
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.extrude import ExtrudeIR
@@ -46,20 +49,20 @@ def plan_boolean(
     translate: Callable[[ExtrudeIR], ExtrudePlan],
     *,
     sections: SectionFeaturePlanner,
-    moved_cylinder: tuple[Shape3DIR, ...] | None = None,
+    moved_primitive: tuple[Shape3DIR, ...] | None = None,
     pattern_tool_chain: tuple[Shape3DIR, ...] | None = None,
 ) -> int:
     """Preserve direct applied features and exact composite tool dependencies."""
-    if moved_cylinder is not None:
+    if moved_primitive is not None:
         if (
             position != (0, 0, 0)
             or shape.feature_name is not None
-            or any(context.is_copy_dependency(node) for node in moved_cylinder)
+            or any(context.is_copy_dependency(node) for node in moved_primitive)
         ):
             raise planning_error(
                 "Moved cylinder repeat requires an exclusive local join."
             )
-        seed, center = _moved_cylinder_center(moved_cylinder, position)
+        seed, center = moved_primitive_center(moved_primitive, position)
         target = context.realize(geometry.left, position)
         return context.apply_primitive(seed, position, "join", target, center=center)
     right_geometry = geometry.right.geometry
@@ -211,7 +214,7 @@ def plan_boolean(
         )
     if (
         geometry.operation == "join"
-        and context.is_additive_pattern_source(shape)
+        and context.is_pattern_source(shape)
         and isinstance(right_geometry, ExtrudeIR)
         and isinstance(right_geometry.source, SketchIR)
         and isinstance(right_geometry.source.plane, (Plane, ConstructionPlaneIR))
@@ -234,7 +237,7 @@ def plan_boolean(
     # This preserves the authored grouping without a temporary primitive body.
     if (
         geometry.operation == "join"
-        and not context.is_additive_pattern_source(shape)
+        and not context.is_pattern_source(shape)
         and shape.name is None
         and context.can_apply_primitive(geometry.left)
         and isinstance(geometry.right.geometry, BooleanIR)
@@ -373,7 +376,7 @@ def _plan_pattern_tool(
             pattern_source=True,
         )
     elif chain is not None:
-        primitive, center = _moved_cylinder_center(chain, position)
+        primitive, center = moved_primitive_center(chain, position)
         index = context.apply_primitive(
             primitive,
             position,
@@ -387,29 +390,6 @@ def _plan_pattern_tool(
             seed, position, boolean.operation, target, pattern_source=True
         )
     return emit_pattern(pattern, index, (index,), context)
-
-
-def _moved_cylinder_center(
-    chain: tuple[Shape3DIR, ...], position: tuple[float, float, float]
-) -> tuple[Shape3DIR, ScalarXYZ]:
-    """Compose relative offsets without evaluating the cylinder parameters."""
-    offset: ScalarXYZ = position
-    for node in chain[:-1]:
-        move = node.geometry
-        assert isinstance(move, Translation3DIR)
-        x, y, z = offset
-        px, py, pz = node.position
-        dx, dy, dz = move.displacement()
-        offset = (
-            add_scalar(add_scalar(x, px), dx),
-            add_scalar(add_scalar(y, py), dy),
-            add_scalar(add_scalar(z, pz), dz),
-        )
-    seed = chain[-1]
-    x, y, z = offset
-    cx, cy, cz = seed.primitive_center_coordinates()
-    center = (add_scalar(x, cx), add_scalar(y, cy), add_scalar(z, cz))
-    return seed, center
 
 
 def _attached_pattern_seed(

@@ -11,14 +11,29 @@ from cbpf.backend.core.execution import (
     valid_result_key,
 )
 from cbpf.backend.solidcraft.commands.command import Command, ResultRole, TargetDemand
+from cbpf.backend.solidcraft.commands.combine import CombineCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.named_edges import NamedPick
+from cbpf.backend.solidcraft.pattern_sources import (
+    is_consuming_cut_row_mirror,
+    is_consuming_join_row,
+    material_history_contains,
+    selected_relation,
+)
 from cbpf.backend.solidcraft.translators.extrude import ExtrudePlan
 from cbpf.backend.solidcraft.translators.section_feature import SectionFeaturePlan
 from cbpf.backend.solidcraft.translators.sheet_metal import SheetPlan
+from cbpf.ir.operations.history import Relation, is_applied_repeat
 from cbpf.ir.presentation import MaterialIR
-from cbpf.ir.shape import Face, ScalarXYZ, Shape3DIR, ShellIR
+from cbpf.ir.shape import (
+    BodyPatternIR,
+    Face,
+    FeatureMirrorIR,
+    ScalarXYZ,
+    Shape3DIR,
+    ShellIR,
+)
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Faces
@@ -221,10 +236,6 @@ class PlanContext(Protocol):
         """Whether an authored applied operation demands an exact native span."""
         ...
 
-    def is_additive_pattern_source(self, node: Shape3DIR) -> bool:
-        """Whether a singular immediate applied pattern selects this join."""
-        ...
-
     def can_apply_primitive(self, shape: Shape3DIR) -> bool:
         """Whether the primitive can be emitted directly without losing a dependency."""
         ...
@@ -299,6 +310,78 @@ def has_applied_feature_targets(
         if step.target is None or (step.tool is not None and index != consuming_index):
             return False
     return True
+
+
+def validate_repeat_sources(
+    context: PlanContext,
+    receiver: int,
+    sources: tuple[Shape3DIR, ...],
+    spans: tuple[tuple[int, ...], ...],
+    *,
+    repeat: BodyPatternIR | FeatureMirrorIR,
+) -> bool:
+    """Validate repeat capability of already resolved native command spans."""
+    indices = tuple(sorted(index for span in spans for index in span))
+    if isinstance(repeat, BodyPatternIR) and len(sources) == 1:
+        selected = sources[0]
+        if material_history_contains(repeat.source, selected):
+            relation = selected_relation(selected)
+            if relation is Relation.CUT:
+                if len(indices) > 1 and repeat.kind != "rectangular":
+                    raise planning_error(
+                        "Composed cut patterns require a rectangular pattern."
+                    )
+                return all(
+                    context.step(index).target is not None
+                    and (
+                        context.step(index).tool is None
+                        or (
+                            isinstance(context.step(index).command, CombineCommand)
+                            and context.step(index).command.operation == "cut"
+                        )
+                    )
+                    for index in indices
+                )
+            if len(indices) != 1:
+                return False
+            seed = context.step(indices[0])
+            if getattr(seed.command, "operation", None) != "join":
+                return False
+            if seed.tool is not None:
+                if not (
+                    isinstance(seed.command, CombineCommand)
+                    and is_consuming_join_row(repeat)
+                ):
+                    return False
+                return has_applied_feature_targets(
+                    context, indices, consuming_index=indices[0]
+                )
+            return has_applied_feature_targets(context, indices)
+        if len(indices) != 1 or (
+            indices[0] != receiver and not is_applied_repeat(selected)
+        ):
+            return False
+    consuming_index = None
+    if isinstance(repeat, FeatureMirrorIR) and is_consuming_cut_row_mirror(
+        repeat, sources
+    ):
+        cut_span, repeat_span = spans
+        if len(cut_span) == len(repeat_span) == 1:
+            (cut_index,), (repeat_index,) = cut_span, repeat_span
+            cut_step = context.step(cut_index)
+            repeat_step = context.step(repeat_index)
+            if (
+                isinstance(cut_step.command, CombineCommand)
+                and cut_step.command.operation == "cut"
+                and cut_step.tool is not None
+                and isinstance(repeat_step.command, PatternCommand)
+                and repeat_step.command.feature_sources == (cut_index,)
+                and repeat_step.target == cut_index
+            ):
+                consuming_index = cut_index
+    return has_applied_feature_targets(
+        context, indices, consuming_index=consuming_index
+    )
 
 
 def planning_error(message: str) -> ForgeError:
