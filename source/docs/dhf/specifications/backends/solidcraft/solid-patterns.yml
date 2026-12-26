@@ -11,7 +11,7 @@ specifications:
     statement: Lower the supported composed cutter to direct ordered primitive cuts on the same body, bind distinct observed feature IDs together and preserve symbolic relative placement and grid dimensions.
   - id: BKS-SC-SOLPAT-ADDITIVE
     realizes: [SPEC-SOLPAT-ADDITIVE, SPEC-SOLPAT-EDIT]
-    statement: Bind the exact immediate applied join on the receiver to its observed SolidCraft feature identity. A direct receiver-bound command needs no independent tool. An immediate consuming Combine join with an independent tool is admitted only for the start-aligned, unreversed linear row without omissions. Measured cases include direct cylinder joins in all four pattern modes, face-attached extrusion grids, direct box and finite detached closed Path2D extrusion rows, and separately moved or drafted tool rows. Earlier joins, Boss patterns and unmeasured combinations are not qualified.
+    statement: Lower immediate rectangular repetition of a direct cylinder join or exact face-attached sketch extrusion join to one target-bound native join and one feature pattern using its observed feature name, not body copies or a temporary combine. Native Boss repetition is unsupported in 0.54.1; other new source and mode combinations are not qualified.
   - id: BKS-SC-SOLPAT-COUNT-ONE
     realizes: [SPEC-SOLPAT-COUNT-ONE]
     statement: >
@@ -23,7 +23,7 @@ specifications:
     statement: Bind the observed feature identity of one immediate target-bound edge modifier to the requested feature pattern. Do not copy the receiver or include an earlier hole pattern implicitly.
   - id: BKS-SC-SOLPAT-GROUP
     realizes: [SPEC-SOLPAT-GROUP, SPEC-SOLPAT-EDIT]
-    statement: Bind the distinct observed feature identities of the selected target-bound operations in native timeline order to one pattern. The grouped scope retains the complete supported applied span; each command must be target-bound, with no independent tool. Grouped additive eligibility remains restricted to the existing rectangular cylinder or exact face-attached extrusion subset and the explicitly selected span under BKS-SC-SOLPAT-SPAN; singular join admission does not widen groups.
+    statement: Bind the distinct observed feature identities of the selected target-bound operations in native timeline order to one pattern. The grouped scope retains the complete supported applied span; each command must be target-bound, with no independent tool. A grouped additive join remains subject to BKS-SC-SOLPAT-ADDITIVE or BKS-SC-SOLPAT-SPAN.
   - id: BKS-SC-SOLPAT-OMISSION
     realizes: [SPEC-SOLPAT-OMISSION, SPEC-SOLPAT-EDIT]
     statement: Translate initial positions to original-inclusive SolidCraft copy numbers through the alignment and reversal order, including circular angle sign and path travel order. Use the existing skip field. Let SolidCraft retain the excluded logical steps and omit complete feature groups; do not generate individual copies in Python.
