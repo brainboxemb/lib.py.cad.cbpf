@@ -2365,7 +2365,7 @@
         "SPEC-SOLPAT-ADDITIVE",
         "SPEC-SOLPAT-EDIT"
       ],
-      "statement": "Bind the exact immediate applied join on the receiver to its observed SolidCraft feature identity. A direct receiver-bound command needs no independent tool. An immediate consuming Combine join with an independent tool is admitted only for the start-aligned, unreversed linear row without omissions. Measured cases include direct cylinder joins in all four pattern modes, face-attached extrusion grids, direct box and finite detached closed Path2D extrusion rows, and separately moved or drafted tool rows. Earlier joins, Boss patterns and unmeasured combinations are not qualified.",
+      "statement": "Lower immediate rectangular repetition of a direct cylinder join or exact face-attached sketch extrusion join to one target-bound native join and one feature pattern using its observed feature name, not body copies or a temporary combine. Native Boss repetition is unsupported in 0.54.1; other new source and mode combinations are not qualified.",
       "backend": "solidcraft",
       "source": "docs/dhf/specifications/backends/solidcraft/solid-patterns.yml"
     },
@@ -2394,7 +2394,7 @@
         "SPEC-SOLPAT-GROUP",
         "SPEC-SOLPAT-EDIT"
       ],
-      "statement": "Bind the distinct observed feature identities of the selected target-bound operations in native timeline order to one pattern. The grouped scope retains the complete supported applied span; each command must be target-bound, with no independent tool. Grouped additive eligibility remains restricted to the existing rectangular cylinder or exact face-attached extrusion subset and the explicitly selected span under BKS-SC-SOLPAT-SPAN; singular join admission does not widen groups.",
+      "statement": "Bind the distinct observed feature identities of the selected target-bound operations in native timeline order to one pattern. The grouped scope retains the complete supported applied span; each command must be target-bound, with no independent tool. A grouped additive join remains subject to BKS-SC-SOLPAT-ADDITIVE or BKS-SC-SOLPAT-SPAN.",
       "backend": "solidcraft",
       "source": "docs/dhf/specifications/backends/solidcraft/solid-patterns.yml"
     },
@@ -6717,11 +6717,9 @@
         "BKS-SC-SOLPAT-ADDITIVE"
       ],
       "owner": "unit.backend",
-      "method": "Plan exact immediate direct joins and a separate-tool consuming join; check unsupported earlier cylinder and Boss selectors.",
+      "method": "Translate new selectors for a box join, a linear cylinder pattern, an earlier cylinder after a move and a Boss.",
       "criteria": [
-        "Direct box, cylinder and sketch joins bind exactly one receiver-bound command with no independent tool across the four pattern modes.",
-        "An immediate default linear row of a separate tool selects the consuming Combine, not the tool creation.",
-        "Earlier cylinder after a move and Boss raise BACKEND_UNSUPPORTED_OPERATION before SolidCraft execution."
+        "Each raises BACKEND_UNSUPPORTED_OPERATION in backend translation before native execution."
       ],
       "source": "docs/dhf/verification/features/solid-patterns.yml"
     },
@@ -6736,36 +6734,6 @@
       "method": "Repeat a direct cylinder, rectangle extrusion, plate annulus and rounded shell inner-floor annulus; reopen and independently edit height and both pitches, plus shell wall thickness.",
       "criteria": [
         "One native target-bound join and one pattern use the exact observed seed name, not body copies or combine; one closed receiver has exact independent volume, bounds and four stations including blind annular bores; saved edits regenerate and restore."
-      ],
-      "source": "docs/dhf/verification/features/solid-patterns.yml"
-    },
-    {
-      "id": "VER-SOLPAT-ADDITIVE-ROW-EDIT",
-      "verifies": [
-        "SPEC-SOLPAT-ADDITIVE",
-        "BKS-SC-SOLPAT-ADDITIVE",
-        "SPEC-SOLPAT-EDIT"
-      ],
-      "owner": "integration.forge",
-      "method": "Repeat a box, cylinder, straight and rounded closed Path2D on an offset YZ plane, and a separately moved extrusion in a linear row. Reopen, edit count and pitch, and restore.",
-      "criteria": [
-        "One closed receiver has independently calculated volume and bounds, with the correct measured station heights after each edit.",
-        "Direct joins create no tool body or Combine; the moved extrusion selects its consuming Combine. The pattern selects one applied feature, not a body set."
-      ],
-      "source": "docs/dhf/verification/features/solid-patterns.yml"
-    },
-    {
-      "id": "VER-SOLPAT-ADDITIVE-MODES-EDIT",
-      "verifies": [
-        "SPEC-SOLPAT-ADDITIVE",
-        "BKS-SC-SOLPAT-ADDITIVE",
-        "SPEC-SOLPAT-EDIT"
-      ],
-      "owner": "integration.forge",
-      "method": "Repeat a direct cylinder join in a grid, around an axis and along a turning path; reopen, edit count and pitch or angle, and restore.",
-      "criteria": [
-        "One closed receiver has the independent analytic volume, bounds and expected cylinder centers at every edit.",
-        "Each repeat binds the exact observed applied join feature, not a body set."
       ],
       "source": "docs/dhf/verification/features/solid-patterns.yml"
     },
