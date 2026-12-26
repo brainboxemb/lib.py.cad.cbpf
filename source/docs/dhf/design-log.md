@@ -1,3 +1,20 @@
+# Step0186 — Applied pattern replay (Accepted)
+
+[Change 0467](changes/0467-s186-applied-pattern-replay.md), #1173/#475.
+Reapply the reviewed singular applied-join correction from CR 0464
+as a functional milestone after closed S185. Exact authored operation,
+receiver and realized feature span determine admission instead of
+the seed geometry class. Reuse existing extrusion lowering and keep
+the bounded consuming-join row, shell, group and mirror restrictions.
+No public signatures, neutral IR, consumer migration or runtime change.
+Pinned production SCPF `0baee90cba948910821673293c2c58b8c58673f5`:
+retain existing CBPF modeling usage; the historical S160 comparison
+does not establish this applied-join contract in production. No new
+production parity claim. Accepted DEV `5e0a0f4f`, permanent
+51924852687 and immutable snapshot `c24293ff` verified. Extended
+51925948201 passed. [Completion review](history/reviews/step0186-applied-pattern-replay.md).
+Broader geometry-independent composition remains open.
+
 # Step0185 — Semantic revolved edges (Accepted)
 
 [Change 0454](changes/0454-semantic-revolved-edges.md), #968/#972.
