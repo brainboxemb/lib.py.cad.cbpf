@@ -1,0 +1,3004 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6561,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6561,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"fb6efb91a86474df4b33745ac8f5ca65-590\",\n  \"revision\": 1112987435830002\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6562,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6562,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6563,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 6563,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"fb6efb91a86474df4b33745ac8f5ca65-591\",\n  \"revision\": 1112987435830004\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6564,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6564,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6565,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6565,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6566,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6566,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6567,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6567,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6568,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6568,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6569,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 6569,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          104.0,\n          17.0,\n          6.0\n        ],\n        \"min\": [\n          96.0,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 336.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          20.0,\n          6.0\n        ],\n        \"min\": [\n          196.0,\n          13.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 336.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 680.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6570,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6570,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6571,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6571,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6572,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6572,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6573,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "section_mm",
+            "expression": 22
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6573,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 22.0,\n  \"errors\": [\n    {\n      \"error\": \"the splitting plane does not cut `Body1`: the whole body is on one side of it, so there is nothing to split off\",\n      \"feature\": \"Split1\"\n    }\n  ],\n  \"expression\": \"22\",\n  \"name\": \"section_mm\",\n  \"recomputed\": 3,\n  \"restored\": 0,\n  \"value\": 22.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6574,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "section_mm",
+            "expression": 13
+          }
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 6574,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 13.0,\n  \"errors\": [],\n  \"expression\": \"13\",\n  \"name\": \"section_mm\",\n  \"recomputed\": 3,\n  \"restored\": 0,\n  \"value\": 13.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6575,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 6575,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          104.0,\n          23.0,\n          6.0\n        ],\n        \"min\": [\n          96.0,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 624.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          20.0,\n          6.0\n        ],\n        \"min\": [\n          196.0,\n          7.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 624.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1256.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6576,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6576,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6577,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6577,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6578,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6578,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6579,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6579,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 17866,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6580,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6580,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6581,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 6581,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          104.0,\n          23.0,\n          6.0\n        ],\n        \"min\": [\n          96.0,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 624.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          20.0,\n          6.0\n        ],\n        \"min\": [\n          196.0,\n          7.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 624.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1256.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6582,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6582,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6583,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6583,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6584,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6584,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6585,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "height_mm",
+            "expression": 9
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6585,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 9.0,\n  \"errors\": [],\n  \"expression\": \"9\",\n  \"name\": \"height_mm\",\n  \"recomputed\": 4,\n  \"restored\": 0,\n  \"value\": 9.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6586,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6586,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          104.0,\n          23.0,\n          9.0\n        ],\n        \"min\": [\n          96.0,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 936.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          20.0,\n          9.0\n        ],\n        \"min\": [\n          196.0,\n          7.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 936.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1880.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6587,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6587,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6588,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6588,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6589,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6589,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6590,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6590,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 17942,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6591,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6591,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6592,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 6592,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          104.0,\n          23.0,\n          9.0\n        ],\n        \"min\": [\n          96.0,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 936.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          20.0,\n          9.0\n        ],\n        \"min\": [\n          196.0,\n          7.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 936.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1880.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6593,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6593,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6594,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6594,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6595,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6595,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6596,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "pose_mm",
+            "expression": 110
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6596,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 110.0,\n  \"errors\": [],\n  \"expression\": \"110\",\n  \"name\": \"pose_mm\",\n  \"recomputed\": 0,\n  \"restored\": 0,\n  \"value\": 110.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6597,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6597,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          114.0,\n          23.0,\n          9.0\n        ],\n        \"min\": [\n          106.0,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 936.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          20.0,\n          9.0\n        ],\n        \"min\": [\n          196.0,\n          7.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 936.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1880.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6598,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6598,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6599,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6599,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6600,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6600,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6601,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6601,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 17927,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6602,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6602,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6603,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 6603,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          114.0,\n          23.0,\n          9.0\n        ],\n        \"min\": [\n          106.0,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 936.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          20.0,\n          9.0\n        ],\n        \"min\": [\n          196.0,\n          7.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 936.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1880.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6604,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6604,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6605,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6605,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6606,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6606,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6607,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "angle_deg",
+            "expression": 180
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6607,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 180.0,\n  \"errors\": [],\n  \"expression\": \"180\",\n  \"name\": \"angle_deg\",\n  \"recomputed\": 3,\n  \"restored\": 0,\n  \"value\": 180.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6608,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6608,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          114.0,\n          30.0,\n          9.0\n        ],\n        \"min\": [\n          106.0,\n          23.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 504.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          7.0,\n          9.0\n        ],\n        \"min\": [\n          196.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 504.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1016.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6609,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6609,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6610,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6610,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6611,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6611,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6612,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6612,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 16742,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6613,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6613,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6614,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 6614,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          114.0,\n          30.0,\n          9.0\n        ],\n        \"min\": [\n          106.0,\n          23.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 504.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          7.0,\n          9.0\n        ],\n        \"min\": [\n          196.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 504.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1016.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6615,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6615,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6616,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6616,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6617,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6617,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6618,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "section_mm",
+            "expression": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6618,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"errors\": [],\n  \"expression\": \"2\",\n  \"name\": \"section_mm\",\n  \"recomputed\": 3,\n  \"restored\": 0,\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6619,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6619,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          114.0,\n          30.0,\n          9.0\n        ],\n        \"min\": [\n          106.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 1296.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          18.0,\n          9.0\n        ],\n        \"min\": [\n          196.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 1296.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 2600.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6620,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6620,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6621,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6621,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6622,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6622,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6623,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6623,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 19174,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6624,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6624,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6625,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 6625,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          114.0,\n          30.0,\n          9.0\n        ],\n        \"min\": [\n          106.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 1296.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          18.0,\n          9.0\n        ],\n        \"min\": [\n          196.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 1296.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 2600.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6626,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6626,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6627,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6627,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6628,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6628,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6629,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "height_mm",
+            "expression": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6629,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 6.0,\n  \"errors\": [],\n  \"expression\": \"6\",\n  \"name\": \"height_mm\",\n  \"recomputed\": 4,\n  \"restored\": 0,\n  \"value\": 6.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6630,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6630,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          114.0,\n          30.0,\n          6.0\n        ],\n        \"min\": [\n          106.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 864.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          18.0,\n          6.0\n        ],\n        \"min\": [\n          196.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 864.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1736.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6631,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6631,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6632,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6632,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6633,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6633,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6634,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6634,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 19223,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6635,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6635,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6636,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 6636,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          114.0,\n          30.0,\n          6.0\n        ],\n        \"min\": [\n          106.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 864.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          18.0,\n          6.0\n        ],\n        \"min\": [\n          196.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 864.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 1736.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6637,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6637,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6638,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6638,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6639,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6639,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6640,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "angle_deg",
+            "expression": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6640,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 0.0,\n  \"errors\": [],\n  \"expression\": \"0\",\n  \"name\": \"angle_deg\",\n  \"recomputed\": 3,\n  \"restored\": 0,\n  \"value\": 0.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6641,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6641,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          114.0,\n          12.0,\n          6.0\n        ],\n        \"min\": [\n          106.0,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 96.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          20.0,\n          6.0\n        ],\n        \"min\": [\n          196.0,\n          18.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 96.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 200.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6642,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6642,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6643,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6643,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6644,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6644,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6645,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6645,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 15159,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6646,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6646,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6647,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 6647,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          114.0,\n          12.0,\n          6.0\n        ],\n        \"min\": [\n          106.0,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 96.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          20.0,\n          6.0\n        ],\n        \"min\": [\n          196.0,\n          18.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 96.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 200.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6648,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6648,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6649,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6649,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6650,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6650,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6651,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "pose_mm",
+            "expression": 100
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6651,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 100.0,\n  \"errors\": [],\n  \"expression\": \"100\",\n  \"name\": \"pose_mm\",\n  \"recomputed\": 0,\n  \"restored\": 0,\n  \"value\": 100.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6652,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6652,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          104.0,\n          12.0,\n          6.0\n        ],\n        \"min\": [\n          96.0,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 96.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          20.0,\n          6.0\n        ],\n        \"min\": [\n          196.0,\n          18.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 96.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 200.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6653,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6653,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6654,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6654,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6655,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6655,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6656,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6656,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 15213,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6657,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6657,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 5,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-2/examples/split_linked_keep_-1_False/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6658,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 6658,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          51.0,\n          1.0,\n          2.0\n        ],\n        \"min\": [\n          49.0,\n          -1.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Stock\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          104.0,\n          12.0,\n          6.0\n        ],\n        \"min\": [\n          96.0,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1)\",\n      \"volume_mm3\": 96.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          204.0,\n          20.0,\n          6.0\n        ],\n        \"min\": [\n          196.0,\n          18.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1 (1) (Part:2)\",\n      \"volume_mm3\": 96.0\n    }\n  ],\n  \"body_count\": 3,\n  \"total\": {\n    \"volume_mm3\": 200.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6659,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6659,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"Stock\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1 (1)\"\n      ],\n      \"children\": [],\n      \"construction\": [\n        \"ConstructionPlane1_1\"\n      ],\n      \"features\": [\n        \"Box2\",\n        \"Split1\",\n        \"Remove1\"\n      ],\n      \"id\": 2,\n      \"name\": \"Part\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"Part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              -1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 2,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Part:2\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              0.0,\n              -1.0,\n              0.0,\n              0.0\n            ],\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              200.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6660,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6660,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"body\": \"Body1\",\n    \"body_names\": [\n      \"Body1 (1)\"\n    ],\n    \"component\": 2,\n    \"plane\": {\n      \"feature\": 5,\n      \"type\": \"construction\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [],\n  \"name\": \"Split1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"split\",\n  \"type_name\": \"SplitBodyFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6661,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6661,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"bodies\": [\n      \"Body1\"\n    ],\n    \"component\": 2\n  },\n  \"error\": null,\n  \"id\": 7,\n  \"inputs\": [],\n  \"name\": \"Remove1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"remove\",\n  \"type_name\": \"RemoveFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
