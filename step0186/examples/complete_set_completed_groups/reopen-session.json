@@ -1,0 +1,1144 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1076,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1076,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"009ce1c5511e23c0f1f86fec8234db30-122\",\n  \"revision\": 549038131760277\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1077,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1077,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1078,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 1078,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"009ce1c5511e23c0f1f86fec8234db30-123\",\n  \"revision\": 549038131760279\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1079,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1079,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": -0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1080,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1080,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1081,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1081,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1082,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1082,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1083,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/complete_set_completed_groups/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1083,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 7,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/complete_set_completed_groups/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1084,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 1084,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          82.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          78.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"RootBefore\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          23.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          17.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          23.0,\n          18.0,\n          6.0\n        ],\n        \"min\": [\n          17.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -17.0,\n          -1.9999999999999971,\n          6.0\n        ],\n        \"min\": [\n          -23.0,\n          -7.999999999999998,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3)\",\n      \"volume_mm3\": 215.99999999999997\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -17.0,\n          -11.999999999999996,\n          6.0\n        ],\n        \"min\": [\n          -23.0,\n          -18.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2) (2)\",\n      \"volume_mm3\": 215.9999999999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          -78.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          -82.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"RootAfter\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          102.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          98.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"LocalBefore\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          -98.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          -102.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"LocalAfter\",\n      \"volume_mm3\": 64.0\n    }\n  ],\n  \"body_count\": 8,\n  \"total\": {\n    \"volume_mm3\": 1120.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1085,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1085,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"RootBefore\",\n        \"Seed\",\n        \"Seed (2)\",\n        \"Seed (3)\",\n        \"Seed (2) (2)\",\n        \"RootAfter\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"First:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Second:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Box3\",\n        \"RectangularPattern1\",\n        \"CircularPattern1\",\n        \"Box5\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"LocalBefore\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\"\n      ],\n      \"id\": 2,\n      \"name\": \"First\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"First:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"LocalAfter\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box4\"\n      ],\n      \"id\": 8,\n      \"name\": \"Second\",\n      \"occurrences\": [\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Second:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1086,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": "RectangularPattern1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1086,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"blend_copies_together\": true,\n    \"bodies\": [\n      \"Seed\"\n    ],\n    \"body_names\": [\n      \"Seed (2)\"\n    ],\n    \"features\": [],\n    \"pattern\": {\n      \"count1\": \"nx_count\",\n      \"count2\": \"2\",\n      \"dir1\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"dir2\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"spacing1\": \"10\",\n      \"spacing2\": \"10\",\n      \"type\": \"rectangular\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"nx_count\",\n      \"label\": \"Quantity\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"2\",\n      \"label\": \"Quantity 2\",\n      \"param\": \"d12\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing 2\",\n      \"param\": \"d13\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"RectangularPattern1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pattern\",\n  \"type_name\": \"RectangularPatternFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1087,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "nx_count",
+            "expression": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1087,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 3.0,\n  \"errors\": [],\n  \"expression\": \"3\",\n  \"name\": \"nx_count\",\n  \"recomputed\": 2,\n  \"restored\": 2,\n  \"value\": 3.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1088,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 1088,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          82.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          78.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"RootBefore\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          23.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          17.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          23.0,\n          18.0,\n          6.0\n        ],\n        \"min\": [\n          17.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          33.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          27.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          33.0,\n          18.0,\n          6.0\n        ],\n        \"min\": [\n          27.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (4)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          43.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          37.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (5)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          43.0,\n          18.0,\n          6.0\n        ],\n        \"min\": [\n          37.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (6)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -17.0,\n          -1.9999999999999971,\n          6.0\n        ],\n        \"min\": [\n          -23.0,\n          -7.999999999999998,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3) (2)\",\n      \"volume_mm3\": 215.99999999999997\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -17.0,\n          -11.999999999999996,\n          6.0\n        ],\n        \"min\": [\n          -23.0,\n          -18.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2) (2)\",\n      \"volume_mm3\": 215.9999999999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -27.0,\n          -1.999999999999996,\n          6.0\n        ],\n        \"min\": [\n          -33.0,\n          -7.9999999999999964,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3) (3)\",\n      \"volume_mm3\": 216.00000000000003\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -27.0,\n          -11.999999999999995,\n          6.0\n        ],\n        \"min\": [\n          -33.0,\n          -17.999999999999996,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (4) (2)\",\n      \"volume_mm3\": 215.99999999999997\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -37.0,\n          -1.9999999999999947,\n          6.0\n        ],\n        \"min\": [\n          -43.0,\n          -7.999999999999996,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (5) (2)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -37.0,\n          -11.999999999999995,\n          6.0\n        ],\n        \"min\": [\n          -43.0,\n          -17.999999999999996,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (6) (2)\",\n      \"volume_mm3\": 215.99999999999997\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          -78.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          -82.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"RootAfter\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          102.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          98.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"LocalBefore\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          -98.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          -102.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"LocalAfter\",\n      \"volume_mm3\": 64.0\n    }\n  ],\n  \"body_count\": 16,\n  \"total\": {\n    \"volume_mm3\": 2848.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1089,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1089,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"RootBefore\",\n        \"Seed\",\n        \"Seed (2)\",\n        \"Seed (3)\",\n        \"Seed (4)\",\n        \"Seed (5)\",\n        \"Seed (6)\",\n        \"Seed (3) (2)\",\n        \"Seed (2) (2)\",\n        \"Seed (3) (3)\",\n        \"Seed (4) (2)\",\n        \"Seed (5) (2)\",\n        \"Seed (6) (2)\",\n        \"RootAfter\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"First:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Second:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Box3\",\n        \"RectangularPattern1\",\n        \"CircularPattern1\",\n        \"Box5\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"LocalBefore\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\"\n      ],\n      \"id\": 2,\n      \"name\": \"First\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"First:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"LocalAfter\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box4\"\n      ],\n      \"id\": 8,\n      \"name\": \"Second\",\n      \"occurrences\": [\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Second:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1090,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": "RectangularPattern1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1090,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"blend_copies_together\": true,\n    \"bodies\": [\n      \"Seed\"\n    ],\n    \"body_names\": [\n      \"Seed (2)\",\n      \"Seed (3)\",\n      \"Seed (4)\",\n      \"Seed (5)\",\n      \"Seed (6)\"\n    ],\n    \"features\": [],\n    \"pattern\": {\n      \"count1\": \"nx_count\",\n      \"count2\": \"2\",\n      \"dir1\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"dir2\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"spacing1\": \"10\",\n      \"spacing2\": \"10\",\n      \"type\": \"rectangular\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"nx_count\",\n      \"label\": \"Quantity\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"2\",\n      \"label\": \"Quantity 2\",\n      \"param\": \"d12\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing 2\",\n      \"param\": \"d13\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"RectangularPattern1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pattern\",\n  \"type_name\": \"RectangularPatternFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1091,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/complete_set_completed_groups/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1091,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 36098,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/complete_set_completed_groups/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1092,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/complete_set_completed_groups/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1092,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 7,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/complete_set_completed_groups/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1093,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 1093,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          82.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          78.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"RootBefore\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          23.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          17.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          23.0,\n          18.0,\n          6.0\n        ],\n        \"min\": [\n          17.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          33.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          27.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          33.0,\n          18.0,\n          6.0\n        ],\n        \"min\": [\n          27.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (4)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          43.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          37.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (5)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          43.0,\n          18.0,\n          6.0\n        ],\n        \"min\": [\n          37.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (6)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -17.0,\n          -1.9999999999999971,\n          6.0\n        ],\n        \"min\": [\n          -23.0,\n          -7.999999999999998,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3) (2)\",\n      \"volume_mm3\": 215.99999999999997\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -17.0,\n          -11.999999999999996,\n          6.0\n        ],\n        \"min\": [\n          -23.0,\n          -18.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2) (2)\",\n      \"volume_mm3\": 215.9999999999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -27.0,\n          -1.9999999999999958,\n          6.0\n        ],\n        \"min\": [\n          -33.0,\n          -7.999999999999997,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3) (3)\",\n      \"volume_mm3\": 216.00000000000003\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -27.0,\n          -11.999999999999995,\n          6.0\n        ],\n        \"min\": [\n          -33.0,\n          -17.999999999999996,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (4) (2)\",\n      \"volume_mm3\": 215.99999999999997\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -37.0,\n          -1.9999999999999947,\n          6.0\n        ],\n        \"min\": [\n          -43.0,\n          -7.999999999999996,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (5) (2)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -37.0,\n          -11.999999999999995,\n          6.0\n        ],\n        \"min\": [\n          -43.0,\n          -17.999999999999996,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (6) (2)\",\n      \"volume_mm3\": 215.99999999999997\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          -78.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          -82.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"RootAfter\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          102.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          98.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"LocalBefore\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          -98.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          -102.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"LocalAfter\",\n      \"volume_mm3\": 64.0\n    }\n  ],\n  \"body_count\": 16,\n  \"total\": {\n    \"volume_mm3\": 2848.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1094,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1094,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"RootBefore\",\n        \"Seed\",\n        \"Seed (2)\",\n        \"Seed (3)\",\n        \"Seed (4)\",\n        \"Seed (5)\",\n        \"Seed (6)\",\n        \"Seed (3) (2)\",\n        \"Seed (2) (2)\",\n        \"Seed (3) (3)\",\n        \"Seed (4) (2)\",\n        \"Seed (5) (2)\",\n        \"Seed (6) (2)\",\n        \"RootAfter\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"First:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Second:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Box3\",\n        \"RectangularPattern1\",\n        \"CircularPattern1\",\n        \"Box5\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"LocalBefore\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\"\n      ],\n      \"id\": 2,\n      \"name\": \"First\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"First:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"LocalAfter\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box4\"\n      ],\n      \"id\": 8,\n      \"name\": \"Second\",\n      \"occurrences\": [\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Second:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1095,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": "RectangularPattern1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1095,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"blend_copies_together\": true,\n    \"bodies\": [\n      \"Seed\"\n    ],\n    \"body_names\": [\n      \"Seed (2)\",\n      \"Seed (3)\",\n      \"Seed (4)\",\n      \"Seed (5)\",\n      \"Seed (6)\"\n    ],\n    \"features\": [],\n    \"pattern\": {\n      \"count1\": \"nx_count\",\n      \"count2\": \"2\",\n      \"dir1\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"dir2\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"spacing1\": \"10\",\n      \"spacing2\": \"10\",\n      \"type\": \"rectangular\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"nx_count\",\n      \"label\": \"Quantity\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"2\",\n      \"label\": \"Quantity 2\",\n      \"param\": \"d12\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing 2\",\n      \"param\": \"d13\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"RectangularPattern1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pattern\",\n  \"type_name\": \"RectangularPatternFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1096,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "nx_count",
+            "expression": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1096,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 1.0,\n  \"errors\": [],\n  \"expression\": \"1\",\n  \"name\": \"nx_count\",\n  \"recomputed\": 2,\n  \"restored\": 2,\n  \"value\": 1.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1097,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 1097,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          82.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          78.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"RootBefore\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          23.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          17.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          23.0,\n          18.0,\n          6.0\n        ],\n        \"min\": [\n          17.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -17.0,\n          -1.9999999999999971,\n          6.0\n        ],\n        \"min\": [\n          -23.0,\n          -7.999999999999998,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3) (2)\",\n      \"volume_mm3\": 215.99999999999997\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -17.0,\n          -11.999999999999996,\n          6.0\n        ],\n        \"min\": [\n          -23.0,\n          -18.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2) (2)\",\n      \"volume_mm3\": 215.9999999999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          -78.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          -82.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"RootAfter\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          102.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          98.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"LocalBefore\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          -98.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          -102.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"LocalAfter\",\n      \"volume_mm3\": 64.0\n    }\n  ],\n  \"body_count\": 8,\n  \"total\": {\n    \"volume_mm3\": 1120.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1098,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1098,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"RootBefore\",\n        \"Seed\",\n        \"Seed (2)\",\n        \"Seed (3) (2)\",\n        \"Seed (2) (2)\",\n        \"RootAfter\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"First:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Second:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Box3\",\n        \"RectangularPattern1\",\n        \"CircularPattern1\",\n        \"Box5\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"LocalBefore\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\"\n      ],\n      \"id\": 2,\n      \"name\": \"First\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"First:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"LocalAfter\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box4\"\n      ],\n      \"id\": 8,\n      \"name\": \"Second\",\n      \"occurrences\": [\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Second:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1099,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": "RectangularPattern1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1099,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"blend_copies_together\": true,\n    \"bodies\": [\n      \"Seed\"\n    ],\n    \"body_names\": [\n      \"Seed (2)\",\n      \"Seed (3)\",\n      \"Seed (4)\",\n      \"Seed (5)\",\n      \"Seed (6)\"\n    ],\n    \"features\": [],\n    \"pattern\": {\n      \"count1\": \"nx_count\",\n      \"count2\": \"2\",\n      \"dir1\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"dir2\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"spacing1\": \"10\",\n      \"spacing2\": \"10\",\n      \"type\": \"rectangular\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"nx_count\",\n      \"label\": \"Quantity\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"2\",\n      \"label\": \"Quantity 2\",\n      \"param\": \"d12\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing 2\",\n      \"param\": \"d13\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"RectangularPattern1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pattern\",\n  \"type_name\": \"RectangularPatternFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1100,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/complete_set_completed_groups/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1100,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 22385,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/complete_set_completed_groups/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1101,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/complete_set_completed_groups/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1101,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 7,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/complete_set_completed_groups/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1102,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 1102,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          82.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          78.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"RootBefore\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          23.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          17.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          23.0,\n          18.0,\n          6.0\n        ],\n        \"min\": [\n          17.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -17.0,\n          -1.9999999999999971,\n          6.0\n        ],\n        \"min\": [\n          -23.0,\n          -7.999999999999998,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3) (2)\",\n      \"volume_mm3\": 215.99999999999997\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -17.0,\n          -11.999999999999996,\n          6.0\n        ],\n        \"min\": [\n          -23.0,\n          -18.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2) (2)\",\n      \"volume_mm3\": 215.9999999999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          -78.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          -82.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"RootAfter\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          102.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          98.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"LocalBefore\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          -98.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          -102.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"LocalAfter\",\n      \"volume_mm3\": 64.0\n    }\n  ],\n  \"body_count\": 8,\n  \"total\": {\n    \"volume_mm3\": 1120.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1103,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1103,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"RootBefore\",\n        \"Seed\",\n        \"Seed (2)\",\n        \"Seed (3) (2)\",\n        \"Seed (2) (2)\",\n        \"RootAfter\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"First:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Second:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Box3\",\n        \"RectangularPattern1\",\n        \"CircularPattern1\",\n        \"Box5\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"LocalBefore\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\"\n      ],\n      \"id\": 2,\n      \"name\": \"First\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"First:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"LocalAfter\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box4\"\n      ],\n      \"id\": 8,\n      \"name\": \"Second\",\n      \"occurrences\": [\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Second:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1104,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": "RectangularPattern1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1104,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"blend_copies_together\": true,\n    \"bodies\": [\n      \"Seed\"\n    ],\n    \"body_names\": [\n      \"Seed (2)\",\n      \"Seed (3)\",\n      \"Seed (4)\",\n      \"Seed (5)\",\n      \"Seed (6)\"\n    ],\n    \"features\": [],\n    \"pattern\": {\n      \"count1\": \"nx_count\",\n      \"count2\": \"2\",\n      \"dir1\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"dir2\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"spacing1\": \"10\",\n      \"spacing2\": \"10\",\n      \"type\": \"rectangular\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"nx_count\",\n      \"label\": \"Quantity\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"2\",\n      \"label\": \"Quantity 2\",\n      \"param\": \"d12\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing 2\",\n      \"param\": \"d13\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"RectangularPattern1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pattern\",\n  \"type_name\": \"RectangularPatternFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1105,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "nx_count",
+            "expression": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1105,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"errors\": [],\n  \"expression\": \"2\",\n  \"name\": \"nx_count\",\n  \"recomputed\": 2,\n  \"restored\": 2,\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1106,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 1106,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          82.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          78.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"RootBefore\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          23.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          17.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          23.0,\n          18.0,\n          6.0\n        ],\n        \"min\": [\n          17.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          33.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          27.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          33.0,\n          18.0,\n          6.0\n        ],\n        \"min\": [\n          27.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (4)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -17.0,\n          -1.9999999999999971,\n          6.0\n        ],\n        \"min\": [\n          -23.0,\n          -7.999999999999998,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3) (2)\",\n      \"volume_mm3\": 215.99999999999997\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -17.0,\n          -11.999999999999996,\n          6.0\n        ],\n        \"min\": [\n          -23.0,\n          -18.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2) (2)\",\n      \"volume_mm3\": 215.9999999999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -27.0,\n          -1.999999999999996,\n          6.0\n        ],\n        \"min\": [\n          -33.0,\n          -7.9999999999999964,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3) (3)\",\n      \"volume_mm3\": 216.00000000000003\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -27.0,\n          -11.999999999999995,\n          6.0\n        ],\n        \"min\": [\n          -33.0,\n          -17.999999999999996,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (4) (2)\",\n      \"volume_mm3\": 215.99999999999997\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          -78.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          -82.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"RootAfter\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          102.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          98.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"LocalBefore\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          -98.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          -102.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"LocalAfter\",\n      \"volume_mm3\": 64.0\n    }\n  ],\n  \"body_count\": 12,\n  \"total\": {\n    \"volume_mm3\": 1984.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1107,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1107,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"RootBefore\",\n        \"Seed\",\n        \"Seed (2)\",\n        \"Seed (3)\",\n        \"Seed (4)\",\n        \"Seed (3) (2)\",\n        \"Seed (2) (2)\",\n        \"Seed (3) (3)\",\n        \"Seed (4) (2)\",\n        \"RootAfter\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"First:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Second:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Box3\",\n        \"RectangularPattern1\",\n        \"CircularPattern1\",\n        \"Box5\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"LocalBefore\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\"\n      ],\n      \"id\": 2,\n      \"name\": \"First\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"First:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"LocalAfter\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box4\"\n      ],\n      \"id\": 8,\n      \"name\": \"Second\",\n      \"occurrences\": [\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Second:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1108,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": "RectangularPattern1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1108,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"blend_copies_together\": true,\n    \"bodies\": [\n      \"Seed\"\n    ],\n    \"body_names\": [\n      \"Seed (2)\",\n      \"Seed (3)\",\n      \"Seed (4)\",\n      \"Seed (5)\",\n      \"Seed (6)\"\n    ],\n    \"features\": [],\n    \"pattern\": {\n      \"count1\": \"nx_count\",\n      \"count2\": \"2\",\n      \"dir1\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"dir2\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"spacing1\": \"10\",\n      \"spacing2\": \"10\",\n      \"type\": \"rectangular\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"nx_count\",\n      \"label\": \"Quantity\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"2\",\n      \"label\": \"Quantity 2\",\n      \"param\": \"d12\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing 2\",\n      \"param\": \"d13\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"RectangularPattern1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pattern\",\n  \"type_name\": \"RectangularPatternFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1109,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/complete_set_completed_groups/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1109,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 29300,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/complete_set_completed_groups/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1110,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/complete_set_completed_groups/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1110,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 7,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0186/native-workers/worker-1/examples/complete_set_completed_groups/model.sc\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1111,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 1111,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          82.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          78.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"RootBefore\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          23.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          17.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          23.0,\n          18.0,\n          6.0\n        ],\n        \"min\": [\n          17.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          33.0,\n          8.0,\n          6.0\n        ],\n        \"min\": [\n          27.0,\n          2.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          33.0,\n          18.0,\n          6.0\n        ],\n        \"min\": [\n          27.0,\n          12.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (4)\",\n      \"volume_mm3\": 216.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -17.0,\n          -1.9999999999999971,\n          6.0\n        ],\n        \"min\": [\n          -23.0,\n          -7.999999999999998,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3) (2)\",\n      \"volume_mm3\": 215.99999999999997\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -17.0,\n          -11.999999999999996,\n          6.0\n        ],\n        \"min\": [\n          -23.0,\n          -18.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (2) (2)\",\n      \"volume_mm3\": 215.9999999999999\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -27.0,\n          -1.9999999999999958,\n          6.0\n        ],\n        \"min\": [\n          -33.0,\n          -7.999999999999997,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (3) (3)\",\n      \"volume_mm3\": 216.00000000000003\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          -27.0,\n          -11.999999999999995,\n          6.0\n        ],\n        \"min\": [\n          -33.0,\n          -17.999999999999996,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Seed (4) (2)\",\n      \"volume_mm3\": 215.99999999999997\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          -78.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          -82.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"RootAfter\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          102.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          98.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"LocalBefore\",\n      \"volume_mm3\": 64.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          2.0,\n          -98.0,\n          4.0\n        ],\n        \"min\": [\n          -2.0,\n          -102.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"LocalAfter\",\n      \"volume_mm3\": 64.0\n    }\n  ],\n  \"body_count\": 12,\n  \"total\": {\n    \"volume_mm3\": 1984.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1112,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1112,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [\n        \"RootBefore\",\n        \"Seed\",\n        \"Seed (2)\",\n        \"Seed (3)\",\n        \"Seed (4)\",\n        \"Seed (3) (2)\",\n        \"Seed (2) (2)\",\n        \"Seed (3) (3)\",\n        \"Seed (4) (2)\",\n        \"RootAfter\"\n      ],\n      \"children\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"First:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Second:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\",\n        \"Box3\",\n        \"RectangularPattern1\",\n        \"CircularPattern1\",\n        \"Box5\"\n      ],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"LocalBefore\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\"\n      ],\n      \"id\": 2,\n      \"name\": \"First\",\n      \"occurrences\": [\n        {\n          \"component\": 2,\n          \"grounded\": true,\n          \"id\": 3,\n          \"name\": \"First:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"LocalAfter\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box4\"\n      ],\n      \"id\": 8,\n      \"name\": \"Second\",\n      \"occurrences\": [\n        {\n          \"component\": 8,\n          \"grounded\": false,\n          \"id\": 9,\n          \"name\": \"Second:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1113,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": "RectangularPattern1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1113,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"definition\": {\n    \"blend_copies_together\": true,\n    \"bodies\": [\n      \"Seed\"\n    ],\n    \"body_names\": [\n      \"Seed (2)\",\n      \"Seed (3)\",\n      \"Seed (4)\",\n      \"Seed (5)\",\n      \"Seed (6)\"\n    ],\n    \"features\": [],\n    \"pattern\": {\n      \"count1\": \"nx_count\",\n      \"count2\": \"2\",\n      \"dir1\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"dir2\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"spacing1\": \"10\",\n      \"spacing2\": \"10\",\n      \"type\": \"rectangular\"\n    }\n  },\n  \"error\": null,\n  \"id\": 6,\n  \"inputs\": [\n    {\n      \"expression\": \"nx_count\",\n      \"label\": \"Quantity\",\n      \"param\": \"d10\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing\",\n      \"param\": \"d11\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"expression\": \"2\",\n      \"label\": \"Quantity 2\",\n      \"param\": \"d12\",\n      \"unit\": \"\"\n    },\n    {\n      \"expression\": \"10\",\n      \"label\": \"Spacing 2\",\n      \"param\": \"d13\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"RectangularPattern1\",\n  \"omitted\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pattern\",\n  \"type_name\": \"RectangularPatternFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
