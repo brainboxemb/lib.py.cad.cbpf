@@ -397,7 +397,6 @@ def _is_bound_cut(step: PlannedCommand) -> bool:
     return step.target is not None and (
         step.tool is None
         or (
-            isinstance(step.command, CombineCommand)
-            and step.command.operation == "cut"
+            isinstance(step.command, CombineCommand) and step.command.operation == "cut"
         )
     )
