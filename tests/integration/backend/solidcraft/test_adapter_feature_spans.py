@@ -6,11 +6,12 @@ import pytest
 
 from cbpf.backend.solidcraft.edges import adjacent_faces
 from cbpf.ir import BoxIR, ModelIR, Shape3DIR
+from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR, FeatureMirrorIR
-from cbpf.ir.sketch import LineSegmentIR, PathIR, PathVertexIR, SketchIR
+from cbpf.ir.sketch import LineSegmentIR, PathIR, PathVertexIR, Rectangle2DIR, SketchIR
 from cbpf.shared.geometry import Edges, Plane
 
 
@@ -321,3 +322,82 @@ def test_dependent_join_cut_span_geometry(
             assert edit["errors"] == [], (name, value, edit)
             values[name] = value
             verify(backend)
+
+
+@pytest.mark.parametrize("mode", ["rectangular", "mirror"])
+@pytest.mark.parametrize("producer", ["box", "extrude"])
+@pytest.mark.verifies(
+    "VER-SOLPAT-ADDITIVE-GROUP-GEOMETRY", id="TEST-SOLPAT-ADDITIVE-GROUP-GENERIC"
+)
+def test_dependent_non_cylinder_group_geometry(
+    mode, producer, native_case, native_session, native_query
+):
+    """Given: A rectangular raised post and through bore on a single plate.
+    When: Repeat their exact join and cut as a group and edit the bore.
+    Then: Retain both posts, independently measured bores and one solid.
+    """
+    output, command = native_case(f"generic_group_{producer}_{mode}")
+    diameter = ParameterIR("diameter_mm", LiteralIR(4), "mm")
+    plate = Shape3DIR(BoxIR(120, 100, 10), name="Plate")
+    if producer == "box":
+        post = Shape3DIR(BoxIR(12, 12, 6), position=(20, 15, 7))
+    else:
+        sketch = SketchIR(
+            "Post", Plane.XY, (Rectangle2DIR(12, 12, (20, 15)),), offset=4
+        )
+        post = Shape3DIR(ExtrudeIR(sketch, 6))
+    joined = Shape3DIR(BooleanIR(plate, post, "join"))
+    cutter = Shape3DIR(CylinderIR(diameter, 30), position=(20, 15, 0))
+    cut = Shape3DIR(BooleanIR(joined, cutter, "cut"))
+    root = (
+        Shape3DIR(FeatureMirrorIR(cut, Plane.YZ, (1, 0)))
+        if mode == "mirror"
+        else Shape3DIR(
+            BodyPatternIR(
+                cut, "rectangular", (2, 1), (20, 20), (1, 0, 0),
+                direction2=(0, 1, 0), alignment=("start", "start"),
+                reversed=(False, False), operation_refs=(1, 0),
+            )
+        )
+    )
+    stations = {(20, 15), (-20, 15) if mode == "mirror" else (40, 15)}
+
+    def verify(backend, d):
+        (body,) = backend.measure()
+        assert body.name == "Plate" and body.closed
+        assert body.volume_mm3 == pytest.approx(
+            120000 + 2 * (12 * 12 * 5 - math.pi * (d / 2) ** 2 * 15),
+            abs=1e-4, rel=0,
+        )
+        faces = native_query(backend, "model.faces", {"body": "Plate"})["faces"]
+        bores = [f for f in faces if f.get("cylinder")]
+        assert len(bores) == 2
+        assert all(f["cylinder"]["radius"] == pytest.approx(d / 2) for f in bores)
+        assert {
+            tuple(round(v, 6) for v in f["cylinder"]["origin"][:2]) for f in bores
+        } == stations
+
+    design = output / "model.sc"
+    with native_session(output, command, role="build") as backend:
+        assert backend.execute(ModelIR((root,))).created_bodies == ("Plate",)
+        commands = [c.to_dict() for c in backend.last_commands]
+        (repeat,) = [
+            c for c in commands
+            if c["command"].startswith("solid.pattern.") or c["command"] == "solid.mirror"
+        ]
+        assert len(repeat["params"]["features"]) == 2
+        assert "bodies" not in repeat["params"]
+        assert not any(c["command"] == "solid.combine" for c in commands)
+        verify(backend, 4)
+        backend.save(design)
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 4)
+        for d in (5, 4):
+            edit = native_query(
+                backend, "parameters.change", {"name": "diameter_mm", "expression": d}
+            )
+            assert edit["errors"] == []
+            verify(backend, d)

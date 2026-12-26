@@ -17,6 +17,7 @@ from cbpf.backend.solidcraft.translators.plan import (
 )
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator, _CopyPlan
 from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.loft import LoftIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.scalar import LiteralIR
@@ -100,7 +101,7 @@ def test_named_composite_cut_retains_existing_native_combine_plan():
 
 @pytest.mark.verifies("VER-SOLPAT-ADDITIVE-SCOPE", id="TEST-SOLPAT-ADDITIVE-PLAN")
 @pytest.mark.parametrize("mode", ["linear", "rectangular", "circular", "path"])
-@pytest.mark.parametrize("kind", ["cylinder", "box", "extrude", "detached"])
+@pytest.mark.parametrize("kind", ["cylinder", "box", "extrude", "detached", "loft"])
 def test_additive_pattern_binds_one_native_join(kind, mode):
     """Given: A direct additive primitive or finite sketch extrusion.
     When: Plan a pattern of the exact applied join.
@@ -111,6 +112,12 @@ def test_additive_pattern_binds_one_native_join(kind, mode):
         tool = Shape3DIR(CylinderIR(5, 6), position=(-10, -5, 6))
     elif kind == "box":
         tool = Shape3DIR(BoxIR(5, 4, 6), position=(-10, -5, 6))
+    elif kind == "loft":
+        sections = (
+            SketchIR("Foot", Plane.XY, (Rectangle2DIR(5, 4, (-10, -5)),), offset=3),
+            SketchIR("Tip", Plane.XY, (Rectangle2DIR(4, 3, (-10, -5)),), offset=9),
+        )
+        tool = Shape3DIR(LoftIR(sections))
     else:
         if kind == "extrude":
             sketch = SketchIR(
@@ -177,10 +184,10 @@ def test_additive_pattern_binds_one_native_join(kind, mode):
 
 
 @pytest.mark.verifies("VER-SOLPAT-ADDITIVE-SCOPE", id="TEST-SOLPAT-ADDITIVE-DEMAND")
-def test_additive_pattern_demand_preserves_other_join_plans():
+def test_selected_join_demand_is_shared_by_pattern_and_mirror():
     """Given: A detached sketch join selected by a pattern or mirror.
     When: Collect the exact applied-operation demand.
-    Then: Only a singular additive pattern requests direct sketch lowering.
+    Then: Pattern and mirror share the same exact receiver-bound demand.
     """
     base = Shape3DIR(BoxIR(60, 40, 8))
     sketch = SketchIR("Seed", Plane.XY, (Rectangle2DIR(5, 4),), offset=3)
@@ -192,13 +199,18 @@ def test_additive_pattern_demand_preserves_other_join_plans():
     mirror_plan = _CopyPlan()
     mirror_plan.collect(mirror)
     assert id(applied) in mirror_plan.pattern_sources
-    assert id(applied) not in mirror_plan.additive_pattern_sources
+    mirror_steps = ShapeTranslator().translate_shape(mirror)
+    assert mirror_steps[1].target == 0 and mirror_steps[1].tool is None
+    assert mirror_steps[-1].command.feature_sources == (1,)
     row = Shape3DIR(
         BodyPatternIR(applied, "linear", (3,), (15,), (1, 0, 0), operation_refs=(0,))
     )
     row_plan = _CopyPlan()
     row_plan.collect(row)
-    assert id(applied) in row_plan.additive_pattern_sources
+    assert id(applied) in row_plan.pattern_sources
+    row_steps = ShapeTranslator().translate_shape(row)
+    assert row_steps[1].target == 0 and row_steps[1].tool is None
+    assert row_steps[-1].command.feature_sources == (1,)
 
 
 @pytest.mark.verifies("VER-SOLPAT-ADDITIVE-SCOPE", id="TEST-SOLPAT-CONSUMING-JOIN")
@@ -276,15 +288,19 @@ def test_modifier_pattern_binds_exact_feature(kind):
 
 
 @pytest.mark.verifies("VER-SOLPAT-GROUP-SCOPE", id="TEST-SOLPAT-GROUP-ADDITIVE-PLAN")
-def test_group_binds_supported_immediate_join():
-    """Given: A direct cut followed by an immediate cylinder join.
+@pytest.mark.parametrize("kind", ["cylinder", "box"])
+def test_group_binds_supported_immediate_join(kind):
+    """Given: A direct cut followed by an immediate receiver-bound join.
     When: Plan a rectangular pattern selecting both exact operations.
     Then: Bind the two target-bound commands in their original order.
     """
     base = Shape3DIR(BoxIR(80, 60, 8))
     cutter = Shape3DIR(CylinderIR(2, 20), position=(-20, -15, 0))
     cut = Shape3DIR(BooleanIR(base, cutter, "cut"))
-    tool = Shape3DIR(CylinderIR(3, 5), position=(-10, -15, 5))
+    tool = Shape3DIR(
+        CylinderIR(3, 5) if kind == "cylinder" else BoxIR(3, 3, 5),
+        position=(-10, -15, 5),
+    )
     joined = Shape3DIR(BooleanIR(cut, tool, "join"))
     patterned = Shape3DIR(
         BodyPatternIR(

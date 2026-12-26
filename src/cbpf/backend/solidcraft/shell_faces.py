@@ -11,7 +11,15 @@ from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.operations.history import Continuity, Relation, lineage_of, receiver_history
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import scalar_value
-from cbpf.ir.shape import BodyPatternIR, BodyRotateIR, BooleanIR, Face, HoleIR, Shape3DIR, ShellIR
+from cbpf.ir.shape import (
+    BodyPatternIR,
+    BodyRotateIR,
+    BooleanIR,
+    Face,
+    HoleIR,
+    Shape3DIR,
+    ShellIR,
+)
 from cbpf.ir.sketch import SketchIR
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.faces import CARDINAL_FACES, Faces
