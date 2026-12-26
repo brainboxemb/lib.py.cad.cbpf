@@ -18,8 +18,8 @@ establish that the resulting model works.
 | [Public API](../../api/modeling/) | Which operations, arguments and limitations apply? |
 | [Examples](../../examples/) | What does an executable model look like? |
 | [Specifications](specifications/) | What behavior is required? |
-| [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/docs/dhf/verification/authoring.md) | How is that behavior checked? |
-| [Changelog](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/CHANGELOG.md) | What changed between revisions? |
+| [Verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/docs/dhf/verification/authoring.md) | How is that behavior checked? |
+| [Changelog](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/CHANGELOG.md) | What changed between revisions? |
 
 Use the API, examples and evidence for the **same revision** as the
 installed library. SolidCraft is the established CAD backend; MitCAD is
@@ -115,7 +115,7 @@ class Plate:
 model = Plate()
 ```
 
-Read the [component factory contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/components/decorator.yml)
+Read the [component factory contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/components/decorator.yml)
 for root binding, linked definitions and property variants. Use meaningful
 names for physical parts; helper names should describe a construction
 step. Reuse an existing model only when it represents the same physical
@@ -140,7 +140,7 @@ collisions and do not depend on accidental import paths. Host paths are
 relative to the configuration working directory unless absolute.
 The host executes trusted Python, not sandboxed or concurrent project
 isolation. Embedded source-only compilation does not gain filesystem
-access. For installation and CLI usage, see the [repository README](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/README.md).
+access. For installation and CLI usage, see the [repository README](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/README.md).
 
 ## 4. Parameters and units
 
@@ -160,8 +160,8 @@ values rather than making them independent CAD parameters.
 
 Use unit-bearing names: mm for lengths, deg for angles and count or
 ratio for dimensionless quantities. The canonical geometry units are
-millimeters and degrees. See [Parameter](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/parameters/parameter.yml)
-and [num](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/parameters/num.yml) for explicit binding,
+millimeters and degrees. See [Parameter](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/parameters/parameter.yml)
+and [num](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/parameters/num.yml) for explicit binding,
 conversion and evaluation.
 
 For an imported component, the selected root's reachable public numeric
@@ -210,10 +210,10 @@ XZ sketch
 normal: -Y
 ```
 
-Use an [Anchor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/geometry/anchor.yml) to locate a
+Use an [Anchor](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/geometry/anchor.yml) to locate a
 primitive relative to a functional datum. Distinguish the relative
-displacement of [move](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/transformations/move.yml)
-from the absolute placement of [at](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/transformations/at.yml).
+displacement of [move](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/transformations/move.yml)
+from the absolute placement of [at](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/transformations/at.yml).
 Rotation uses the authored origin as its pivot, not an arbitrary
 geometric center.
 
@@ -229,7 +229,7 @@ Choose the reference that represents the intended physical relationship.
 | Mate two authored reference frames | `attach` |
 | Select an actual planar face | `face(Faces.TOP)`, or another face direction |
 
-A cardinal [Reference](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/geometry/reference.yml)
+A cardinal [Reference](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/geometry/reference.yml)
 belongs to the exact authored body version. A historical reference
 can deliberately retain the original extrusion datum after a later
 join or cut. A current-body reference can instead follow supported
@@ -240,9 +240,9 @@ coordinate frame.
 Use the actual current support rather than adding up stack heights.
 For example, after joining a hub to a flange, drill the current
 `flange.top` if that is the intended support. The
-[reference contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/geometry/reference.yml),
-[Face selection](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/shape3d/face.yml) and
-[Hole placement](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/primitives3d/hole-on.yml) describe
+[reference contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/geometry/reference.yml),
+[Face selection](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/shape3d/face.yml) and
+[Hole placement](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/primitives3d/hole-on.yml) describe
 the supported body histories. Do not assume arbitrary rotated or cut
 bodies have qualified extrema or automatically reselect competing faces.
 
@@ -280,9 +280,9 @@ positioning the completed solid with an associative rotation. Verify
 that the same geometry and edits are preserved; this can trade
 reference features for body placement operations.
 
-See [Sketch](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/sketch/sketch.yml),
-[ConstructionPlane](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/geometry/constructionplane.yml)
-and [body rotation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/transformations/rotate.yml).
+See [Sketch](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/sketch/sketch.yml),
+[ConstructionPlane](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/geometry/constructionplane.yml)
+and [body rotation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/transformations/rotate.yml).
 Do not combine a custom plane with the separate origin, rotation or
 offset arguments.
 
@@ -309,8 +309,8 @@ body = section.extrude(10, profiles=[(-20, 0)])
 The point (-20, 0) identifies the plate material outside the bore.
 For nested regions, check which material region is selected; do not
 assume that every arrangement of closed curves is supported. Use
-[profile selection](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/sketch/select.yml) and the
-[extrusion contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/features/extrude-sketch.yml).
+[profile selection](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/sketch/select.yml) and the
+[extrusion contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/extrude-sketch.yml).
 Complete a sketch before applying an operation; do not nest or reopen
 sketch contexts.
 
@@ -355,14 +355,14 @@ extent according to the actual material relationship. For through
 cuts, use the supported current receiver datum or face and subtract
 the exact through-all tool. Do not create an arbitrary long solid
 where a through cut expresses the intent. See the full
-[extent and region contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/features/extrude-sketch.yml)
+[extent and region contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/extrude-sketch.yml)
 for start offsets, ToObject, To Next, profile selection and taper.
 
 ### Revolution and composition
 
 Use a principal axis when it lies in the profile plane and represents
 the intended turning axis. Use an AxisLine for a genuinely offset
-axis. The [revolve contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/features/revolve.yml)
+axis. The [revolve contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/revolve.yml)
 defines coplanarity and supported angles.
 
 Keep independent physical parts separate. A Boolean union creates
@@ -386,7 +386,7 @@ thread. See the [Hole family](../../api/modeling/primitives3d/).
 For repeated compound drilling, compose the placed Hole intents,
 then position or copy the group before application. The first entry
 is the pivot. A group is not an independent body or a single pattern
-source. See [hole composition](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/primitives3d/hole-compose.yml).
+source. See [hole composition](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/primitives3d/hole-compose.yml).
 
 ### Edge selection and finishing order
 
@@ -397,7 +397,7 @@ indices. A feature must act on the surviving geometry of the actual
 receiver; ambiguous selections must fail rather than choose an
 unrelated edge.
 
-Use [Edges](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/geometry/edges.yml) to choose supported
+Use [Edges](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/geometry/edges.yml) to choose supported
 compositions of selectors. Use the name of a modifier when a later
 operation depends on its generated boundary. The name belongs to the
 operation, not the body. An original profile selector and a generated
@@ -406,9 +406,9 @@ edge selector express different relationships.
 By default, fillet and chamfer modify the selected edges only.
 Request tangent_chain explicitly when smooth continuations are part
 of the intended treatment. Sharp joins stop that propagation.
-See [Fillet](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/features/fillet.yml),
-[Chamfer](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/features/chamfer.yml) and
-[Draft](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/features/draft.yml) for applicable limits.
+See [Fillet](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/fillet.yml),
+[Chamfer](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/chamfer.yml) and
+[Draft](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/draft.yml) for applicable limits.
 
 ## 9. Repetition and symmetry
 
@@ -446,13 +446,13 @@ when a feature pattern is intended.
 Use a dimension-derived count or extent when the design requires
 editable repetition. The mounting rail example demonstrates how to
 count complete openings rather than complete repeat units. See the
-[rectangular pattern contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/features/shape-rectangular-pattern.yml)
-and [mounting rail example](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/examples/mounting_rail_m8/model.py).
+[rectangular pattern contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/shape-rectangular-pattern.yml)
+and [mounting rail example](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/examples/mounting_rail_m8/model.py).
 
 Mirror when the design has a symmetry reference. Distinguish the
 reflected copies from a pattern containing the seed and copies.
-Use the [mirror contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/transformations/mirror.yml)
-and [sketch mirror](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/sketch/mirror.yml) for the
+Use the [mirror contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/transformations/mirror.yml)
+and [sketch mirror](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/sketch/mirror.yml) for the
 supported receivers and resulting handles. Do not infer support for
 an arbitrary feature from a successful body pattern.
 
@@ -491,7 +491,7 @@ the model's geometry. An exploded view is presentation, not an
 alternative physical assembly: create the assembled model first,
 then select its named exploded view.
 
-See [exploded views](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/components/with-exploded-view.yml)
+See [exploded views](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/components/with-exploded-view.yml)
 and the [drawing operations](../../api/modeling/components/).
 
 ## 11. Configurations and feature suppression
@@ -506,8 +506,8 @@ True means suppressed and False means enabled. Drives override their
 associated parameter when enabled; selecting a row does not rerun
 Python.
 
-See the [shape configuration contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/shape3d/configure.yml)
-and [component configuration contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/components/configure.yml)
+See the [shape configuration contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/shape3d/configure.yml)
+and [component configuration contract](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/components/configure.yml)
 for executable usage and supported histories. Linked occurrences share
 the definition's feature history; independent suppression requires
 independent definitions.
@@ -515,7 +515,7 @@ independent definitions.
 If a short part cannot contain an opening, suppress the applied cut
 below the required length rather than request a zero-instance pattern.
 Use the exact cut source and the supported threshold input. See
-[feature_suppress_when](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/shape3d/feature-suppress-when.yml)
+[feature_suppress_when](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/shape3d/feature-suppress-when.yml)
 for threshold direction and combination limits.
 
 ## 12. Specialized modeling
@@ -526,7 +526,7 @@ Construct the initial sheet blank from a completed, unshifted and
 unrotated XY sketch containing one closed profile. Define thickness and bend radius before flanges, folds or hems.
 A sheet blank and an ordinary extrusion have different intent.
 Preserve the manufacturing features needed for a flat pattern.
-See [sheet metal](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/features/sheet-metal.yml) and
+See [sheet metal](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/sheet-metal.yml) and
 the related [features](../../api/modeling/features/).
 
 ### Plastic parts
@@ -536,7 +536,7 @@ manufacturing direction first. Use Boss, Lip, Rest or SnapFit for
 their supported purposes. Apply each feature to the intended current
 receiver. Do not assume that every feature supports arbitrary
 face-local placement or symbolic coordinates. See
-[plastic placement](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/features/plastic-on.yml) and
+[plastic placement](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/features/plastic-on.yml) and
 the individual feature contracts.
 
 ### Manufacturing compensation
@@ -551,10 +551,10 @@ For a reusable component, declare its property profile explicitly
 and apply compensation only to dimensions that require it. Selecting
 a profile does not automatically offset geometry or propagate a
 correction to children. See
-[Compensation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/parameters/compensation.yml),
-[component properties](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/api/modeling/components/component-properties.yml)
-and the [pin/socket](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/examples/compensated_pin_socket/model.py)
-and [dovetail](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/examples/compensated_dovetail/model.py) examples.
+[Compensation](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/parameters/compensation.yml),
+[component properties](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/api/modeling/components/component-properties.yml)
+and the [pin/socket](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/examples/compensated_pin_socket/model.py)
+and [dovetail](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/examples/compensated_dovetail/model.py) examples.
 
 ## 13. Model verification
 
@@ -576,7 +576,7 @@ reference geometry. Do not copy observed model values into the
 acceptance criteria simply to make a test pass. CAD validation is
 not proof of physical fit, load capacity or manufacturing quality.
 
-Use the [verification guidance](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b2411b5fe5d6088bc716c7a2d14ead891e1748a9/docs/dhf/verification/authoring.md) and
+Use the [verification guidance](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/5e0a0f4f2f20578c2dedc39b7efbfc532195847f/docs/dhf/verification/authoring.md) and
 executable examples for the selected revision. Successful source
 compilation or simulated execution alone does not establish measured
 SolidCraft geometry. A new combination may require its own evidence.
