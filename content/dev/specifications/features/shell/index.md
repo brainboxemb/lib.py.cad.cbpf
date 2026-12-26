@@ -19,9 +19,9 @@ from cbpf import Box, Faces
 model = Box(80, 50, 30, name="Tray").shell(2, open=Faces.TOP)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/shell_box/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/shell_box/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/shell_box/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/shell_box/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/shell_box/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/examples/shell_box/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/examples/shell_box/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/examples/shell_box/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/examples/shell_box/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/examples/shell_box/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/shell_box/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/examples/shell_box/preview.png)
 
 ## Expected behavior
 
@@ -42,7 +42,7 @@ model = Box(80, 50, 30, name="Tray").shell(2, open=Faces.TOP)
 
 Snapshot: **step0185**
 
-Qualified source: `928937c59a9fb01b8537c7e97be6fa7c65012a38`
+Qualified source: `6e63be4f966ef4af58510312109c21b820c16904`
 
 Qualification: **passed**
 
@@ -94,10 +94,10 @@ model = Box(80, 50, 30, name="Tray").shell(2, open=Faces.TOP)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/shell_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/shell_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/shell_box/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/api-examples/features.shell/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/examples/shell_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/examples/shell_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/examples/shell_box/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/api-examples/features.shell/1.json)
 
 ### Shape3D
 
@@ -164,12 +164,12 @@ model = plate
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/face_through/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/face_through/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/face_through/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/examples/stub_face_through/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/api-examples/shape3d.face/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/api-examples/shape3d.face/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/examples/face_through/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/examples/face_through/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/examples/face_through/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/examples/stub_face_through/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/api-examples/shape3d.face/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/api-examples/shape3d.face/2.json)
 
 ### Geometry
 
@@ -477,7 +477,7 @@ Realizes: [`SPEC-SHELL-FACE-LINEAGE`](#spec-shell-face-lineage), [`SPEC-SHELL-FA
 
 Snapshot: **step0185** · Qualification: **passed**
 
-Qualified source: `928937c59a9fb01b8537c7e97be6fa7c65012a38`
+Qualified source: `6e63be4f966ef4af58510312109c21b820c16904`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -499,11 +499,11 @@ Verifies: `features.shell`, [`SPEC-SHELL-EDITABLE-THICKNESS`](#spec-shell-editab
 
 Owner: unit.frontend
 
-Test: **[TEST-SHELL-FRONTEND-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/unit/frontend/test_shell.py#L10)**
+Test: **[TEST-SHELL-FRONTEND-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6e63be4f966ef4af58510312109c21b820c16904/tests/unit/frontend/test_shell.py#L10)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_shell.py::test_shell_preserves_source_and_symbolic_thickness | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_shell.py::test_shell_preserves_source_and_symbolic_thickness | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -521,15 +521,15 @@ Verifies: [`SPEC-SHELL-OPENING-VALIDATION`](#spec-shell-opening-validation)
 
 Owner: unit.frontend
 
-Test: **[TEST-SHELL-INVALID-OPENING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/unit/frontend/test_shell.py#L28)**
+Test: **[TEST-SHELL-INVALID-OPENING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6e63be4f966ef4af58510312109c21b820c16904/tests/unit/frontend/test_shell.py#L28)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_shell.py::test_invalid_shell_opening&#91;Faces.INNER_BOTTOM&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_shell.py::test_invalid_shell_opening&#91;opening0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_shell.py::test_invalid_shell_opening&#91;opening1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_shell.py::test_invalid_shell_opening&#91;opening2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_shell.py::test_invalid_shell_opening&#91;top&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_shell.py::test_invalid_shell_opening&#91;Faces.INNER_BOTTOM&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_shell.py::test_invalid_shell_opening&#91;opening0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_shell.py::test_invalid_shell_opening&#91;opening1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_shell.py::test_invalid_shell_opening&#91;opening2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_shell.py::test_invalid_shell_opening&#91;top&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -547,13 +547,13 @@ Verifies: [`SPEC-SHELL-OPENING-VALIDATION`](#spec-shell-opening-validation)
 
 Owner: unit.frontend
 
-Test: **[TEST-SHELL-INVALID-THICKNESS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/unit/frontend/test_shell.py#L41)**
+Test: **[TEST-SHELL-INVALID-THICKNESS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6e63be4f966ef4af58510312109c21b820c16904/tests/unit/frontend/test_shell.py#L41)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_shell.py::test_invalid_shell_thickness&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_shell.py::test_invalid_shell_thickness&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
-| tests/unit/frontend/test_shell.py::test_invalid_shell_thickness&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_shell.py::test_invalid_shell_thickness&#91;-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_shell.py::test_invalid_shell_thickness&#91;0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_shell.py::test_invalid_shell_thickness&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -572,11 +572,11 @@ Verifies: [`BKS-SC-SHELL-PARAMETERS`](#bks-sc-shell-parameters)
 
 Owner: unit.backend
 
-Test: **[TEST-SC-SHELL-WIRE-BINDING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/unit/backend/solidcraft/test_shell_binding.py#L18)**
+Test: **[TEST-SC-SHELL-WIRE-BINDING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6e63be4f966ef4af58510312109c21b820c16904/tests/unit/backend/solidcraft/test_shell_binding.py#L18)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_shell_binding.py::test_shell_binds_symbolic_thickness | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_shell_binding.py::test_shell_binds_symbolic_thickness | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -594,19 +594,19 @@ Verifies: [`BKS-SC-SHELL-PARAMETERS`](#bks-sc-shell-parameters)
 
 Owner: unit.backend
 
-Test: **[TEST-SC-SHELL-INVALID-FACES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/unit/backend/solidcraft/test_shell_binding.py#L49)**
+Test: **[TEST-SC-SHELL-INVALID-FACES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6e63be4f966ef4af58510312109c21b820c16904/tests/unit/backend/solidcraft/test_shell_binding.py#L49)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_shell_binding.py::test_shell_rejects_missing_or_duplicate_bound_faces&#91;names0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_shell_binding.py::test_shell_rejects_missing_or_duplicate_bound_faces&#91;names1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_shell_binding.py::test_shell_rejects_missing_or_duplicate_bound_faces&#91;names2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_shell_binding.py::test_shell_rejects_missing_or_duplicate_bound_faces&#91;names0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_shell_binding.py::test_shell_rejects_missing_or_duplicate_bound_faces&#91;names1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_shell_binding.py::test_shell_rejects_missing_or_duplicate_bound_faces&#91;names2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
 
-Test: **[TEST-SC-SHELL-INCOMPLETE-BINDING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/unit/backend/solidcraft/test_shell_binding.py#L64)**
+Test: **[TEST-SC-SHELL-INCOMPLETE-BINDING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6e63be4f966ef4af58510312109c21b820c16904/tests/unit/backend/solidcraft/test_shell_binding.py#L64)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_shell_binding.py::test_shell_requires_target_and_exact_face_bindings | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_shell_binding.py::test_shell_requires_target_and_exact_face_bindings | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -625,11 +625,11 @@ Verifies: [`BKS-SC-SHELL-LINEAGE`](#bks-sc-shell-lineage), [`SPEC-SHELL-FACE-LIN
 
 Owner: unit.backend
 
-Test: **[TEST-SC-SHELL-LINEAGE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/unit/backend/solidcraft/test_shell_binding.py#L80)**
+Test: **[TEST-SC-SHELL-LINEAGE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6e63be4f966ef4af58510312109c21b820c16904/tests/unit/backend/solidcraft/test_shell_binding.py#L80)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_shell_binding.py::test_shell_lineage_distinguishes_floor_rim_and_stale_faces | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_shell_binding.py::test_shell_lineage_distinguishes_floor_rim_and_stale_faces | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -648,12 +648,12 @@ Verifies: [`SPEC-SHELL-INWARD-WALL`](#spec-shell-inward-wall), [`SPEC-SHELL-EDIT
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-SC-SHELL-NATIVE-WALL-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/integration/backend/solidcraft/test_adapter_shell.py#L22)**
+Test: **[TEST-SC-SHELL-NATIVE-WALL-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6e63be4f966ef4af58510312109c21b820c16904/tests/integration/backend/solidcraft/test_adapter_shell.py#L22)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_saved_edits&#91;rect&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_saved_edits&#91;round&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_saved_edits&#91;rect&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_saved_edits&#91;round&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -671,11 +671,11 @@ Verifies: [`SPEC-SHELL-OPENING-VALIDATION`](#spec-shell-opening-validation)
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-SC-SHELL-IMPOSSIBLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/integration/backend/solidcraft/test_adapter_shell.py#L66)**
+Test: **[TEST-SC-SHELL-IMPOSSIBLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6e63be4f966ef4af58510312109c21b820c16904/tests/integration/backend/solidcraft/test_adapter_shell.py#L66)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_impossible_thickness | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_shell.py::test_adapter_shell_impossible_thickness | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -694,12 +694,12 @@ Verifies: [`SPEC-SHELL-FACE-LINEAGE`](#spec-shell-face-lineage), [`BKS-SC-SHELL-
 
 Owner: integration.forge
 
-Test: **[TEST-SHELL-NATIVE-FACE-ATTACHMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/integration/forge/test_shell_face_references_native.py#L99)**
+Test: **[TEST-SHELL-NATIVE-FACE-ATTACHMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6e63be4f966ef4af58510312109c21b820c16904/tests/integration/forge/test_shell_face_references_native.py#L99)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -718,12 +718,12 @@ Verifies: [`SPEC-SHELL-FACE-ATTACHMENT`](#spec-shell-face-attachment)
 
 Owner: integration.forge
 
-Test: **[TEST-SHELL-NATIVE-FACE-ATTACHMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/integration/forge/test_shell_face_references_native.py#L99)**
+Test: **[TEST-SHELL-NATIVE-FACE-ATTACHMENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6e63be4f966ef4af58510312109c21b820c16904/tests/integration/forge/test_shell_face_references_native.py#L99)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_shell_face_references_native.py::test_shell_exact_face_attachment&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -742,11 +742,11 @@ Verifies: [`SPEC-SHELL-RIM-EDGE`](#spec-shell-rim-edge)
 
 Owner: integration.forge
 
-Test: **[TEST-SHELL-NATIVE-RIM](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/integration/forge/test_shell_face_references_native.py#L49)**
+Test: **[TEST-SHELL-NATIVE-RIM](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6e63be4f966ef4af58510312109c21b820c16904/tests/integration/forge/test_shell_face_references_native.py#L49)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_shell_face_references_native.py::test_shell_outer_rim_edge | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_shell_face_references_native.py::test_shell_outer_rim_edge | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -764,11 +764,11 @@ Verifies: `geometry.edges`, [`SPEC-SHELL-RIM-EDGE`](#spec-shell-rim-edge)
 
 Owner: unit.frontend
 
-Test: **[TEST-SHELL-PAIR-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/unit/frontend/test_shell.py#L53)**
+Test: **[TEST-SHELL-PAIR-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6e63be4f966ef4af58510312109c21b820c16904/tests/unit/frontend/test_shell.py#L53)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_shell.py::test_shell_relative_edge_pair_is_explicit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/tests/unit.xml) |
+| tests/unit/frontend/test_shell.py::test_shell_relative_edge_pair_is_explicit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -786,11 +786,11 @@ Verifies: [`BKS-SC-SHELL-ADDITIVE-LINEAGE`](#bks-sc-shell-additive-lineage), [`S
 
 Owner: integration.forge
 
-Test: **[TEST-SHELL-ADDITIVE-LINEAGE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/integration/forge/test_applied_additive_pattern_native.py#L206)**
+Test: **[TEST-SHELL-ADDITIVE-LINEAGE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6e63be4f966ef4af58510312109c21b820c16904/tests/integration/forge/test_applied_additive_pattern_native.py#L206)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_applied_additive_pattern_native.py::test_shell_face_after_applied_additive_pattern | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_applied_additive_pattern_native.py::test_shell_face_after_applied_additive_pattern | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -810,11 +810,11 @@ Verifies: `features.shell`, [`SPEC-SHELL-INWARD-WALL`](#spec-shell-inward-wall)
 
 Owner: integration.forge
 
-Test: **[TEST-SHELL-PUBLIC-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/928937c59a9fb01b8537c7e97be6fa7c65012a38/tests/integration/forge/test_public_shell.py#L12)**
+Test: **[TEST-SHELL-PUBLIC-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6e63be4f966ef4af58510312109c21b820c16904/tests/integration/forge/test_public_shell.py#L12)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_shell.py::test_documented_shell_box | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0d0cab0f9f76547d53560fc0dd198b4631010a9c/current/step0185/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_shell.py::test_documented_shell_box | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d9823dce89770c17991b8c9e0be0a515695204f5/current/step0185/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
