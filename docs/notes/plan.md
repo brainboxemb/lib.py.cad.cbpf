@@ -7,12 +7,14 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 
 ## Release recovery — 2026-12-26
 
-Restore the last correctly released v0.2.0 source on DEV and MAIN before
-accepting any new functional step. Do not reuse the published v0.2.1 tag
-or rewrite snapshot/step0185. Reapply the reviewed pattern fix only as a
-new S186 candidate, then qualify and archive it before a replacement
-release. Broader geometry-independent composition remains a separate
-scope under #475. See [CR 0466](../dhf/changes/0466-restore-s0185-boundary.md).
+Rollback under CR 0466 accepted on MAIN and DEV at `b2411b5f`.
+S186 applied pattern replay (CR 0467) accepted on DEV `5e0a0f4f`,
+permanent qualification 51924852687, immutable snapshot `c24293ff`;
+Extended 51925948201 passed. The v0.2.1 release is withdrawn and its
+historical tag is not reusable. S185 remains unchanged. Prepare the
+replacement v0.2.2 under CR 0468 and promote through the normal stable
+policy. The [S186 review](../dhf/history/reviews/step0186-applied-pattern-replay.md)
+records the remaining geometry-independent composition scope under #475.
 
 ## Active priority — functional input and object-model consistency (2026-12-15)
 
@@ -238,9 +240,8 @@ S184 blind-hole drill points (Change 0453, #1126) is accepted on DEV
 f902da01, permanent 50003789148, archive eda3921b verified, Extended
 50004938551 passed. [Completion review](../dhf/history/reviews/step0184-blind-hole-drill-points.md).
 S185 semantic revolved edges and R6 common producer/source identity
-(Change 0454 / #1128) are accepted and archived. The maintainer correction of 2026-12-26 requires S186 to contain the
-applied pattern replay correction (CR 0464 / #475), after restoration of
-S185 under [CR 0466](../dhf/changes/0466-restore-s0185-boundary.md).
+(Change 0454 / #1128) are accepted and archived. S186 applied pattern replay (CR 0467 / #475) is accepted and archived
+after restoration of S185 under [CR 0466](../dhf/changes/0466-restore-s0185-boundary.md).
 Sweep/Pipe/Coil is deferred to the next available functional step; it
 reuses the accepted operation contracts. Its design and research remain
 unchanged. The [design PR #1119](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1119)
