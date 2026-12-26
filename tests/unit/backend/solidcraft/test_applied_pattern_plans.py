@@ -15,7 +15,7 @@ from cbpf.backend.solidcraft.translators.plan import (
     has_applied_feature_targets,
     resolve_feature_spans,
 )
-from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.backend.solidcraft.translators.shape import ShapeTranslator, _CopyPlan
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
@@ -98,43 +98,131 @@ def test_named_composite_cut_retains_existing_native_combine_plan():
         ShapeTranslator().translate_shape(direct)
 
 
-@pytest.mark.parametrize("kind", ["cylinder", "extrude"])
-def test_additive_pattern_binds_one_native_join(kind):
-    """Given: A direct additive primitive or face-attached extrusion.
-    When: Plan a rectangular pattern of the exact applied join.
-    Then: Bind one native feature without creating or combining tool bodies.
+@pytest.mark.verifies("VER-SOLPAT-ADDITIVE-SCOPE", id="TEST-SOLPAT-ADDITIVE-PLAN")
+@pytest.mark.parametrize("mode", ["linear", "rectangular", "circular", "path"])
+@pytest.mark.parametrize("kind", ["cylinder", "box", "extrude", "detached"])
+def test_additive_pattern_binds_one_native_join(kind, mode):
+    """Given: A direct additive primitive or finite sketch extrusion.
+    When: Plan a pattern of the exact applied join.
+    Then: Bind one feature without creating or combining tool bodies.
     """
     base = Shape3DIR(BoxIR(60, 40, 8))
     if kind == "cylinder":
         tool = Shape3DIR(CylinderIR(5, 6), position=(-10, -5, 6))
+    elif kind == "box":
+        tool = Shape3DIR(BoxIR(5, 4, 6), position=(-10, -5, 6))
     else:
-        sketch = SketchIR(
-            "Seed", Face(base, Faces.TOP), (Rectangle2DIR(5, 4, (-10, -5)),)
-        )
+        if kind == "extrude":
+            sketch = SketchIR(
+                "Seed", Face(base, Faces.TOP), (Rectangle2DIR(5, 4, (-10, -5)),)
+            )
+        else:
+            points = ((-10, 2), (-5, 2), (-4, 7), (-11, 7))
+            sketch = SketchIR(
+                "Seed",
+                Plane.YZ,
+                (
+                    PathIR(
+                        tuple(PathVertexIR(p, f"v{i}") for i, p in enumerate(points)),
+                        tuple(LineSegmentIR(f"s{i}") for i in range(4)),
+                    ),
+                ),
+                offset=-20,
+            )
         tool = Shape3DIR(ExtrudeIR(sketch, 6))
     applied = Shape3DIR(BooleanIR(base, tool, "join"))
-    patterned = Shape3DIR(
-        BodyPatternIR(
-            applied,
-            "rectangular",
-            (2, 2),
-            (20, 10),
-            (1, 0, 0),
+    args = {"operation_refs": (0,)}
+    counts = (2,)
+    spacing = (20,)
+    direction = (1, 0, 0)
+    if mode == "rectangular":
+        counts = (2, 2)
+        spacing = (20, 10)
+        args.update(
             direction2=(0, 1, 0),
             alignment=("start", "start"),
             reversed=(False, False),
-            operation_refs=(0,),
         )
+    elif mode == "circular":
+        direction = (0, 0, 1)
+        spacing = ()
+    elif mode == "path":
+        points = ((0, 0), (20, 0), (20, 30), (0, 30))
+        args["path"] = SketchIR(
+            "Guide",
+            Plane.XY,
+            (
+                PathIR(
+                    tuple(PathVertexIR(p, f"v{i}") for i, p in enumerate(points)),
+                    tuple(LineSegmentIR(f"s{i}") for i in range(4)),
+                ),
+            ),
+        )
+    patterned = Shape3DIR(
+        BodyPatternIR(applied, mode, counts, spacing, direction, **args)
     )
     plan = ShapeTranslator().translate_shape(patterned)
     assert len(plan) == 3
     assert plan[1].target == 0
     assert plan[1].tool is None
     assert plan[1].pattern_source
+    assert plan[1].command.operation == "join"
+    assert not any(isinstance(step.command, CombineCommand) for step in plan)
+    if kind == "detached":
+        assert plan[1].extrusion.sketch is sketch
     assert plan[2].target == 1
     command = plan[2].command
     assert isinstance(command, PatternCommand)
     assert command.feature_sources == (1,)
+
+
+@pytest.mark.verifies("VER-SOLPAT-ADDITIVE-SCOPE", id="TEST-SOLPAT-ADDITIVE-DEMAND")
+def test_additive_pattern_demand_preserves_other_join_plans():
+    """Given: A detached sketch join selected by a pattern or mirror.
+    When: Collect the exact applied-operation demand.
+    Then: Only a singular additive pattern requests direct sketch lowering.
+    """
+    base = Shape3DIR(BoxIR(60, 40, 8))
+    sketch = SketchIR("Seed", Plane.XY, (Rectangle2DIR(5, 4),), offset=3)
+    tool = Shape3DIR(ExtrudeIR(sketch, 6))
+    applied = Shape3DIR(BooleanIR(base, tool, "join"))
+    ordinary = ShapeTranslator().translate_shape(applied)
+    assert isinstance(ordinary[-1].command, CombineCommand)
+    mirror = Shape3DIR(FeatureMirrorIR(applied, Plane.YZ, (0,)))
+    mirror_plan = _CopyPlan()
+    mirror_plan.collect(mirror)
+    assert id(applied) in mirror_plan.pattern_sources
+    assert id(applied) not in mirror_plan.additive_pattern_sources
+    row = Shape3DIR(
+        BodyPatternIR(applied, "linear", (3,), (15,), (1, 0, 0), operation_refs=(0,))
+    )
+    row_plan = _CopyPlan()
+    row_plan.collect(row)
+    assert id(applied) in row_plan.additive_pattern_sources
+
+
+@pytest.mark.verifies("VER-SOLPAT-ADDITIVE-SCOPE", id="TEST-SOLPAT-CONSUMING-JOIN")
+def test_separate_tool_pattern_binds_consuming_join():
+    """Given: A named detached extrusion that remains a separate tool.
+    When: Plan an immediate default linear row.
+    Then: Select the consuming join, not the independent tool extrusion.
+    """
+    base = Shape3DIR(BoxIR(60, 40, 8))
+    sketch = SketchIR("Seed", Plane.XY, (Rectangle2DIR(5, 4),), offset=3)
+    tool = Shape3DIR(ExtrudeIR(sketch, 6), name="Tool")
+    applied = Shape3DIR(BooleanIR(base, tool, "join"))
+    row = Shape3DIR(
+        BodyPatternIR(applied, "linear", (3,), (15,), (1, 0, 0), operation_refs=(0,))
+    )
+    plan = ShapeTranslator().translate_shape(row)
+    assert len(plan) == 4
+    assert isinstance(plan[2].command, CombineCommand)
+    assert plan[2].command.operation == "join"
+    assert plan[2].target == 0 and plan[2].tool == 1
+    assert plan[2].pattern_source
+    assert not plan[1].pattern_source
+    assert plan[3].target == 2
+    assert plan[3].command.feature_sources == (2,)
 
 
 @pytest.mark.parametrize("kind", ["fillet", "chamfer"])

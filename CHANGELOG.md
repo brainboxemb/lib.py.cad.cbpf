@@ -116,6 +116,62 @@ retain the detailed feature history and limitations.
   executable examples remain separate.
 - Current API reference and Stable milestone history through S0185.
 
+## [Step 0186] - 2026-12-26
+
+### Public API and behavior
+
+- **Fixed:** `Shape.linear_pattern(source, ...)`,
+  `rectangular_pattern(source, ...)`, `circular_pattern(source, ...)`
+  and `path_pattern(source, ...)` select the immediate applied join
+  using the operation that added material to the receiving solid.
+  Previously, some joins were rejected because of the geometry of the
+  tool used to create the feature.
+
+  Linear rows support joined boxes, cylinders and finite straight or
+  rounded closed Path2D sketch extrusions on a displaced sketch plane.
+  Direct cylindrical joins are also verified in rectangular, circular
+  and path patterns.
+
+  For example, add one rounded key to a plate and repeat it along X:
+
+  ```python
+  from cbpf import Anchor, Axis, Box, Close, LineTo, Path2D, Plane, Sketch, Start
+
+  copies_count = 3
+  pitch_mm = 15
+  length_mm = 6
+
+  plate = Box(100, 60, 2, anchor=Anchor.BOTTOM, name="Plate")
+
+  with Sketch("Key", plane=Plane.YZ, offset=-20) as sketch:
+      Path2D([
+          Start(-12, 2), LineTo(-8, 2), LineTo(-8, 6),
+          LineTo(-12, 6, radius=1), Close(),
+      ])
+
+  key = sketch.extrude(length_mm)
+  plate = plate + key
+  plate = plate.linear_pattern(
+      key, count=copies_count, spacing=pitch_mm, direction=Axis.X
+  )
+  ```
+
+  The result is one solid with three keys, including the original.
+  Count and pitch remain editable after saving and reopening in SolidCraft.
+
+- **Fixed:** Supported separately moved or drafted tools can be joined
+  to a solid and their join repeated in a linear row. The original tool
+  is consumed, not retained as another body. This requires start
+  alignment, no reversal and no omitted instances.
+
+  Select the newly applied join immediately after adding the feature.
+  Earlier joins after intervening operations, existing group and mirror
+  restrictions and Boss patterns are outside this correction. Other
+  seed and pattern-mode combinations are not yet independently measured.
+
+  Public method signatures and neutral IR remain unchanged. Existing
+  model source needs no migration. SolidCraft 0.61.0 remains pinned.
+
 ## [Step 0185] - 2026-12-19
 
 ### Public API and behavior

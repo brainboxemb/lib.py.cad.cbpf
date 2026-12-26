@@ -34,6 +34,7 @@ from cbpf.backend.solidcraft.commands.sheet_metal import (
 from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.backend.solidcraft.named_edges import NamedPick, plan_sheet_profile
 from cbpf.backend.solidcraft.pattern_sources import (
+    is_immediate_additive_pattern,
     moved_cylinder_chain,
     symbolic_cylinder_join_chain,
 )
@@ -1071,6 +1072,7 @@ class _CopyPlan:
     names: set[str] = field(default_factory=set)
     named_features: set[str] = field(default_factory=set)
     pattern_sources: set[int] = field(default_factory=set)
+    additive_pattern_sources: set[int] = field(default_factory=set)
     symbolic_cylinder_joins: dict[int, tuple[Shape3DIR, ...]] = field(
         default_factory=dict
     )
@@ -1085,6 +1087,8 @@ class _CopyPlan:
             self.names.add(shape.name)
         geometry = shape.geometry
         if isinstance(geometry, BodyPatternIR):
+            if is_immediate_additive_pattern(geometry):
+                self.additive_pattern_sources.add(id(geometry.source))
             chain = symbolic_cylinder_join_chain(geometry)
             if chain is not None:
                 self.symbolic_cylinder_joins[id(geometry.source)] = chain
@@ -1177,6 +1181,9 @@ class _PlanContext:
 
     def is_pattern_source(self, node: Shape3DIR) -> bool:
         return id(node) in self.copies.pattern_sources
+
+    def is_additive_pattern_source(self, node: Shape3DIR) -> bool:
+        return id(node) in self.copies.additive_pattern_sources
 
     def can_apply_primitive(self, shape: Shape3DIR) -> bool:
         """Check the same initial placement rule for a direct primitive tool."""
