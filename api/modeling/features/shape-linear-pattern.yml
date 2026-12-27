@@ -22,9 +22,9 @@ description: |
 
   **Recursive composition.** A preceding applied feature pattern or feature mirror can itself be selected as one source. Only its generated members are repeated. Include the original cut and modifier explicitly to repeat them as well. Independent body repetitions remain excluded.
 
-  **Applied joins.** Immediately after joining a tool, supply that tool as source. SolidCraft has been verified with direct box and cylinder joins and finite straight or rounded closed Path2D sketch extrusions. For a separately realized tool, including a supported drafted tool or moved extrusion, repeat the consuming join on the receiver, not the independent tool. Separate-tool joins support a start-aligned, unreversed row without omissions.
+  **Applied joins.** Immediately after joining a tool, supply that tool as source. SolidCraft has been verified with direct box and cylinder joins, finite straight or rounded closed Path2D sketch extrusions, and centered rows of direct two-section Loft joins and cuts. Center alignment keeps the original fixed; the extra instance in an even row is on the positive side unless reversed. For a separately realized tool, including a supported drafted tool or moved extrusion, repeat the consuming join on the receiver, not the independent tool. Separate-tool joins support a start-aligned, unreversed row without omissions.
 
-  **Limitations.** Arbitrary histories, copied bodies, unsupported composite tool types and body or sheet omission are not supported. Earlier additive joins after intervening operations and Boss patterns are not supported. Other source and option combinations require verification.
+  **Limitations.** Arbitrary histories, copied bodies, unsupported composite tool types and body or sheet omission are not supported. Earlier additive joins across an uninterrupted material-application history are admitted by exact native feature identity; intervening body transforms remain excluded. Boss patterns and unmeasured combinations are not qualified. Other source and option combinations require verification.
 usage:
   - description: Repeat a hole along a row, leaving two empty positions.
     code: |
