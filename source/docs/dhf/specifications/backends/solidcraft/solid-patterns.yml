@@ -11,7 +11,7 @@ specifications:
     statement: Lower the supported composed cutter to direct ordered primitive cuts on the same body, bind distinct observed feature IDs together and preserve symbolic relative placement and grid dimensions.
   - id: BKS-SC-SOLPAT-ADDITIVE
     realizes: [SPEC-SOLPAT-ADDITIVE, SPEC-SOLPAT-EDIT]
-    statement: Bind the exact immediate applied join on the receiver to its observed SolidCraft feature identity. A direct receiver-bound command needs no independent tool. An immediate consuming Combine join with an independent tool is admitted only for the start-aligned, unreversed linear row without omissions. Measured cases include direct cylinder joins in all four pattern modes, face-attached extrusion grids, direct box and finite detached closed Path2D extrusion rows, and separately moved or drafted tool rows. Earlier joins, Boss patterns and unmeasured combinations are not qualified.
+    statement: Bind the exact applied join on an uninterrupted material-application history to its observed SolidCraft feature identity. Source admission uses authored relation and exact native span rather than the tool geometry class. A direct receiver-bound command needs no independent tool. An immediate consuming Combine join with an independent tool is admitted only for the start-aligned, unreversed linear row without omissions. Measured cases include direct cylinder joins in all four pattern modes, face-attached extrusion grids, direct box and finite detached closed Path2D extrusion rows, and separately moved or drafted tool rows. Centered two-section Loft joins and cuts are also measured in linear rows. Earlier joins across body transforms, Boss patterns and unmeasured combinations are not qualified.
   - id: BKS-SC-SOLPAT-COUNT-ONE
     realizes: [SPEC-SOLPAT-COUNT-ONE]
     statement: >
@@ -23,7 +23,7 @@ specifications:
     statement: Bind the observed feature identity of one immediate target-bound edge modifier to the requested feature pattern. Do not copy the receiver or include an earlier hole pattern implicitly.
   - id: BKS-SC-SOLPAT-GROUP
     realizes: [SPEC-SOLPAT-GROUP, SPEC-SOLPAT-EDIT]
-    statement: Bind the distinct observed feature identities of the selected target-bound operations in native timeline order to one pattern. The grouped scope retains the complete supported applied span; each command must be target-bound, with no independent tool. Grouped additive eligibility remains restricted to the existing rectangular cylinder or exact face-attached extrusion subset and the explicitly selected span under BKS-SC-SOLPAT-SPAN; singular join admission does not widen groups.
+    statement: Bind the distinct observed feature identities of the selected target-bound operations in native timeline order to one pattern. The grouped scope retains the complete supported applied span; each command must be target-bound, with no independent tool. Rectangular groups admit an immediate target-bound join or a join with its complete explicitly selected dependent cut/modifier suffix. Geometry producer type is not an admission criterion. Other group modes retain their existing restrictions.
   - id: BKS-SC-SOLPAT-OMISSION
     realizes: [SPEC-SOLPAT-OMISSION, SPEC-SOLPAT-EDIT]
     statement: Translate initial positions to original-inclusive SolidCraft copy numbers through the alignment and reversal order, including circular angle sign and path travel order. Use the existing skip field. Let SolidCraft retain the excluded logical steps and omit complete feature groups; do not generate individual copies in Python.
@@ -35,7 +35,7 @@ specifications:
     statement: Bind each earlier same-receiver feature repeat as its own observed history feature, in exact timeline order. Use the existing feature-span plan and execution ledger. Never substitute its original seed, replay separate cutters or treat independent body results as applied features.
   - id: BKS-SC-SOLPAT-SPAN
     realizes: [SPEC-SOLPAT-SPAN, SPEC-SOLPAT-COMPOSED, SPEC-SOLPAT-EDIT]
-    statement: Flatten only the existing exact logical-source spans, sort distinct feature-producing command indices on the receiver spine, and bind their observed feature names. Preserve the supported primitive-union cut lowering. For rectangular pattern and feature mirror admit a direct cylinder join followed by a cut and explicitly selected intervening operations; retain rejection of partial dependent groups, unsupported tools and unrelated transforms.
+    statement: Flatten only the existing exact logical-source spans, sort distinct feature-producing command indices on the receiver spine, and bind their observed feature names. Preserve the supported primitive-union cut lowering. For rectangular pattern and feature mirror admit a direct receiver-bound join followed by a cut and explicitly selected intervening operations; retain rejection of partial dependent groups, unsupported tools and unrelated transforms. For the consuming-cut row mirror, validate the exact Combine cut and its own immediate default linear row, not the geometry of the consumed tool.
   - id: BKS-SC-CUT-RIM
     realizes: [SPEC-CUT-RIM]
     statement: Bind the exact target-bound named extrusion command and reuse the existing observed generated faces and adjacent cardinal cap selection. Do not select by fixed coordinate picks or create duplicate geometry.
