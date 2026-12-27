@@ -1,3 +1,14 @@
+# Step0188 — SolidCraft 0.74.0 compatibility
+
+[Change Request 0470](changes/0470-s188-solidcraft-074.md), #1181.
+Runtime identity remains owned by ci.yml. The target is SolidCraft
+0.74.0 / Docker v0.3.16 with the verified immutable image digest.
+No product source or public signatures change. Existing modeling
+and parameter contracts are retained; verification handles changed
+diagnostic envelopes and explicit omitted-profile warnings.
+The full initial suite and focused compatibility checks are
+recorded in PR #1182. No additional modeling capability is claimed.
+
 # Step0187 — Geometry-independent applied operation composition (Accepted)
 
 [Change 0469](changes/0469-s187-applied-operation-composition.md), #1178/#475.
