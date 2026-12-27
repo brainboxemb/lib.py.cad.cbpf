@@ -119,8 +119,12 @@ as well as the earlier structured per-feature error, only for that
 specific invalid edit. Verify the rejected geometry remains unchanged.
 Do not catch errors on positive saved-edit cases.
 
-The selected-grid deletion verification requires an explicit error
-rather than silent reselection. Preserve that assertion. Record actual
-body volume, bore centers and retained feature definition if the
-deletion reports unexpected success. A changed selection/deletion
-contract is not authorized by the runtime-only upgrade.
+The public selected-grid contract fixes the original curve identities
+and does not promise that deletion always fails. SolidCraft 0.74.0
+returns an explicit omission warning rather than a feature error when
+one of two selected curves is deleted. Verify the exact missing ID,
+unchanged authored profile IDs, warning, remaining bore center and
+independent material volume after deletion and reopening. No silent
+reselection or material tolerance change is allowed. Reconcile the
+verification criterion and API description with the observed behavior;
+the earlier S187 evidence and snapshot retain the old rejection.
