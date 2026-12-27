@@ -43,8 +43,10 @@ qualification passed, with all 4,303 functional test identities
 retained and no product code change. Snapshot `0c9e5b2d` is immutable.
 [Completion review](../dhf/history/reviews/step0188-solidcraft-074.md).
 
-MAIN and package v0.2.2 remain at S186. The next stable promotion
-can include S187 and S188 once authorized. No new modeling feature
+The maintainer authorized joint stable promotion and package release
+v0.2.3 on 27 December under [CR 0471](../dhf/changes/0471-release-0-2-3.md).
+The release is subject to exact permanent MAIN acceptance and package
+publication. No new modeling feature
 or change to the catalog is part of the runtime upgrade. Later
 simplification and composition work must use the accepted 0.74.0
 runtime and retain the established geometry/identity contracts.
