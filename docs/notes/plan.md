@@ -34,6 +34,23 @@ restrictions remain with their respective owners; no further
 functional change is authorized by this completion record. Any
 subsequent change of observable CAD behavior needs a new step.
 
+## Accepted S188 — SolidCraft 0.74.0 compatibility
+
+CR 0470 / #1181 upgraded DEV to SolidCraft 0.74.0 and immutable
+Docker runtime v0.3.16. [PR #1182](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1182)
+merged at `c5e52d37` on 27 December. The full primary and Extended
+qualification passed, with all 4,303 functional test identities
+retained and no product code change. Snapshot `0c9e5b2d` is immutable.
+[Completion review](../dhf/history/reviews/step0188-solidcraft-074.md).
+
+MAIN and package v0.2.2 remain at S186. The next stable promotion
+can include S187 and S188 once authorized. No new modeling feature
+or change to the catalog is part of the runtime upgrade. Later
+simplification and composition work must use the accepted 0.74.0
+runtime and retain the established geometry/identity contracts.
+The earlier instruction below to defer a runtime upgrade is
+superseded by this specific maintainer-approved S188.
+
 ## Active priority — functional input and object-model consistency (2026-12-15)
 
 The maintainer confirmed the architecture-first priority after the renewed
