@@ -1,4 +1,16 @@
-# Step0186 — Applied pattern replay (Candidate)
+# Step0187 — Geometry-independent applied operation composition (Candidate)
+
+[Change 0469](changes/0469-s187-applied-operation-composition.md), #1178/#475.
+Share authored relation and realized native span checks between pattern
+and feature mirror. Use the existing selected-source ledger for
+receiver-bound lowering. Move bounded primitive placement and shell
+topology rules out of generic source admission. Public API and neutral
+IR unchanged. Candidate primary 51954861267 passed including Loft join
+and cut saved edits and box/extrusion dependent groups. Candidate 51956003443 also passed the added history and consuming-cut
+mirror witnesses (990 backend cases). Permanent archive acceptance remains required. No runtime or
+production parity change.
+
+# Step0186 — Applied pattern replay (Accepted)
 
 [Change 0467](changes/0467-s186-applied-pattern-replay.md), #1173/#475.
 Reapply the reviewed singular applied-join correction from CR 0464
@@ -10,8 +22,10 @@ No public signatures, neutral IR, consumer migration or runtime change.
 Pinned production SCPF `0baee90cba948910821673293c2c58b8c58673f5`:
 retain existing CBPF modeling usage; the historical S160 comparison
 does not establish this applied-join contract in production. No new
-production parity claim. New S186 qualification and archive required;
-broader geometry-independent composition remains open.
+production parity claim. Accepted DEV `5e0a0f4f`, permanent
+51924852687 and immutable snapshot `c24293ff` verified. Extended
+51925948201 passed. [Completion review](history/reviews/step0186-applied-pattern-replay.md).
+Broader geometry-independent composition remains open.
 
 # Step0185 — Semantic revolved edges (Accepted)
 

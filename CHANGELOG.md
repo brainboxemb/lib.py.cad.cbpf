@@ -14,6 +14,71 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-26
+
+This release restores the pattern correction through the separately
+qualified and archived Step 0186. It replaces the withdrawn v0.2.1;
+users of v0.2.0 can upgrade directly. No model-source migration is needed.
+
+### Public API and behavior
+
+- **Fixed:** `Shape.linear_pattern(source, ...)`,
+  `rectangular_pattern(source, ...)`, `circular_pattern(source, ...)`
+  and `path_pattern(source, ...)` select the immediate applied join
+  using the operation that added material to the receiving solid.
+  Previously, some joins were rejected because of the geometry of the
+  tool used to create the feature.
+
+  Linear rows support joined boxes, cylinders and finite straight or
+  rounded closed Path2D sketch extrusions on a displaced sketch plane.
+  Direct cylindrical joins are also verified in rectangular, circular
+  and path patterns.
+
+  For example, add one rounded key to a plate and repeat it along X:
+
+  ```python
+  from cbpf import Anchor, Axis, Box, Close, LineTo, Path2D, Plane, Sketch, Start
+
+  copies_count = 3
+  pitch_mm = 15
+  length_mm = 6
+
+  plate = Box(100, 60, 2, anchor=Anchor.BOTTOM, name="Plate")
+
+  with Sketch("Key", plane=Plane.YZ, offset=-20) as sketch:
+      Path2D([
+          Start(-12, 2), LineTo(-8, 2), LineTo(-8, 6),
+          LineTo(-12, 6, radius=1), Close(),
+      ])
+
+  key = sketch.extrude(length_mm)
+  plate = plate + key
+  plate = plate.linear_pattern(
+      key, count=copies_count, spacing=pitch_mm, direction=Axis.X
+  )
+  ```
+
+  The result is one solid with three keys, including the original.
+  Count and pitch remain editable after saving and reopening in SolidCraft.
+
+- **Fixed:** Supported separately moved or drafted tools can be joined
+  to a solid and their join repeated in a linear row. The original tool
+  is consumed, not retained as another body. This requires start
+  alignment, no reversal and no omitted instances.
+
+  Select the newly applied join immediately after adding the feature.
+  Earlier joins after intervening operations, existing group and mirror
+  restrictions and Boss patterns are outside this correction. Other
+  seed and pattern-mode combinations are not yet independently measured.
+
+  Public method signatures and neutral IR remain unchanged. Existing
+  model source needs no migration. SolidCraft 0.61.0 remains pinned.
+
+### Dependencies and delivery
+
+- Python 3.12 or later; SolidCraft 0.61.0, supplied separately.
+- Wheel and source distribution with SHA-256 checksums. MitCAD remains experimental.
+
 ## [0.2.0] - 2026-12-21
 
 Second packaged release, based on the accepted Stable S0185 milestone and
@@ -115,6 +180,59 @@ retain the detailed feature history and limitations.
   and verification in thirteen chapters. Detailed API contracts and
   executable examples remain separate.
 - Current API reference and Stable milestone history through S0185.
+
+## [Step 0187] - 2026-12-26
+
+### Public API and behavior
+
+- **Fixed:** Applied feature patterns and feature mirrors share the
+  same exact operation and native feature-span selection. The tool's
+  original geometry type is no longer a group-admission criterion.
+  A selected join and its dependent cut can be repeated together
+  on the same solid. Rectangular groups and feature mirrors have
+  been exercised with cylinder, box and detached sketch extrusion
+  joins. A rectangular group can also select an earlier cut and an
+  immediate box join. The immediate box join can be mirrored or
+  repeated after a later unrelated cut. A consuming named extrusion
+  cut and its own default linear row can be mirrored without a
+  Draft-specific rule.
+
+- **Fixed:** A direct two-section Loft join or cut can be selected
+  in an editable centered linear row. For example:
+
+  ```python
+  from cbpf import Anchor, Box, Loft, Rectangle2D, Sketch
+
+  copies_count = 2
+  pitch_mm = 20
+  plate = Box(100, 60, 10, anchor=Anchor.BOTTOM)
+
+  with Sketch("Foot", offset=10) as foot:
+      Rectangle2D(8, 8)
+  with Sketch("Tip", offset=15) as tip:
+      Rectangle2D(4, 4)
+  key = Loft([foot, tip])
+
+  plate = plate + key
+  plate = plate.linear_pattern(
+      key, count=copies_count, spacing=pitch_mm, alignment="center"
+  )
+  ```
+
+  Count includes the original. Center alignment keeps the original
+  fixed and places the extra copy of an even row on the positive side
+  unless reversed. The exact Loft feature, volume and stations are
+  checked after saving, reopening and changing count and pitch.
+
+### Compatibility and limitations
+
+- Public method signatures and neutral IR remain unchanged. SolidCraft
+  0.61.0 remains pinned.
+- Ordinary body-pattern Boolean tools, symbolic primitive placement
+  and shell face mapping retain their existing bounded capabilities.
+  The generic composition layer no longer uses their geometry rules
+  to admit repeat sources. Unmeasured combinations and Boss patterns
+  are not claimed. The exact clamp consumer remains separate.
 
 ## [Step 0186] - 2026-12-26
 

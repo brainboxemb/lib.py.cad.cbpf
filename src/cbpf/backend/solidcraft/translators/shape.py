@@ -33,11 +33,6 @@ from cbpf.backend.solidcraft.commands.sheet_metal import (
 )
 from cbpf.backend.solidcraft.commands.split import SplitCommand
 from cbpf.backend.solidcraft.named_edges import NamedPick, plan_sheet_profile
-from cbpf.backend.solidcraft.pattern_sources import (
-    is_immediate_additive_pattern,
-    moved_cylinder_chain,
-    symbolic_cylinder_join_chain,
-)
 from cbpf.backend.solidcraft.presentation import (
     placement_presentation_sources,
     presentation_owners,
@@ -61,6 +56,8 @@ from cbpf.backend.solidcraft.translators.primitives3d.cylinder import (
 )
 from cbpf.backend.solidcraft.translators.primitives3d.primitive import (
     PrimitiveTranslator,
+    moved_cylinder_chain,
+    repeat_join_placement_chain,
 )
 from cbpf.backend.solidcraft.translators.primitives3d.sphere import SphereTranslator
 from cbpf.backend.solidcraft.translators.primitives3d.torus import TorusTranslator
@@ -474,7 +471,7 @@ class ShapeTranslator:
                     chain = moved_cylinder_chain(pattern.source)
                     candidates[key] = (geometry.right, *(chain or (pattern.source,)))
             if isinstance(geometry, BodyPatternIR):
-                chain = symbolic_cylinder_join_chain(geometry)
+                chain = repeat_join_placement_chain(geometry)
                 if chain is not None:
                     candidates[id(geometry.source)] = chain
                 prior = geometry.source.geometry
@@ -1040,7 +1037,7 @@ class ShapeTranslator:
             _PlanContext(self, commands, copies),
             self._extrude.translate,
             sections=self._section_features,
-            moved_cylinder=copies.symbolic_cylinder_joins.get(id(shape)),
+            moved_primitive=copies.repeat_join_placements.get(id(shape)),
             pattern_tool_chain=(
                 moved_cylinder_chain(geometry.right.geometry.source)
                 if isinstance(geometry.right.geometry, BodyPatternIR)
@@ -1072,8 +1069,7 @@ class _CopyPlan:
     names: set[str] = field(default_factory=set)
     named_features: set[str] = field(default_factory=set)
     pattern_sources: set[int] = field(default_factory=set)
-    additive_pattern_sources: set[int] = field(default_factory=set)
-    symbolic_cylinder_joins: dict[int, tuple[Shape3DIR, ...]] = field(
+    repeat_join_placements: dict[int, tuple[Shape3DIR, ...]] = field(
         default_factory=dict
     )
     applied_results: dict[int, tuple[int, ...]] = field(default_factory=dict)
@@ -1087,11 +1083,9 @@ class _CopyPlan:
             self.names.add(shape.name)
         geometry = shape.geometry
         if isinstance(geometry, BodyPatternIR):
-            if is_immediate_additive_pattern(geometry):
-                self.additive_pattern_sources.add(id(geometry.source))
-            chain = symbolic_cylinder_join_chain(geometry)
+            chain = repeat_join_placement_chain(geometry)
             if chain is not None:
-                self.symbolic_cylinder_joins[id(geometry.source)] = chain
+                self.repeat_join_placements[id(geometry.source)] = chain
         if isinstance(geometry, FeatureMirrorIR) or (
             isinstance(geometry, BodyPatternIR) and geometry.has_feature_source
         ):
@@ -1181,9 +1175,6 @@ class _PlanContext:
 
     def is_pattern_source(self, node: Shape3DIR) -> bool:
         return id(node) in self.copies.pattern_sources
-
-    def is_additive_pattern_source(self, node: Shape3DIR) -> bool:
-        return id(node) in self.copies.additive_pattern_sources
 
     def can_apply_primitive(self, shape: Shape3DIR) -> bool:
         """Check the same initial placement rule for a direct primitive tool."""
