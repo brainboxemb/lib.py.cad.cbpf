@@ -10,7 +10,7 @@ description: |
 
   The selection identifies the circular regions to extrude. It does not remove or suppress curves in the sketch. Pass the result to the profiles argument of Sketch.extrude.
 
-  **Parameter changes.** The selected regions are fixed to the initial set of curves. New grid positions created by a count change are not automatically included. Deleting a selected curve can invalidate the extrusion.
+  **Parameter changes.** The selected regions are fixed to the initial set of curves. New grid positions created by a count change are not automatically included. Deleting a selected curve can invalidate the extrusion. SolidCraft 0.74.0 warns when it omits a deleted selected region; it does not select a different curve in its place.
 usage:
   - description: Omit two holes from the extrusion.
     code: |

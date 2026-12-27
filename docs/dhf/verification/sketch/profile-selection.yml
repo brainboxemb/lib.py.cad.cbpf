@@ -48,7 +48,7 @@ verifications:
     owner: integration.forge
     method: "Observe selected boundary identities across grid growth and deletion of a selected curve."
     criteria:
-      - "Initial selected IDs match independently observed positions and remain fixed during growth; deleting one selected curve produces an explicit parameter-change or feature error rather than silent reselection."
+      - "Initial selected IDs match independently observed positions and remain fixed during growth. On SolidCraft 0.74.0, deletion of a selected curve retains its ID in the feature definition, explicitly warns that the region is omitted, and cuts only the surviving selected bore. Its exact position and independent volume agree after saving and reopening; no other curve replaces the deleted selection."
   - id: VER-PROFSEL-SIGNED-REPLAY
     verifies: [SPEC-PROFSEL-GRID, SPEC-PROFSEL-EDIT, BKS-SC-PROFSEL-GRID]
     owner: integration.backend.solidcraft

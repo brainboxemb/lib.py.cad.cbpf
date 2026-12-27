@@ -80,7 +80,31 @@ def test_fixed_grid_profiles_survive_growth_and_characterize_deletion(
         )
         assert set(after.values()) == {(-20, 0), (-10, 0)}
         assert len(selected - after.keys()) == 1
-        assert shrunk["errors"] or feature.get("error")
+        # SolidCraft 0.74 omits the deleted selected region and retains
+        # its identity in the feature definition, with an explicit warning.
+        # Neither the remaining grid member nor a new member may replace it.
+        assert shrunk["errors"] == []
+        assert feature.get("error") is None
+        (deleted,) = selected - after.keys()
+        warning = feature["warning"]
+        assert f"bounded by exactly `{deleted}`" in warning
+        assert "leaving it out of the feature" in warning
+        assert {
+            loop[0] for loop in feature["definition"]["profiles"]["loops"]
+        } == selected
+        surviving_centers = {initial[key] for key in selected & after.keys()}
+        assert surviving_centers == {(-20, 0)}
+        _verify_bores(fresh, reopened, native_query, surviving_centers)
+        fresh.save(output / "shrunk.sc")
+        native_query(reopened, "doc.open", {"path": str(output / "shrunk.sc")})
+        reopened_feature = native_query(
+            reopened, "timeline.inspect", {"feature": feature_id}
+        )
+        assert reopened_feature["warning"] == warning
+        assert {
+            loop[0] for loop in reopened_feature["definition"]["profiles"]["loops"]
+        } == selected
+        _verify_bores(fresh, reopened, native_query, surviving_centers)
 
 
 def _circles(backend, query, sketch):
@@ -92,14 +116,18 @@ def _circles(backend, query, sketch):
     }
 
 
-def _verify_bores(forge, backend, query):
+def _verify_bores(forge, backend, query, expected_centers=None):
+    if expected_centers is None:
+        expected_centers = {(-20, 0), (0, 0)}
     (body,) = forge.measure()
     assert body.closed and body.name == "Plate"
-    assert body.volume_mm3 == pytest.approx(12000 - 2 * math.pi * 4 * 4)
+    assert body.volume_mm3 == pytest.approx(
+        12000 - len(expected_centers) * math.pi * 4 * 4
+    )
     faces = query(backend, "model.faces", {"body": body.name})["faces"]
     centers = {
         tuple(round(value, 6) for value in face["cylinder"]["origin"][:2])
         for face in faces
         if face.get("cylinder") and face["cylinder"]["radius"] == pytest.approx(2)
     }
-    assert centers == {(-20, 0), (0, 0)}
+    assert centers == expected_centers
