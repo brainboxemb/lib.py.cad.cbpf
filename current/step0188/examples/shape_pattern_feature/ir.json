@@ -1,0 +1,127 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "body_pattern",
+        "source": {
+          "geometry": {
+            "type": "boolean",
+            "operation": "cut",
+            "left": {
+              "geometry": {
+                "type": "box",
+                "length": 200.0,
+                "width": 80.0,
+                "height": 10.0
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "right": {
+              "geometry": {
+                "type": "move3d",
+                "source": {
+                  "geometry": {
+                    "type": "cylinder",
+                    "diameter": 8.0,
+                    "height": 20.0,
+                    "axis": "Z"
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "offset": [
+                  -60.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "feature": "hole"
+        },
+        "kind": "linear",
+        "counts": [
+          {
+            "type": "parameter",
+            "name": "count_count",
+            "unit": "",
+            "expression": {
+              "type": "literal",
+              "value": 4.0
+            }
+          }
+        ],
+        "spacing": [
+          {
+            "type": "parameter",
+            "name": "pitch_mm",
+            "unit": "mm",
+            "expression": {
+              "type": "literal",
+              "value": 30.0
+            }
+          }
+        ],
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "direction2": null,
+        "angle": 360,
+        "alignment": [
+          "start"
+        ],
+        "reversed": [
+          false
+        ],
+        "operation_refs": [
+          0
+        ]
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "count_count",
+      "unit": "",
+      "expression": {
+        "type": "literal",
+        "value": 4.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "pitch_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 30.0
+      }
+    }
+  ]
+}

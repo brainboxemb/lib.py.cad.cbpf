@@ -1,0 +1,78 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "edge_modifier",
+        "kind": "chamfer",
+        "source": {
+          "geometry": {
+            "type": "box",
+            "length": 80.0,
+            "width": 50.0,
+            "height": 15.0
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "Plate"
+        },
+        "size": {
+          "type": "parameter",
+          "name": "distance_mm",
+          "unit": "mm",
+          "expression": {
+            "type": "literal",
+            "value": 2.0
+          }
+        },
+        "edges": {
+          "kind": "pair",
+          "faces": [
+            "left",
+            "front"
+          ],
+          "points": []
+        },
+        "distance2": {
+          "type": "parameter",
+          "name": "distance2_mm",
+          "unit": "mm",
+          "expression": {
+            "type": "literal",
+            "value": 4.0
+          }
+        },
+        "flip": false
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Plate"
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "distance_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 2.0
+      }
+    },
+    {
+      "type": "parameter",
+      "name": "distance2_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 4.0
+      }
+    }
+  ]
+}
