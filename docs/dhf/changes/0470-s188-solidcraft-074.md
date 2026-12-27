@@ -104,3 +104,23 @@ flowchart LR
 - No optional functionality, external repository or consumer changes.
 
 No CBPF qualification on the new runtime is claimed at design time.
+
+## Compatibility corrections to diagnostic verification
+
+The existing Scale replay contract rejects nonpositive and out-of-range
+saved factors and recovers the exact feature and geometry. Distinguish
+the new range diagnostic at the two exclusive endpoints from the
+nonpositive diagnostic; retain all invalid values and recovery checks.
+
+The rounded-cross regression intentionally requests an invalid tangent
+order on the Small edit. Retain the expected rejection and the exact
+initial geometry. Accept the SolidCraft tool-level rejection envelope
+as well as the earlier structured per-feature error, only for that
+specific invalid edit. Verify the rejected geometry remains unchanged.
+Do not catch errors on positive saved-edit cases.
+
+The selected-grid deletion verification requires an explicit error
+rather than silent reselection. Preserve that assertion. Record actual
+body volume, bore centers and retained feature definition if the
+deletion reports unexpected success. A changed selection/deletion
+contract is not authorized by the runtime-only upgrade.

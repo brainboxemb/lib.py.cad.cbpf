@@ -80,6 +80,23 @@ def test_fixed_grid_profiles_survive_growth_and_characterize_deletion(
         )
         assert set(after.values()) == {(-20, 0), (-10, 0)}
         assert len(selected - after.keys()) == 1
+        if not (shrunk["errors"] or feature.get("error")):
+            # Retain the explicit-rejection contract. Observe the unexpected
+            # success before failing so we can distinguish lost material,
+            # stale geometry and incorrect profile reselection.
+            print("Deleted selection:", sorted(selected - after.keys()))
+            print("Retained feature:", json.dumps(feature, sort_keys=True))
+            for body in fresh.measure():
+                faces = native_query(reopened, "model.faces", {"body": body.name})
+                print("Body after deletion:", body)
+                print(
+                    "Bore observations after deletion:",
+                    [
+                        face["cylinder"]
+                        for face in faces["faces"]
+                        if face.get("cylinder")
+                    ],
+                )
         assert shrunk["errors"] or feature.get("error")
 
 
