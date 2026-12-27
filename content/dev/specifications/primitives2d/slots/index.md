@@ -23,9 +23,9 @@ with Sketch("Slots", plane=plate.face(Faces.TOP)) as sketch:
 model = plate - sketch.extrude(through_all=True)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/arc_center_slot/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/arc_center_slot/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/arc_center_slot/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/arc_center_slot/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/arc_center_slot/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/arc_center_slot/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/arc_center_slot/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/arc_center_slot/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/arc_center_slot/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/arc_center_slot/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/arc_center_slot/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/arc_center_slot/preview.png)
 
 ## Expected behavior
 
@@ -42,7 +42,7 @@ model = plate - sketch.extrude(through_all=True)
 
 Snapshot: **step0188**
 
-Qualified source: `c5e52d375e73936564864b62bc656a71dd563c46`
+Qualified source: `e0e844959be2e56ce48051c6abbd6fec15f11880`
 
 Qualification: **passed**
 
@@ -113,10 +113,10 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/arc_center_slot/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/arc_center_slot/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/arc_center_slot/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/api-examples/primitives2d.slot-arc-center/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/arc_center_slot/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/arc_center_slot/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/arc_center_slot/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/api-examples/primitives2d.slot-arc-center/1.json)
 
 #### SlotCenterToCenter2D {#primitives2d-slot-center-to-center}
 
@@ -179,10 +179,10 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/center_to_center_slot/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/center_to_center_slot/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/center_to_center_slot/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/api-examples/primitives2d.slot-center-to-center/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/center_to_center_slot/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/center_to_center_slot/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/center_to_center_slot/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/api-examples/primitives2d.slot-center-to-center/1.json)
 
 #### SlotOverall2D {#primitives2d-slot-overall}
 
@@ -245,10 +245,10 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/overall_slot/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/overall_slot/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/overall_slot/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/api-examples/primitives2d.slot-overall/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/overall_slot/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/overall_slot/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/overall_slot/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/api-examples/primitives2d.slot-overall/1.json)
 
 #### SlotCenterPoint2D {#primitives2d-slot-center-point}
 
@@ -311,10 +311,10 @@ model = plate - sketch.extrude(through_all=True)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/center_point_slot/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/center_point_slot/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/examples/center_point_slot/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/api-examples/primitives2d.slot-center-point/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/center_point_slot/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/center_point_slot/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/examples/center_point_slot/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/api-examples/primitives2d.slot-center-point/1.json)
 
 
 {{< /forge-details >}}
@@ -341,7 +341,7 @@ Realizes: [`SPEC-SLOT-STRAIGHT-EDIT`](#spec-slot-straight-edit)
 
 Snapshot: **step0188** · Qualification: **passed**
 
-Qualified source: `c5e52d375e73936564864b62bc656a71dd563c46`
+Qualified source: `e0e844959be2e56ce48051c6abbd6fec15f11880`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -368,11 +368,11 @@ Verifies: [`BKS-SC-SLOT-CURVED-WIDTH`](#bks-sc-slot-curved-width)
 
 Owner: integration.backend
 
-Test: **[TEST-SC-SLOT-CURVED-WIDTH](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c5e52d375e73936564864b62bc656a71dd563c46/tests/integration/backend/solidcraft/test_adapter_slot_edits.py#L14)**
+Test: **[TEST-SC-SLOT-CURVED-WIDTH](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e0e844959be2e56ce48051c6abbd6fec15f11880/tests/integration/backend/solidcraft/test_adapter_slot_edits.py#L14)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_curved_slot_literal_width_after_reopen | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_curved_slot_literal_width_after_reopen | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -394,28 +394,28 @@ Verifies: [`BKS-SC-SLOT-DIRECT-EDIT`](#bks-sc-slot-direct-edit)
 
 Owner: integration.backend
 
-Test: **[TEST-SC-SLOT-DIRECT-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/c5e52d375e73936564864b62bc656a71dd563c46/tests/integration/backend/solidcraft/test_adapter_slot_edits.py#L57)**
+Test: **[TEST-SC-SLOT-DIRECT-EDIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e0e844959be2e56ce48051c6abbd6fec15f11880/tests/integration/backend/solidcraft/test_adapter_slot_edits.py#L57)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;both-False-center_point&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;both-False-center_to_center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;both-False-overall&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;both-True-center_point&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;both-True-center_to_center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;both-True-overall&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;first-False-center_point&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;first-False-center_to_center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;first-False-overall&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;first-True-center_point&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;first-True-center_to_center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;first-True-overall&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;second-False-center_point&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;second-False-center_to_center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;second-False-overall&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;second-True-center_point&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;second-True-center_to_center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;second-True-overall&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/1dab727917a7c1c8d95dffcd8196874acfc3bad1/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;both-False-center_point&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;both-False-center_to_center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;both-False-overall&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;both-True-center_point&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;both-True-center_to_center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;both-True-overall&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;first-False-center_point&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;first-False-center_to_center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;first-False-overall&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;first-True-center_point&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;first-True-center_to_center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;first-True-overall&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;second-False-center_point&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;second-False-center_to_center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;second-False-overall&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;second-True-center_point&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;second-True-center_to_center&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_slot_edits.py::test_direct_slot_points_after_reopen&#91;second-True-overall&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/151c81a7b146feb7c8a40e65ce79aea2fda0ce7a/current/step0188/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
