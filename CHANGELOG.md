@@ -181,7 +181,7 @@ retain the detailed feature history and limitations.
   executable examples remain separate.
 - Current API reference and Stable milestone history through S0185.
 
-## [Step 0187] - 2026-12-26
+## [Step 0187] - 2026-12-27
 
 ### Public API and behavior
 

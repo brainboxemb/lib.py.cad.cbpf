@@ -11,10 +11,28 @@ Rollback under CR 0466 accepted on MAIN and DEV at `b2411b5f`.
 S186 applied pattern replay (CR 0467) accepted on DEV `5e0a0f4f`,
 permanent qualification 51924852687, immutable snapshot `c24293ff`;
 Extended 51925948201 passed. The v0.2.1 release is withdrawn and its
-historical tag is not reusable. S185 remains unchanged. Prepare the
-replacement v0.2.2 under CR 0468 and promote through the normal stable
-policy. The [S186 review](../dhf/history/reviews/step0186-applied-pattern-replay.md)
-records the remaining geometry-independent composition scope under #475.
+historical tag is not reusable. S185 remains unchanged. The replacement
+[v0.2.2](https://github.com/brainboxemb/lib.py.cad.cbpf/releases/tag/v0.2.2)
+was published on 26 December from MAIN `824feb8d` under CR 0468.
+The [S186 review](../dhf/history/reviews/step0186-applied-pattern-replay.md)
+records the recovered step.
+
+## Accepted S187 — applied operation composition
+
+CR 0469 / #1178 merged to DEV `0df6ee61` on 27 December.
+[Completion review](../dhf/history/reviews/step0187-applied-operation-composition.md).
+Patterns and feature mirrors now share geometry-independent source
+admission and SolidCraft feature-span validation. The measured Loft
+rows, dependent box/extrusion groups and consuming cut-row mirror
+pass. S187 has its own immutable snapshot `a5c39605`; MAIN remains
+S186/v0.2.2.
+
+Keep #475 open for the remaining bounded work: the exact #988
+clamp consumer, general symbolic primitive placement and shell
+face correspondence. The existing cylinder placement and shell
+restrictions remain with their respective owners; no further
+functional change is authorized by this completion record. Any
+subsequent change of observable CAD behavior needs a new step.
 
 ## Active priority — functional input and object-model consistency (2026-12-15)
 
@@ -83,7 +101,7 @@ Change 0455 is implemented and accepted through PR #1133 (DEV
 synchronized at `da04c1bc`, with fresh permanent product and module
 verification on both lanes. See the [completion review](../dhf/history/reviews/change0455-model-construction.md).
 The ordinary integration does not allocate S186 or replace the immutable
-S185 snapshot. The existing S186 functional plan remains separate.
+S185 snapshot. S186 and S187 were accepted separately, as recorded below.
 
 Use the [current S176 audit](research/object-model-audit-s176.md) and
 issue #947, not a feature checklist or a new architecture program.
@@ -242,6 +260,8 @@ f902da01, permanent 50003789148, archive eda3921b verified, Extended
 S185 semantic revolved edges and R6 common producer/source identity
 (Change 0454 / #1128) are accepted and archived. S186 applied pattern replay (CR 0467 / #475) is accepted and archived
 after restoration of S185 under [CR 0466](../dhf/changes/0466-restore-s0185-boundary.md).
+S187 geometry-independent applied operation composition (CR 0469) is
+accepted and archived; see the completion review above.
 Sweep/Pipe/Coil is deferred to the next available functional step; it
 reuses the accepted operation contracts. Its design and research remain
 unchanged. The [design PR #1119](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1119)
