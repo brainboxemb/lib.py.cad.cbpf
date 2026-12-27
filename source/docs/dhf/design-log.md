@@ -1,14 +1,14 @@
-# Step0187 — Geometry-independent applied operation composition (Candidate)
+# Step0187 — Geometry-independent applied operation composition (Accepted)
 
 [Change 0469](changes/0469-s187-applied-operation-composition.md), #1178/#475.
-Share authored relation and realized native span checks between pattern
-and feature mirror. Use the existing selected-source ledger for
-receiver-bound lowering. Move bounded primitive placement and shell
-topology rules out of generic source admission. Public API and neutral
-IR unchanged. Candidate primary 51954861267 passed including Loft join
-and cut saved edits and box/extrusion dependent groups. Candidate 51956003443 also passed the added history and consuming-cut
-mirror witnesses (990 backend cases). Permanent archive acceptance remains required. No runtime or
-production parity change.
+Patterns and feature mirrors share authored relation and exact SolidCraft
+feature-span checks. Receiver-bound lowering uses the existing selected
+operation ledger. Primitive placement and shell topology have separate
+owners. Public signatures and neutral IR remain unchanged. The accepted
+step supports measured Loft rows and dependent box/extrusion groups,
+earlier direct joins and consuming cut-row mirrors. The
+[completion review](history/reviews/step0187-applied-operation-composition.md)
+records the accepted scope and remaining limitations.
 
 # Step0186 — Applied pattern replay (Accepted)
 
