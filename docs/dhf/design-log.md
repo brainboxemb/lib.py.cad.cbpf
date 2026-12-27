@@ -1,13 +1,13 @@
-# Step0188 — SolidCraft 0.74.0 compatibility
+# Step0188 — SolidCraft 0.74.0 compatibility (Accepted)
 
 [Change Request 0470](changes/0470-s188-solidcraft-074.md), #1181.
-Runtime identity remains owned by ci.yml. The target is SolidCraft
-0.74.0 / Docker v0.3.16 with the verified immutable image digest.
-No product source or public signatures change. Existing modeling
-and parameter contracts are retained; verification handles changed
-diagnostic envelopes and explicit omitted-profile warnings.
-The full initial suite and focused compatibility checks are
-recorded in PR #1182. No additional modeling capability is claimed.
+Runtime identity remains owned by ci.yml. SolidCraft 0.74.0 / Docker
+v0.3.16 passed full qualification, Extended and archive acceptance.
+No product source or public signatures changed. Verification retains
+the existing geometry oracles and fixed profile identities, including
+the new native omission warning and exact remaining material result.
+All 4,303 functional test identities match S187. See the
+[completion review](history/reviews/step0188-solidcraft-074.md).
 
 # Step0187 — Geometry-independent applied operation composition (Accepted)
 

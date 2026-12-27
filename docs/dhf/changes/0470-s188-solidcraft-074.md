@@ -2,6 +2,8 @@
 
 **Milestone:** S188.
 **Issue:** #1181.
+**Status:** Accepted. [PR #1182](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1182) ·
+[Completion review](../history/reviews/step0188-solidcraft-074.md).
 **Decision:** Maintainer requested 27 December 2026, before S187 promotion.
 **Baseline:** DEV `19a9d864cd067922de06f8bbda112ca523d27113`, accepted S187 software
 `0df6ee6145f61aea67f1ab787bf5a50715fd8782`, immutable snapshot
@@ -102,8 +104,6 @@ flowchart LR
   expectations retained; no unexplained test or material result loss.
 - Full primary and extended acceptance with exact source/evidence.
 - No optional functionality, external repository or consumer changes.
-
-No CBPF qualification on the new runtime is claimed at design time.
 
 ## Compatibility corrections to diagnostic verification
 
