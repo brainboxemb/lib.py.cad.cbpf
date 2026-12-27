@@ -154,7 +154,7 @@ verifications:
     owner: unit.backend
     method: Plan exact immediate direct joins and a separate-tool consuming join; check unsupported earlier cylinder and Boss selectors.
     criteria:
-      - Direct box, cylinder and sketch joins bind exactly one receiver-bound command with no independent tool across the four pattern modes.
+      - Direct box, cylinder, sketch and Loft joins bind exactly one receiver-bound command with no independent tool across the four pattern modes. Pattern and mirror share selected-operation demand.
       - An immediate default linear row of a separate tool selects the consuming Combine, not the tool creation.
       - Earlier cylinder after a move and Boss raise BACKEND_UNSUPPORTED_OPERATION before SolidCraft execution.
   - id: VER-SOLPAT-NATIVE-ADDITIVE
@@ -166,7 +166,7 @@ verifications:
   - id: VER-SOLPAT-ADDITIVE-ROW-EDIT
     verifies: [SPEC-SOLPAT-ADDITIVE, BKS-SC-SOLPAT-ADDITIVE, SPEC-SOLPAT-EDIT]
     owner: integration.forge
-    method: Repeat a box, cylinder, straight and rounded closed Path2D on an offset YZ plane, and a separately moved extrusion in a linear row. Reopen, edit count and pitch, and restore.
+    method: Repeat a box, cylinder, straight and rounded closed Path2D on an offset YZ plane, and a separately moved extrusion in a linear row. Also repeat a direct Loft join and cut in a centered row. Reopen, edit count and pitch, and restore.
     criteria:
       - One closed receiver has independently calculated volume and bounds, with the correct measured station heights after each edit.
       - Direct joins create no tool body or Combine; the moved extrusion selects its consuming Combine. The pattern selects one applied feature, not a body set.
@@ -282,8 +282,8 @@ verifications:
     owner: unit.backend
     method: Plan grouped sources containing a direct join or a multi-command cut.
     criteria:
-      - An unsupported box join, non-rectangular cylinder join, incomplete earlier cylinder group or unsupported composite tool is rejected during backend translation.
-      - An immediate rectangular cylinder join and earlier direct cut bind two distinct target-bound commands in timeline order. This criterion verifies command planning, not measured geometry.
+      - A non-rectangular additive group, incomplete earlier join group or unsupported composite tool is rejected during backend translation.
+      - An immediate rectangular box or cylinder join and earlier direct cut bind two distinct target-bound commands in timeline order. This criterion verifies command planning, not measured geometry.
   - id: VER-SOLPAT-ROW-OMISSION-EDIT
     verifies: [SPEC-SOLPAT-OMISSION, BKS-SC-SOLPAT-OMISSION, SPEC-SOLPAT-EDIT]
     owner: integration.forge
@@ -349,21 +349,21 @@ verifications:
   - id: VER-SOLPAT-ADDITIVE-GROUP-PLAN
     verifies: [SPEC-SOLPAT-SPAN, BKS-SC-SOLPAT-SPAN]
     owner: unit.backend
-    method: Plan an explicitly selected cylinder join, cut and modifier group.
+    method: Plan an explicitly selected cylinder, box or detached extrusion join, cut and modifier group.
     criteria:
       - Rectangular pattern and feature mirror bind exactly the join, cut and modifier on the same receiver, with no tool bodies.
   - id: VER-SOLPAT-SPAN-GEOMETRY
     verifies: [SPEC-SOLPAT-SPAN, BKS-SC-SOLPAT-SPAN, SPEC-SOLPAT-EDIT]
     owner: integration.backend.solidcraft
-    method: Repeat a complete two-cutter span with one dependent upper rim chamfer through all four pattern modes and feature mirror; edit saved dimensions and reopen.
+    method: Repeat a complete two-cutter span with one dependent upper rim chamfer through all four pattern modes and feature mirror; edit saved dimensions and reopen. Repeat and mirror a consuming non-Draft extrusion cut and its own exact row.
     criteria:
       - One closed receiver has exact independent bore stations, volume, bounds, cylinder areas, upper chamfer locations and sharp lower rims. Each span member is bound by its distinct observed feature name.
   - id: VER-SOLPAT-ADDITIVE-GROUP-GEOMETRY
     verifies: [SPEC-SOLPAT-SPAN, BKS-SC-SOLPAT-SPAN, SPEC-SOLPAT-EDIT]
     owner: integration.backend.solidcraft
-    method: Repeat a cylinder join followed by a through cut and rim chamfer with rectangular pattern and feature mirror; save, reopen and edit dimensions.
+    method: Repeat a cylinder join followed by a through cut and rim chamfer, and equivalent box and detached extrusion join/cut groups, with rectangular pattern and feature mirror; save, reopen and edit dimensions. Check earlier direct join, immediate single join mirror and cut-then-join history separately.
     criteria:
-      - One closed receiver has two raised annuli with exact bore stations, cylinder areas, conical rim locations, independent volume and bounds; all three observed feature names are bound in order.
+      - One closed receiver has two raised annuli with exact bore stations, cylinder areas, conical rim locations, independent volume and bounds; all three observed feature names are bound in order. Other producer groups retain both posts and bore stations with independently calculated volume. Earlier join and immediate mirror select only the intended feature.
   - id: VER-SOLPAT-SPAN-RESPONSE
     verifies: [BKS-SC-SOLPAT-SPAN]
     owner: unit.backend
