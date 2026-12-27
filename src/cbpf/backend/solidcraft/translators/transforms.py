@@ -1,38 +1,32 @@
 """Plan rigid body transforms, naming and exact mirror removal."""
 
-from cbpf.backend.solidcraft.commands import CombineCommand, MoveCommand
+from cbpf.backend.solidcraft.commands import MoveCommand
 from cbpf.backend.solidcraft.commands.mirror import (
     FeatureMirrorCommand,
     MirrorCommand,
     RemoveCommand,
 )
 from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
-from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
 from cbpf.backend.solidcraft.pattern_sources import (
-    is_drafted_cut_row_mirror,
-    is_eligible_additive_group,
+    allows_repeat_selection,
     is_empty_applied_repeat,
 )
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.plan import (
     PlanContext,
     PlannedCommand,
-    has_applied_feature_targets,
     planning_error,
     resolve_feature_spans,
+    validate_repeat_sources,
 )
 from cbpf.ir.dimensions import literal_dimension
-from cbpf.ir.operations.history import is_applied_repeat
 from cbpf.ir.scalar import ScalarIR
 from cbpf.ir.shape import (
     BodyMirrorIR,
     BodyRenameIR,
     BodyRotateIR,
-    BooleanIR,
-    EdgeModifierIR,
     FeatureMirrorIR,
-    HoleIR,
     Shape3DIR,
     Translation3DIR,
 )
@@ -100,41 +94,12 @@ def plan_transform(
                 "Feature mirror requires an unshifted owner-local source."
             )
         selected = geometry.feature_sources()
-        if any(
-            not (
-                isinstance(node.geometry, (HoleIR, EdgeModifierIR))
-                or is_applied_repeat(node)
-                or (
-                    isinstance(node.geometry, BooleanIR)
-                    and node.geometry.operation == "cut"
-                )
-                or is_eligible_additive_group(geometry.source, node, selected)
-            )
-            for node in selected
-        ):
+        if not allows_repeat_selection(geometry, selected):
             raise _unsupported_feature_mirror()
         source = context.realize(geometry.source, position)
         spans, indices = resolve_feature_spans(context, source, selected)
-        consuming_cut = None
-        if is_drafted_cut_row_mirror(geometry, selected):
-            cut_span, repeat_span = spans
-            if len(cut_span) != 1 or len(repeat_span) != 1:
-                raise _unsupported_feature_mirror()
-            (cut_index,), (repeat_index,) = cut_span, repeat_span
-            cut_step = context.step(cut_index)
-            repeat_step = context.step(repeat_index)
-            if (
-                not isinstance(cut_step.command, CombineCommand)
-                or cut_step.command.operation != "cut"
-                or cut_step.tool is None
-                or not isinstance(repeat_step.command, PatternCommand)
-                or repeat_step.command.feature_sources != (cut_index,)
-                or repeat_step.target != cut_index
-            ):
-                raise _unsupported_feature_mirror()
-            consuming_cut = cut_index
-        if not has_applied_feature_targets(
-            context, indices, consuming_index=consuming_cut
+        if not validate_repeat_sources(
+            context, source, selected, spans, repeat=geometry
         ):
             raise _unsupported_feature_mirror()
         return context.emit(

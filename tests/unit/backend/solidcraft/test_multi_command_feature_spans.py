@@ -8,6 +8,7 @@ import pytest
 from cbpf.backend.solidcraft.commands.mirror import FeatureMirrorCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
+from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.primitives3d import BoxIR, CylinderIR
 from cbpf.ir.shape import (
     BodyPatternIR,
@@ -16,7 +17,7 @@ from cbpf.ir.shape import (
     FeatureMirrorIR,
     Shape3DIR,
 )
-from cbpf.ir.sketch import LineSegmentIR, PathIR, PathVertexIR, SketchIR
+from cbpf.ir.sketch import LineSegmentIR, PathIR, PathVertexIR, Rectangle2DIR, SketchIR
 from cbpf.shared.geometry import Edges, Plane
 
 
@@ -83,13 +84,22 @@ def test_composite_cut_and_modifier_preserve_complete_span(kind, reverse):
 @pytest.mark.verifies(
     "VER-SOLPAT-ADDITIVE-GROUP-PLAN", id="TEST-SOLPAT-ADDITIVE-GROUP-PLAN"
 )
-def test_dependent_additive_group_preserves_join_cut_modifier(kind):
+@pytest.mark.parametrize("producer", ["cylinder", "box", "extrude"])
+def test_dependent_additive_group_preserves_join_cut_modifier(kind, producer):
     """Given: A raised boss, through cut and rim chamfer on one receiver.
     When: Repeat the entire dependent group.
     Then: Bind the exact join, cut and modifier, without independent tool bodies.
     """
     base = Shape3DIR(BoxIR(120, 100, 10))
-    boss = Shape3DIR(CylinderIR(12, 6), position=(20, 15, 7))
+    if producer == "cylinder":
+        boss = Shape3DIR(CylinderIR(12, 6), position=(20, 15, 7))
+    elif producer == "box":
+        boss = Shape3DIR(BoxIR(12, 12, 6), position=(20, 15, 7))
+    else:
+        sketch = SketchIR(
+            "Post", Plane.XY, (Rectangle2DIR(12, 12, (20, 15)),), offset=4
+        )
+        boss = Shape3DIR(ExtrudeIR(sketch, 6))
     raised = Shape3DIR(BooleanIR(base, boss, "join"))
     cutter = Shape3DIR(CylinderIR(4, 30), position=(20, 15, 0))
     drilled = Shape3DIR(BooleanIR(raised, cutter, "cut"))

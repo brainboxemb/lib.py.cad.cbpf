@@ -509,3 +509,93 @@ plate = plate.rectangular_pattern(
             assert edit["errors"] == []
             verify(forge, backend, count, distance)
         forge.save(output / "restored.sc")
+
+
+@pytest.mark.verifies("VER-SOLPAT-ADDITIVE-ROW-EDIT", id="TEST-SOLPAT-LOFT-ROW-EDIT")
+@pytest.mark.parametrize("operation", ["join", "cut"])
+def test_applied_loft_centered_row_saved_edits(
+    operation, native_case, native_query, forge_session
+):
+    """Given: A loft applied to a plate and selected by its exact operation.
+    When: Save and reopen a centered row, then edit count and spacing.
+    Then: Check exact native feature identity, material and station geometry.
+    """
+    source = """
+from cbpf import Anchor, Axis, Box, Loft, Rectangle2D, Sketch
+
+copies_count = 2
+pitch_mm = 20
+plate = Box(100, 60, 10, anchor=Anchor.BOTTOM, name="Plate")
+"""
+    z1, z2 = (10, 15) if operation == "join" else (5, 10)
+    operator = "+" if operation == "join" else "-"
+    source += f"""
+with Sketch("Foot", offset={z1}) as foot:
+    Rectangle2D(8, 8)
+with Sketch("Tip", offset={z2}) as tip:
+    Rectangle2D(4, 4)
+key = Loft([foot, tip])
+plate = plate {operator} key
+plate = plate.linear_pattern(
+    key, count=copies_count, spacing=pitch_mm, direction=Axis.X, alignment="center"
+)
+"""
+    output, command = native_case(f"applied_loft_row_{operation}")
+    design = output / "model.sc"
+
+    def verify(forge, backend, count, pitch):
+        (body,) = forge.measure()
+        assert body.name == "Plate" and body.closed
+        volume = 5 * (64 + 32 + 16) / 3
+        sign = 1 if operation == "join" else -1
+        assert body.volume_mm3 == pytest.approx(
+            60000 + sign * count * volume, abs=1e-4, rel=0
+        )
+        # Center alignment keeps the original fixed; an even row has the
+        # extra instance on the positive side (see the public contract).
+        xs = [0, pitch] if count == 2 else [-pitch, 0, pitch]
+        xs.append(40)
+        hits = native_query(
+            backend,
+            "view.pick",
+            {
+                "bodies": [body.name],
+                "clouds": False,
+                "rays": [{"origin": [x, 0, 20], "dir": [0, 0, -1]} for x in xs],
+            },
+        )["hits"]
+        assert [hit["point"][2] for hit in hits] == pytest.approx(
+            [15 if operation == "join" else 5] * count + [10]
+        )
+
+    with forge_session(output, command, "initial-session.json") as (forge, backend):
+        model = forge.load_model(source, filename=f"loft_row_{operation}.py")
+        assert forge.execute(model).created_bodies == ("Plate",)
+        commands = [item.to_dict() for item in backend.last_commands]
+        (seed,) = [item for item in commands if item["command"] == "solid.loft"]
+        assert seed["params"]["operation"] == operation
+        assert seed["params"]["targets"] == ["Plate"]
+        (pattern,) = [
+            item for item in commands if item["command"] == "solid.pattern.rectangular"
+        ]
+        observed = native_query(
+            backend, "timeline.inspect", {"feature": _feature(backend, "solid.loft")}
+        )
+        assert pattern["params"]["features"] == [observed["name"]]
+        assert "bodies" not in pattern["params"]
+        verify(forge, backend, 2, 20)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+        native_query(backend, "doc.open", {"path": str(design.resolve())})
+        verify(forge, backend, 2, 20)
+        for parameter, value, count, pitch in (
+            ("copies_count", 3, 3, 20),
+            ("pitch_mm", 16, 3, 16),
+            ("copies_count", 2, 2, 16),
+            ("pitch_mm", 20, 2, 20),
+        ):
+            change = native_query(
+                backend, "parameters.change", {"name": parameter, "expression": value}
+            )
+            assert change["errors"] == []
+            verify(forge, backend, count, pitch)

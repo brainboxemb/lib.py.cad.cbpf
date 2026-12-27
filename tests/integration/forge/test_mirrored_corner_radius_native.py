@@ -18,6 +18,7 @@ from cbpf import (
     cadmath,
 )
 from cbpf.ir.model import ModelIR
+from cbpf.shared.diagnostics import ForgeError
 
 _ROWS = ((80, 4, 3), (60, 2, 2), (100, 6, 4), (80, 4, 3))
 
@@ -244,7 +245,29 @@ def _edit_saved(
     _verify(backend, query, sketch_id, output, "reopen", _ROWS[0], count, regular)
     for index, row in enumerate(_ROWS[1:], 1):
         changes = dict(zip(("size_mm", "wall_mm", "base_depth_mm"), row, strict=True))
-        response = query(backend, "parameters.change", {"changes": changes})
+        try:
+            response = query(backend, "parameters.change", {"changes": changes})
+        except ForgeError as error:
+            if not (reject_small and index == 1):
+                raise
+            assert error.code == "BACKEND_COMMAND_FAILED"
+            assert "Rounded cross base" in str(error)
+            assert "would flip the sketch over" in str(error)
+            assert "would change orientation" in str(error)
+            assert "the values were not changed" in str(error)
+            assert _expected(row, count)[3] == (6, 10)
+            assert row[0] / 2 - (12.6265625 + 0.25 + row[1]) - 6 - 10 < 0
+            _verify(
+                backend,
+                query,
+                sketch_id,
+                output,
+                "rejected",
+                _ROWS[0],
+                count,
+                regular,
+            )
+            return
         (output / f"edit-{index}.json").write_text(json.dumps(response, indent=2))
         if response["errors"]:
             before = json.loads((output / "sketch-reopen.json").read_text())

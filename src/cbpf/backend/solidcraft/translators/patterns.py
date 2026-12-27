@@ -2,7 +2,6 @@
 
 import math
 
-from cbpf.backend.solidcraft.commands import CombineCommand
 from cbpf.backend.solidcraft.commands.pattern import (
     PatternCommand,
     rectangular_row_fields,
@@ -11,24 +10,16 @@ from cbpf.backend.solidcraft.pattern_alignment import (
     native_alignment,
     native_grid_skips,
 )
-from cbpf.backend.solidcraft.pattern_sources import (
-    is_consuming_join_row,
-    is_cut_or_revolve_pattern,
-    is_eligible_additive_group,
-    is_eligible_additive_source,
-    is_immediate_additive_pattern,
-    is_immediate_feature_pattern,
-)
+from cbpf.backend.solidcraft.pattern_sources import allows_repeat_selection
 from cbpf.backend.solidcraft.translators.parameters import native_scalar
 from cbpf.backend.solidcraft.translators.plan import (
     PlanContext,
     PlannedCommand,
-    has_applied_feature_targets,
     planning_error,
     resolve_feature_spans,
+    validate_repeat_sources,
 )
-from cbpf.ir.operations.history import is_applied_repeat
-from cbpf.ir.shape import BodyPatternIR, BooleanIR, Shape3DIR
+from cbpf.ir.shape import BodyPatternIR, Shape3DIR
 from cbpf.shared.diagnostics import ForgeError
 
 
@@ -40,65 +31,20 @@ def plan_pattern(
 ) -> int:
     """Emit one native pattern with its exact qualified feature-source span."""
     selected_sources = geometry.feature_sources()
-    singular = len(selected_sources) == 1
-    cut_or_revolve = singular and is_cut_or_revolve_pattern(geometry)
-    if singular and not cut_or_revolve:
-        if not (
-            is_applied_repeat(selected_sources[0])
-            or is_immediate_feature_pattern(geometry)
-        ):
-            raise _unqualified_pattern()
-    elif len(selected_sources) > 1:
-        for selected in selected_sources:
-            applied = selected.geometry
-            if (
-                isinstance(applied, BooleanIR)
-                and applied.operation == "join"
-                and not (
-                    is_eligible_additive_source(geometry, selected)
-                    or (
-                        geometry.kind == "rectangular"
-                        and is_eligible_additive_group(
-                            geometry.source, selected, selected_sources
-                        )
-                    )
-                )
-            ):
-                raise _unqualified_pattern()
+    if not allows_repeat_selection(geometry, selected_sources):
+        raise _unqualified_pattern()
     if parent != (0, 0, 0) or shape.position != (0, 0, 0):
         raise planning_error("Pattern requires an unshifted owner-local source.")
     source = context.realize(geometry.source, parent)
     feature_indices: tuple[int, ...] = ()
     if geometry.has_feature_source:
-        _, feature_indices = resolve_feature_spans(context, source, selected_sources)
-        if singular and not cut_or_revolve:
-            if len(feature_indices) != 1:
-                raise _unqualified_pattern()
-            seed = context.step(feature_indices[0])
-            if feature_indices[0] != source and not is_applied_repeat(
-                geometry.feature_source()
-            ):
-                raise _unqualified_pattern()
-            consuming_index = None
-            if is_immediate_additive_pattern(geometry):
-                if getattr(seed.command, "operation", None) != "join":
-                    raise _unqualified_pattern()
-                if seed.tool is not None:
-                    if not (
-                        isinstance(seed.command, CombineCommand)
-                        and is_consuming_join_row(geometry)
-                    ):
-                        raise _unqualified_pattern()
-                    consuming_index = feature_indices[0]
-            if not has_applied_feature_targets(
-                context, feature_indices, consuming_index=consuming_index
-            ):
-                raise _unqualified_pattern()
-        if len(selected_sources) > 1:
-            if not has_applied_feature_targets(context, feature_indices):
-                raise _unqualified_pattern()
-        elif len(feature_indices) > 1 and geometry.kind != "rectangular":
-            raise planning_error("Composed cut patterns require a rectangular pattern.")
+        spans, feature_indices = resolve_feature_spans(
+            context, source, selected_sources
+        )
+        if not validate_repeat_sources(
+            context, source, selected_sources, spans, repeat=geometry
+        ):
+            raise _unqualified_pattern()
     complete_set = False
     if context.step(source).result_role == "terminal_pattern":
         prior = geometry.source.geometry

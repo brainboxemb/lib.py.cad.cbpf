@@ -79,7 +79,7 @@ def test_modifier_source_is_identified_but_not_realized(kind):
 
 
 @pytest.mark.verifies("VER-SOLPAT-GROUP-SCOPE", id="TEST-SOLPAT-GROUP-ADDITIVE-SCOPE")
-@pytest.mark.parametrize("kind", ["box", "linear-cylinder", "earlier-cylinder"])
+@pytest.mark.parametrize("kind", ["linear-cylinder", "earlier-cylinder"])
 def test_group_cannot_bypass_additive_scope(kind):
     """Given: A group containing a join outside the supported additive scope.
     When: Plan the group together with a separate cut.
@@ -89,7 +89,7 @@ def test_group_cannot_bypass_additive_scope(kind):
     cutter = Shape3DIR(CylinderIR(2, 20), position=(-15, 0, 0))
     cut = Shape3DIR(BooleanIR(base, cutter, "cut"))
     tool = Shape3DIR(
-        BoxIR(3, 3, 8) if kind == "box" else CylinderIR(3, 5),
+        CylinderIR(3, 5),
         position=(0, 0, 5),
     )
     joined = Shape3DIR(BooleanIR(cut, tool, "join"))

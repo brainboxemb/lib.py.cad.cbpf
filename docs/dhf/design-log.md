@@ -1,3 +1,26 @@
+# Step0188 — SolidCraft 0.74.0 compatibility (Accepted)
+
+[Change Request 0470](changes/0470-s188-solidcraft-074.md), #1181.
+Runtime identity remains owned by ci.yml. SolidCraft 0.74.0 / Docker
+v0.3.16 passed full qualification, Extended and archive acceptance.
+No product source or public signatures changed. Verification retains
+the existing geometry oracles and fixed profile identities, including
+the new native omission warning and exact remaining material result.
+All 4,303 functional test identities match S187. See the
+[completion review](history/reviews/step0188-solidcraft-074.md).
+
+# Step0187 — Geometry-independent applied operation composition (Accepted)
+
+[Change 0469](changes/0469-s187-applied-operation-composition.md), #1178/#475.
+Patterns and feature mirrors share authored relation and exact SolidCraft
+feature-span checks. Receiver-bound lowering uses the existing selected
+operation ledger. Primitive placement and shell topology have separate
+owners. Public signatures and neutral IR remain unchanged. The accepted
+step supports measured Loft rows and dependent box/extrusion groups,
+earlier direct joins and consuming cut-row mirrors. The
+[completion review](history/reviews/step0187-applied-operation-composition.md)
+records the accepted scope and remaining limitations.
+
 # Step0186 — Applied pattern replay (Accepted)
 
 [Change 0467](changes/0467-s186-applied-pattern-replay.md), #1173/#475.
