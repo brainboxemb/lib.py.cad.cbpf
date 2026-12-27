@@ -99,9 +99,13 @@ def test_scale_fixed_pivot_replay(
                 "parameters.change",
                 {"name": "factor_n", "expression": invalid},
             )
+            expected_error = (
+                "scale factors must be positive"
+                if invalid <= 0
+                else "scale factors must be between 1e-9 and 1e6"
+            )
             assert any(
-                error["feature"] == feature_name
-                and "scale factors must be positive" in error["error"]
+                error["feature"] == feature_name and expected_error in error["error"]
                 for error in failed["errors"]
             ), failed
             recovered = native_query(

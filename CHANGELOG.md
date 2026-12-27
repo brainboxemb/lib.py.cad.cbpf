@@ -181,7 +181,28 @@ retain the detailed feature history and limitations.
   executable examples remain separate.
 - Current API reference and Stable milestone history through S0185.
 
-## [Step 0187] - 2026-12-26
+## [Step 0188] - 2026-12-27
+
+### Runtime compatibility
+
+- Upgrade SolidCraft from 0.61.0 to 0.74.0 using the published Docker
+  runtime v0.3.16. Existing CBPF modeling signatures and neutral IR
+  are unchanged. No model-source migration is intended.
+- Saved scale edits still reject nonpositive factors and the exclusive
+  range endpoints. SolidCraft now distinguishes the range diagnostic.
+- Invalid rounded-corner edits report a command error; the rejection
+  and original geometry are checked. Valid corner edits retain the
+  existing independent geometry checks.
+- Fixed grid profile selections retain their original curve identities.
+  When one of two selected curves is deleted, SolidCraft 0.74.0 warns
+  that it omits that region. The remaining selected bore is preserved,
+  and no other curve is selected in its place. The warning, exact
+  identities and measured volume are checked after reopening.
+
+No geometry tolerances have been relaxed. Compatibility of saved
+0.74.0 models with older SolidCraft versions is not established.
+
+## [Step 0187] - 2026-12-27
 
 ### Public API and behavior
 
