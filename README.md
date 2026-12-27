@@ -17,23 +17,24 @@ revision. A published package release is a separate action.
 
 Install the versioned release (Python 3.12 or later) from the
 [GitHub releases](https://github.com/brainboxemb/lib.py.cad.cbpf/releases).
-The v0.2.2 release uses Stable milestone S0186.
+The v0.2.3 release uses Stable milestone S0188 and SolidCraft 0.74.0
+(Docker runtime v0.3.16).
 
 **Release notice (2026-12-26):** Do not install v0.2.1. It was
 published with a functional change under the already accepted S0185
 milestone. The maintainer has withdrawn that version from recommended use.
-Use v0.2.2, the corrected release based on the separately qualified
-S0186 milestone. The historical v0.2.1 tag must not be reused.
+Use v0.2.3. The preceding v0.2.2 release restored the correct milestone
+boundary. The historical v0.2.1 tag must not be reused.
 
 ```sh
-python -m pip install 'git+https://github.com/brainboxemb/lib.py.cad.cbpf.git@v0.2.2'
+python -m pip install 'git+https://github.com/brainboxemb/lib.py.cad.cbpf.git@v0.2.3'
 ```
 
-Alternatively, download `cbpf-0.2.2-py3-none-any.whl` from the release,
+Alternatively, download `cbpf-0.2.3-py3-none-any.whl` from the release,
 verify its SHA-256 checksum and install it with:
 
 ```sh
-python -m pip install ./cbpf-0.2.2-py3-none-any.whl
+python -m pip install ./cbpf-0.2.3-py3-none-any.whl
 ```
 
 The source distribution is available alongside the wheel. An external
