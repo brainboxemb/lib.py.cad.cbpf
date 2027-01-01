@@ -108,69 +108,6 @@ def test_coil_replay(custom, omit, native_case, native_session, native_query):
     )
 
 
-def _replay(model, output, command, edits, expected, session, query, reach=None):
-    path = output / "model.sc"
-    witness = Box(2, 2, 2, name="Witness").move(x=100)
-    values = {k: v[0] for k, v in edits.items()}
-
-    def references(backend):
-        row = query(backend, "timeline.inspect", {"feature": feature})
-        assert row["id"] == feature
-        definition = row["definition"]
-        result = {}
-        for key in ("sketch", "path_sketch"):
-            if key in definition:
-                identity = definition[key]
-                curves = query(backend, "sketch.inspect", {"sketch": identity})[
-                    "curves"
-                ]
-                ids = [item["id"] for item in curves]
-                assert ids
-                if key == "path_sketch":
-                    assert definition["path"] == ids
-                result[key] = (identity, ids)
-        return result
-
-    def check(backend):
-        bodies = {b.name: b for b in backend.measure()}
-        assert set(bodies) == {"Result", "Witness"}
-        assert bodies["Witness"].volume_mm3 == pytest.approx(8)
-        body = bodies["Result"]
-        assert body.closed and body.volume_mm3 == pytest.approx(
-            expected(values), rel=1e-3
-        )
-        if reach:
-            rise = (
-                values["height"]
-                if "height" in values
-                else values["pitch"] * values["turns"]
-            )
-            assert body.minimum[2] == pytest.approx(-reach, abs=1e-5)
-            assert body.maximum[2] == pytest.approx(rise + reach, abs=1e-5)
-        assert references(backend) == original_refs
-
-    with session(output, command, role="build") as backend:
-        executed = backend.execute(ModelIR((witness.to_ir(), model.to_ir())))
-        feature = executed.created_features[-1]
-        original_refs = references(backend)
-        assert len(original_refs) == len(executed.created_sketches)
-        check(backend)
-        backend.save(path)
-    with session(output, command, role="verify") as backend:
-        query(backend, "doc.open", {"path": str(path)})
-        check(backend)
-        for key, (original, changed) in edits.items():
-            for value in (changed, original):
-                assert (
-                    query(
-                        backend, "parameters.change", {"name": key, "expression": value}
-                    )["errors"]
-                    == []
-                )
-                values[key] = value
-                check(backend)
-
-
 @pytest.mark.parametrize(
     "case,volume,sketches",
     [
@@ -242,3 +179,66 @@ def test_move_profile_path(kind, native_case, native_session, native_query):
         assert body.maximum[2] - body.minimum[2] == pytest.approx(
             26 if kind == "coil" else 20, abs=1e-5
         )
+
+
+def _replay(model, output, command, edits, expected, session, query, reach=None):
+    path = output / "model.sc"
+    witness = Box(2, 2, 2, name="Witness").move(x=100)
+    values = {k: v[0] for k, v in edits.items()}
+
+    def references(backend):
+        row = query(backend, "timeline.inspect", {"feature": feature})
+        assert row["id"] == feature
+        definition = row["definition"]
+        result = {}
+        for key in ("sketch", "path_sketch"):
+            if key in definition:
+                identity = definition[key]
+                curves = query(backend, "sketch.inspect", {"sketch": identity})[
+                    "curves"
+                ]
+                ids = [item["id"] for item in curves]
+                assert ids
+                if key == "path_sketch":
+                    assert definition["path"] == ids
+                result[key] = (identity, ids)
+        return result
+
+    def check(backend):
+        bodies = {b.name: b for b in backend.measure()}
+        assert set(bodies) == {"Result", "Witness"}
+        assert bodies["Witness"].volume_mm3 == pytest.approx(8)
+        body = bodies["Result"]
+        assert body.closed and body.volume_mm3 == pytest.approx(
+            expected(values), rel=1e-3
+        )
+        if reach:
+            rise = (
+                values["height"]
+                if "height" in values
+                else values["pitch"] * values["turns"]
+            )
+            assert body.minimum[2] == pytest.approx(-reach, abs=1e-5)
+            assert body.maximum[2] == pytest.approx(rise + reach, abs=1e-5)
+        assert references(backend) == original_refs
+
+    with session(output, command, role="build") as backend:
+        executed = backend.execute(ModelIR((witness.to_ir(), model.to_ir())))
+        feature = executed.created_features[-1]
+        original_refs = references(backend)
+        assert len(original_refs) == len(executed.created_sketches)
+        check(backend)
+        backend.save(path)
+    with session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(path)})
+        check(backend)
+        for key, (original, changed) in edits.items():
+            for value in (changed, original):
+                assert (
+                    query(
+                        backend, "parameters.change", {"name": key, "expression": value}
+                    )["errors"]
+                    == []
+                )
+                values[key] = value
+                check(backend)

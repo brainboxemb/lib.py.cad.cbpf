@@ -29,7 +29,7 @@ class SweepIR(Shape3DOperationIR):
         """Retain the two original sketches."""
         return (
             OperandReference("profile", self.source),
-            OperandReference("path", self.path),
+            OperandReference("guide", self.path),
         )
 
     def to_dict(self) -> dict[str, object]:
@@ -61,7 +61,7 @@ class PipeIR(Shape3DOperationIR):
 
     def auxiliary_operands(self) -> tuple[OperandReference, ...]:
         """Retain the original guide."""
-        return (OperandReference("path", self.path),)
+        return (OperandReference("guide", self.path),)
 
     def to_dict(self) -> dict[str, object]:
         """Describe the outer diameter and optional wall."""
@@ -86,6 +86,11 @@ class CoilIR(Shape3DOperationIR):
 
     def __post_init__(self) -> None:
         """Keep exactly one section definition and two helix dimensions."""
+        for key in ("pitch", "height", "turns", "d", "section_d"):
+            value = getattr(self, key)
+            if value is not None:
+                positive_scalar_dimension(value, key)
+
         if self.source is None:
             if (
                 self.d is None
@@ -99,10 +104,6 @@ class CoilIR(Shape3DOperationIR):
                 raise _invalid("A custom section already defines both diameters.")
         if sum(x is not None for x in (self.pitch, self.height, self.turns)) != 2:
             raise _invalid("Supply exactly two of pitch, height and turns.")
-        for key in ("pitch", "height", "turns", "d", "section_d"):
-            value = getattr(self, key)
-            if value is not None:
-                positive_scalar_dimension(value, key)
 
     def auxiliary_operands(self) -> tuple[OperandReference, ...]:
         """Retain the section only when supplied."""

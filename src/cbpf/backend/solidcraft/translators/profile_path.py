@@ -26,6 +26,13 @@ class ProfilePathPlan(SectionFeaturePlan):
         """Return the open path when required."""
         return None if isinstance(self.feature, CoilIR) else self.feature.path
 
+    @property
+    def kind(self) -> str:
+        """Identify the operation without evaluating any parameters."""
+        if isinstance(self.feature, SweepIR):
+            return "sweep"
+        return "pipe" if isinstance(self.feature, PipeIR) else "coil"
+
     def command_for(self, operation: str, name: str | None) -> ProfilePathCommand:
         """Translate the authored quantities without deriving the third."""
         f = self.feature
@@ -33,15 +40,12 @@ class ProfilePathPlan(SectionFeaturePlan):
         if name is not None:
             params["body_name"] = name
         if isinstance(f, SweepIR):
-            kind = "sweep"
             params["scale"] = native_scalar(f.scale, "")
         elif isinstance(f, PipeIR):
-            kind = "pipe"
             params["diameter"] = native_scalar(f.d)
             if f.wall is not None:
                 params["wall"] = native_scalar(f.wall)
         else:
-            kind = "coil"
             for key, value in (
                 ("diameter", f.d),
                 ("section_size", f.section_d),
@@ -52,14 +56,11 @@ class ProfilePathPlan(SectionFeaturePlan):
                     params[key] = native_scalar(value)
             if f.turns is not None:
                 params["revolutions"] = native_scalar(f.turns, "")
-        return ProfilePathCommand(kind, params)
+        return ProfilePathCommand(self.kind, params)
 
     def validate_command(self, command: Command) -> None:
         """Reject a mismatched feature before creating sketches."""
-        if (
-            not isinstance(command, ProfilePathCommand)
-            or command.kind != self.command_for("new", None).kind
-        ):
+        if not isinstance(command, ProfilePathCommand) or command.kind != self.kind:
             raise ForgeError(
                 "BACKEND_INVALID_RESPONSE",
                 "Expected a matching section command.",

@@ -1,6 +1,5 @@
 schema: 1
 branch: issue/1190-step0190-profile-path
 steps: [step0190]
-layers: [static, backend]
-library_tests:
-  - integration/forge/test_public_profile_path.py
+layers: [static, unit, docs, integration, backend]
+run_strategy: continue-on-error

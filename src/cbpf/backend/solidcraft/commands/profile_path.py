@@ -24,7 +24,7 @@ class ProfilePathCommand(Command):
 
     def bind_path(self, sketch: int, curves: tuple[str, ...]) -> "ProfilePathCommand":
         """Use the original ordered curve identities."""
-        if not curves or self.kind == "coil":
+        if not curves or len(set(curves)) != len(curves) or self.kind == "coil":
             raise ValueError("Invalid guide.")
         return replace(
             self, params={**self.params, "path_sketch": sketch, "path": list(curves)}
