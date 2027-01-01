@@ -1,5 +1,7 @@
 """Pure native body response rules with independently supplied evidence."""
 
+from copy import deepcopy
+
 import pytest
 
 from cbpf.backend.core.execution import BodyExecution
@@ -11,9 +13,11 @@ from cbpf.backend.solidcraft.commands.naming import CopyBodyCommand, RenameBodyC
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.results import (
     BodyResponse,
+    CompletedBodyObservation,
     ValidatedTransition,
     feature_identity,
     normalize_response,
+    reconcile_completed_rebuilds,
     result_bodies,
     validate_transition,
     verify_body_owner,
@@ -456,3 +460,105 @@ def test_independent_creation_preserves_exact_source_result(command):
         validate_transition(
             command, {**response, "changed_bodies": ["Source"]}, **context
         )
+
+
+def _rebuild_evidence(sheet=False):
+    live = set() if sheet else {"Plate", "Local"}
+    completed = {"Earlier"}
+    response = {
+        "feature": 42,
+        "bodies": sorted(live | completed | ({"Sheet"} if sheet else set())),
+        "changed_bodies": ["Earlier"] if sheet else ["Earlier", "Plate"],
+        "created_bodies": ["Sheet"] if sheet else [],
+        "removed_bodies": [],
+    }
+
+    def observe(after=False):
+        names = sorted(live | completed | ({"Sheet"} if after and sheet else set()))
+        result = "Sheet" if sheet else "Plate"
+        components = {
+            "components": [
+                {"id": 0, "parent": None, "bodies": [], "children": [],
+                 "occurrences": []},
+                {"id": 1, "parent": 0, "bodies": ["Earlier"], "children": [],
+                 "occurrences": [{"id": 2, "transform": [1, 0, 0]}]},
+                {"id": 3, "parent": 0, "bodies": [n for n in names if n != "Earlier"],
+                 "children": [], "occurrences": []},
+            ],
+        }
+        histories = {"bodies": [
+            {"body": name, "features": [{"id": 5}] + (
+                [{"id": 42}] if after and name == result else []
+            )} for name in names
+        ]}
+        measurements = {"body_count": len(names), "bodies": [
+            {"name": name, "volume_mm3": 3 if after and name == result else 8,
+             "closed": True, "bbox": {"min": [0, 0, 0], "max": [2, 2, 2]}}
+            for name in names
+        ]}
+        return CompletedBodyObservation(components, histories, measurements)
+
+    return response, observe(), observe(True), {
+        "owner": 3, "live": live, "completed": completed,
+        "target": None if sheet else "Plate",
+    }
+
+
+@pytest.mark.parametrize("sheet", [False, True])
+def test_completed_rebuild_keeps_raw_response_and_exact_local_effect(sheet):
+    """Given: A reported foreign change with identical independent observations.
+    When: Reconcile the report from an applied pattern or sheet base.
+    Then: Preserve the original reply and pass only the proven local effect.
+    """
+    raw, before, after, scope = _rebuild_evidence(sheet)
+    original = deepcopy(raw)
+    corrected = reconcile_completed_rebuilds(raw, before, after, **scope)
+    assert raw == original
+    assert corrected["changed_bodies"] == ([] if sheet else ["Plate"])
+    assert corrected["created_bodies"] == original["created_bodies"]
+    assert corrected["removed_bodies"] == original["removed_bodies"]
+    assert corrected["bodies"] == original["bodies"]
+    assert corrected["feature"] == original["feature"]
+
+
+@pytest.mark.parametrize("fault", [
+    "history", "geometry", "placement", "owner", "missing_measurement",
+    "missing_history", "local_change", "unknown_change", "removed", "created",
+    "missing_target", "foreign_feature",
+])
+def test_completed_rebuild_rejects_contradictory_evidence(fault):
+    """Given: A report with uncertain or contradictory evidence of body effects.
+    When: Attempt to reconcile the earlier-body change.
+    Then: Fail closed, without changing the report or accepting other effects.
+    """
+    raw, before, after, scope = _rebuild_evidence()
+    if fault == "history":
+        after.histories["bodies"][0]["features"].append({"id": 77})
+    elif fault == "foreign_feature":
+        after.histories["bodies"][0]["features"].append({"id": 42})
+    elif fault == "geometry":
+        after.measurements["bodies"][0]["volume_mm3"] = 9
+    elif fault == "placement":
+        after.components["components"][1]["occurrences"][0]["transform"] = [2, 0, 0]
+    elif fault == "owner":
+        after.components["components"][1]["bodies"] = []
+        after.components["components"][2]["bodies"].append("Earlier")
+    elif fault == "missing_measurement":
+        after.measurements["bodies"].pop(0)
+    elif fault == "missing_history":
+        after.histories["bodies"].pop(0)
+    elif fault == "local_change":
+        raw["changed_bodies"].append("Local")
+    elif fault == "unknown_change":
+        raw["changed_bodies"].append("Unknown")
+    elif fault == "removed":
+        raw["removed_bodies"] = ["Earlier"]
+    elif fault == "created":
+        raw["created_bodies"] = ["Earlier"]
+    elif fault == "missing_target":
+        raw["changed_bodies"].remove("Plate")
+    original = deepcopy(raw)
+    with pytest.raises(ForgeError) as caught:
+        reconcile_completed_rebuilds(raw, before, after, **scope)
+    assert caught.value.code == "BACKEND_INVALID_RESPONSE"
+    assert raw == original
