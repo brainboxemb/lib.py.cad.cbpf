@@ -1,0 +1,569 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5844,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5844,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"220ec6072ae973fe5f45e103d4b0e9f7-515\",\n  \"revision\": 700418539361377\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5845,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5845,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"220ec6072ae973fe5f45e103d4b0e9f7-516\",\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5846,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5846,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"220ec6072ae973fe5f45e103d4b0e9f7-516\",\n  \"revision\": 700418539361379\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5847,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5847,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": 0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5848,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5848,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5849,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5849,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5850,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5850,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5851,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0193/native-workers/worker-3/examples/guided_rod_True/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5851,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0193/native-workers/worker-3/examples/guided_rod_True/model.sc\",\n  \"print_faces_left_out\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5852,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 5852,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          101.0,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          99.0,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          30.0,\n          1.0,\n          0.0\n        ],\n        \"min\": [\n          -1.0,\n          -1.0,\n          -51.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 4,\n      \"name\": \"Result\",\n      \"volume_mm3\": 210.87591908813616\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"bbox\": {\n      \"max\": [\n        101.0,\n        1.0,\n        1.0\n      ],\n      \"min\": [\n        -1.0,\n        -1.0,\n        -51.0\n      ]\n    },\n    \"volume_mm3\": 218.87591908813616\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5853,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5853,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Result\"\n  ],\n  \"definition\": {\n    \"body_names\": [\n      \"Result\"\n    ],\n    \"diameter\": \"size_mm\",\n    \"operation\": \"new_body\",\n    \"path\": [\n      \"l1\",\n      \"a1\"\n    ],\n    \"path_sketch\": 2,\n    \"requested_body_names\": [\n      \"Result\"\n    ]\n  },\n  \"design_units\": \"mm\",\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"size_mm\",\n      \"label\": \"Diameter\",\n      \"param\": \"d4\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Pipe1\",\n  \"omitted\": [],\n  \"removed_bodies\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pipe\",\n  \"type_name\": \"PipeFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5854,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5854,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"id\": \"k1\",\n      \"name\": \"Coincident\",\n      \"p\": 0,\n      \"q\": 1,\n      \"type\": \"coincident\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 1,\n      \"id\": \"k2\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    }\n  ],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"l1.end\",\n      \"end_at\": [\n        0.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1\",\n      \"start\": \"l1.start\",\n      \"start_at\": [\n        0.0,\n        0.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a1.center\",\n      \"center_at\": [\n        30.0,\n        -20.0\n      ],\n      \"construction\": false,\n      \"end\": \"a1.end\",\n      \"end_at\": [\n        30.0,\n        -50.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1\",\n      \"radius\": 30.0,\n      \"start\": \"l1.end\",\n      \"start_at\": [\n        0.0,\n        -20.0\n      ],\n      \"type\": \"arc\"\n    }\n  ],\n  \"dof\": 4,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 2,\n  \"links\": [],\n  \"name\": \"Guide\",\n  \"planar_dof\": 4,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      -0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l1.start\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.end\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        -20.0\n      ]\n    },\n    {\n      \"at\": [\n        30.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.center\",\n      \"link\": null,\n      \"world\": [\n        30.0,\n        0.0,\n        -20.0\n      ]\n    },\n    {\n      \"at\": [\n        30.0,\n        -50.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.end\",\n      \"link\": null,\n      \"world\": [\n        30.0,\n        0.0,\n        -50.0\n      ]\n    }\n  ],\n  \"profiles\": [],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      -0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5855,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "size_mm",
+            "expression": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5855,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 3.0,\n  \"errors\": [],\n  \"expression\": \"3\",\n  \"name\": \"size_mm\",\n  \"recomputed\": 1,\n  \"restored\": 0,\n  \"value\": 3.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5856,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5856,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          101.0,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          99.0,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          30.000000000000004,\n          1.5000000000000002,\n          0.0\n        ],\n        \"min\": [\n          -1.5,\n          -1.5,\n          -51.5\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 4,\n      \"name\": \"Result\",\n      \"volume_mm3\": 474.47081794830683\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"bbox\": {\n      \"max\": [\n        101.0,\n        1.5000000000000002,\n        1.0\n      ],\n      \"min\": [\n        -1.5,\n        -1.5,\n        -51.5\n      ]\n    },\n    \"volume_mm3\": 482.47081794830683\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5857,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5857,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Result\"\n  ],\n  \"definition\": {\n    \"body_names\": [\n      \"Result\"\n    ],\n    \"diameter\": \"size_mm\",\n    \"operation\": \"new_body\",\n    \"path\": [\n      \"l1\",\n      \"a1\"\n    ],\n    \"path_sketch\": 2,\n    \"requested_body_names\": [\n      \"Result\"\n    ]\n  },\n  \"design_units\": \"mm\",\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"size_mm\",\n      \"label\": \"Diameter\",\n      \"param\": \"d4\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Pipe1\",\n  \"omitted\": [],\n  \"removed_bodies\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pipe\",\n  \"type_name\": \"PipeFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5858,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5858,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"id\": \"k1\",\n      \"name\": \"Coincident\",\n      \"p\": 0,\n      \"q\": 1,\n      \"type\": \"coincident\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 1,\n      \"id\": \"k2\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    }\n  ],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"l1.end\",\n      \"end_at\": [\n        0.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1\",\n      \"start\": \"l1.start\",\n      \"start_at\": [\n        0.0,\n        0.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a1.center\",\n      \"center_at\": [\n        30.0,\n        -20.0\n      ],\n      \"construction\": false,\n      \"end\": \"a1.end\",\n      \"end_at\": [\n        30.0,\n        -50.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1\",\n      \"radius\": 30.0,\n      \"start\": \"l1.end\",\n      \"start_at\": [\n        0.0,\n        -20.0\n      ],\n      \"type\": \"arc\"\n    }\n  ],\n  \"dof\": 4,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 2,\n  \"links\": [],\n  \"name\": \"Guide\",\n  \"planar_dof\": 4,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      -0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l1.start\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.end\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        -20.0\n      ]\n    },\n    {\n      \"at\": [\n        30.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.center\",\n      \"link\": null,\n      \"world\": [\n        30.0,\n        0.0,\n        -20.0\n      ]\n    },\n    {\n      \"at\": [\n        30.0,\n        -50.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.end\",\n      \"link\": null,\n      \"world\": [\n        30.0,\n        0.0,\n        -50.0\n      ]\n    }\n  ],\n  \"profiles\": [],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      -0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5859,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "size_mm",
+            "expression": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5859,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 2.0,\n  \"errors\": [],\n  \"expression\": \"2\",\n  \"name\": \"size_mm\",\n  \"recomputed\": 0,\n  \"restored\": 1,\n  \"value\": 2.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5860,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5860,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          101.0,\n          1.0,\n          1.0\n        ],\n        \"min\": [\n          99.0,\n          -1.0,\n          -1.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness\",\n      \"volume_mm3\": 8.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          30.0,\n          1.0,\n          0.0\n        ],\n        \"min\": [\n          -1.0,\n          -1.0,\n          -51.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 4,\n      \"name\": \"Result\",\n      \"volume_mm3\": 210.87591908813616\n    }\n  ],\n  \"body_count\": 2,\n  \"total\": {\n    \"bbox\": {\n      \"max\": [\n        101.0,\n        1.0,\n        1.0\n      ],\n      \"min\": [\n        -1.0,\n        -1.0,\n        -51.0\n      ]\n    },\n    \"volume_mm3\": 218.87591908813616\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5861,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "timeline.inspect",
+          "params": {
+            "feature": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5861,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"changed_bodies\": [],\n  \"created_bodies\": [\n    \"Result\"\n  ],\n  \"definition\": {\n    \"body_names\": [\n      \"Result\"\n    ],\n    \"diameter\": \"size_mm\",\n    \"operation\": \"new_body\",\n    \"path\": [\n      \"l1\",\n      \"a1\"\n    ],\n    \"path_sketch\": 2,\n    \"requested_body_names\": [\n      \"Result\"\n    ]\n  },\n  \"design_units\": \"mm\",\n  \"error\": null,\n  \"id\": 3,\n  \"inputs\": [\n    {\n      \"expression\": \"size_mm\",\n      \"label\": \"Diameter\",\n      \"param\": \"d4\",\n      \"unit\": \"mm\"\n    }\n  ],\n  \"name\": \"Pipe1\",\n  \"omitted\": [],\n  \"removed_bodies\": [],\n  \"rolled_back\": false,\n  \"suppressed\": false,\n  \"type\": \"pipe\",\n  \"type_name\": \"PipeFeature\",\n  \"warning\": null\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5862,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "sketch.inspect",
+          "params": {
+            "sketch": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5862,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"constraints\": [\n    {\n      \"id\": \"k1\",\n      \"name\": \"Coincident\",\n      \"p\": 0,\n      \"q\": 1,\n      \"type\": \"coincident\"\n    },\n    {\n      \"a\": 0,\n      \"b\": 1,\n      \"id\": \"k2\",\n      \"name\": \"Tangent\",\n      \"type\": \"tangent\"\n    }\n  ],\n  \"curves\": [\n    {\n      \"construction\": false,\n      \"end\": \"l1.end\",\n      \"end_at\": [\n        0.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1\",\n      \"start\": \"l1.start\",\n      \"start_at\": [\n        0.0,\n        0.0\n      ],\n      \"type\": \"line\"\n    },\n    {\n      \"center\": \"a1.center\",\n      \"center_at\": [\n        30.0,\n        -20.0\n      ],\n      \"construction\": false,\n      \"end\": \"a1.end\",\n      \"end_at\": [\n        30.0,\n        -50.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1\",\n      \"radius\": 30.0,\n      \"start\": \"l1.end\",\n      \"start_at\": [\n        0.0,\n        -20.0\n      ],\n      \"type\": \"arc\"\n    }\n  ],\n  \"dof\": 4,\n  \"failing\": [],\n  \"fully_constrained\": false,\n  \"id\": 2,\n  \"links\": [],\n  \"name\": \"Guide\",\n  \"planar_dof\": 4,\n  \"plane\": {\n    \"origin\": [\n      0.0,\n      -0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  },\n  \"points\": [\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": true,\n      \"fully_constrained\": true,\n      \"id\": \"origin\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        0.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": true,\n      \"id\": \"l1.start\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        0.0\n      ]\n    },\n    {\n      \"at\": [\n        0.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"l1.end\",\n      \"link\": null,\n      \"world\": [\n        0.0,\n        0.0,\n        -20.0\n      ]\n    },\n    {\n      \"at\": [\n        30.0,\n        -20.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.center\",\n      \"link\": null,\n      \"world\": [\n        30.0,\n        0.0,\n        -20.0\n      ]\n    },\n    {\n      \"at\": [\n        30.0,\n        -50.0\n      ],\n      \"fixed\": false,\n      \"fully_constrained\": false,\n      \"id\": \"a1.end\",\n      \"link\": null,\n      \"world\": [\n        30.0,\n        0.0,\n        -50.0\n      ]\n    }\n  ],\n  \"profiles\": [],\n  \"profiles_3d\": [],\n  \"status\": \"solved\",\n  \"visible\": true,\n  \"wire_constraints\": [],\n  \"wires\": [],\n  \"wires_solve\": null,\n  \"world_plane\": {\n    \"origin\": [\n      0.0,\n      -0.0,\n      0.0\n    ],\n    \"x_dir\": [\n      1.0,\n      0.0,\n      0.0\n    ],\n    \"y_dir\": [\n      -0.0,\n      0.0,\n      1.0\n    ]\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

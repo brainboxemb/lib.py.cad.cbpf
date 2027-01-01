@@ -1,0 +1,58 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "sweep",
+        "source": {
+          "type": "sketch",
+          "name": "Section",
+          "plane": "XY",
+          "entities": [
+            {
+              "type": "rectangle2d",
+              "length": 4.0,
+              "width": 2.0,
+              "position": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "path": {
+          "type": "sketch",
+          "name": "Guide",
+          "plane": "XZ",
+          "entities": [
+            {
+              "type": "open_chain",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  -20
+                ]
+              ],
+              "segments": [
+                {
+                  "type": "line",
+                  "name": "line1"
+                }
+              ]
+            }
+          ]
+        },
+        "scale": 2
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
