@@ -478,30 +478,64 @@ def _rebuild_evidence(sheet=False):
         result = "Sheet" if sheet else "Plate"
         components = {
             "components": [
-                {"id": 0, "parent": None, "bodies": [], "children": [],
-                 "occurrences": []},
-                {"id": 1, "parent": 0, "bodies": ["Earlier"], "children": [],
-                 "occurrences": [{"id": 2, "transform": [1, 0, 0]}]},
-                {"id": 3, "parent": 0, "bodies": [n for n in names if n != "Earlier"],
-                 "children": [], "occurrences": []},
+                {
+                    "id": 0,
+                    "parent": None,
+                    "bodies": [],
+                    "children": [],
+                    "occurrences": [],
+                },
+                {
+                    "id": 1,
+                    "parent": 0,
+                    "bodies": ["Earlier"],
+                    "children": [],
+                    "occurrences": [{"id": 2, "transform": [1, 0, 0]}],
+                },
+                {
+                    "id": 3,
+                    "parent": 0,
+                    "bodies": [n for n in names if n != "Earlier"],
+                    "children": [],
+                    "occurrences": [],
+                },
             ],
         }
-        histories = {"bodies": [
-            {"body": name, "features": [{"id": 5}] + (
-                [{"id": 42}] if after and name == result else []
-            )} for name in names
-        ]}
-        measurements = {"body_count": len(names), "bodies": [
-            {"name": name, "volume_mm3": 3 if after and name == result else 8,
-             "closed": True, "bbox": {"min": [0, 0, 0], "max": [2, 2, 2]}}
-            for name in names
-        ]}
+        histories = {
+            "bodies": [
+                {
+                    "body": name,
+                    "features": [{"id": 5}]
+                    + ([{"id": 42}] if after and name == result else []),
+                }
+                for name in names
+            ]
+        }
+        measurements = {
+            "body_count": len(names),
+            "bodies": [
+                {
+                    "name": name,
+                    "volume_mm3": 3 if after and name == result else 8,
+                    "closed": True,
+                    "bbox": {"min": [0, 0, 0], "max": [2, 2, 2]},
+                }
+                for name in names
+            ],
+        }
         return CompletedBodyObservation(components, histories, measurements)
 
-    return response, observe(), observe(True), {
-        "owner": 3, "live": live, "completed": completed,
-        "target": None if sheet else "Plate",
-    }
+    return (
+        response,
+        observe(),
+        observe(True),
+        {
+            "owner": 3,
+            "live": live,
+            "completed": completed,
+            "target": None if sheet else "Plate",
+        },
+    )
 
 
 @pytest.mark.parametrize("sheet", [False, True])
@@ -521,11 +555,23 @@ def test_completed_rebuild_keeps_raw_response_and_exact_local_effect(sheet):
     assert corrected["feature"] == original["feature"]
 
 
-@pytest.mark.parametrize("fault", [
-    "history", "geometry", "placement", "owner", "missing_measurement",
-    "missing_history", "local_change", "unknown_change", "removed", "created",
-    "missing_target", "foreign_feature",
-])
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "history",
+        "geometry",
+        "placement",
+        "owner",
+        "missing_measurement",
+        "missing_history",
+        "local_change",
+        "unknown_change",
+        "removed",
+        "created",
+        "missing_target",
+        "foreign_feature",
+    ],
+)
 def test_completed_rebuild_rejects_contradictory_evidence(fault):
     """Given: A report with uncertain or contradictory evidence of body effects.
     When: Attempt to reconcile the earlier-body change.

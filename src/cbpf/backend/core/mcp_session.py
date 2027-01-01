@@ -29,6 +29,7 @@ class McpSession:
         self._label = label
         self._logger = logger or get_logger(__name__)
         self._id = 0
+        self.server_version: str | None = None
         self.trace: list[dict[str, Any]] = []
 
     @property
@@ -54,6 +55,9 @@ class McpSession:
                     f"Unexpected {self._label} protocol version.",
                     "backend_execution",
                 )
+            server = result.get("serverInfo")
+            version = server.get("version") if isinstance(server, dict) else None
+            self.server_version = version if isinstance(version, str) else None
             self._send({"jsonrpc": "2.0", "method": "notifications/initialized"})
         except Exception as error:
             try:

@@ -64,7 +64,6 @@ class ValidatedTransition:
     owner_check: str | None
 
 
-
 @dataclass(frozen=True)
 class CompletedBodyObservation:
     """Independent document reads surrounding one SolidCraft operation."""
@@ -104,14 +103,14 @@ def reconcile_completed_rebuilds(
         or created & prior
         or set(observed.bodies) != prior | created
         or (target is None and (len(created) != 1 or local_changes))
-        or (target is not None and (target not in live or created
-                                    or local_changes != {target}))
+        or (
+            target is not None
+            and (target not in live or created or local_changes != {target})
+        )
     ):
         raise _invalid("Invalid local effects during completed body rebuild.")
     old_owners = observe_fixed_owner(before.components, owner, live, completed)
-    new_owners = observe_fixed_owner(
-        after.components, owner, live | created, completed
-    )
+    new_owners = observe_fixed_owner(after.components, owner, live | created, completed)
     if old_owners[owner] & completed:
         raise _invalid("Completed body belongs to the active component.")
     expected = dict(old_owners)
@@ -149,90 +148,6 @@ def reconcile_completed_rebuilds(
         **response,
         "changed_bodies": [name for name in observed.changed if name not in foreign],
     }
-
-
-def _component_poses(snapshot: dict[str, Any]) -> dict[int, tuple[Any, ...]]:
-    result = {}
-    for entry in snapshot["components"]:
-        occurrences, children = entry.get("occurrences"), entry.get("children")
-        if (
-            not isinstance(occurrences, list)
-            or not isinstance(children, list)
-            or "parent" not in entry
-        ):
-            raise _invalid("Missing component placement observations.")
-        result[entry["id"]] = (entry["parent"], occurrences, children)
-    return result
-
-
-def _rebuild_histories(
-    snapshot: dict[str, Any], expected: Set[str]
-) -> dict[str, tuple[int, ...]]:
-    rows = snapshot.get("bodies")
-    if not isinstance(rows, list):
-        raise _invalid("Missing body feature history.")
-    result: dict[str, tuple[int, ...]] = {}
-    for row in rows:
-        if not isinstance(row, dict):
-            raise _invalid("Invalid body feature history.")
-        name, features = row.get("body"), row.get("features")
-        if (
-            not isinstance(name, str)
-            or name in result
-            or not isinstance(features, list)
-            or not features
-            or any(
-                not isinstance(item, dict)
-                or type(item.get("id")) is not int
-                or item["id"] < 0
-                for item in features
-            )
-        ):
-            raise _invalid("Invalid body feature history.")
-        ids = tuple(item["id"] for item in features)
-        if len(set(ids)) != len(ids):
-            raise _invalid("Duplicate body feature history.")
-        result[name] = ids
-    if result.keys() != expected:
-        raise _invalid("Body feature history inventory mismatch.")
-    return result
-
-
-def _rebuild_measurements(snapshot: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    rows = snapshot.get("bodies")
-    if (
-        not isinstance(rows, list)
-        or type(snapshot.get("body_count")) is not int
-        or snapshot["body_count"] != len(rows)
-        or snapshot.get("unmeasured_bodies")
-        or snapshot.get("warnings")
-    ):
-        raise _invalid("Missing complete body measurements.")
-    result: dict[str, dict[str, Any]] = {}
-    for row in rows:
-        if not isinstance(row, dict):
-            raise _invalid("Invalid body measurement.")
-        name, volume, bounds = row.get("name"), row.get("volume_mm3"), row.get("bbox")
-        if (
-            not isinstance(name, str)
-            or not name
-            or name in result
-            or row.get("closed") is not True
-            or type(volume) not in (int, float)
-            or not math.isfinite(volume)
-            or volume <= 0
-            or not isinstance(bounds, dict)
-            or any(
-                not isinstance(bounds.get(key), list)
-                or len(bounds[key]) != 3
-                or any(type(v) not in (int, float) or not math.isfinite(v)
-                       for v in bounds[key])
-                for key in ("min", "max")
-            )
-        ):
-            raise _invalid("Invalid closed body measurement.")
-        result[name] = row
-    return result
 
 
 def requires_owner_observation(command: Command) -> bool:
@@ -843,6 +758,92 @@ def validate_split_retention(
         (retained,), split.consumed, split.feature, None
     ), removal
 
+
+def _component_poses(snapshot: dict[str, Any]) -> dict[int, tuple[Any, ...]]:
+    result = {}
+    for entry in snapshot["components"]:
+        occurrences, children = entry.get("occurrences"), entry.get("children")
+        if (
+            not isinstance(occurrences, list)
+            or not isinstance(children, list)
+            or "parent" not in entry
+        ):
+            raise _invalid("Missing component placement observations.")
+        result[entry["id"]] = (entry["parent"], occurrences, children)
+    return result
+
+
+def _rebuild_histories(
+    snapshot: dict[str, Any], expected: Set[str]
+) -> dict[str, tuple[int, ...]]:
+    rows = snapshot.get("bodies")
+    if not isinstance(rows, list):
+        raise _invalid("Missing body feature history.")
+    result: dict[str, tuple[int, ...]] = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise _invalid("Invalid body feature history.")
+        name, features = row.get("body"), row.get("features")
+        if (
+            not isinstance(name, str)
+            or name in result
+            or not isinstance(features, list)
+            or not features
+            or any(
+                not isinstance(item, dict)
+                or type(item.get("id")) is not int
+                or item["id"] < 0
+                for item in features
+            )
+        ):
+            raise _invalid("Invalid body feature history.")
+        ids = tuple(item["id"] for item in features)
+        if len(set(ids)) != len(ids):
+            raise _invalid("Duplicate body feature history.")
+        result[name] = ids
+    if result.keys() != expected:
+        raise _invalid("Body feature history inventory mismatch.")
+    return result
+
+
+def _rebuild_measurements(snapshot: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    rows = snapshot.get("bodies")
+    if (
+        not isinstance(rows, list)
+        or type(snapshot.get("body_count")) is not int
+        or snapshot["body_count"] != len(rows)
+        or snapshot.get("unmeasured_bodies")
+        or snapshot.get("warnings")
+    ):
+        raise _invalid("Missing complete body measurements.")
+    result: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise _invalid("Invalid body measurement.")
+        name, volume, bounds = row.get("name"), row.get("volume_mm3"), row.get("bbox")
+        if (
+            not isinstance(name, str)
+            or not name
+            or name in result
+            or row.get("closed") is not True
+            or not isinstance(volume, (int, float))
+            or isinstance(volume, bool)
+            or not math.isfinite(volume)
+            or volume <= 0
+            or not isinstance(bounds, dict)
+            or any(
+                not isinstance(bounds.get(key), list)
+                or len(bounds[key]) != 3
+                or any(
+                    type(v) not in (int, float) or not math.isfinite(v)
+                    for v in bounds[key]
+                )
+                for key in ("min", "max")
+            )
+        ):
+            raise _invalid("Invalid closed body measurement.")
+        result[name] = row
+    return result
 
 def _verify_fixed_owner_transition(
     owner: int,

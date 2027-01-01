@@ -84,3 +84,15 @@ Keep the original response in the session trace; pass a corrected copy to
 the existing strict validator. Reject missing or contradictory observations,
 foreign creation/removal, and unexpected local effects. No public API or
 model changes.
+
+The independent historical 0.57.0 wire fixture remains unchanged. The
+observed assembly regressions begin at 0.74.0, so known earlier MCP
+servers retain their original strict response validation without additional
+observation calls. The runtime version comes from the actual MCP
+initialize reply, not the package version or fixture identity. Unknown and
+embedded runtimes still require complete observations before reconciliation.
+
+The unchanged catalog models passed full verification on production-code
+candidate 785566ab4b68a83b58d277e571eec69837e2a333 in run 53133688264:
+three shelf parameter edits and reopens, and five Simple MFT model-specific
+assembly edits. Complete S0191 verification remains required.

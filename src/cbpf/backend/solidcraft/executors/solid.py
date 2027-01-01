@@ -371,6 +371,7 @@ class SolidExecutor:
                 observe_rebuild = (
                     native_owner is not None
                     and bool(completed)
+                    and self._context.observes_completed_rebuilds()
                     and (
                         isinstance(command, PatternCommand)
                         and command.kind == "rectangular"
@@ -380,7 +381,9 @@ class SolidExecutor:
                         and command.distance is None
                     )
                 )
-                prior_rebuild = self._observe_completed_bodies() if observe_rebuild else None
+                prior_rebuild = (
+                    self._observe_completed_bodies() if observe_rebuild else None
+                )
                 response = self._context.execute(command)
                 if (
                     prior_rebuild is not None
@@ -388,8 +391,13 @@ class SolidExecutor:
                     and completed.intersection(normalize_response(response).changed)
                 ):
                     response = reconcile_completed_rebuilds(
-                        response, prior_rebuild, self._observe_completed_bodies(),
-                        owner=native_owner, live=live, completed=completed, target=target,
+                        response,
+                        prior_rebuild,
+                        self._observe_completed_bodies(),
+                        owner=native_owner,
+                        live=live,
+                        completed=completed,
+                        target=target,
                     )
             named_binding: tuple[int, str] | None = None
             configuration_key: int | None = None
@@ -624,11 +632,12 @@ class SolidExecutor:
     def _observe_completed_bodies(self) -> CompletedBodyObservation:
         """Read ownership, histories and geometry without recording mutations."""
         session = self._context.session
-        return CompletedBodyObservation(*(
-            native_payload(session.call("execute", {"command": name, "params": {}}))
-            for name in ("component.list", "model.body_features", "inspect.measure")
-        ))
-
+        return CompletedBodyObservation(
+            *(
+                native_payload(session.call("execute", {"command": name, "params": {}}))
+                for name in ("component.list", "model.body_features", "inspect.measure")
+            )
+        )
 
     def _extent_plane(
         self, plane: Plane | ConstructionPlaneIR | None

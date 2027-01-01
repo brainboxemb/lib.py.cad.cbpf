@@ -213,7 +213,9 @@ def _exercise_effects(kind, native_case, native_session, query):
         assert _witness_inventory(backend, query, witnesses) == before
         _verify(backend, query, owner, target, kind, 100, 20, 20)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         query(backend, "doc.open", {"path": str(design)})
         _verify(backend, query, owner, target, kind, 100, 20, 20)
         for name, value in (
@@ -271,7 +273,9 @@ def _verify(backend, query, owner, target, kind, offset, pitch, depth):
         assert body.closed and body.volume_mm3 == pytest.approx(72)
         assert body.minimum == pytest.approx((offset, y, 0), abs=1e-5)
         assert body.maximum == pytest.approx((offset + 6, y + 4, 3), abs=1e-5)
-    nodes = {node["id"]: node for node in query(backend, "component.list", {})["components"]}
+    nodes = {
+        node["id"]: node for node in query(backend, "component.list", {})["components"]
+    }
     assert nodes[owner]["bodies"] == [target]
 
 
@@ -284,98 +288,145 @@ def _exercise_rebuild(kind, prior, native_case, native_session, query):
             {"name": "pitch_mm", "expression": 20, "unit": "mm"},
         )
         root = query(
-            backend, "component.create",
+            backend,
+            "component.create",
             {"name": "Fixture", "parent": 0, "grounded": False},
         )["component"]
         group = query(
-            backend, "component.create",
+            backend,
+            "component.create",
             {"name": "Previous", "parent": root, "grounded": False},
         )["component"]
         if prior == "material":
             query(
-                backend, "material.create",
+                backend,
+                "material.create",
                 {"name": "MDF", "density_g_cm3": 0.7, "color": "#C8A46A"},
             )
         previous = []
         for index in range(2):
             part = query(
-                backend, "component.create",
+                backend,
+                "component.create",
                 {"name": f"Witness part {index}", "parent": group},
             )
             if prior == "rename":
                 (solid,) = query(
-                    backend, "solid.cylinder",
-                    {"diameter": 8, "height": 5, "axis": "Y",
-                     "base": [100 + 20 * index, 0, 0], "body_name": "Cylinder"},
+                    backend,
+                    "solid.cylinder",
+                    {
+                        "diameter": 8,
+                        "height": 5,
+                        "axis": "Y",
+                        "base": [100 + 20 * index, 0, 0],
+                        "body_name": "Cylinder",
+                    },
                 )["created_bodies"]
                 query(
-                    backend, "solid.cylinder",
-                    {"diameter": 4, "height": 7, "axis": "Y",
-                     "base": [100 + 20 * index, -1, 0], "operation": "cut",
-                     "targets": [solid]},
+                    backend,
+                    "solid.cylinder",
+                    {
+                        "diameter": 4,
+                        "height": 7,
+                        "axis": "Y",
+                        "base": [100 + 20 * index, -1, 0],
+                        "operation": "cut",
+                        "targets": [solid],
+                    },
                 )
                 name = f"Witness{index}"
                 query(backend, "body.rename", {"body": solid, "name": name})
             else:
                 (name,) = query(
-                    backend, "solid.box",
-                    {"length": 6, "width": 4, "height": 3,
-                     "corner": [100 + 20 * index, 0, 0], "body_name": "Box"},
+                    backend,
+                    "solid.box",
+                    {
+                        "length": 6,
+                        "width": 4,
+                        "height": 3,
+                        "corner": [100 + 20 * index, 0, 0],
+                        "body_name": "Box",
+                    },
                 )["created_bodies"]
-                query(
-                    backend, "material.assign", {"bodies": [name], "material": "MDF"}
-                )
+                query(backend, "material.assign", {"bodies": [name], "material": "MDF"})
             previous.append((part["component"], name))
             query(backend, "component.activate", {"component": group})
         query(backend, "component.activate", {"component": root})
         group = query(
-            backend, "component.create",
+            backend,
+            "component.create",
             {"name": "Current", "parent": root, "grounded": False},
         )["component"]
-        owner = query(
-            backend, "component.create", {"name": "Part", "parent": group}
-        )["component"]
+        owner = query(backend, "component.create", {"name": "Part", "parent": group})[
+            "component"
+        ]
         if kind == "pattern":
             query(
-                backend, "solid.box",
-                {"length": 60, "width": 40, "height": 5,
-                 "corner": [-30, -20, 0], "body_name": "Plate"},
+                backend,
+                "solid.box",
+                {
+                    "length": 60,
+                    "width": 40,
+                    "height": 5,
+                    "corner": [-30, -20, 0],
+                    "body_name": "Plate",
+                },
             )
             sketch = query(
-                backend, "sketch.create",
+                backend,
+                "sketch.create",
                 {"name": "Groove", "plane": "XY", "offset": -1},
             )["sketch"]
             query(
-                backend, "sketch.rectangle.two_point",
-                {"p0": [-14, "-pitch_mm / 2 - 3 mm"],
-                 "p1": [-10, "-pitch_mm / 2 + 3 mm"]},
+                backend,
+                "sketch.rectangle.two_point",
+                {
+                    "p0": [-14, "-pitch_mm / 2 - 3 mm"],
+                    "p1": [-10, "-pitch_mm / 2 + 3 mm"],
+                },
             )
             query(backend, "sketch.finish", {})
             (tool,) = query(
-                backend, "solid.extrude",
+                backend,
+                "solid.extrude",
                 {"sketch": sketch, "distance": 7, "operation": "new"},
             )["created_bodies"]
             cut = query(
-                backend, "solid.combine",
-                {"target": "Plate", "tools": [tool], "operation": "cut",
-                 "keep_tools": False},
+                backend,
+                "solid.combine",
+                {
+                    "target": "Plate",
+                    "tools": [tool],
+                    "operation": "cut",
+                    "keep_tools": False,
+                },
             )
             arguments = {
-                "features": [cut["name"]], "dir1": [0, 1, 0],
-                "count1": 2, "spacing1": "pitch_mm", "alignment": "right",
+                "features": [cut["name"]],
+                "dir1": [0, 1, 0],
+                "count1": 2,
+                "spacing1": "pitch_mm",
+                "alignment": "right",
             }
             operation = "solid.pattern.rectangular"
         else:
             query(
-                backend, "sheet.manage_rules",
-                {"name": "Rail rule", "thickness": 2, "bend_radius": 2,
-                 "k_factor": 0.5, "active": True},
+                backend,
+                "sheet.manage_rules",
+                {
+                    "name": "Rail rule",
+                    "thickness": 2,
+                    "bend_radius": 2,
+                    "k_factor": 0.5,
+                    "active": True,
+                },
             )
             sketch = query(
                 backend, "sketch.create", {"name": "Rail blank", "plane": "XY"}
             )["sketch"]
             query(
-                backend, "sketch.rectangle.center",
+                backend,
+                "sketch.rectangle.center",
                 {"center": [0, 10], "corner": [20, 20]},
             )
             query(backend, "sketch.finish", {})
@@ -404,9 +455,7 @@ def _exercise_rebuild(kind, prior, native_case, native_session, query):
         assert after[target].volume_mm3 == pytest.approx(
             11760 if kind == "pattern" else 1600
         )
-        assert response["feature"] in {
-            item["id"] for item in after_histories[target]
-        }
+        assert response["feature"] in {item["id"] for item in after_histories[target]}
         nodes = query(backend, "component.list", {})["components"]
         assert next(node["bodies"] for node in nodes if node["id"] == owner) == [target]
 
@@ -435,25 +484,41 @@ def test_adapter_completed_definition_effects(
     linked = OccurrenceIR(part, "Linked", inherit_pose=False)
     group = ComponentIR(
         "Previous",
-        (part, linked, PlacementIR(part, "at", (offset, 0, 0)),
-         PlacementIR(linked, "at", (offset, 10, 0))),
+        (
+            part,
+            linked,
+            PlacementIR(part, "at", (offset, 0, 0)),
+            PlacementIR(linked, "at", (offset, 10, 0)),
+        ),
         assembly=True,
     )
     if kind == "pattern":
         plate = Shape3DIR(BoxIR(60, 40, 5), anchor="bottom", name="Plate")
-        groove = SketchIR("Groove", Plane.XY, (Rectangle2DIR(4, 6, (-12, -10)),),
-                          offset=-1)
+        groove = SketchIR(
+            "Groove", Plane.XY, (Rectangle2DIR(4, 6, (-12, -10)),), offset=-1
+        )
         cut = Shape3DIR(BooleanIR(plate, Shape3DIR(ExtrudeIR(groove, 7)), "cut"))
-        target = Shape3DIR(BodyPatternIR(
-            cut, "rectangular", (1, 2), (10, pitch),
-            (1, 0, 0), (0, 1, 0), alignment=("start", "start"),
-            reversed=(False, False), operation_refs=(0,),
-        ))
+        target = Shape3DIR(
+            BodyPatternIR(
+                cut,
+                "rectangular",
+                (1, 2),
+                (10, pitch),
+                (1, 0, 0),
+                (0, 1, 0),
+                alignment=("start", "start"),
+                reversed=(False, False),
+                operation_refs=(0,),
+            )
+        )
     else:
-        target = Shape3DIR(SheetBaseIR(
-            SketchIR("Blank", Plane.XY, (Rectangle2DIR(40, depth),)),
-            SheetRuleIR("Rail rule", 2, 2),
-        ), name="Sheet")
+        target = Shape3DIR(
+            SheetBaseIR(
+                SketchIR("Blank", Plane.XY, (Rectangle2DIR(40, depth),)),
+                SheetRuleIR("Rail rule", 2, 2),
+            ),
+            name="Sheet",
+        )
     current = ComponentIR("Current", (target,))
     assembly = ComponentIR("Fixture", (group, current), assembly=True)
 
@@ -468,13 +533,18 @@ def test_adapter_completed_definition_effects(
             assert stock.volume_mm3 == pytest.approx(11760, abs=1e-4)
             assert stock.minimum == pytest.approx((-30, -20, 0), abs=1e-5)
             assert stock.maximum == pytest.approx((30, 20, 5), abs=1e-5)
-            hits = native_query(backend, "view.pick", {
-                "bodies": [stock.name], "clouds": False,
-                "rays": [
-                    {"origin": [-12, y, 20], "dir": [0, 0, -1]}
-                    for y in (-10, -10 + spacing, 0)
-                ],
-            })["hits"]
+            hits = native_query(
+                backend,
+                "view.pick",
+                {
+                    "bodies": [stock.name],
+                    "clouds": False,
+                    "rays": [
+                        {"origin": [-12, y, 20], "dir": [0, 0, -1]}
+                        for y in (-10, -10 + spacing, 0)
+                    ],
+                },
+            )["hits"]
             assert hits[0] is None and hits[1] is None
             assert hits[2]["point"] == pytest.approx((-12, 0, 5), abs=1e-5)
         else:
@@ -485,8 +555,9 @@ def test_adapter_completed_definition_effects(
         hardware = next(node for node in nodes if node["name"] == "Hardware")
         assert hardware["bodies"] == ["Witness"]
         assert len(hardware["occurrences"]) == 2
-        assert sorted(tuple(item["transform"][3][:3])
-                      for item in hardware["occurrences"]) == [(x, 0, 0), (x, 10, 0)]
+        assert sorted(
+            tuple(item["transform"][3][:3]) for item in hardware["occurrences"]
+        ) == [(x, 0, 0), (x, 10, 0)]
         owner = next(node for node in nodes if node["name"] == "Current")
         assert owner["bodies"] == [stock.name]
 
@@ -494,7 +565,9 @@ def test_adapter_completed_definition_effects(
         backend.execute(ModelIR((assembly,)))
         verify(backend, 100, 20, 20)
         backend.save(design)
-    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+    with native_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend, 100, 20, 20)
         edits = [("witness_offset_mm", 110)]
