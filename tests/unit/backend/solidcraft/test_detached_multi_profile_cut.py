@@ -78,7 +78,16 @@ def test_detached_multi_profile_cut_targets_receiver(select_points):
 @pytest.mark.verifies("VER-EXTRUDE-DETACHED-PLAN", id="TEST-EXTRUDE-DETACHED-CONTROLS")
 @pytest.mark.parametrize(
     "case",
-    ["standalone", "single", "named", "shifted", "copied", "join", "join-single", "intersect"],
+    [
+        "standalone",
+        "single",
+        "named",
+        "shifted",
+        "copied",
+        "join",
+        "join-single",
+        "intersect",
+    ],
 )
 def test_detached_cut_preserves_other_tool_histories(case):
     """Given: A standalone or intentionally independent extrusion operand.
