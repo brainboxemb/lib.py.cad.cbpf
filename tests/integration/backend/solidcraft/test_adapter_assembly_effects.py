@@ -2,6 +2,16 @@
 
 import pytest
 
+from cbpf.ir import BoxIR, ComponentIR, ModelIR, Shape3DIR
+from cbpf.ir.component import OccurrenceIR, PlacementIR
+from cbpf.ir.extrude import ExtrudeIR
+from cbpf.ir.parameter import ParameterIR
+from cbpf.ir.scalar import LiteralIR
+from cbpf.ir.shape import BodyPatternIR, BooleanIR
+from cbpf.ir.sheet_metal import SheetBaseIR, SheetRuleIR
+from cbpf.ir.sketch import Rectangle2DIR, SketchIR
+from cbpf.shared.geometry import Plane
+
 
 @pytest.mark.verifies(
     "VER-SOLPAT-GROUP-RECTANGULAR", id="TEST-ASSEMBLY-CUT-ROW-EFFECTS"
@@ -399,3 +409,102 @@ def _exercise_rebuild(kind, prior, native_case, native_session, query):
         }
         nodes = query(backend, "component.list", {})["components"]
         assert next(node["bodies"] for node in nodes if node["id"] == owner) == [target]
+
+
+@pytest.mark.verifies(
+    "VER-SOLPAT-GROUP-RECTANGULAR",
+    "VER-SC-SHEET-COMPONENT-EDIT",
+    id="TEST-ADAPTER-ASSEMBLY-COMPLETED-EFFECTS",
+)
+@pytest.mark.parametrize("kind", ["pattern", "sheet"])
+def test_adapter_completed_definition_effects(
+    kind, native_case, native_session, native_query
+):
+    """Given: A nested group and a later solid or sheet component.
+    When: Execute the neutral model and edit its saved parameters.
+    Then: Preserve the earlier definitions and linked occurrence geometry.
+    """
+    output, command = native_case(f"adapter_completed_effects_{kind}")
+    design = output / "model.sc"
+    offset = ParameterIR("witness_offset_mm", LiteralIR(100), "mm")
+    pitch = ParameterIR("pitch_mm", LiteralIR(20), "mm")
+    depth = ParameterIR("sheet_depth_mm", LiteralIR(20), "mm")
+    part = ComponentIR(
+        "Hardware", (Shape3DIR(BoxIR(6, 4, 3), anchor="bottom", name="Witness"),)
+    )
+    linked = OccurrenceIR(part, "Linked", inherit_pose=False)
+    group = ComponentIR(
+        "Previous",
+        (part, linked, PlacementIR(part, "at", (offset, 0, 0)),
+         PlacementIR(linked, "at", (offset, 10, 0))),
+        assembly=True,
+    )
+    if kind == "pattern":
+        plate = Shape3DIR(BoxIR(60, 40, 5), anchor="bottom", name="Plate")
+        groove = SketchIR("Groove", Plane.XY, (Rectangle2DIR(4, 6, (-12, -10)),),
+                          offset=-1)
+        cut = Shape3DIR(BooleanIR(plate, Shape3DIR(ExtrudeIR(groove, 7)), "cut"))
+        target = Shape3DIR(BodyPatternIR(
+            cut, "rectangular", (1, 2), (10, pitch),
+            (1, 0, 0), (0, 1, 0), alignment=("start", "start"),
+            reversed=(False, False), operation_refs=(0,),
+        ))
+    else:
+        target = Shape3DIR(SheetBaseIR(
+            SketchIR("Blank", Plane.XY, (Rectangle2DIR(40, depth),)),
+            SheetRuleIR("Rail rule", 2, 2),
+        ), name="Sheet")
+    current = ComponentIR("Current", (target,))
+    assembly = ComponentIR("Fixture", (group, current), assembly=True)
+
+    def verify(backend, x, spacing, length):
+        stock, first, second = sorted(backend.measure(), key=lambda b: b.minimum)
+        assert all(body.closed for body in (stock, first, second))
+        for body, y in ((first, 0), (second, 10)):
+            assert body.minimum == pytest.approx((x - 3, y - 2, 0), abs=1e-5)
+            assert body.maximum == pytest.approx((x + 3, y + 2, 3), abs=1e-5)
+            assert body.volume_mm3 == pytest.approx(72)
+        if kind == "pattern":
+            assert stock.volume_mm3 == pytest.approx(11760, abs=1e-4)
+            assert stock.minimum == pytest.approx((-30, -20, 0), abs=1e-5)
+            assert stock.maximum == pytest.approx((30, 20, 5), abs=1e-5)
+            hits = native_query(backend, "view.pick", {
+                "bodies": [stock.name], "clouds": False,
+                "rays": [
+                    {"origin": [-12, y, 20], "dir": [0, 0, -1]}
+                    for y in (-10, -10 + spacing, 0)
+                ],
+            })["hits"]
+            assert hits[0] is None and hits[1] is None
+            assert hits[2]["point"] == pytest.approx((-12, 0, 5), abs=1e-5)
+        else:
+            assert stock.minimum == pytest.approx((-20, -length / 2, 0), abs=1e-5)
+            assert stock.maximum == pytest.approx((20, length / 2, 2), abs=1e-5)
+            assert stock.volume_mm3 == pytest.approx(80 * length, abs=1e-4)
+        nodes = native_query(backend, "component.list", {})["components"]
+        hardware = next(node for node in nodes if node["name"] == "Hardware")
+        assert hardware["bodies"] == ["Witness"]
+        assert len(hardware["occurrences"]) == 2
+        assert sorted(tuple(item["transform"][3][:3])
+                      for item in hardware["occurrences"]) == [(x, 0, 0), (x, 10, 0)]
+        owner = next(node for node in nodes if node["name"] == "Current")
+        assert owner["bodies"] == [stock.name]
+
+    with native_session(output, command, role="build") as backend:
+        backend.execute(ModelIR((assembly,)))
+        verify(backend, 100, 20, 20)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 100, 20, 20)
+        edits = [("witness_offset_mm", 110)]
+        edits.append(("pitch_mm", 15) if kind == "pattern" else ("sheet_depth_mm", 24))
+        for name, value in edits:
+            result = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert result["errors"] == [], result
+        verify(backend, 110, 15, 24)
+        backend.save(design)
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 110, 15, 24)
