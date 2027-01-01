@@ -1,4 +1,4 @@
-# Step0190 — Sweep, Pipe and Coil (Candidate)
+# Step0190 — Sweep, Pipe and Coil (Accepted)
 
 [Change Request 0473](changes/0473-s190-profile-path.md), #1190.
 The [production comparison](https://github.com/brainboxemb/lib.py.cad.scpf/tree/8eed0fe69f2eae83ab70fa751810389cb067feec/cadlib/src/scpf)
@@ -17,6 +17,7 @@ SolidCraft translator selects diameter, section_size and revolutions.
 Saved models retain the requested quantity pair so either input can
 change independently. No Pattern, Mirror or result ledger special case
 is needed. MitCAD remains experimental.
+[Completion review](history/reviews/step0190-profile-path.md).
 
 # Step0189 — SolidCraft 0.77.0 compatibility (Accepted)
 

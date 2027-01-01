@@ -5,6 +5,18 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
+## Accepted S0190 — Sweep, Pipe and Coil
+
+[CR 0473](../dhf/changes/0473-s190-profile-path.md) added Sketch.sweep,
+Sketch.pipe, Coil and Sketch.coil on DEV `c1e59026`. Permanent and
+Extended verification passed. Snapshot `92a397a5` matches the accepted
+tree. See the [completion review](../dhf/history/reviews/step0190-profile-path.md).
+
+Sketch Offset is the proposed next modeling topic, followed by
+associative construction references. Define the scope before allocating
+another step. Track the independent [catalog assembly regression](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/1191)
+before adopting this runtime in the catalog.
+
 ## Accepted S0189 — SolidCraft 0.77.0 compatibility
 
 [CR 0472](../dhf/changes/0472-s189-solidcraft-077.md) merged at `026cba2b`.
