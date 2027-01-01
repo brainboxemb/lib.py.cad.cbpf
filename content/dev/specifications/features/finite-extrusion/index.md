@@ -7,7 +7,7 @@ excludeSearch: true
 
 Extrude a planar profile to create a solid.
 
-Snapshot **step0193** · passed
+Snapshot **step0194** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -19,9 +19,9 @@ from cbpf import Rectangle2D
 model = Rectangle2D(60, 40).extrude(40)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/extrude_positive/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/extrude_positive/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/extrude_positive/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/extrude_positive/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/extrude_positive/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/extrude_positive/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/extrude_positive/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/extrude_positive/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/extrude_positive/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/extrude_positive/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/extrude_positive/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/extrude_positive/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/extrude_positive/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/extrude_positive/preview.png)
 
 ## Expected behavior
 
@@ -37,6 +37,7 @@ model = Rectangle2D(60, 40).extrude(40)
 | {{< forge-anchor "spec-loft-composite-datum" "Composite datum" >}} | A current joined body with Box and finite extrusion or two-section loft operands may use an authored cardinal datum. Loft support is bounded to its two axial caps. Resolve the support from both operands and preserve symbolic extrema, not arbitrary native face selection. |
 | {{< forge-anchor "spec-extrude-text" "Text" >}} | Extrude a single editable text entity on an independent standard sketch plane into separate closed bodies for all disconnected material regions. Preserve enclosed letter openings, font, baseline position, height and finite one-sided depth through saved parameter edits. Treat the independent lettering as a terminal result, without single-body naming or subsequent single-body operations. Existing attached lettering remains unchanged. |
 | {{< forge-anchor "spec-extrude-independent-extents" "Independent extents" >}} | Preserve independently editable signed bounds on both planar and Sketch extrusion, including zero-initial expressions. On Sketch, None within a tuple is an unbounded side, usable only as a tool on its exact support receiver. Reference ends and starts use supported reusable planes, and To Next is one-sided standalone creation or exact receiver cut. Conflicting modes and unqualified material participation fail. |
+| {{< forge-anchor "spec-extrude-detached-join" "Detached join" >}} | Join multiple closed regions from one finite standard-plane sketch to one existing receiver, using the same unnamed, unshifted, non-copied tool restrictions as detached cuts. Preserve the symmetric total length and symbolic dimensions; standalone multi-body results remain separate. |
 
 {{< forge-details "API definition — signatures, parameters and examples" >}}
 
@@ -44,9 +45,9 @@ model = Rectangle2D(60, 40).extrude(40)
 
 ## API definition
 
-Snapshot: **step0193**
+Snapshot: **step0194**
 
-Qualified source: `3d95ca4464c562d75219dde6dac15ce894dfe9a3`
+Qualified source: `184f318ad9bf47b8ae961cd575efcee31b3a67c2`
 
 Qualification: **passed**
 
@@ -178,18 +179,18 @@ profile.extrude(10)
 | SolidCraft | observed |
 | Stub | simulated |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/extrude_positive/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/extrude_positive/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/extrude_positive/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/stub_extrude_positive/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/features.extrude/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/features.extrude/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/features.extrude/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/features.extrude/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/features.extrude/5.json)
-- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/features.extrude/6.json)
-- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/features.extrude/7.json)
-- [Example 8 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/features.extrude/8.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/extrude_positive/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/extrude_positive/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/extrude_positive/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/stub_extrude_positive/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/features.extrude/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/features.extrude/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/features.extrude/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/features.extrude/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/features.extrude/5.json)
+- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/features.extrude/6.json)
+- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/features.extrude/7.json)
+- [Example 8 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/features.extrude/8.json)
 
 #### extrude {#features-extrude-sketch}
 
@@ -221,7 +222,7 @@ See the Sketch definition for supported side datums on simple profiles, fixed ro
 
 **Supported regions.** SolidCraft extrusion is verified for simple closed sketch regions and strictly nested pairs of rectangles or circles. General planar regions have not yet been verified.
 
-A finite cut may use several separate closed regions in a sketch on a standard plane that is not attached to another body. The cutting tool must be unnamed, must not be moved or copied, and the sketch must not contain patterns. This does not establish support for standalone extrusion into multiple bodies, named or copied tools with multiple regions, or cuts that split the target body.
+A finite cut or join may use several separate closed regions in a sketch on a standard plane that is not attached to another body. The cutting tool must be unnamed, must not be moved or copied, and the sketch must not contain patterns. This does not establish support for standalone extrusion into multiple bodies, named or copied tools with multiple regions, or operations that produce multiple receiver bodies.
 
 **Independent lettering.** A sketch containing one Text2D entity on a standard plane can be extruded into separate closed bodies, one for each disconnected material region. Letter openings remain empty. Use a finite one-sided distance and position the text with its sketch coordinates. The result cannot be given one body name or used as a single-body operand. Existing face-attached raised and engraved lettering remains supported.
 
@@ -419,17 +420,17 @@ model = sketch.extrude(10, profiles=[(-20, 0), (0, 0)])
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/face_through/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/face_through/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/face_through/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/stub_face_through/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/features.extrude-sketch/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/features.extrude-sketch/2.json)
-- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/features.extrude-sketch/3.json)
-- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/features.extrude-sketch/4.json)
-- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/features.extrude-sketch/5.json)
-- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/features.extrude-sketch/6.json)
-- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/features.extrude-sketch/7.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/face_through/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/face_through/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/face_through/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/stub_face_through/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/features.extrude-sketch/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/features.extrude-sketch/2.json)
+- [Example 3 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/features.extrude-sketch/3.json)
+- [Example 4 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/features.extrude-sketch/4.json)
+- [Example 5 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/features.extrude-sketch/5.json)
+- [Example 6 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/features.extrude-sketch/6.json)
+- [Example 7 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/features.extrude-sketch/7.json)
 
 ### Primitives 3D
 
@@ -490,10 +491,10 @@ model = TaperedBox(60, 40, 10, from_z=5, inset=5, anchor=Anchor.BOTTOM, name="Dr
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/tapered_box/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/tapered_box/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/tapered_box/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/primitives3d.tapered-box/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/tapered_box/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/tapered_box/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/tapered_box/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/primitives3d.tapered-box/1.json)
 
 ### Primitives 2D
 
@@ -576,11 +577,11 @@ model = plate + sketch.extrude(1)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/text2d/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/text2d/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/text2d/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/primitives2d.text/1.json)
-- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/primitives2d.text/2.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/text2d/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/text2d/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/examples/text2d/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/primitives2d.text/1.json)
+- [Example 2 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/api-examples/primitives2d.text/2.json)
 
 
 {{< /forge-details >}}
@@ -635,15 +636,21 @@ Lower each authored side independently, retaining scalar expressions even when i
 
 Realizes: [`SPEC-EXTRUDE-INDEPENDENT-EXTENTS`](#spec-extrude-independent-extents)
 
+#### solidcraft · Detached join {#bks-sc-extrude-detached-join}
+
+Bind one SolidCraft extrusion join to the existing receiver with all selected regions and the authored symmetric extent. Do not create temporary tool bodies.
+
+Realizes: [`SPEC-EXTRUDE-DETACHED-JOIN`](#spec-extrude-detached-join)
+
 {{< /forge-details >}}
 
 ## Verification evidence
 
-**21 verification obligations** · 10 functional specifications · 8 backend specifications
+**23 verification obligations** · 11 functional specifications · 9 backend specifications
 
-Snapshot: **step0193** · Qualification: **passed**
+Snapshot: **step0194** · Qualification: **passed**
 
-Qualified source: `3d95ca4464c562d75219dde6dac15ce894dfe9a3`
+Qualified source: `184f318ad9bf47b8ae961cd575efcee31b3a67c2`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -665,15 +672,15 @@ Verifies: [`SPEC-EXTRUDE-EXTENT`](#spec-extrude-extent)
 
 Owner: unit.frontend
 
-Test: **[TEST-EXTRUDE-EXTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/frontend/test_extrude.py#L21)**
+Test: **[TEST-EXTRUDE-EXTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/frontend/test_extrude.py#L21)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_extrude.py::test_extent_intent&#91;-40-None-bounds1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_extrude.py::test_extent_intent&#91;40-None-bounds0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_extrude.py::test_extent_intent&#91;40-both-bounds3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_extrude.py::test_extent_intent&#91;40-negative-bounds2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_extrude.py::test_extent_intent&#91;distance4-None-bounds4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/frontend/test_extrude.py::test_extent_intent&#91;-40-None-bounds1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_extrude.py::test_extent_intent&#91;40-None-bounds0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_extrude.py::test_extent_intent&#91;40-both-bounds3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_extrude.py::test_extent_intent&#91;40-negative-bounds2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_extrude.py::test_extent_intent&#91;distance4-None-bounds4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -691,11 +698,11 @@ Verifies: [`SPEC-EXTRUDE-SOURCE`](#spec-extrude-source), [`SPEC-EXTRUDE-EXTENT`]
 
 Owner: unit.frontend
 
-Test: **[TEST-EXTRUDE-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/frontend/test_extrude.py#L33)**
+Test: **[TEST-EXTRUDE-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/frontend/test_extrude.py#L33)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_extrude.py::test_preserve_source_and_symmetry | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/frontend/test_extrude.py::test_preserve_source_and_symmetry | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -713,11 +720,11 @@ Verifies: [`SPEC-EXTRUDE-SOURCE`](#spec-extrude-source)
 
 Owner: unit.frontend
 
-Test: **[TEST-EXTRUDE-SKETCH](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/frontend/test_extrude.py#L49)**
+Test: **[TEST-EXTRUDE-SKETCH](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/frontend/test_extrude.py#L49)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_extrude.py::test_explicit_sketch | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/frontend/test_extrude.py::test_explicit_sketch | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -735,17 +742,17 @@ Verifies: [`SPEC-EXTRUDE-EXTENT`](#spec-extrude-extent)
 
 Owner: unit.frontend
 
-Test: **[TEST-EXTRUDE-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/frontend/test_extrude.py#L75)**
+Test: **[TEST-EXTRUDE-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/frontend/test_extrude.py#L75)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_extrude.py::test_invalid_extent&#91;-40-negative&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_extrude.py::test_invalid_extent&#91;0-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_extrude.py::test_invalid_extent&#91;True-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_extrude.py::test_invalid_extent&#91;distance3-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_extrude.py::test_invalid_extent&#91;distance4-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_extrude.py::test_invalid_extent&#91;distance5-both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_extrude.py::test_invalid_extent&#91;nan-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/frontend/test_extrude.py::test_invalid_extent&#91;-40-negative&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_extrude.py::test_invalid_extent&#91;0-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_extrude.py::test_invalid_extent&#91;True-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_extrude.py::test_invalid_extent&#91;distance3-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_extrude.py::test_invalid_extent&#91;distance4-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_extrude.py::test_invalid_extent&#91;distance5-both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_extrude.py::test_invalid_extent&#91;nan-None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -765,30 +772,30 @@ Verifies: [`SPEC-EXTRUDE-EXAMPLES`](#spec-extrude-examples), [`BKS-SC-EXTRUDE-FI
 
 Owner: integration.forge
 
-Test: **[TEST-EXTRUDE-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/forge/test_extrude_native.py#L33)**
+Test: **[TEST-EXTRUDE-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/forge/test_extrude_native.py#L33)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_cut-83433.62938564083-minimum6-maximum6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_intersection-12566.370614359172-minimum8-maximum8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_interval-96000-minimum3-maximum3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_negative-96000-minimum1-maximum1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_positive-96000-minimum0-maximum0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_symmetric-96000-minimum2-maximum2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_tube-1130.9733552923256-minimum5-maximum5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_union-96000-minimum7-maximum7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_xz-96000-minimum4-maximum4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_cut-83433.62938564083-minimum6-maximum6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_intersection-12566.370614359172-minimum8-maximum8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_interval-96000-minimum3-maximum3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_negative-96000-minimum1-maximum1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_positive-96000-minimum0-maximum0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_symmetric-96000-minimum2-maximum2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_tube-1130.9733552923256-minimum5-maximum5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_union-96000-minimum7-maximum7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_native_extrusion&#91;extrude_xz-96000-minimum4-maximum4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-extrude-detached-plan" "Detached plan" "Backend unit" "ok" "9 passed" >}}
+{{< forge-record "ver-extrude-detached-plan" "Detached plan" "Backend unit" "ok" "10 passed" >}}
 
 Plan the detached two-profile cut with default and explicit point selection, and seven independent-tool controls.
 
 **Acceptance criteria**
 
 - One cut binds the observed sketch and receiver, retaining symbolic height and depth and exact selected points.
-- Standalone, single-entity, named, shifted, copied, join and intersect cases retain existing new-body lowering.
+- Standalone, single-entity, named, shifted, copied, single-entity join and intersect cases retain existing new-body lowering.
 
 Verification ID: `VER-EXTRUDE-DETACHED-PLAN`
 
@@ -796,24 +803,25 @@ Verifies: [`SPEC-EXTRUDE-DETACHED-CUT`](#spec-extrude-detached-cut), [`BKS-SC-EX
 
 Owner: unit.backend
 
-Test: **[TEST-EXTRUDE-DETACHED-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py#L29)**
+Test: **[TEST-EXTRUDE-DETACHED-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py#L30)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_multi_profile_cut_targets_receiver&#91;default&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_multi_profile_cut_targets_receiver&#91;points&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_multi_profile_cut_targets_receiver&#91;default&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_multi_profile_cut_targets_receiver&#91;points&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
-Test: **[TEST-EXTRUDE-DETACHED-CONTROLS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py#L81)**
+Test: **[TEST-EXTRUDE-DETACHED-CONTROLS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py#L92)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_cut_preserves_other_tool_histories&#91;copied&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_cut_preserves_other_tool_histories&#91;intersect&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_cut_preserves_other_tool_histories&#91;join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_cut_preserves_other_tool_histories&#91;named&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_cut_preserves_other_tool_histories&#91;shifted&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_cut_preserves_other_tool_histories&#91;single&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_cut_preserves_other_tool_histories&#91;standalone&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_cut_preserves_other_tool_histories&#91;copied&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_cut_preserves_other_tool_histories&#91;intersect&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_cut_preserves_other_tool_histories&#91;join-single&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_cut_preserves_other_tool_histories&#91;join&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_cut_preserves_other_tool_histories&#91;named&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_cut_preserves_other_tool_histories&#91;shifted&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_cut_preserves_other_tool_histories&#91;single&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_cut_preserves_other_tool_histories&#91;standalone&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -832,11 +840,11 @@ Verifies: [`SPEC-EXTRUDE-DETACHED-CUT`](#spec-extrude-detached-cut), [`BKS-SC-EX
 
 Owner: integration.forge
 
-Test: **[TEST-EXTRUDE-DETACHED-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/forge/test_detached_multi_profile_cut_native.py#L10)**
+Test: **[TEST-EXTRUDE-DETACHED-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/forge/test_detached_multi_profile_cut_native.py#L10)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_detached_multi_profile_cut_native.py::test_detached_multi_profile_cut_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_detached_multi_profile_cut_native.py::test_detached_multi_profile_cut_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -855,29 +863,29 @@ Verifies: [`SPEC-EXTRUDE-TAPER`](#spec-extrude-taper)
 
 Owner: unit.frontend
 
-Test: **[TEST-EXTRUDE-TAPER-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/frontend/test_tapered_extrude.py#L24)**
+Test: **[TEST-EXTRUDE-TAPER-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/frontend/test_tapered_extrude.py#L24)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_tapered_extrude.py::test_taper_angular_dependency&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_tapered_extrude.py::test_taper_angular_dependency&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/frontend/test_tapered_extrude.py::test_taper_angular_dependency&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_tapered_extrude.py::test_taper_angular_dependency&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
-Test: **[TEST-EXTRUDE-TAPER-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/frontend/test_tapered_extrude.py#L62)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/unit/frontend/test_tapered_extrude.py::test_invalid_taper&#91;10-None--90&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_tapered_extrude.py::test_invalid_taper&#91;10-None-90&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_tapered_extrude.py::test_invalid_taper&#91;10-None-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_tapered_extrude.py::test_invalid_taper&#91;10-None-nan&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_tapered_extrude.py::test_invalid_taper&#91;10-both-5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_tapered_extrude.py::test_invalid_taper&#91;distance5-None-5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-
-Test: **[TEST-EXTRUDE-TAPER-UNIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/frontend/test_tapered_extrude.py#L72)**
+Test: **[TEST-EXTRUDE-TAPER-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/frontend/test_tapered_extrude.py#L62)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_tapered_extrude.py::test_taper_length_parameter_is_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/frontend/test_tapered_extrude.py::test_invalid_taper&#91;10-None--90&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_tapered_extrude.py::test_invalid_taper&#91;10-None-90&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_tapered_extrude.py::test_invalid_taper&#91;10-None-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_tapered_extrude.py::test_invalid_taper&#91;10-None-nan&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_tapered_extrude.py::test_invalid_taper&#91;10-both-5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_tapered_extrude.py::test_invalid_taper&#91;distance5-None-5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+
+Test: **[TEST-EXTRUDE-TAPER-UNIT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/frontend/test_tapered_extrude.py#L72)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/frontend/test_tapered_extrude.py::test_taper_length_parameter_is_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -895,17 +903,17 @@ Verifies: [`SPEC-EXTRUDE-TAPER`](#spec-extrude-taper), [`BKS-SC-EXTRUDE-TAPER`](
 
 Owner: integration.forge
 
-Test: **[TEST-EXTRUDE-TAPER-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/forge/test_tapered_extrude_native.py#L22)**
+Test: **[TEST-EXTRUDE-TAPER-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/forge/test_tapered_extrude_native.py#L22)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_tapered_extrude_native.py::test_tapered_rectangle_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_tapered_extrude_native.py::test_tapered_rectangle_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-3/tests/backend.xml) |
 
-Test: **[TEST-EXTRUDE-TAPER-CIRCLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/forge/test_tapered_extrude_native.py#L193)**
+Test: **[TEST-EXTRUDE-TAPER-CIRCLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/forge/test_tapered_extrude_native.py#L193)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_tapered_extrude_native.py::test_tapered_circle_negative_direction | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_tapered_extrude_native.py::test_tapered_circle_negative_direction | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -923,12 +931,12 @@ Verifies: [`BKS-SC-EXTRUDE-TAPER`](#bks-sc-extrude-taper)
 
 Owner: unit.backend
 
-Test: **[TEST-EXTRUDE-TAPER-TRANSLATE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/backend/solidcraft/test_native_taper_translation.py#L14)**
+Test: **[TEST-EXTRUDE-TAPER-TRANSLATE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/backend/solidcraft/test_native_taper_translation.py#L14)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_native_taper_translation.py::test_native_taper_fields&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_native_taper_translation.py::test_native_taper_fields&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_native_taper_translation.py::test_native_taper_fields&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_native_taper_translation.py::test_native_taper_fields&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -946,11 +954,11 @@ Verifies: [`SPEC-EXTRUDE-OWNER-LABEL`](#spec-extrude-owner-label), [`BKS-SC-EXTR
 
 Owner: integration.forge
 
-Test: **[TEST-EXTRUDE-OWNER-LABEL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/forge/test_owner_local_feature_names_native.py#L9)**
+Test: **[TEST-EXTRUDE-OWNER-LABEL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/forge/test_owner_local_feature_names_native.py#L9)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_owner_local_feature_names_native.py::test_owner_local_feature_names | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_owner_local_feature_names_native.py::test_owner_local_feature_names | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -968,22 +976,22 @@ Verifies: [`SPEC-TAPERED-BOX`](#spec-tapered-box)
 
 Owner: unit.frontend
 
-Test: **[TEST-TAPERED-BOX-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/frontend/test_tapered_extrude.py#L91)**
+Test: **[TEST-TAPERED-BOX-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/frontend/test_tapered_extrude.py#L91)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_tapered_extrude.py::test_tapered_box_authored_anchor&#91;bottom-origin0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_tapered_extrude.py::test_tapered_box_authored_anchor&#91;center-origin1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_tapered_extrude.py::test_tapered_box_authored_anchor&#91;front_top_right-origin2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/frontend/test_tapered_extrude.py::test_tapered_box_authored_anchor&#91;bottom-origin0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_tapered_extrude.py::test_tapered_box_authored_anchor&#91;center-origin1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_tapered_extrude.py::test_tapered_box_authored_anchor&#91;front_top_right-origin2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
-Test: **[TEST-TAPERED-BOX-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/frontend/test_tapered_extrude.py#L120)**
+Test: **[TEST-TAPERED-BOX-INVALID](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/frontend/test_tapered_extrude.py#L120)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_tapered_extrude.py::test_tapered_box_invalid_dimensions&#91;0-2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_tapered_extrude.py::test_tapered_box_invalid_dimensions&#91;20-2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_tapered_extrude.py::test_tapered_box_invalid_dimensions&#91;5-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_tapered_extrude.py::test_tapered_box_invalid_dimensions&#91;5-20&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/frontend/test_tapered_extrude.py::test_tapered_box_invalid_dimensions&#91;0-2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_tapered_extrude.py::test_tapered_box_invalid_dimensions&#91;20-2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_tapered_extrude.py::test_tapered_box_invalid_dimensions&#91;5-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_tapered_extrude.py::test_tapered_box_invalid_dimensions&#91;5-20&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1001,17 +1009,17 @@ Verifies: [`SPEC-TAPERED-BOX`](#spec-tapered-box), [`BKS-SC-TAPERED-BOX`](#bks-s
 
 Owner: integration.forge
 
-Test: **[TEST-TAPERED-BOX-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/forge/test_tapered_extrude_native.py#L83)**
+Test: **[TEST-TAPERED-BOX-NATIVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/forge/test_tapered_extrude_native.py#L83)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_saved_edits | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-3/tests/backend.xml) |
 
-Test: **[TEST-TAPERED-BOX-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/forge/test_tapered_extrude_native.py#L158)**
+Test: **[TEST-TAPERED-BOX-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/forge/test_tapered_extrude_native.py#L158)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_documented_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_tapered_extrude_native.py::test_tapered_box_documented_example | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1029,11 +1037,11 @@ Verifies: [`SPEC-LOFT-COMPOSITE-DATUM`](#spec-loft-composite-datum), [`BKS-SC-LO
 
 Owner: integration.forge
 
-Test: **[TEST-LOFT-COMPOSITE-DATUM](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/forge/test_historical_cap_native.py#L370)**
+Test: **[TEST-LOFT-COMPOSITE-DATUM](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/forge/test_historical_cap_native.py#L370)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_historical_cap_native.py::test_box_loft_current_top_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_historical_cap_native.py::test_box_loft_current_top_saved_edit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1053,16 +1061,16 @@ Verifies: [`SPEC-EXTRUDE-TEXT`](#spec-extrude-text), [`BKS-SC-EXTRUDE-TEXT`](#bk
 
 Owner: integration.forge
 
-Test: **[TEST-EXTRUDE-TEXT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/forge/test_extrude_native.py#L156)**
+Test: **[TEST-EXTRUDE-TEXT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/forge/test_extrude_native.py#L156)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_extrude_native.py::test_independent_lettering&#91;counter-O-XY--1-1-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_extrude_native.py::test_independent_lettering&#91;dot-i-XZ-1-2-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_extrude_native.py::test_independent_lettering&#91;multiple_counters-ABP-XY-1-3-4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_extrude_native.py::test_independent_lettering&#91;single-I-YZ-1-1-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_extrude_native.py::test_independent_lettering&#91;space-I O-XY-1-2-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_extrude_native.py::test_independent_lettering&#91;word-HELLO-XY-1-5-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_independent_lettering&#91;counter-O-XY--1-1-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_independent_lettering&#91;dot-i-XZ-1-2-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_independent_lettering&#91;multiple_counters-ABP-XY-1-3-4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_independent_lettering&#91;single-I-YZ-1-1-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_independent_lettering&#91;space-I O-XY-1-2-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_independent_lettering&#91;word-HELLO-XY-1-5-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1081,11 +1089,11 @@ Verifies: [`SPEC-EXTRUDE-TEXT`](#spec-extrude-text), [`BKS-SC-EXTRUDE-TEXT`](#bk
 
 Owner: integration.forge
 
-Test: **[TEST-EXTRUDE-TEXT-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/forge/test_extrude_native.py#L349)**
+Test: **[TEST-EXTRUDE-TEXT-EXAMPLE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/forge/test_extrude_native.py#L349)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_extrude_native.py::test_documented_independent_text | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_documented_independent_text | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1103,11 +1111,11 @@ Verifies: [`SPEC-EXTRUDE-TEXT`](#spec-extrude-text), [`BKS-SC-EXTRUDE-TEXT`](#bk
 
 Owner: integration.forge
 
-Test: **[TEST-EXTRUDE-TEXT-OWNERS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/forge/test_extrude_native.py#L392)**
+Test: **[TEST-EXTRUDE-TEXT-OWNERS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/forge/test_extrude_native.py#L392)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_extrude_native.py::test_independent_lettering_owners | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_extrude_native.py::test_independent_lettering_owners | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1126,55 +1134,55 @@ Verifies: [`SPEC-EXTRUDE-INDEPENDENT-EXTENTS`](#spec-extrude-independent-extents
 
 Owner: unit.frontend
 
-Test: **[TEST-SYMBOLIC-SIGNED-INTERVAL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/frontend/test_independent_extrusion_extents.py#L25)**
+Test: **[TEST-SYMBOLIC-SIGNED-INTERVAL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/frontend/test_independent_extrusion_extents.py#L25)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_symbolic_signed_interval&#91;0-profile&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_symbolic_signed_interval&#91;0-sketch&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_symbolic_signed_interval&#91;4-profile&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_symbolic_signed_interval&#91;4-sketch&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_symbolic_signed_interval&#91;0-profile&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_symbolic_signed_interval&#91;0-sketch&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_symbolic_signed_interval&#91;4-profile&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_symbolic_signed_interval&#91;4-sketch&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
-Test: **[TEST-REUSABLE-REFERENCE-AND-OFFSET-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/frontend/test_independent_extrusion_extents.py#L51)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_reusable_reference_and_offset_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-
-Test: **[TEST-START-OFFSET-AND-FROM-OBJECT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/frontend/test_independent_extrusion_extents.py#L74)**
+Test: **[TEST-REUSABLE-REFERENCE-AND-OFFSET-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/frontend/test_independent_extrusion_extents.py#L51)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_start_offset_and_from_object | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_reusable_reference_and_offset_intent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
-Test: **[TEST-OPEN-INTERVAL-EXACT-RECEIVER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/frontend/test_independent_extrusion_extents.py#L102)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_open_interval_exact_receiver&#91;both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_open_interval_exact_receiver&#91;lower&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_open_interval_exact_receiver&#91;upper&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-
-Test: **[TEST-INVALID-EXTENT-COMBINATIONS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/frontend/test_independent_extrusion_extents.py#L146)**
+Test: **[TEST-START-OFFSET-AND-FROM-OBJECT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/frontend/test_independent_extrusion_extents.py#L74)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs9&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_start_offset_and_from_object | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
-Test: **[TEST-TO-NEXT-IS-ONE-SIDED-AND-NEVER-IMPLICIT-JOIN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/frontend/test_independent_extrusion_extents.py#L161)**
+Test: **[TEST-OPEN-INTERVAL-EXACT-RECEIVER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/frontend/test_independent_extrusion_extents.py#L102)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_independent_extrusion_extents.py::test_to_next_is_one_sided_and_never_implicit_join | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_open_interval_exact_receiver&#91;both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_open_interval_exact_receiver&#91;lower&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_open_interval_exact_receiver&#91;upper&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+
+Test: **[TEST-INVALID-EXTENT-COMBINATIONS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/frontend/test_independent_extrusion_extents.py#L146)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs7&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs8&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_invalid_extent_combinations&#91;kwargs9&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+
+Test: **[TEST-TO-NEXT-IS-ONE-SIDED-AND-NEVER-IMPLICIT-JOIN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/frontend/test_independent_extrusion_extents.py#L161)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/frontend/test_independent_extrusion_extents.py::test_to_next_is_one_sided_and_never_implicit_join | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -1194,51 +1202,51 @@ Verifies: [`SPEC-EXTRUDE-INDEPENDENT-EXTENTS`](#spec-extrude-independent-extents
 
 Owner: integration.backend
 
-Test: **[TEST-FINITE-SIDE-EDITS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py#L47)**
+Test: **[TEST-FINITE-SIDE-EDITS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py#L47)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_finite_side_edits&#91;initial0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_finite_side_edits&#91;initial1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_finite_side_edits&#91;initial2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_finite_side_edits&#91;initial0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_finite_side_edits&#91;initial1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_finite_side_edits&#91;initial2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
 
-Test: **[TEST-REFERENCE-AND-START-REPLAY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py#L93)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_reference_and_start_replay&#91;both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_reference_and_start_replay&#91;from&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_reference_and_start_replay&#91;negative&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_reference_and_start_replay&#91;offset&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_reference_and_start_replay&#91;positive&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
-
-Test: **[TEST-EXACT-SUPPORT-OPEN-INTERVAL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py#L169)**
+Test: **[TEST-REFERENCE-AND-START-REPLAY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py#L93)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_exact_support_open_interval&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_exact_support_open_interval&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_reference_and_start_replay&#91;both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_reference_and_start_replay&#91;from&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_reference_and_start_replay&#91;negative&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_reference_and_start_replay&#91;offset&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_reference_and_start_replay&#91;positive&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
 
-Test: **[TEST-TO-NEXT-REPLAY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py#L224)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_to_next_tracks_nearest_body | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
-
-Test: **[TEST-REFERENCE-JOIN-REPLAY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py#L274)**
+Test: **[TEST-EXACT-SUPPORT-OPEN-INTERVAL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py#L169)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_reference_join_keeps_stop_independent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_exact_support_open_interval&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_exact_support_open_interval&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
 
-Test: **[TEST-EXACT-RECEIVER-EXTENT-MODES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py#L330)**
+Test: **[TEST-TO-NEXT-REPLAY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py#L224)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_exact_receiver_additional_modes&#91;mixed_reference&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_exact_receiver_additional_modes&#91;next&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_exact_receiver_additional_modes&#91;outward_open&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_exact_receiver_additional_modes&#91;to_plane&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_to_next_tracks_nearest_body | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
+
+Test: **[TEST-REFERENCE-JOIN-REPLAY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py#L274)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_reference_join_keeps_stop_independent | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
+
+Test: **[TEST-EXACT-RECEIVER-EXTENT-MODES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py#L330)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_exact_receiver_additional_modes&#91;mixed_reference&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_exact_receiver_additional_modes&#91;next&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_exact_receiver_additional_modes&#91;outward_open&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_independent_extrusion_extents.py::test_exact_receiver_additional_modes&#91;to_plane&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1256,12 +1264,12 @@ Verifies: [`SPEC-EXTRUDE-INDEPENDENT-EXTENTS`](#spec-extrude-independent-extents
 
 Owner: integration.forge
 
-Test: **[TEST-EXTRUDE-PUBLIC-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/forge/test_public_independent_extrusion_extents.py#L12)**
+Test: **[TEST-EXTRUDE-PUBLIC-SOURCE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/forge/test_public_independent_extrusion_extents.py#L12)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_independent_extrusion_extents.py::test_public_extent_source_replay&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
-| tests/integration/forge/test_public_independent_extrusion_extents.py::test_public_extent_source_replay&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_public_independent_extrusion_extents.py::test_public_extent_source_replay&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
+| tests/integration/forge/test_public_independent_extrusion_extents.py::test_public_extent_source_replay&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-1/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1279,27 +1287,72 @@ Verifies: [`BKS-SC-EXTRUDE-INDEPENDENT-EXTENTS`](#bks-sc-extrude-independent-ext
 
 Owner: unit.backend
 
-Test: **[TEST-EXTRUDE-EXTENT-LOWERING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py#L20)**
+Test: **[TEST-EXTRUDE-EXTENT-LOWERING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py#L20)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py::test_independent_extent_lowering&#91;both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py::test_independent_extent_lowering&#91;finite&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py::test_independent_extent_lowering&#91;lower&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py::test_independent_extent_lowering&#91;upper&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py::test_independent_extent_lowering&#91;both&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py::test_independent_extent_lowering&#91;finite&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py::test_independent_extent_lowering&#91;lower&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py::test_independent_extent_lowering&#91;upper&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
 
-Test: **[TEST-EXTRUDE-REFERENCE-LOWERING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py#L53)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py::test_reference_start_and_next_lowering | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-
-Test: **[TEST-REFERENCE-PLANE-PARALLEL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py#L85)**
+Test: **[TEST-EXTRUDE-REFERENCE-LOWERING](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py#L53)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py::test_reference_plane_must_be_parallel&#91;XZ&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py::test_reference_plane_must_be_parallel&#91;reference1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py::test_reference_start_and_next_lowering | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+
+Test: **[TEST-REFERENCE-PLANE-PARALLEL](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py#L85)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py::test_reference_plane_must_be_parallel&#91;XZ&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_independent_extrusion_extent_translation.py::test_reference_plane_must_be_parallel&#91;reference1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-extrude-detached-join-plan" "Detached join plan" "Backend unit" "ok" "2 passed" >}}
+
+Plan the symmetric three-region join with default and explicit selection.
+
+**Acceptance criteria**
+
+- One receiver-bound extrusion, no tool body, exact symbolic extent and selection.
+
+Verification ID: `VER-EXTRUDE-DETACHED-JOIN-PLAN`
+
+Verifies: [`SPEC-EXTRUDE-DETACHED-JOIN`](#spec-extrude-detached-join), [`BKS-SC-EXTRUDE-DETACHED-JOIN`](#bks-sc-extrude-detached-join)
+
+Owner: unit.backend
+
+Test: **[TEST-EXTRUDE-DETACHED-JOIN-PLAN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py#L141)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_multi_profile_join_targets_receiver&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_detached_multi_profile_cut.py::test_detached_multi_profile_join_targets_receiver&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/tests/unit.xml) |
+
+{{< /forge-record >}}
+
+{{< forge-record "ver-extrude-detached-join-geometry" "Detached join geometry" "integration.backend" "ok" "1 passed" >}}
+
+Join three half-embedded circles, save, reopen, edit diameter and length and restore.
+
+**Acceptance criteria**
+
+- One closed body, independent bounds, volume and three cylindrical surfaces with correct positions and areas; one symmetric extrusion join.
+
+Verification ID: `VER-EXTRUDE-DETACHED-JOIN-GEOMETRY`
+
+Verifies: [`SPEC-EXTRUDE-DETACHED-JOIN`](#spec-extrude-detached-join), [`BKS-SC-EXTRUDE-DETACHED-JOIN`](#bks-sc-extrude-detached-join)
+
+Owner: integration.backend
+
+Test: **[TEST-EXTRUDE-DETACHED-JOIN-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/tests/integration/backend/solidcraft/test_adapter_detached_multi_profile_join.py#L18)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_detached_multi_profile_join.py::test_symmetric_rib_join | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/4dab3e94b90a4481a1000eeef00fd2f44e882887/step0194/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -1317,6 +1370,7 @@ Test: **[TEST-REFERENCE-PLANE-PARALLEL](https://github.com/brainboxemb/lib.py.ca
 | [`SPEC-LOFT-COMPOSITE-DATUM`](#spec-loft-composite-datum) | Composite datum | — |
 | [`SPEC-EXTRUDE-TEXT`](#spec-extrude-text) | Text | — |
 | [`SPEC-EXTRUDE-INDEPENDENT-EXTENTS`](#spec-extrude-independent-extents) | Independent extents | — |
+| [`SPEC-EXTRUDE-DETACHED-JOIN`](#spec-extrude-detached-join) | Detached join | — |
 | [`BKS-SC-EXTRUDE-FINITE`](#bks-sc-extrude-finite) | Finite | [`SPEC-EXTRUDE-EXTENT`](#spec-extrude-extent), [`SPEC-EXTRUDE-SOURCE`](#spec-extrude-source), [`SPEC-EXTRUDE-EXAMPLES`](#spec-extrude-examples) |
 | [`BKS-SC-EXTRUDE-DETACHED-CUT`](#bks-sc-extrude-detached-cut) | Detached cut | [`SPEC-EXTRUDE-DETACHED-CUT`](#spec-extrude-detached-cut) |
 | [`BKS-SC-EXTRUDE-TAPER`](#bks-sc-extrude-taper) | Taper | [`SPEC-EXTRUDE-TAPER`](#spec-extrude-taper) |
@@ -1325,6 +1379,7 @@ Test: **[TEST-REFERENCE-PLANE-PARALLEL](https://github.com/brainboxemb/lib.py.ca
 | [`BKS-SC-LOFT-COMPOSITE-DATUM`](#bks-sc-loft-composite-datum) | Composite datum | [`SPEC-LOFT-COMPOSITE-DATUM`](#spec-loft-composite-datum) |
 | [`BKS-SC-EXTRUDE-TEXT`](#bks-sc-extrude-text) | Text | [`SPEC-EXTRUDE-TEXT`](#spec-extrude-text) |
 | [`BKS-SC-EXTRUDE-INDEPENDENT-EXTENTS`](#bks-sc-extrude-independent-extents) | Independent extents | [`SPEC-EXTRUDE-INDEPENDENT-EXTENTS`](#spec-extrude-independent-extents) |
+| [`BKS-SC-EXTRUDE-DETACHED-JOIN`](#bks-sc-extrude-detached-join) | Detached join | [`SPEC-EXTRUDE-DETACHED-JOIN`](#spec-extrude-detached-join) |
 
 {{< /forge-details >}}
 

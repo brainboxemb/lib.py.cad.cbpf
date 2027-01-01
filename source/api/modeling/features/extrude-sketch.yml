@@ -85,12 +85,12 @@ description: |
   closed sketch regions and strictly nested pairs of rectangles or
   circles. General planar regions have not yet been verified.
 
-  A finite cut may use several separate closed regions in a sketch on
+  A finite cut or join may use several separate closed regions in a sketch on
   a standard plane that is not attached to another body. The cutting
   tool must be unnamed, must not be moved or copied, and the sketch
   must not contain patterns. This does not establish support for
   standalone extrusion into multiple bodies, named or copied tools
-  with multiple regions, or cuts that split the target body.
+  with multiple regions, or operations that produce multiple receiver bodies.
 
   **Independent lettering.** A sketch containing one Text2D entity on a
   standard plane can be extruded into separate closed bodies, one for each
