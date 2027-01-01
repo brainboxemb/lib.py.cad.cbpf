@@ -124,8 +124,9 @@ def test_move_independent_roles(
             bodies = set(definition.bodies)
         else:
             bodies = set(result.created_bodies) - {"Sentinel"}
-        positive = split["body"]
-        (negative,) = bodies - {positive}
+        # At the initial section, the negative piece has the larger volume.
+        negative = split["body"]
+        (positive,) = bodies - {negative}
         role_bodies = {1: positive, -1: negative}
         moves = [row["params"] for row in wire if row["command"] == "solid.move"]
         assert moves[-2 * len(order) :] == [

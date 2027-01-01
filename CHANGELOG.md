@@ -14,6 +14,86 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-27
+
+This release makes applied feature patterns and mirrors more consistent
+and upgrades the qualified SolidCraft runtime to 0.74.0. It combines
+the separately accepted and archived Steps 0187 and 0188. Existing
+Python modeling source needs no migration.
+
+### Patterns and feature mirrors
+
+A feature can be repeated together with the operations that depend on
+it. For example, add a post to a plate, drill it, then repeat both the
+join and the cut. The selection no longer depends on whether the post
+was made with a box, cylinder or sketch extrusion.
+
+- Rectangular patterns and feature mirrors support the measured
+  complete join/cut groups with these three geometry sources.
+- A direct earlier join can be selected across uninterrupted material
+  applications, rather than only immediately after the join.
+- An immediate join can be mirrored. A consuming extrusion cut and its
+  own default linear row can also be mirrored without a Draft-specific
+  rule.
+- Direct two-section Loft joins and cuts support editable centered
+  linear patterns. For example, repeat a tapered key on a plate:
+
+  ```python
+  from cbpf import Anchor, Axis, Box, Loft, Rectangle2D, Sketch
+
+  copies_count = 2
+  pitch_mm = 20
+  plate = Box(100, 60, 10, anchor=Anchor.BOTTOM, name="Plate")
+
+  with Sketch("Foot", offset=10) as foot:
+      Rectangle2D(8, 8)
+  with Sketch("Tip", offset=15) as tip:
+      Rectangle2D(4, 4)
+  key = Loft([foot, tip])
+
+  plate = plate + key
+  plate = plate.linear_pattern(
+      key, count=copies_count, spacing=pitch_mm,
+      direction=Axis.X, alignment="center",
+  )
+  ```
+
+  Count includes the original. With center alignment the original stays
+  at X = 0; count two at pitch 20 puts the keys at 0 and 20, while count
+  three puts them at -20, 0 and 20. The saved model retains the selected
+  Loft feature when count and pitch are edited. The tests verify its
+  actual volume and positions.
+
+### SolidCraft 0.74.0 compatibility
+
+- The qualified external runtime is now SolidCraft 0.74.0, Docker
+  v0.3.16. Invalid saved scale factors and invalid rounded-corner
+  edits still fail; the native diagnostic format has changed.
+- If one of two selected grid profiles is deleted, SolidCraft now
+  warns that it omits that region rather than returning a feature
+  error. The remaining selected bore is preserved, without selecting
+  another curve in its place. The original selection IDs, warning
+  and remaining geometry are verified after reopening.
+
+All 4,303 existing functional test identities were retained during
+the runtime upgrade. Geometry tolerances were not relaxed. See the
+[S0187 review](docs/dhf/history/reviews/step0187-applied-operation-composition.md)
+and [S0188 review](docs/dhf/history/reviews/step0188-solidcraft-074.md)
+for independent geometry and saved-edit evidence.
+
+### Compatibility and delivery
+
+- Public method signatures and neutral IR are unchanged. Python 3.12
+  or later is required; SolidCraft 0.74.0 is supplied separately.
+- Ordinary body-pattern Boolean tools, symbolic primitive placement,
+  shell face correspondence, Boss patterns and unmeasured compositions
+  retain their previous limitations. The complete Loft clamp consumer
+  remains a separate verification task.
+- Backward compatibility of SolidCraft 0.74.0 saved files with older
+  SolidCraft versions is not established. MitCAD remains experimental.
+- Wheel and source distribution with SHA-256 checksums. No catalog
+  dependency changes are part of this release.
+
 ## [0.2.2] - 2026-12-26
 
 This release restores the pattern correction through the separately
@@ -180,6 +260,24 @@ retain the detailed feature history and limitations.
   and verification in thirteen chapters. Detailed API contracts and
   executable examples remain separate.
 - Current API reference and Stable milestone history through S0185.
+
+## [Step 0189] - 2027-01-01
+
+### Runtime compatibility
+
+- **Changed:** Update the SolidCraft runtime to 0.77.0, using Docker
+  v0.3.20. Existing Python modeling signatures and neutral IR remain
+  unchanged.
+- **Fixed:** For supported two-piece convex Split operations, determine
+  the positive and negative pieces from their positions relative to
+  the cutting plane. SolidCraft 0.77.0 initially assigns the original
+  body name to the largest piece, which need not be the positive side.
+  Explicit side selection, independent relative moves and subsequent
+  saved parameter edits retain their intended orientation.
+
+The existing scope restrictions and geometric tolerances are unchanged.
+No model-source migration is intended. Compatibility with older
+SolidCraft saved-file formats is not established.
 
 ## [Step 0188] - 2026-12-27
 

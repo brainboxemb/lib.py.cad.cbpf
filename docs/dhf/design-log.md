@@ -1,13 +1,25 @@
-# Step0188 — SolidCraft 0.74.0 compatibility
+# Step0189 — SolidCraft 0.77.0 compatibility (Candidate)
+
+[Change Request 0472](changes/0472-s189-solidcraft-077.md), #1187.
+Use the released Docker v0.3.20 image and its exact digest. The initial
+full run found 14 oriented Split regressions due to changed body naming.
+Identify the two validated pieces using their face points relative to
+the initial plane. Retain the single Split, exact owner validation,
+managed removal and shared Move implementation. The focused run
+53121058039 passed all 23 selected backend cases. Full acceptance and
+immutable archive remain pending. No new public modeling API, broader
+Split scope or changed geometry tolerances.
+
+# Step0188 — SolidCraft 0.74.0 compatibility (Accepted)
 
 [Change Request 0470](changes/0470-s188-solidcraft-074.md), #1181.
-Runtime identity remains owned by ci.yml. The target is SolidCraft
-0.74.0 / Docker v0.3.16 with the verified immutable image digest.
-No product source or public signatures change. Existing modeling
-and parameter contracts are retained; verification handles changed
-diagnostic envelopes and explicit omitted-profile warnings.
-The full initial suite and focused compatibility checks are
-recorded in PR #1182. No additional modeling capability is claimed.
+Runtime identity remains owned by ci.yml. SolidCraft 0.74.0 / Docker
+v0.3.16 passed full qualification, Extended and archive acceptance.
+No product source or public signatures changed. Verification retains
+the existing geometry oracles and fixed profile identities, including
+the new native omission warning and exact remaining material result.
+All 4,303 functional test identities match S187. See the
+[completion review](history/reviews/step0188-solidcraft-074.md).
 
 # Step0187 — Geometry-independent applied operation composition (Accepted)
 
