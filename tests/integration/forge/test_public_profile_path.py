@@ -1,5 +1,6 @@
 """Measure public guided solids after reopening the saved model."""
 
+import json
 import math
 
 import pytest
@@ -112,6 +113,24 @@ def _replay(model, output, command, edits, expected, session, query, reach=None)
     witness = Box(2, 2, 2, name="Witness").move(x=100)
     values = {k: v[0] for k, v in edits.items()}
 
+    def references(backend):
+        row = query(backend, "timeline.inspect", {"feature": feature})
+        assert row["id"] == feature
+        definition = row["definition"]
+        result = {}
+        for key in ("sketch", "path_sketch"):
+            if key in definition:
+                identity = definition[key]
+                curves = query(backend, "sketch.inspect", {"sketch": identity})[
+                    "curves"
+                ]
+                ids = [item["id"] for item in curves]
+                assert ids
+                if key == "path_sketch":
+                    assert definition["path"] == ids
+                result[key] = (identity, ids)
+        return result
+
     def check(backend):
         bodies = {b.name: b for b in backend.measure()}
         assert set(bodies) == {"Result", "Witness"}
@@ -128,11 +147,13 @@ def _replay(model, output, command, edits, expected, session, query, reach=None)
             )
             assert body.minimum[2] == pytest.approx(-reach, abs=1e-5)
             assert body.maximum[2] == pytest.approx(rise + reach, abs=1e-5)
-        assert query(backend, "timeline.inspect", {"feature": feature})["id"] == feature
+        assert references(backend) == original_refs
 
     with session(output, command, role="build") as backend:
         executed = backend.execute(ModelIR((witness.to_ir(), model.to_ir())))
         feature = executed.created_features[-1]
+        original_refs = references(backend)
+        assert len(original_refs) == len(executed.created_sketches)
         check(backend)
         backend.save(path)
     with session(output, command, role="verify") as backend:
@@ -148,3 +169,76 @@ def _replay(model, output, command, edits, expected, session, query, reach=None)
                 )
                 values[key] = value
                 check(backend)
+
+
+@pytest.mark.parametrize(
+    "case,volume,sketches",
+    [
+        ("profile_sweep", 8 * 20 * 7 / 3, 2),
+        ("profile_pipe", 320 * math.pi, 1),
+        ("profile_coil", 120 * math.pi**2, 0),
+        ("profile_section_coil", 52.5 * math.pi, 1),
+    ],
+)
+@pytest.mark.verifies("VER-PROFILE-PATH-EXAMPLES", id="TEST-PROFILE-PATH-EXAMPLES")
+def test_profile_path_examples(
+    case,
+    volume,
+    sketches,
+    native_case,
+    forge_session,
+    snapshot_examples,
+    write_model_evidence,
+):
+    """Given: A documented Sweep, Pipe or Coil model.
+    When: Load and build the public example and save the result.
+    Then: The complete intent, closed volume and actual sketch count agree.
+    """
+    output, command = native_case(case)
+    folder = snapshot_examples / case
+    with forge_session(output, command) as (forge, backend):
+        model = forge.load_file_model(folder / "model.py")
+        assert model.to_dict() == json.loads((folder / "expected-ir.yml").read_text())
+        result = forge.execute(model)
+        (body,) = backend.measure()
+        assert body.closed and body.volume_mm3 == pytest.approx(volume, rel=1e-3)
+        assert len(result.created_sketches) == sketches
+        forge.save(output / "model.sc")
+        forge.screenshot(output / "preview.png")
+    write_model_evidence(output, model, result, (body,), backend)
+
+
+@pytest.mark.parametrize("kind", ["sweep", "pipe", "coil"])
+@pytest.mark.verifies("VER-PROFILE-PATH-REPLAY", id="TEST-PROFILE-PATH-MOVE")
+def test_move_profile_path(kind, native_case, native_session, native_query):
+    """Given: A swept section, pipe or circular wire.
+    When: Apply the existing Move operation and reopen the saved model.
+    Then: The axial span and translated radial bounds match the original stock.
+    """
+    output, command = native_case("moved_" + kind)
+    if kind == "coil":
+        model = Coil(d=40, section_d=2, pitch=8, turns=3)
+        radius = 21
+    else:
+        with Sketch("Guide", plane=Plane.XZ) as guide:
+            guide.line(start=(0, 0), end=(0, -20))
+        if kind == "sweep":
+            with Sketch("Section") as section:
+                Circle2D(r=2)
+            model = section.sweep(path=guide)
+        else:
+            model = guide.pipe(d=4)
+        radius = 2
+    path = output / "model.sc"
+    with native_session(output, command, role="build") as backend:
+        backend.execute(ModelIR((model.move(x=60).to_ir(),)))
+        backend.save(path)
+    with native_session(output, command, role="verify") as backend:
+        native_query(backend, "doc.open", {"path": str(path)})
+        (body,) = backend.measure()
+        assert body.closed
+        assert body.minimum[0] == pytest.approx(60 - radius, abs=1e-4)
+        assert body.maximum[0] == pytest.approx(60 + radius, abs=1e-4)
+        assert body.maximum[2] - body.minimum[2] == pytest.approx(
+            26 if kind == "coil" else 20, abs=1e-5
+        )
