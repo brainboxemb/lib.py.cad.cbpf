@@ -26,6 +26,7 @@ from cbpf.backend.solidcraft.commands.profile_path import ProfilePathCommand
 from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
+    SheetFlangeCommand,
     SheetHemCommand,
     SheetPerforateCommand,
 )
@@ -44,10 +45,13 @@ from cbpf.backend.solidcraft.faces import shell_descendants
 from cbpf.backend.solidcraft.hole_entry import entry_rays, validate_entry
 from cbpf.backend.solidcraft.presentation import apply_presentation
 from cbpf.backend.solidcraft.results import (
+    CompletedBodyObservation,
     feature_identity,
     has_direct_pattern_feature_result,
+    normalize_response,
     observe_fixed_owner,
     observe_split_roles,
+    reconcile_completed_rebuilds,
     requires_owner_observation,
     split_retention_members,
     split_role_members,
@@ -363,7 +367,30 @@ class SolidExecutor:
                     command, step.sheet_receiver
                 )
             else:
+                completed = self._context.completed_body_names
+                observe_rebuild = (
+                    native_owner is not None
+                    and bool(completed)
+                    and (
+                        isinstance(command, PatternCommand)
+                        and command.kind == "rectangular"
+                        and bool(command.feature_sources)
+                        and not command.complete_set
+                        or isinstance(command, SheetFlangeCommand)
+                        and command.distance is None
+                    )
+                )
+                prior_rebuild = self._observe_completed_bodies() if observe_rebuild else None
                 response = self._context.execute(command)
+                if (
+                    prior_rebuild is not None
+                    and native_owner is not None
+                    and completed.intersection(normalize_response(response).changed)
+                ):
+                    response = reconcile_completed_rebuilds(
+                        response, prior_rebuild, self._observe_completed_bodies(),
+                        owner=native_owner, live=live, completed=completed, target=target,
+                    )
             named_binding: tuple[int, str] | None = None
             configuration_key: int | None = None
             operation_features: list[int] = []
@@ -593,6 +620,15 @@ class SolidExecutor:
                     details={"response": suppressed},
                 )
         return bodies, tuple(sketches), tuple(features)
+
+    def _observe_completed_bodies(self) -> CompletedBodyObservation:
+        """Read ownership, histories and geometry without recording mutations."""
+        session = self._context.session
+        return CompletedBodyObservation(*(
+            native_payload(session.call("execute", {"command": name, "params": {}}))
+            for name in ("component.list", "model.body_features", "inspect.measure")
+        ))
+
 
     def _extent_plane(
         self, plane: Plane | ConstructionPlaneIR | None

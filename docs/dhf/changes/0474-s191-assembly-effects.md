@@ -54,3 +54,33 @@ sequence or generic acceptance of additional changes.
 
 The drawing title-block and clevis group mirror issues are separate.
 No MAIN promotion or release is requested by this correction.
+
+
+## Diagnostic evidence and implementation decision
+
+Catalog diagnostic #687 repeated both failures on accepted S0190 without
+changing either model. Runs 53132594450 and 53132871924 measured the
+document immediately before and after the failing operation. The shelf's
+Bolt, Sleeve, Washer and Locknut retained exactly the same full measurement
+records, component membership, occurrence transforms and feature histories;
+only the tray acquired feature 114. The MFT's Box and Body1 likewise
+retained their records and histories; feature 28 created Body2 only.
+
+SolidCraft v0.77.0's `feature_reply` in
+`crates/engine/src/cmd/features.rs` compares body records across evaluations
+when creating a feature; an equal rebuilt record may be reported changed.
+Its `model.body_features` implementation attributes changes within one
+evaluation. The observed histories independently exclude the reported
+foreign changes. The first six small direct probes also passed; their
+simpler preceding histories did not reproduce the catalog rejection.
+
+Limit reconciliation to applied rectangular patterns and sheet base
+creation inside a component after other definitions have completed.
+Observe before the operation and confirm after only when the reply reports
+a completed body as changed. Require the exact component/body inventory,
+unchanged poses, identical full measurements and feature histories for
+unrelated bodies, and attribution of the new feature to the local result.
+Keep the original response in the session trace; pass a corrected copy to
+the existing strict validator. Reject missing or contradictory observations,
+foreign creation/removal, and unexpected local effects. No public API or
+model changes.
