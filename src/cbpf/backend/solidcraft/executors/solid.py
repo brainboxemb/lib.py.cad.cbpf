@@ -26,6 +26,7 @@ from cbpf.backend.solidcraft.commands.profile_path import ProfilePathCommand
 from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
+    SheetFlangeCommand,
     SheetHemCommand,
     SheetPerforateCommand,
 )
@@ -46,8 +47,10 @@ from cbpf.backend.solidcraft.presentation import apply_presentation
 from cbpf.backend.solidcraft.results import (
     feature_identity,
     has_direct_pattern_feature_result,
+    normalize_response,
     observe_fixed_owner,
     observe_split_roles,
+    reconcile_feature_effects,
     requires_owner_observation,
     split_retention_members,
     split_role_members,
@@ -364,6 +367,54 @@ class SolidExecutor:
                 )
             else:
                 response = self._context.execute(command)
+                completed = self._context.completed_body_names
+                if (
+                    native_owner is not None
+                    and completed
+                    and (
+                        (
+                            isinstance(command, PatternCommand)
+                            and command.kind == "rectangular"
+                            and command.feature_sources
+                            and not command.complete_set
+                        )
+                        or (
+                            isinstance(command, SheetFlangeCommand)
+                            and command.distance is None
+                        )
+                    )
+                    and completed.intersection(normalize_response(response).changed)
+                ):
+                    identity = feature_identity(response, "Missing feature identity.")
+                    detail = native_payload(
+                        session.call(
+                            "execute",
+                            {
+                                "command": "timeline.inspect",
+                                "params": {"feature": identity},
+                            },
+                        )
+                    )
+                    response = reconcile_feature_effects(
+                        response,
+                        detail,
+                        owner=native_owner,
+                        live=live,
+                        completed=completed,
+                        target=target,
+                    )
+                    ownership = observe_fixed_owner(
+                        native_payload(
+                            session.call(
+                                "execute", {"command": "component.list", "params": {}}
+                            )
+                        ),
+                        native_owner,
+                        live | set(normalize_response(response).created),
+                        completed,
+                    )
+                    if ownership[native_owner] & completed:
+                        raise invalid_response("Completed body in active component.")
             named_binding: tuple[int, str] | None = None
             configuration_key: int | None = None
             operation_features: list[int] = []
