@@ -261,6 +261,18 @@ retain the detailed feature history and limitations.
   executable examples remain separate.
 - Current API reference and Stable milestone history through S0185.
 
+## [Step 0192] - 2027-01-01
+
+### Public API and behavior
+
+- **Fixed:** `Shape3D.mirror(Plane.YZ, source=[...])` now accepts a
+  complete consecutive group of applied joins followed by cuts, including
+  joins and cuts that consume separate solid tools. The original and
+  reflected features remain on the same body. Select every operation in
+  the group; unrelated or missing operations remain unsupported.
+- No change to public signatures or existing models is required.
+  Other mirror and pattern scope is unchanged.
+
 ## [Step 0191] - 2027-01-01
 
 ### Runtime compatibility

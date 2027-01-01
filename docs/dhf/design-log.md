@@ -1,4 +1,18 @@
-# Step0191 — Assembly compatibility / SolidCraft 0.79.0 (Candidate)
+# Step0192 — Complete join/cut feature mirror (Candidate)
+
+[CR 0475](changes/0475-s192-join-cut-mirror.md), #475.
+Preserve existing mirror source selection and feature semantics; compare
+production SCPF at [stable 527b96c](https://github.com/brainboxemb/lib.py.cad.scpf/tree/527b96c03f96021f738b033b36d67062b8e3e8e9/cadlib/src/scpf).
+This is a bounded CBPF correction, not a claim of full SCPF mirror parity.
+The common semantic source predicate admits a complete consecutive
+join/cut suffix across YZ; shared exact span validation confirms each
+receiver-bound command, including multiple consumed Combine tools.
+No geometry producer whitelist, frontend/IR change, new executor path
+or fallback. The focused feature-span tests and actual unchanged clevis
+model passed. Full and permanent verification and archive remain required.
+The separate ISO 7200 drawing correction is #1197.
+
+# Step0191 — Assembly compatibility / SolidCraft 0.79.0 (Accepted)
 
 [CR 0474](changes/0474-s191-assembly-effects.md), #1191.
 Use the exact SolidCraft 0.79.0 runtime. When either of the two measured
@@ -9,8 +23,9 @@ body inventory, local changes, creations and removals. Only the false
 foreign change reports may be omitted. Keep original response tracing,
 existing transition validation, public API and geometry tolerances.
 The temporary 0.77 pre/post measurement approach is not integrated.
-Full 0.79 candidate verification and both real assemblies pass; exact
-released-tag and permanent verification are required before acceptance.
+Full released-tag and permanent verification, Extended and archive passed.
+Snapshot `a83e4ca6f822621cd4f6f1822def143cdcf9b485` matches the accepted tree.
+[Completion review](history/reviews/step0191-assembly-effects.md).
 Upstream SolidCraft #46242 remains open.
 
 # Step0190 — Sweep, Pipe and Coil (Accepted)

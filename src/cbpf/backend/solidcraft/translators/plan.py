@@ -16,6 +16,7 @@ from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.named_edges import NamedPick
 from cbpf.backend.solidcraft.pattern_sources import (
+    is_complete_join_cut_mirror,
     is_consuming_cut_row_mirror,
     is_consuming_join_row,
     material_history_contains,
@@ -302,12 +303,14 @@ def has_applied_feature_targets(
     context: PlanContext,
     indices: tuple[int, ...],
     *,
-    consuming_index: int | None = None,
+    consuming_indices: tuple[int, ...] = (),
 ) -> bool:
-    """Require a bound target and no tool except the validated consuming source."""
+    """Require a bound target and no tool except validated consuming sources."""
     for index in indices:
         step = context.step(index)
-        if step.target is None or (step.tool is not None and index != consuming_index):
+        if step.target is None or (
+            step.tool is not None and index not in consuming_indices
+        ):
             return False
     return True
 
@@ -344,14 +347,39 @@ def validate_repeat_sources(
                 ):
                     return False
                 return has_applied_feature_targets(
-                    context, indices, consuming_index=indices[0]
+                    context, indices, consuming_indices=indices
                 )
             return has_applied_feature_targets(context, indices)
         if len(indices) != 1 or (
             indices[0] != receiver and not is_applied_repeat(selected)
         ):
             return False
-    consuming_index = None
+    if isinstance(repeat, FeatureMirrorIR) and is_complete_join_cut_mirror(
+        repeat, sources
+    ):
+        if any(len(span) != 1 for span in spans) or indices[-1] != receiver:
+            return False
+        consuming = []
+        for offset, (node, span) in enumerate(zip(sources, spans, strict=True)):
+            (index,) = span
+            step = context.step(index)
+            relation = selected_relation(node)
+            operation = "join" if relation is Relation.JOIN else "cut"
+            if (
+                index != indices[offset]
+                or step.target is None
+                or (offset > 0 and step.target != indices[offset - 1])
+                or getattr(step.command, "operation", None) != operation
+            ):
+                return False
+            if step.tool is not None:
+                if not isinstance(step.command, CombineCommand):
+                    return False
+                consuming.append(index)
+        return has_applied_feature_targets(
+            context, indices, consuming_indices=tuple(consuming)
+        )
+    consuming_indices: tuple[int, ...] = ()
     if isinstance(repeat, FeatureMirrorIR) and is_consuming_cut_row_mirror(
         repeat, sources
     ):
@@ -368,9 +396,9 @@ def validate_repeat_sources(
                 and repeat_step.command.feature_sources == (cut_index,)
                 and repeat_step.target == cut_index
             ):
-                consuming_index = cut_index
+                consuming_indices = (cut_index,)
     return has_applied_feature_targets(
-        context, indices, consuming_index=consuming_index
+        context, indices, consuming_indices=consuming_indices
     )
 
 
