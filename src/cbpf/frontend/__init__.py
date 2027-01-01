@@ -29,6 +29,7 @@ from cbpf.frontend.primitives2d import (
 )
 from cbpf.frontend.primitives3d import (
     Box,
+    Coil,
     Cone,
     CounterboreHole,
     CountersinkHole,
@@ -88,6 +89,7 @@ __all__ = [
     "Sphere",
     "TaperedBox",
     "Torus",
+    "Coil",
     "Tube",
     "RectTube",
     "OvalTube",

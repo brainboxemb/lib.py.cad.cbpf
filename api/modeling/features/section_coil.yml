@@ -1,0 +1,27 @@
+id: features.section_coil
+name: coil
+form: method
+receiver: sketch
+summary: Wind a custom radial section about Z.
+description: |
+  Position a closed section in a radial plane clear of the axis. Choose two of pitch, turns and height. A 20 mm rise at 8 mm pitch gives 2.5 turns. The section adds its axial span to the overall height.
+usage:
+  - description: Wind a custom radial section about Z.
+    code: |
+      from cbpf import Axis, Plane, Rectangle2D, Sketch
+
+      with Sketch("Section", plane=Plane.YZ) as section:
+          Rectangle2D(1, 1).move(x=10.5)
+      model = section.coil(axis=Axis.Z, pitch=8, height=20)
+parameters:
+  - {name: axis, type: "Axis", kind: keyword-only, default: Axis.Z, description: Axis.Z is the supported helix axis.}
+  - {name: pitch, type: "Scalar | None", kind: keyword-only, default: null, description: Axial rise per turn in mm.}
+  - {name: height, type: "Scalar | None", kind: keyword-only, default: null, description: Total helix rise in mm excluding the axial extent of the section.}
+  - {name: turns, type: "Scalar | None", kind: keyword-only, default: null, description: Positive number of revolutions. Fractions are allowed.}
+  - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional body name.}
+returns: Shape3D
+return_description: One closed solid.
+examples:
+  - name: Wind a custom radial section about Z
+    file: examples/profile_section_coil/model.py
+    expected_file: examples/profile_section_coil/expected-ir.yml

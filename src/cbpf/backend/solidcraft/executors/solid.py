@@ -22,6 +22,7 @@ from cbpf.backend.solidcraft.commands.move import MoveCommand
 from cbpf.backend.solidcraft.commands.naming import RenameBodyCommand
 from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.plastic import PlasticCommand
+from cbpf.backend.solidcraft.commands.profile_path import ProfilePathCommand
 from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
@@ -266,9 +267,7 @@ class SolidExecutor:
                 section_feature.validate_command(command)
                 dependencies = section_feature.sketch_dependencies()
                 named_index = section_feature.named_source_index()
-                if not dependencies or (
-                    named_index is not None and not 0 <= named_index < len(dependencies)
-                ):
+                if named_index is not None and not 0 <= named_index < len(dependencies):
                     raise invalid_response("Invalid section feature dependencies.")
                 section_ids = []
                 for section_index, section in enumerate(dependencies):
@@ -294,12 +293,17 @@ class SolidExecutor:
                 command = command.bind_features(
                     tuple(execution.feature(index) for index in command.feature_sources)
                 )
-            if step.pattern_path is not None:
-                if not isinstance(command, PatternCommand):
-                    raise invalid_response("Expected path pattern command.")
-                key = id(step.pattern_path)
+            guide = (
+                step.pattern_path
+                if step.section_feature is None
+                else step.section_feature.guide()
+            )
+            if guide is not None:
+                if not isinstance(command, (PatternCommand, ProfilePathCommand)):
+                    raise invalid_response("Expected a command with a guide.")
+                key = id(guide)
                 if key not in paths:
-                    path_id, boundaries, _, _ = self._sketches.create(step.pattern_path)
+                    path_id, boundaries, _, _ = self._sketches.create(guide)
                     if len(boundaries) != 1:
                         raise invalid_response("Expected one native path contour.")
                     paths[key] = (path_id, boundaries[0])

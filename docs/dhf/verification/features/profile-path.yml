@@ -1,0 +1,7 @@
+verifications:
+  - id: VER-PROFILE-PATH-REPLAY
+    verifies: [SPEC-PROFILE-PATH, features.sweep, features.pipe, features.coil, features.section_coil]
+    owner: integration.forge
+    method: Save and reopen public solids and edit each independent quantity.
+    criteria:
+      - Check volume by section area and guide length or screw displacement, axial reach, feature identity, witness and recovery.

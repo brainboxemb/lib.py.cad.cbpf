@@ -8,11 +8,13 @@ from cbpf.backend.solidcraft.commands import MoveCommand
 from cbpf.backend.solidcraft.translators.extrude import ExtrudePlan
 from cbpf.backend.solidcraft.translators.loft import translate_loft
 from cbpf.backend.solidcraft.translators.plan import PlanContext, PlannedCommand
+from cbpf.backend.solidcraft.translators.profile_path import ProfilePathPlan
 from cbpf.backend.solidcraft.translators.revolve import translate_revolve
 from cbpf.backend.solidcraft.translators.section_feature import SectionFeaturePlan
 from cbpf.ir.extrude import ExtrudeIR
 from cbpf.ir.loft import LoftIR
 from cbpf.ir.operations.history import OperationIR
+from cbpf.ir.profile_path import CoilIR, PipeIR, SweepIR
 from cbpf.ir.revolve import RevolveIR
 from cbpf.ir.shape import BooleanIR, Face, Shape3DIR
 from cbpf.ir.sketch import SketchIR
@@ -36,6 +38,9 @@ class SectionFeaturePlanner:
     def __init__(self) -> None:
         """Install the existing supported section-derived feature families."""
         translators: tuple[SectionFeatureTranslator[Any], ...] = (
+            SectionFeatureTranslator(SweepIR, "sweep", ProfilePathPlan),
+            SectionFeatureTranslator(PipeIR, "pipe", ProfilePathPlan),
+            SectionFeatureTranslator(CoilIR, "coil", ProfilePathPlan),
             SectionFeatureTranslator(RevolveIR, "revolve", translate_revolve),
             SectionFeatureTranslator(LoftIR, "loft", translate_loft),
         )

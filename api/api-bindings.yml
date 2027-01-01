@@ -5,7 +5,7 @@ method_owners: [cbpf.OccurrencePattern, cbpf.Plane, cbpf.ConstructionPlane, cbpf
 result_types: [cbpf.OccurrencePattern, cbpf.PathBuilder, cbpf.OccurrenceDatum, cbpf.Occurrence, cbpf.ChildReference, cbpf.Face, cbpf.OperationReference, cbpf.ProfileSelection, cbpf.Feature, cbpf.PlacedHole, cbpf.PlasticFeature, cbpf.PlacedPlasticFeature]
 decorators: [cbpf.component, cbpf.assembly]
 function_modules: [cbpf.cadmath]
-functions: [cbpf.cut, cbpf.grow, cbpf.shrink, cbpf.Material, cbpf.Boss, cbpf.Lip, cbpf.Rest, cbpf.SnapFit, cbpf.Loft, cbpf.Tube, cbpf.RectTube, cbpf.OvalTube, cbpf.TaperedBox, cbpf.feature, cbpf.half, cbpf.midpoint, cbpf.num, cbpf.cadmath.min, cbpf.cadmath.max, cbpf.cadmath.sqrt, cbpf.cadmath.abs, cbpf.cadmath.round, cbpf.cadmath.floor, cbpf.cadmath.atan]
+functions: [cbpf.cut, cbpf.grow, cbpf.shrink, cbpf.Material, cbpf.Boss, cbpf.Lip, cbpf.Rest, cbpf.SnapFit, cbpf.Loft, cbpf.Coil, cbpf.Tube, cbpf.RectTube, cbpf.OvalTube, cbpf.TaperedBox, cbpf.feature, cbpf.half, cbpf.midpoint, cbpf.num, cbpf.cadmath.min, cbpf.cadmath.max, cbpf.cadmath.sqrt, cbpf.cadmath.abs, cbpf.cadmath.round, cbpf.cadmath.floor, cbpf.cadmath.atan]
 constructors:
   - cbpf.ComponentProperties
   - cbpf.Compensation
@@ -234,6 +234,26 @@ operations:
     value_return: Shape3D
     evidence: cbpf.Loft
     evidence_case: loft_frustum
+  features.sweep:
+    symbols: [cbpf.Sketch.sweep]
+    owner: cbpf.Sketch
+    evidence: cbpf.Sketch
+    evidence_case: profile_sweep
+  features.pipe:
+    symbols: [cbpf.Sketch.pipe]
+    owner: cbpf.Sketch
+    evidence: cbpf.Sketch
+    evidence_case: profile_pipe
+  features.coil:
+    symbols: [cbpf.Coil]
+    value_return: Shape3D
+    evidence: cbpf.Coil
+    evidence_case: profile_coil
+  features.section_coil:
+    symbols: [cbpf.Sketch.coil]
+    owner: cbpf.Sketch
+    evidence: cbpf.Sketch
+    evidence_case: profile_section_coil
   features.revolve:
     symbols: [cbpf.Sketch.revolve]
     owner: cbpf.Sketch
