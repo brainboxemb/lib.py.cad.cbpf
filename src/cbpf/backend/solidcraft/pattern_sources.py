@@ -70,6 +70,8 @@ def allows_repeat_selection(
             )
             for node in sources
         )
+    if is_complete_join_cut_mirror(repeat, sources):
+        return True
     return all(
         selected_relation(node) in (Relation.CUT, Relation.MODIFIER)
         or is_applied_repeat(node)
@@ -114,6 +116,25 @@ def is_consuming_cut_row_mirror(
         return False
     selected = pattern.feature_sources()
     return len(selected) == 1 and selected[0] is cut
+
+
+def is_complete_join_cut_mirror(
+    mirror: FeatureMirrorIR, sources: tuple[Shape3DIR, ...]
+) -> bool:
+    """Recognize a consecutive group of joins followed by cuts across YZ."""
+    if mirror.plane is not Plane.YZ or len(sources) < 2:
+        return False
+    suffix = tuple(receiver_history(mirror.source))[: len(sources)]
+    if tuple(map(id, reversed(suffix))) != tuple(map(id, sources)):
+        return False
+    relations = tuple(selected_relation(node) for node in sources)
+    joins = relations.count(Relation.JOIN)
+    cuts = relations.count(Relation.CUT)
+    return (
+        joins > 0
+        and cuts > 0
+        and relations == (Relation.JOIN,) * joins + (Relation.CUT,) * cuts
+    )
 
 
 def _default_linear_row(pattern: BodyPatternIR) -> bool:
