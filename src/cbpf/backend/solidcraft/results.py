@@ -494,6 +494,68 @@ def normalize_response(response: dict[str, Any]) -> BodyResponse:
     return BodyResponse(tuple(bodies), tuple(created), tuple(changed), tuple(removed))
 
 
+def reconcile_feature_effects(
+    response: dict[str, Any],
+    detail: dict[str, Any],
+    *,
+    owner: int,
+    live: Set[str],
+    completed: Set[str],
+    target: str | None,
+) -> dict[str, Any]:
+    """Use evaluated feature effects to exclude false completed-body changes.
+
+    SolidCraft can report identical rebuilt bodies as changed in the creating
+    command. Since 0.79, timeline.inspect reports the evaluated feature's
+    effects. Accept only the omission of completed foreign bodies from the
+    changed list. Preserve the original response and exact local validation.
+    """
+    raw = normalize_response(response)
+    feature = feature_identity(response, "Missing feature effect identity.")
+    definition = detail.get("definition")
+    if (
+        type(detail.get("id")) is not int
+        or detail["id"] != feature
+        or detail.get("name") != response.get("name")
+        or not isinstance(response.get("name"), str)
+        or not isinstance(definition, dict)
+        or type(definition.get("component")) is not int
+        or definition["component"] != owner
+        or detail.get("rolled_back") is not False
+        or detail.get("suppressed") is not False
+        or "error" not in detail
+        or detail["error"] is not None
+    ):
+        raise _invalid("Invalid evaluated feature identity or owner.")
+    actual = normalize_response({**detail, "bodies": response["bodies"]})
+    prior = live | completed
+    created = set(raw.created)
+    changed = set(raw.changed)
+    confirmed = set(actual.changed)
+    omitted = changed - confirmed
+    if (
+        live & completed
+        or not omitted
+        or not omitted <= completed
+        or not confirmed <= changed
+        or actual.created != raw.created
+        or actual.removed != raw.removed
+        or raw.removed
+        or created & prior
+        or set(raw.bodies) != prior | created
+        or (target is None and (len(created) != 1 or confirmed))
+        or (
+            target is not None
+            and (target not in live or created or confirmed != {target})
+        )
+    ):
+        raise _invalid("Contradictory evaluated feature body effects.")
+    return {
+        **response,
+        "changed_bodies": [name for name in raw.changed if name in confirmed],
+    }
+
+
 def result_bodies(
     response: dict[str, Any],
     target: str | None,

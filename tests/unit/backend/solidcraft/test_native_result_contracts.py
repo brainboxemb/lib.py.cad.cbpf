@@ -1,5 +1,7 @@
 """Pure native body response rules with independently supplied evidence."""
 
+from copy import deepcopy
+
 import pytest
 
 from cbpf.backend.core.execution import BodyExecution
@@ -14,6 +16,7 @@ from cbpf.backend.solidcraft.results import (
     ValidatedTransition,
     feature_identity,
     normalize_response,
+    reconcile_feature_effects,
     result_bodies,
     validate_transition,
     verify_body_owner,
@@ -456,3 +459,111 @@ def test_independent_creation_preserves_exact_source_result(command):
         validate_transition(
             command, {**response, "changed_bodies": ["Source"]}, **context
         )
+
+
+def _feature_effect_evidence(sheet=False):
+    live = set() if sheet else {"Plate", "Local"}
+    completed = {"Earlier"}
+    created = ["Sheet"] if sheet else []
+    local = [] if sheet else ["Plate"]
+    raw = {
+        "feature": 42,
+        "name": "Feature42",
+        "bodies": sorted(live | completed | set(created)),
+        "changed_bodies": ["Earlier", *local],
+        "created_bodies": created,
+        "removed_bodies": [],
+    }
+    detail = {
+        "id": 42,
+        "name": "Feature42",
+        "definition": {"component": 3},
+        "rolled_back": False,
+        "suppressed": False,
+        "error": None,
+        "changed_bodies": local,
+        "created_bodies": list(created),
+        "removed_bodies": [],
+    }
+    scope = {
+        "owner": 3,
+        "live": live,
+        "completed": completed,
+        "target": None if sheet else "Plate",
+    }
+    return raw, detail, scope
+
+
+@pytest.mark.parametrize("sheet", [False, True])
+def test_evaluated_feature_effects_preserve_exact_local_result(sheet):
+    """Given: A completed foreign body wrongly reported changed.
+    When: Compare the creating reply with the evaluated feature.
+    Then: Exclude only the contradicted foreign change, retaining the raw reply.
+    """
+    raw, detail, scope = _feature_effect_evidence(sheet)
+    original = deepcopy(raw)
+    corrected = reconcile_feature_effects(raw, detail, **scope)
+    assert raw == original
+    assert corrected == {**original, "changed_bodies": detail["changed_bodies"]}
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "identity",
+        "name",
+        "owner",
+        "rollback",
+        "suppressed",
+        "error",
+        "missing_effect",
+        "duplicate_effect",
+        "foreign_effect",
+        "local_change",
+        "unknown_change",
+        "removed",
+        "created",
+        "missing_target",
+        "inventory",
+    ],
+)
+def test_evaluated_feature_effects_reject_contradictory_evidence(fault):
+    """Given: Inconsistent or missing evaluated feature effects.
+    When: Reconcile the original reply.
+    Then: Reject without accepting or hiding any unexpected body effect.
+    """
+    raw, detail, scope = _feature_effect_evidence()
+    if fault == "identity":
+        detail["id"] = 41
+    elif fault == "name":
+        detail["name"] = "Other"
+    elif fault == "owner":
+        detail["definition"]["component"] = 2
+    elif fault == "rollback":
+        detail["rolled_back"] = True
+    elif fault == "suppressed":
+        detail["suppressed"] = True
+    elif fault == "error":
+        detail["error"] = "Failed"
+    elif fault == "missing_effect":
+        detail.pop("changed_bodies")
+    elif fault == "duplicate_effect":
+        detail["changed_bodies"].append("Plate")
+    elif fault == "foreign_effect":
+        detail["changed_bodies"].append("Earlier")
+    elif fault == "local_change":
+        raw["changed_bodies"].append("Local")
+    elif fault == "unknown_change":
+        raw["changed_bodies"].append("Unknown")
+    elif fault == "removed":
+        raw["removed_bodies"] = ["Earlier"]
+    elif fault == "created":
+        raw["created_bodies"] = ["New"]
+    elif fault == "missing_target":
+        detail["changed_bodies"] = []
+    elif fault == "inventory":
+        raw["bodies"].remove("Earlier")
+    original = deepcopy(raw)
+    with pytest.raises(ForgeError):
+        reconcile_feature_effects(raw, detail, **scope)
+    assert raw == original

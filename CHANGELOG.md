@@ -261,6 +261,21 @@ retain the detailed feature history and limitations.
   executable examples remain separate.
 - Current API reference and Stable milestone history through S0185.
 
+## [Step 0191] - 2027-01-01
+
+### Runtime compatibility
+
+- **Changed:** SolidCraft 0.79.0 with Docker v0.3.21.
+- **Fixed:** A supported applied rectangular pattern or base sheet
+  feature in a later component no longer fails solely because SolidCraft
+  reports an unchanged body from an earlier component. CBPF reads the
+  evaluated feature effects and checks component and body identity before
+  reconciling the reply. Actual unexpected effects still fail.
+
+Existing public modeling signatures, neutral IR and independent geometric
+limits are unchanged. Drawing title-block selection and the clevis group
+mirror are separate open changes.
+
 ## [Step 0190] - 2027-01-01
 
 ### Public API and behavior
