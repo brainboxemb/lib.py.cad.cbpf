@@ -261,6 +261,16 @@ retain the detailed feature history and limitations.
   executable examples remain separate.
 - Current API reference and Stable milestone history through S0185.
 
+## [Step 0193] - 2027-01-01
+
+### Public API and behavior
+
+- **Added:** `Component.with_drawing(title_block_style="iso-7200")`
+  selects the full ISO 7200 title block, including identification number
+  and document status cells. Existing default, built-in and compact
+  choices remain unchanged. Drawings that need these cells should select
+  the ISO 7200 block explicitly.
+
 ## [Step 0192] - 2027-01-01
 
 ### Public API and behavior
