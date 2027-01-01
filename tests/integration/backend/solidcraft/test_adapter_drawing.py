@@ -212,3 +212,55 @@ def _assert_linked_sources(backend, query, sheet):
             assert inherited["value"] == source["value"]
     (iso,) = [view for view in views if view["kind"] == "pictorial"]
     assert iso["settings"]["visual_style"]["value"] == "shaded"
+
+
+@pytest.mark.verifies("VER-DRAWING-SC-EXPORT", id="TEST-DRAWING-SC-ISO7200")
+def test_iso7200_title_block(native_case, native_session, native_query):
+    """Given: A plate with six named ISO 7200 title block cells.
+    When: Create and export the drawing, then save and reopen the model.
+    Then: All six cells persist and the plate geometry is unchanged.
+    """
+    output, command = native_case("drawing_iso7200")
+    plate = ComponentIR("Plate", (Shape3DIR(BoxIR(40, 20, 10)),))
+    cells = {
+        "title": "Sample plate",
+        "identification_number": "part-01",
+        "document_status": "Reference",
+        "general_tolerances": "Not specified (reference only)",
+        "material": "Unspecified",
+        "mass": "Not specified",
+    }
+    intent = DrawingIR(
+        plate, "ISO7200", title_block_style="iso-7200", title_block=tuple(cells.items())
+    )
+    model = ModelIR((plate,), drawings=(intent,))
+    design = output / "model.sc"
+
+    def check_cells(drawing):
+        (sheet,) = drawing["sheets"]
+        assert {key: sheet["title_block_overrides"][key] for key in cells} == cells
+
+    with native_session(output, command) as backend:
+        result = backend.execute(model)
+        before = backend.measure()
+        (body,) = before
+        assert body.closed and body.volume_mm3 == pytest.approx(8000)
+        (drawing,) = backend.create_drawings(model)
+        inspected = backend.inspect_drawing(drawing)
+        check_cells(inspected)
+        for extension, signature in (
+            ("pdf", b"%PDF-"),
+            ("png", bytes.fromhex("89504e470d0a1a0a")),
+        ):
+            path = output / f"ISO7200.{extension}"
+            backend.export(drawing, path)
+            assert path.read_bytes().startswith(signature)
+        assert backend.measure() == before
+        backend.export(result, design)
+    with native_session(output, command, "reopen-session.json") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        reopened = native_query(backend, "drawing.open", {"drawing": inspected["id"]})
+        check_cells(reopened)
+        native_query(backend, "drawing.close", {})
+        (body,) = backend.measure()
+        assert body.closed and body.volume_mm3 == pytest.approx(8000)

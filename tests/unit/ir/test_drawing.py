@@ -72,3 +72,28 @@ def test_drawing_tangent_edge_intent():
     assert explicit["views"]["front"]["tangent_edges"] is True
     with pytest.raises(ForgeError, match="Tangent edges"):
         DrawingIR(target, "Invalid", tangent_edges="show")
+
+
+@pytest.mark.parametrize("style", [None, "built-in", "compact", "iso-7200"])
+def test_drawing_title_block_styles(style):
+    """Given: A supported explicit title block or the template default.
+    When: Serialize the drawing declaration.
+    Then: Preserve the selected style and named cells.
+    """
+    target = ComponentIR("Plate", (Shape3DIR(BoxIR(40, 20, 10)),))
+    cells = (("identification_number", "part-01"), ("document_status", "Reference"))
+    encoded = DrawingIR(
+        target, "Plate drawing", title_block_style=style, title_block=cells
+    ).to_dict(0)
+    assert encoded["title_block_style"] == style
+    assert encoded["title_block"] == dict(cells)
+
+
+def test_drawing_unknown_title_block_style():
+    """Given: An unsupported title block style.
+    When: Construct the drawing declaration.
+    Then: Reject the unknown style before creating a drawing.
+    """
+    target = ComponentIR("Plate", (Shape3DIR(BoxIR(40, 20, 10)),))
+    with pytest.raises(ForgeError, match="Unknown title block style"):
+        DrawingIR(target, "Plate drawing", title_block_style="unknown")
