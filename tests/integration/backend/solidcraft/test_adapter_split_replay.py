@@ -428,7 +428,7 @@ def test_partition_editable_angle(native_case, native_session, native_query):
 
 
 @pytest.mark.verifies("VER-SC-SHAPE-PLANE-PARTITION-REPLAY", id="TEST-SPLIT-SIDE-PROBE")
-@pytest.mark.parametrize("mode", ["name_point", "trim_positive", "trim_negative"])
+@pytest.mark.parametrize("mode", ["default", "trim_all", "name_point", "trim_positive", "trim_negative"])
 def test_split_side_selection_probe(mode, native_case, native_session, native_query):
     """Check whether explicit side selection survives changes to the cutting plane."""
     output, command = native_case(f"split_side_probe_{mode}")
@@ -459,7 +459,11 @@ def test_split_side_selection_probe(mode, native_case, native_session, native_qu
             "angle": "angle_deg",
         })["feature"]
         params = {"body": "Stock", "name": "Partition"}
-        if mode == "name_point":
+        if mode == "default":
+            params.update(plane=plane)
+        elif mode == "trim_all":
+            params.update(trim_planes=[plane])
+        elif mode == "name_point":
             params.update(plane=plane, keep_name_at=[8, 0, 3])
         else:
             params.update(trim_planes=[plane], trim_piece={
@@ -487,11 +491,11 @@ def test_split_side_selection_probe(mode, native_case, native_session, native_qu
             witness = bodies.pop("Witness")
             assert witness.closed and witness.volume_mm3 == pytest.approx(8)
             assert witness.minimum == pytest.approx((49, -1, 0))
-            assert len(bodies) == (2 if mode == "name_point" else 1)
+            assert len(bodies) == (2 if mode in {"default", "trim_all", "name_point"} else 1)
             stock = bodies["Stock"]
             section = values["section_mm"]
             height = values["height_mm"]
-            positive = (mode != "trim_negative") == (values["angle_deg"] == 0)
+            positive = (mode not in {"default", "trim_all", "trim_negative"}) == (values["angle_deg"] == 0)
             lo, hi = (section, 10) if positive else (-10, section)
             expected = (lo, hi, 8 * height * (hi - lo))
             actual = (stock.minimum[0], stock.maximum[0], stock.volume_mm3)
