@@ -723,7 +723,8 @@ def observe_split_roles(
         origin = (0.0, 0.0, 0.0)
         normal = standard_frame(plane).z
     else:
-        origin = tuple(scalar_value(value) for value in plane.origin)
+        x, y, z = (scalar_value(value) for value in plane.origin)
+        origin = (x, y, z)
         normal = plane.basis().z
 
     sides: dict[int, str] = {}

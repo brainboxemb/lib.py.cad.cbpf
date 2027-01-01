@@ -32,14 +32,18 @@ from cbpf.shared.geometry import Keep, Plane
 
 @pytest.mark.verifies("VER-SC-SHAPE-SPLIT-RETENTION-EFFECT", id="TEST-KEEP-EFFECT")
 @pytest.mark.parametrize("keep", [Keep.POSITIVE, Keep.NEGATIVE])
-@pytest.mark.parametrize("roles", [("Stock", "New"), ("New", "Stock")])
-def test_retention_effect(keep, roles):
+def test_retention_effect(keep):
     """Given: A validated two-piece partition and independent witness.
     When: Validate removal of the opposite side.
     Then: Accept only exact retention effects and distinct feature identities.
     """
     command = SplitCommand(Plane.YZ, "Stock", keep)
     split = ValidatedTransition(("Stock", "New"), ("Stock",), 42, None)
+    roles = ("Stock", "New")
+    reverse = ("New", "Stock")
+    assert split_retention_members(command, split, reverse) == (
+        reverse if keep is Keep.POSITIVE else roles
+    )
     retained, discarded = split_retention_members(command, split, roles)
     assert retained == roles[0 if keep is Keep.POSITIVE else 1]
     before = {"components": [{"id": 0, "bodies": ["Stock", "New", "Witness"]}]}
