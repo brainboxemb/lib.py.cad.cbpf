@@ -268,9 +268,10 @@ def test_observed_split_sides(positive):
         positive: {"body": positive, "faces": [{"point": [2, 0, 0]}]},
         negative: {"body": negative, "faces": [{"point": [-2, 0, 0]}]},
     }
-    assert observe_split_roles(
-        command, split, (0, 0, 0), (1, 0, 0), observations
-    ) == (positive, negative)
+    assert observe_split_roles(command, split, (0, 0, 0), (1, 0, 0), observations) == (
+        positive,
+        negative,
+    )
     for points in (
         [],
         [{"point": [0, 0, 0]}],
