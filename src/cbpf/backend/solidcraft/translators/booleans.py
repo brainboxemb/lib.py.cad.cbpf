@@ -182,17 +182,19 @@ def plan_boolean(
             right_geometry, geometry.operation, left, shape.name, context, translate
         )
     if (
-        geometry.operation == "cut"
+        geometry.operation in {"join", "cut"}
         and isinstance(right_geometry, ExtrudeIR)
         and isinstance(right_geometry.source, SketchIR)
         and isinstance(right_geometry.source.plane, Plane)
         and (
             len(right_geometry.source.entities) > 1
-            or (is_direct_sheet_cut(geometry) and valid_sheet_history(geometry.left))
+            or (geometry.operation == "cut" and is_direct_sheet_cut(geometry)
+                and valid_sheet_history(geometry.left))
         )
         and (
             not right_geometry.source.patterns
-            or (is_direct_sheet_cut(geometry) and valid_sheet_history(geometry.left))
+            or (geometry.operation == "cut" and is_direct_sheet_cut(geometry)
+                and valid_sheet_history(geometry.left))
         )
         and not right_geometry.is_unbounded
         and position == (0, 0, 0)
@@ -204,11 +206,10 @@ def plan_boolean(
         and geometry.right.appearance is None
         and not context.is_copy_dependency(geometry.right)
     ):
-        # A detached multi-region tool need not create separate bodies.
-        # Bind its native extrusion directly to the material receiver.
+        # Apply all sketch regions to the receiver without creating tool bodies.
         left = context.realize(geometry.left, position)
         extrusion = translate(right_geometry)
-        command = replace(extrusion.command, operation="cut")
+        command = replace(extrusion.command, operation=geometry.operation)
         return context.emit(
             PlannedCommand(command, left, extrusion=extrusion, expected_name=shape.name)
         )

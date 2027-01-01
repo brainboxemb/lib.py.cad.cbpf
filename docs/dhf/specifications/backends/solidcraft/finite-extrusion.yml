@@ -24,3 +24,6 @@ specifications:
   - id: BKS-SC-EXTRUDE-INDEPENDENT-EXTENTS
     realizes: [SPEC-EXTRUDE-INDEPENDENT-EXTENTS]
     statement: "Lower each authored side independently, retaining scalar expressions even when initially zero. Use the single unbounded side as the primary Through All direction; bind exact observed construction plane IDs for reference ends and starts. Preserve exact selected material receiver and actual feature identity through parameter changes and reopening."
+  - id: BKS-SC-EXTRUDE-DETACHED-JOIN
+    realizes: [SPEC-EXTRUDE-DETACHED-JOIN]
+    statement: "Bind one SolidCraft extrusion join to the existing receiver with all selected regions and the authored symmetric extent. Do not create temporary tool bodies."

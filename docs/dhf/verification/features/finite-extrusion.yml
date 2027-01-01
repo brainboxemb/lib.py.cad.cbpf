@@ -37,7 +37,7 @@ verifications:
     method: "Plan the detached two-profile cut with default and explicit point selection, and seven independent-tool controls."
     criteria:
       - "One cut binds the observed sketch and receiver, retaining symbolic height and depth and exact selected points."
-      - "Standalone, single-entity, named, shifted, copied, join and intersect cases retain existing new-body lowering."
+      - "Standalone, single-entity, named, shifted, copied, single-entity join and intersect cases retain existing new-body lowering."
   - id: VER-EXTRUDE-DETACHED-NATIVE
     verifies: [SPEC-EXTRUDE-DETACHED-CUT, BKS-SC-EXTRUDE-DETACHED-CUT]
     owner: integration.forge
@@ -136,3 +136,15 @@ verifications:
     method: "Translate neutral signed, open, reference and next extent intents and validate parallel plane eligibility."
     criteria:
       - "The independent wire fields preserve expressions and the primary open direction; nonparallel reference planes are refused."
+  - id: VER-EXTRUDE-DETACHED-JOIN-PLAN
+    verifies: [SPEC-EXTRUDE-DETACHED-JOIN, BKS-SC-EXTRUDE-DETACHED-JOIN]
+    owner: unit.backend
+    method: "Plan the symmetric three-region join with default and explicit selection."
+    criteria:
+      - "One receiver-bound extrusion, no tool body, exact symbolic extent and selection."
+  - id: VER-EXTRUDE-DETACHED-JOIN-GEOMETRY
+    verifies: [SPEC-EXTRUDE-DETACHED-JOIN, BKS-SC-EXTRUDE-DETACHED-JOIN]
+    owner: integration.backend
+    method: "Join three half-embedded circles, save, reopen, edit diameter and length and restore."
+    criteria:
+      - "One closed body, independent bounds, volume and three cylindrical surfaces with correct positions and areas; one symmetric extrusion join."

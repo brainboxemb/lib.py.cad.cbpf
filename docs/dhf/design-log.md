@@ -551,3 +551,11 @@ volume and section checks including angle, source dimensions and translated
 neutral plane edits. Full Ready checks, permanent evidence and immutable
 archive verified. Permanent primary 49081606742 passed; exact snapshot
 719e993bf06b50774667be893ee8f46449a2bc4e. See the [S155 review](history/reviews/step0155-selected-face-draft.md).
+
+## S0194 — Detached multi-profile join
+
+CR 0477 / #440. Preserve the existing public Boolean and sketch extrusion
+contract. Extend the existing detached applied operation path to joins
+without separate temporary bodies. Production Forge compatibility is
+unchanged at the source API; independent multiple-body result selection
+remains deferred. No runtime or experimental MitCAD expansion.
