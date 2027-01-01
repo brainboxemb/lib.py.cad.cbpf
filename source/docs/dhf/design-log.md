@@ -1,3 +1,18 @@
+# Step0191 — Assembly compatibility / SolidCraft 0.79.0 (Candidate)
+
+[CR 0474](changes/0474-s191-assembly-effects.md), #1191.
+Use the exact SolidCraft 0.79.0 runtime. When either of the two measured
+operations reports changes to already completed bodies, compare the
+creating response with timeline.inspect for the same evaluated feature.
+Check the feature identity, active component, evaluated status, complete
+body inventory, local changes, creations and removals. Only the false
+foreign change reports may be omitted. Keep original response tracing,
+existing transition validation, public API and geometry tolerances.
+The temporary 0.77 pre/post measurement approach is not integrated.
+Full 0.79 candidate verification and both real assemblies pass; exact
+released-tag and permanent verification are required before acceptance.
+Upstream SolidCraft #46242 remains open.
+
 # Step0190 — Sweep, Pipe and Coil (Accepted)
 
 [Change Request 0473](changes/0473-s190-profile-path.md), #1190.
