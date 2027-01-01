@@ -1,0 +1,155 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "boolean",
+        "operation": "cut",
+        "left": {
+          "geometry": {
+            "type": "box",
+            "length": 160.0,
+            "width": 120.0,
+            "height": 5.0
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "right": {
+          "geometry": {
+            "type": "extrude",
+            "source": {
+              "type": "sketch",
+              "name": "Slot family",
+              "plane": {
+                "type": "face",
+                "owner": {
+                  "geometry": {
+                    "type": "box",
+                    "length": 160.0,
+                    "width": 120.0,
+                    "height": 5.0
+                  },
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ]
+                },
+                "selector": "top"
+              },
+              "entities": [
+                {
+                  "type": "straight_slot2d",
+                  "construction": "center_to_center",
+                  "p0": [
+                    -60,
+                    -35
+                  ],
+                  "p1": [
+                    -40,
+                    -35
+                  ],
+                  "width": 8.0,
+                  "position": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "type": "straight_slot2d",
+                  "construction": "overall",
+                  "p0": [
+                    -10,
+                    -35
+                  ],
+                  "p1": [
+                    20,
+                    -35
+                  ],
+                  "width": 8.0,
+                  "position": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "type": "straight_slot2d",
+                  "construction": "center_point",
+                  "p0": [
+                    55,
+                    -35
+                  ],
+                  "p1": [
+                    65,
+                    -35
+                  ],
+                  "width": 8.0,
+                  "position": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "type": "curved_slot2d",
+                  "construction": "arc_three_point",
+                  "start": [
+                    -50,
+                    25
+                  ],
+                  "width": 8.0,
+                  "position": [
+                    0,
+                    0
+                  ],
+                  "through": [
+                    -35,
+                    38
+                  ],
+                  "end": [
+                    -20,
+                    25
+                  ]
+                },
+                {
+                  "type": "curved_slot2d",
+                  "construction": "arc_center",
+                  "start": [
+                    52,
+                    25
+                  ],
+                  "width": 8.0,
+                  "position": [
+                    0,
+                    0
+                  ],
+                  "center": [
+                    40,
+                    25
+                  ],
+                  "sweep": 120
+                }
+              ]
+            },
+            "distance": null,
+            "direction": null,
+            "through_all": true
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
