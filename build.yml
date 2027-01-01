@@ -1,5 +1,7 @@
 schema: 1
 branch: issue/1187-step0189-solidcraft-077
 steps: [step0189]
-layers: [static, unit, docs, integration, backend]
+layers: [backend]
+library_tests:
+  - integration/backend/solidcraft/test_adapter_split_replay.py
 run_strategy: continue-on-error

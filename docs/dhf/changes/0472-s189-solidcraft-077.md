@@ -74,3 +74,16 @@ diagnostics, model history, parameter replay or geometry. Investigate
 differences rather than copying SCPF exceptions or changing expected values
 to observed results. Retain the accepted S0188 snapshot and revert the
 candidate through normal integration policy if acceptance cannot be met.
+
+## Compatibility investigation: oriented Split outputs
+
+The existing oriented Split contract must not change. The 0.77 command
+reference now documents that the original body name defaults to the largest
+piece rather than a fixed oriented side. The current adapter binds the
+original identity to the positive side in results.py; this assumption must
+be tested, not replaced with another guess. First measure whether explicit
+keep_name_at or trim_piece.sides preserves the intended side when the
+plane moves across the stock center and rotates by 180 degrees, including
+save/reopen. Keep every existing assertion and tolerance. Do not duplicate
+a partition to emulate its two authored outputs. Choose an implementation
+only after the diagnostic establishes the behavior of the available commands.

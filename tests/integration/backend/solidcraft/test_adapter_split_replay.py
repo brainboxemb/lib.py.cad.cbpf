@@ -425,3 +425,76 @@ def test_partition_editable_angle(native_case, native_session, native_query):
                 native_query(backend, "timeline.inspect", {"feature": feature})["name"]
                 == feature_name
             )
+
+
+@pytest.mark.verifies("VER-SC-SHAPE-PLANE-PARTITION-REPLAY", id="TEST-SPLIT-SIDE-PROBE")
+@pytest.mark.parametrize("mode", ["name_point", "trim_positive", "trim_negative"])
+def test_split_side_selection_probe(mode, native_case, native_session, native_query):
+    """Check whether explicit side selection survives changes to the cutting plane."""
+    output, command = native_case(f"split_side_probe_{mode}")
+    design = output / "model.sc"
+    query = native_query
+    with native_session(output, command, role="build") as backend:
+        for name, value, unit in (
+            ("section_mm", 2, "mm"),
+            ("angle_deg", 0, "deg"),
+            ("height_mm", 6, "mm"),
+        ):
+            query(backend, "parameters.add", {
+                "name": name, "expression": value, "unit": unit,
+            })
+        query(backend, "solid.box", {
+            "length": 20, "width": 8, "height": "height_mm",
+            "corner": [-10, -4, 0], "body_name": "Stock",
+        })
+        query(backend, "solid.box", {
+            "length": 2, "width": 2, "height": 2,
+            "center": [50, 0, 1], "body_name": "Witness",
+        })
+        origin = ["section_mm", 0, 0]
+        plane = query(backend, "construct.plane.at_angle", {
+            "name": "PartitionPlane",
+            "base": {"origin": origin, "x_dir": [0, 1, 0], "y_dir": [0, 0, 1]},
+            "axis": {"origin": origin, "dir": [0, 0, 1]},
+            "angle": "angle_deg",
+        })["feature"]
+        params = {"body": "Stock", "name": "Partition"}
+        if mode == "name_point":
+            params.update(plane=plane, keep_name_at=[8, 0, 3])
+        else:
+            params.update(trim_planes=[plane], trim_piece={
+                "sides": [mode == "trim_positive"],
+            })
+        feature = query(backend, "solid.split_body", params)["feature"]
+        backend.save(design)
+    with native_session(output, command, role="verify") as backend:
+        query(backend, "doc.open", {"path": str(design)})
+        values = {"section_mm": 2, "angle_deg": 0, "height_mm": 6}
+        observations = []
+        for edit in (None, ("section_mm", -3), ("height_mm", 9),
+                     ("angle_deg", 180), ("section_mm", 4),
+                     ("angle_deg", 0)):
+            if edit is not None:
+                name, value = edit
+                response = query(backend, "parameters.change", {
+                    "name": name, "expression": value,
+                })
+                assert not response["errors"], response
+                values[name] = value
+            backend.save(design)
+            query(backend, "doc.open", {"path": str(design)})
+            bodies = {body.name: body for body in backend.measure()}
+            witness = bodies.pop("Witness")
+            assert witness.closed and witness.volume_mm3 == pytest.approx(8)
+            assert witness.minimum == pytest.approx((49, -1, 0))
+            assert len(bodies) == (2 if mode == "name_point" else 1)
+            stock = bodies["Stock"]
+            section = values["section_mm"]
+            height = values["height_mm"]
+            positive = (mode != "trim_negative") == (values["angle_deg"] == 0)
+            lo, hi = (section, 10) if positive else (-10, section)
+            expected = (lo, hi, 8 * height * (hi - lo))
+            actual = (stock.minimum[0], stock.maximum[0], stock.volume_mm3)
+            observations.append((dict(values), expected, actual))
+            assert query(backend, "timeline.inspect", {"feature": feature})["id"] == feature
+        assert all(actual == pytest.approx(expected) for _, expected, actual in observations), observations
