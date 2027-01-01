@@ -1,4 +1,4 @@
-# Step0191 — Assembly compatibility / SolidCraft 0.79.0 (Candidate)
+# Step0191 — Assembly compatibility / SolidCraft 0.79.0 (Accepted)
 
 [CR 0474](changes/0474-s191-assembly-effects.md), #1191.
 Use the exact SolidCraft 0.79.0 runtime. When either of the two measured
@@ -9,8 +9,9 @@ body inventory, local changes, creations and removals. Only the false
 foreign change reports may be omitted. Keep original response tracing,
 existing transition validation, public API and geometry tolerances.
 The temporary 0.77 pre/post measurement approach is not integrated.
-Full 0.79 candidate verification and both real assemblies pass; exact
-released-tag and permanent verification are required before acceptance.
+Full released-tag and permanent verification, Extended and archive passed.
+Snapshot `a83e4ca6f822621cd4f6f1822def143cdcf9b485` matches the accepted tree.
+[Completion review](history/reviews/step0191-assembly-effects.md).
 Upstream SolidCraft #46242 remains open.
 
 # Step0190 — Sweep, Pipe and Coil (Accepted)
