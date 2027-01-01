@@ -28,7 +28,7 @@ introduces the domain vocabulary.
 
 ## Source layout and ownership
 
-The reference is the existing [SCPF repository](https://github.com/brainboxemb/lib.py.solidcraft.forge/tree/main),
+The reference is the existing [SCPF repository](https://github.com/brainboxemb/lib.py.cad.scpf/tree/main),
 which uses the qualified [CAD library template](https://github.com/brainboxemb/template.cad.library/tree/e9fb95cd22cb574d615d0bf9a8115c30bbac7ddf).
 Keep its separation of permanent project configuration, temporary selection,
 library ownership, independent modules and website presentation. Do not copy
