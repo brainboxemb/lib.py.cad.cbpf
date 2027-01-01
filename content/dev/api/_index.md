@@ -76,9 +76,9 @@ Dimensions, math, reference geometry and path elements.
 
 ## Complete operation index {#modeling-api}
 
-Step: **step0189** · Qualification: **passed**
+Step: **step0190** · Qualification: **passed**
 
-Source revision: `026cba2b8629f5372096df6283deb4ef50bbff90`
+Source revision: `c1e590265af5b2f2f5f32b8c838a6f507339fac3`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -236,6 +236,7 @@ Use this index for exact operations. Constructors and functions are standalone c
 
 ### Features — Standalone calls
 
+- {{< forge-anchor "features-coil" "" >}} [Coil](features/#features-coil) — Function
 - {{< forge-anchor "features-feature" "" >}} [feature](features/#features-feature) — Function
 - {{< forge-anchor "features-loft" "" >}} [Loft](features/#features-loft) — Function
 
@@ -246,12 +247,15 @@ Use this index for exact operations. Constructors and functions are standalone c
 - {{< forge-anchor "features-extrude" "" >}} [Shape2D.extrude](features/#features-extrude) — Method
 - {{< forge-anchor "features-extrude-sketch" "" >}} [Sketch.extrude](features/#features-extrude-sketch) — Method
 - {{< forge-anchor "features-fillet" "" >}} [Shape3D.fillet](features/#features-fillet) — Method
+- {{< forge-anchor "features-pipe" "" >}} [Sketch.pipe](features/#features-pipe) — Method
 - {{< forge-anchor "features-revolve" "" >}} [Sketch.revolve](features/#features-revolve) — Method
+- {{< forge-anchor "features-section_coil" "" >}} [Sketch.coil](features/#features-section_coil) — Method
 - {{< forge-anchor "features-shape-circular-pattern" "" >}} [Shape3D.circular_pattern](features/#features-shape-circular-pattern) — Method
 - {{< forge-anchor "features-shape-linear-pattern" "" >}} [Shape3D.linear_pattern](features/#features-shape-linear-pattern) — Method
 - {{< forge-anchor "features-shape-path-pattern" "" >}} [Shape3D.path_pattern](features/#features-shape-path-pattern) — Method
 - {{< forge-anchor "features-shape-rectangular-pattern" "" >}} [Shape3D.rectangular_pattern](features/#features-shape-rectangular-pattern) — Method
 - {{< forge-anchor "features-shell" "" >}} [Shape3D.shell](features/#features-shell) — Method
+- {{< forge-anchor "features-sweep" "" >}} [Sketch.sweep](features/#features-sweep) — Method
 
 ### Sheet Metal
 

@@ -5,9 +5,9 @@ type: "docs"
 
 ## Syntax {#modeling-cheatsheet}
 
-Step: **step0189**
+Step: **step0190**
 
-Source revision: `026cba2b8629f5372096df6283deb4ef50bbff90`
+Source revision: `c1e590265af5b2f2f5f32b8c838a6f507339fac3`
 
 Qualification: **passed**
 
@@ -194,6 +194,7 @@ Qualification: **passed**
 
 | Operation | Kind | Syntax | Description |
 | --- | --- | --- | --- |
+| [Coil](../api/features/#features-coil) | Function | `Coil(*, d, section_d, axis=Axis.Z, pitch=None, height=None, turns=None, name=None)` | Wind round wire about Z. |
 | [feature](../api/features/#features-feature) | Function | `feature(name, *, suppressed=False)` | Name one modeling operation for later reference. |
 | [Loft](../api/features/#features-loft) | Function | `Loft(sections, *, name=None)` | Create a solid between two closed sketch sections. |
 
@@ -206,12 +207,15 @@ Qualification: **passed**
 | [Shape2D.extrude](../api/features/#features-extrude) | Method | `profile.extrude(distance, *, dir=None, name=None, taper_deg=0)` | Extrude a planar profile to create a solid. |
 | [Sketch.extrude](../api/features/#features-extrude-sketch) | Method | `sketch.extrude(distance=None, *, through_all=False, dir=None, name=None, profiles=None, taper_deg=0, start_offset=0, from_object=None, to_next=False)` | Extrude a sketch to create a solid or a cutting tool. |
 | [Shape3D.fillet](../api/features/#features-fillet) | Method | `shape.fillet(radius, *, edges=Edges.VERTICAL, tangent_chain=False, name=None)` | Round selected edges with a constant radius. |
+| [Sketch.pipe](../api/features/#features-pipe) | Method | `sketch.pipe(*, d, wall=None, name=None)` | Form a hollow tube or a solid rod. |
 | [Sketch.revolve](../api/features/#features-revolve) | Method | `sketch.revolve(*, axis, angle=360, sym=False, name=None)` | Revolve one closed sketch profile around a coplanar axis. |
+| [Sketch.coil](../api/features/#features-section_coil) | Method | `sketch.coil(*, axis=Axis.Z, pitch=None, height=None, turns=None, name=None)` | Wind a custom radial section about Z. |
 | [Shape3D.circular_pattern](../api/features/#features-shape-circular-pattern) | Method | `shape.circular_pattern(source=None, *, count, angle=360, axis=Axis.Z, alignment='start', reversed=False, feature=None, suppress=None)` | Repeat a body or applied feature around an axis. |
 | [Shape3D.linear_pattern](../api/features/#features-shape-linear-pattern) | Method | `shape.linear_pattern(source=None, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, direction=Axis.X, alignment='start', reversed=False, feature=None, suppress=None)` | Repeat a body or applied feature along a straight line. |
 | [Shape3D.path_pattern](../api/features/#features-shape-path-pattern) | Method | `shape.path_pattern(source=None, *, path, count, spacing, feature=None, suppress=None)` | Repeat a body or applied feature along a closed sketch path. |
 | [Shape3D.rectangular_pattern](../api/features/#features-shape-rectangular-pattern) | Method | `shape.rectangular_pattern(source=None, *, count=None, spacing=None, extent=None, spacing_list=None, copy_at_end=False, plane=Plane.XY, alignment='start', reversed=False, feature=None, suppress=None)` | Repeat a body or applied feature in a rectangular grid. |
 | [Shape3D.shell](../api/features/#features-shell) | Method | `shape.shell(thickness, *, open=Faces.TOP)` | Hollow a solid with a constant inward wall thickness. |
+| [Sketch.sweep](../api/features/#features-sweep) | Method | `sketch.sweep(*, path, scale=1, name=None)` | Sweep a closed section along a guide. |
 
 ## Sheet Metal
 

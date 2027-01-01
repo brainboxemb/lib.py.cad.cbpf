@@ -1,4 +1,24 @@
-# Step0189 — SolidCraft 0.77.0 compatibility (Candidate)
+# Step0190 — Sweep, Pipe and Coil (Candidate)
+
+[Change Request 0473](changes/0473-s190-profile-path.md), #1190.
+The [production comparison](https://github.com/brainboxemb/lib.py.cad.scpf/tree/8eed0fe69f2eae83ab70fa751810389cb067feec/cadlib/src/scpf)
+preserves Sketch.line, Sketch.chain, the keyword style of Sketch.revolve
+and Tube's outer diameter and inward wall. Production's Sketch and
+top-level exports at this revision lack these four entry points. They
+are additive CBPF operations. Existing models need no source changes.
+No compatibility claim extends to twist, rails, arbitrary spatial
+paths, section variants or additional axes.
+
+The original Sketch objects supply section and guide roles to
+Shape3DOperationIR. The existing section planner binds closed sections,
+while the same ordered curve observation used by path patterns binds
+the guide. Pipe and round wire need no fabricated profile. Only the
+SolidCraft translator selects diameter, section_size and revolutions.
+Saved models retain the requested quantity pair so either input can
+change independently. No Pattern, Mirror or result ledger special case
+is needed. MitCAD remains experimental.
+
+# Step0189 — SolidCraft 0.77.0 compatibility (Accepted)
 
 [Change Request 0472](changes/0472-s189-solidcraft-077.md), #1187.
 Use the released Docker v0.3.20 image and its exact digest. The initial
@@ -6,8 +26,8 @@ full run found 14 oriented Split regressions due to changed body naming.
 Identify the two validated pieces using their face points relative to
 the initial plane. Retain the single Split, exact owner validation,
 managed removal and shared Move implementation. The focused run
-53121058039 passed all 23 selected backend cases. Full acceptance and
-immutable archive remain pending. No new public modeling API, broader
+53121058039 passed all 23 selected backend cases. Permanent verification and Extended passed.
+[Snapshot review](history/reviews/step0189-solidcraft-077.md). No new public modeling API, broader
 Split scope or changed geometry tolerances.
 
 # Step0188 — SolidCraft 0.74.0 compatibility (Accepted)

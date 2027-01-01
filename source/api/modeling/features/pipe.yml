@@ -1,0 +1,25 @@
+id: features.pipe
+name: pipe
+form: method
+receiver: sketch
+summary: Form a hollow tube or a solid rod.
+description: |
+  Use a completed sketch containing a straight line or a line followed by a tangent arc. A 10 mm diameter with a 2 mm inward wall leaves a 6 mm bore.
+usage:
+  - description: Form a hollow tube or a solid rod.
+    code: |
+      from cbpf import Plane, Sketch
+
+      with Sketch("Guide", plane=Plane.XZ) as guide:
+          guide.line(start=(0, 0), end=(0, -20))
+      model = guide.pipe(d=10, wall=2)
+parameters:
+  - {name: d, type: "Scalar", kind: keyword-only, description: Outside diameter in mm.}
+  - {name: wall, type: "Scalar | None", kind: keyword-only, default: null, description: Inward wall thickness in mm below half the diameter. Omit for a solid rod.}
+  - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional body name.}
+returns: Shape3D
+return_description: One closed solid.
+examples:
+  - name: Form a hollow tube or a solid rod
+    file: examples/profile_pipe/model.py
+    expected_file: examples/profile_pipe/expected-ir.yml
