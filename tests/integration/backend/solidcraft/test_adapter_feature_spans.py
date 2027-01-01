@@ -628,8 +628,7 @@ def test_complete_offset_join_cut_mirror_geometry(
         assert len(bores) == 2
         assert all(face["cylinder"]["radius"] == pytest.approx(d / 2) for face in bores)
         assert {
-            tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
-            for face in bores
+            tuple(round(v, 6) for v in face["cylinder"]["origin"][:2]) for face in bores
         } == {(-10, 0), (10, 0)}
 
     with native_session(output, command, role="build") as backend:
