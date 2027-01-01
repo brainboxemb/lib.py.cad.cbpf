@@ -338,7 +338,7 @@ class DrawingIR:
         )
         _unique(tuple(key for key, _ in cells))
         object.__setattr__(self, "title_block", cells)
-        if self.title_block_style not in (None, "built-in", "compact"):
+        if self.title_block_style not in (None, "built-in", "compact", "iso-7200"):
             raise invalid_drawing("Unknown title block style.")
         if self.revision is not None and not isinstance(self.revision, DrawingRevision):
             raise invalid_drawing("Expected a DrawingRevision.")

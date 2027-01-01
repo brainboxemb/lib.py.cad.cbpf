@@ -5,6 +5,13 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
+## Active S0193 — ISO 7200 drawing title block
+
+[CR 0476](../dhf/changes/0476-s193-iso7200.md), #1197.
+Restore the full named title cells needed by the three existing catalog
+drawings through explicit ISO 7200 selection. Preserve default and compact
+behavior. Verify S0192 archive before accepting this step.
+
 ## Active S0192 — Complete join/cut feature mirror
 
 [CR 0475](../dhf/changes/0475-s192-join-cut-mirror.md), #475.
