@@ -261,6 +261,15 @@ retain the detailed feature history and limitations.
   executable examples remain separate.
 - Current API reference and Stable milestone history through S0185.
 
+## [Step 0194] - 2027-01-01
+
+### Public API and behavior
+
+- **Fixed:** Join a finite sketch containing several separate closed regions
+  to one existing body using `body + sketch.extrude(40, dir=Direction.BOTH)`.
+  The full sketch is extruded into the receiver without separate tool bodies.
+  Independent multi-body creation is not added. No source migration.
+
 ## [Step 0193] - 2027-01-01
 
 ### Public API and behavior

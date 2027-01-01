@@ -5,6 +5,12 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
+## Active S0194 — Join a complete detached sketch
+
+[CR 0477](../dhf/changes/0477-s194-multi-profile-join.md), #440. Correct
+ordinary finite multi-region join lowering for the Split Clamp Block.
+Standalone multiple-body extrusion remains a distinct follow-up.
+
 ## Active S0193 — ISO 7200 drawing title block
 
 [CR 0476](../dhf/changes/0476-s193-iso7200.md), #1197.
