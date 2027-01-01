@@ -1,13 +1,48 @@
-title: Named Boolean join-edge provenance
+title: Edge selection between joined solids
 api: [geometry.edges]
+guide:
+  overview: >
+    A retaining lip is joined to a base. To round the edge where they meet,
+    select the right face of the original base and the back face of the lip,
+    rather than faces of the resulting solid or a point in space.
+    The base is the receiver: the original solid to which other solids
+    are added. Each added solid is a tool. Face directions refer to the
+    placed solids in the component coordinate system.
 specifications:
   - id: SPEC-JOINEDGE-INTENT
-    statement: "With keyword-only faces, Edges.between retains distinct exact receiver and tool names and two ordered cardinal directions in owning component coordinates after operand placement and before consumption. Compose selectors without changing the original receiver identity."
+    title: Select an edge by its two source faces
+    statement: >
+      With two solid names and the faces argument, Edges.between shall
+      select the unique edge where the specified source faces meet after
+      joining. The first face belongs to the receiver and the second to
+      the tool; directions are interpreted after placement and before joining.
+      Combining selectors shall retain both selections and the original
+      receiver identity. Invalid names or face arguments shall raise
+      ForgeError.
   - id: SPEC-JOINEDGE-COMPAT
-    statement: "Without faces, preserve the existing two-name and two-Faces semantics and serialization. A scoped pair may use the same direction for distinct operands."
+    title: Preserve existing selection forms
+    statement: >
+      Without the faces argument, the existing two-name and two-Faces
+      selection forms shall retain their behavior and serialized intent.
+      With faces, the same direction may be specified for two distinct solids.
   - id: SPEC-JOINEDGE-ROLES
-    statement: "Resolve names on the authored ordered join spine, not globally or by inherited intermediate receiver names. A copied tool uses its own visible name. Reject missing, repeated and unrelated roles."
+    title: Identify the original solids
+    statement: >
+      Names shall identify the original receiver and a specific tool
+      in its ordered join history. Intermediate joins shall not introduce
+      a new receiver identity. A copied tool shall use its own name.
+      Missing, repeated or unrelated names shall be rejected.
   - id: SPEC-JOINEDGE-SCOPE
-    statement: "Support only an uninterrupted ordered join spine with independently realized operands; do not force materialization of directly lowered primitive or face-extrusion tools. Cuts, intersections and intervening topology operations are outside the scope."
+    title: Supported join history
+    statement: >
+      Selection shall be supported only when separately created solids
+      are joined in a continuous sequence. Cuts, intersections and other
+      intervening topology operations are outside this scope.
+      A primitive or face extrusion applied directly to a solid shall
+      not be created separately just to support this selection.
   - id: SPEC-JOINEDGE-EDIT
-    statement: "Supported named join-root modifiers survive later joins and saved parameter edits with the selected exact material edges retained."
+    title: Retain the selected edge during model changes
+    statement: >
+      A supported edge modification shall use the intended join edge
+      after later joins and continue to use it when parameters are
+      edited in a saved model.
