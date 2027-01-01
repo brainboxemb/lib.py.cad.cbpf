@@ -1,0 +1,89 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "hole",
+        "source": {
+          "geometry": {
+            "type": "box",
+            "length": {
+              "type": "parameter",
+              "name": "size_mm",
+              "unit": "mm",
+              "expression": {
+                "type": "literal",
+                "value": 80.0
+              }
+            },
+            "width": 20.0,
+            "height": 4.0
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "diameter": 5.0,
+        "depth": "through_all",
+        "entry": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "direction": null,
+        "options": null,
+        "face": "top",
+        "face_frame": "local"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "size_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 80.0
+      }
+    }
+  ],
+  "configuration": {
+    "active": "Default",
+    "columns": [
+      "parameter:size_mm",
+      "feature:@final"
+    ],
+    "rows": {
+      "Default": [
+        80.0,
+        false
+      ]
+    },
+    "drives": [],
+    "switches": [
+      {
+        "feature": "feature:@final",
+        "parameter": "size_mm",
+        "below": 60
+      }
+    ]
+  },
+  "parameter_edits": [
+    {
+      "changes": {
+        "size_mm": {
+          "type": "literal",
+          "value": 50.0
+        }
+      }
+    }
+  ]
+}
