@@ -495,7 +495,10 @@ def test_split_side_selection_probe(mode, native_case, native_session, native_qu
             stock = bodies["Stock"]
             section = values["section_mm"]
             height = values["height_mm"]
-            positive = (mode not in {"default", "trim_all", "trim_negative"}) == (values["angle_deg"] == 0)
+            if mode == "name_point":
+                positive = True
+            else:
+                positive = (mode == "trim_positive") == (values["angle_deg"] == 0)
             lo, hi = (section, 10) if positive else (-10, section)
             expected = (lo, hi, 8 * height * (hi - lo))
             actual = (stock.minimum[0], stock.maximum[0], stock.volume_mm3)

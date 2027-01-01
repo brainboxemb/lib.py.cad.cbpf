@@ -7,7 +7,11 @@ from cbpf.backend.core.execution import BodyExecution, ResultRef
 from cbpf.backend.solidcraft.commands.combine import CombineCommand
 from cbpf.backend.solidcraft.commands.move import MoveCommand
 from cbpf.backend.solidcraft.commands.split import SplitCommand
-from cbpf.backend.solidcraft.results import ValidatedTransition, split_role_members
+from cbpf.backend.solidcraft.results import (
+    ValidatedTransition,
+    observe_split_roles,
+    split_role_members,
+)
 from cbpf.backend.solidcraft.translators.plan import PlannedCommand
 from cbpf.backend.solidcraft.translators.shape import ShapeTranslator
 from cbpf.ir import BoxIR, ModelIR, Shape3DIR, SphereIR
@@ -190,7 +194,8 @@ def test_role_transition_and_scope_refusals():
     """
     command = SplitCommand(Plane.YZ, "Stock", role_outputs=True)
     valid = ValidatedTransition(("Stock", "New"), ("Stock",), 42, None)
-    assert split_role_members(command, valid) == ("Stock", "New")
+    assert split_role_members(command, valid, ("Stock", "New")) == ("Stock", "New")
+    assert split_role_members(command, valid, ("New", "Stock")) == ("New", "Stock")
     for invalid in (
         ValidatedTransition(("Stock",), ("Stock",), 42, None),
         ValidatedTransition(("New", "Stock"), ("Stock",), 42, None),
@@ -200,9 +205,9 @@ def test_role_transition_and_scope_refusals():
         ValidatedTransition(("Stock", "New"), ("Stock",), None, None),
     ):
         with pytest.raises(ForgeError):
-            split_role_members(command, invalid)
+            split_role_members(command, invalid, ("Stock", "New"))
     with pytest.raises(ForgeError):
-        split_role_members(SplitCommand(Plane.YZ, "Stock"), valid)
+        split_role_members(SplitCommand(Plane.YZ, "Stock"), valid, ("Stock", "New"))
     producer = Shape3DIR(SplitIR(Shape3DIR(SphereIR(6)), Plane.YZ))
     model = ModelIR(
         tuple(
@@ -248,3 +253,33 @@ def test_exact_operand_keys_do_not_flatten_roles():
     assert shape_translation._available(tool, steps)
     assert not shape_translation._available(1, steps)
     assert execution.final((target, tool)) == ("A", "B")
+
+
+@pytest.mark.parametrize("positive", ["Stock", "New"])
+def test_observed_split_sides(positive):
+    """Bind the two actual half-spaces independently of engine body naming."""
+    command = SplitCommand(Plane.YZ, "Stock", role_outputs=True)
+    split = ValidatedTransition(("Stock", "New"), ("Stock",), 42, None)
+    negative = "New" if positive == "Stock" else "Stock"
+    observations = {
+        positive: {"body": positive, "faces": [{"point": [2, 0, 0]}]},
+        negative: {"body": negative, "faces": [{"point": [-2, 0, 0]}]},
+    }
+    assert observe_split_roles(command, split, Plane.YZ, observations) == (
+        positive,
+        negative,
+    )
+    for points in (
+        [],
+        [{"point": [0, 0, 0]}],
+        [{"point": [2, 0, 0]}, {"point": [-2, 0, 0]}],
+        [{"point": [float("nan"), 0, 0]}],
+        [{"point": [-2, 0, 0]}],
+    ):
+        with pytest.raises(ForgeError):
+            observe_split_roles(
+                command,
+                split,
+                Plane.YZ,
+                {**observations, positive: {"body": positive, "faces": points}},
+            )

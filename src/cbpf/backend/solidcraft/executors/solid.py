@@ -46,6 +46,7 @@ from cbpf.backend.solidcraft.results import (
     feature_identity,
     has_direct_pattern_feature_result,
     observe_fixed_owner,
+    observe_split_roles,
     requires_owner_observation,
     split_retention_members,
     split_role_members,
@@ -117,6 +118,7 @@ class SolidExecutor:
                 execution.operand, execution.operands, execution.fixed_operands
             )
             live = execution.live
+            split_plane = command.plane if isinstance(command, SplitCommand) else None
             if isinstance(
                 command, (MirrorCommand, FeatureMirrorCommand, SplitCommand)
             ) and isinstance(command.plane, ConstructionPlaneIR):
@@ -442,16 +444,37 @@ class SolidExecutor:
             if retained_move and transition.feature in features:
                 raise invalid_response("Repeated retained Move feature identity.")
             role_members: tuple[str, str] | None = None
-            if isinstance(command, SplitCommand) and command.role_outputs:
+            oriented_members: tuple[str, str] | None = None
+            if isinstance(command, SplitCommand) and (
+                command.role_outputs or command.keep is not Keep.BOTH
+            ):
                 if transition.feature in features:
                     raise invalid_response("Repeated partition feature identity.")
-                role_members = split_role_members(command, transition)
+                assert isinstance(split_plane, (Plane, ConstructionPlaneIR))
+                oriented_members = observe_split_roles(
+                    command,
+                    transition,
+                    split_plane,
+                    {
+                        body: native_payload(
+                            session.call(
+                                "execute",
+                                {"command": "model.faces", "params": {"body": body}},
+                            )
+                        )
+                        for body in transition.identities
+                    },
+                )
+                if command.role_outputs:
+                    role_members = split_role_members(
+                        command, transition, oriented_members
+                    )
             retention_feature = None
             if isinstance(command, SplitCommand) and command.keep is not Keep.BOTH:
-                assert fixed_owner_after is not None
-                if transition.feature in features:
-                    raise invalid_response("Repeated partition feature identity.")
-                _, discarded = split_retention_members(command, transition)
+                assert fixed_owner_after is not None and oriented_members is not None
+                _, discarded = split_retention_members(
+                    command, transition, oriented_members
+                )
                 removed = self._context.execute(RemoveCommand(discarded))
                 after = native_payload(
                     session.call("execute", {"command": "component.list", "params": {}})
@@ -460,6 +483,7 @@ class SolidExecutor:
                     command,
                     transition,
                     removed,
+                    roles=oriented_members,
                     owner=0 if native_owner is None else native_owner,
                     live=live,
                     completed=self._context.completed_body_names,

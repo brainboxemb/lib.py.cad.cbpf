@@ -87,3 +87,9 @@ plane moves across the stock center and rotates by 180 degrees, including
 save/reopen. Keep every existing assertion and tolerance. Do not duplicate
 a partition to emulate its two authored outputs. Choose an implementation
 only after the diagnostic establishes the behavior of the available commands.
+
+## Split compatibility repair
+
+SolidCraft PR 40156 changes the initial name assignment of a two-piece split to the largest piece. Focused runs 53120021052 and 53120359534 show that the default assignment follows the original oriented side after a 180-degree plane edit, even when the largest piece changes. A fixed keep_name_at point does not follow the orientation. One-sided trim choices pass, but cannot provide two independent outputs of one split.
+
+Keep the original single split, exact owner checks, one removal for retention, and shared Move implementation. Determine the initial positive and negative identities from the face pick points of only the two verified pieces, relative to the original owner-local plane. Reject missing, crossed or ambiguous observations. The engine retains the orientation for subsequent edits; no geometry lookup during replay, no duplicate split and no change to the public API or geometric acceptance criteria. The old assumption about which display name belongs to the positive side is replaced by the observed SolidCraft 0.77 rule. Preserve the existing geometry, feature and recovery assertions.

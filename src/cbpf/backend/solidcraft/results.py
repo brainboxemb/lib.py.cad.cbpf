@@ -36,8 +36,11 @@ from cbpf.backend.solidcraft.commands.sheet_metal import (
 )
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
 from cbpf.backend.solidcraft.commands.split import SplitCommand
+from cbpf.ir.construction_plane import ConstructionPlaneIR
+from cbpf.ir.scalar import scalar_value
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Keep
+from cbpf.shared.geometry import Keep, Plane
+from cbpf.shared.geometry.plane import standard_frame
 
 
 @dataclass(frozen=True)
@@ -563,24 +566,24 @@ def observe_fixed_owner(
 
 
 def split_retention_members(
-    command: SplitCommand, split: ValidatedTransition
+    command: SplitCommand, split: ValidatedTransition, roles: tuple[str, str]
 ) -> tuple[str, str]:
     """Bind retained and discarded sides only in the proven two-piece scope."""
     if command.keep not in (Keep.POSITIVE, Keep.NEGATIVE) or command.role_outputs:
         raise _invalid("Invalid two-piece retention transition.")
-    positive, negative = _oriented_partition_members(command, split)
+    positive, negative = _oriented_partition_members(command, split, roles)
     return (
         (positive, negative) if command.keep is Keep.POSITIVE else (negative, positive)
     )
 
 
 def split_role_members(
-    command: SplitCommand, split: ValidatedTransition
+    command: SplitCommand, split: ValidatedTransition, roles: tuple[str, str]
 ) -> tuple[str, str]:
     """Bind the positive and negative roles of an explicitly demanded partition."""
     if not command.role_outputs or command.keep is not Keep.BOTH:
         raise _invalid("Expected both explicit Split roles.")
-    return _oriented_partition_members(command, split)
+    return _oriented_partition_members(command, split, roles)
 
 
 def validate_split_retention(
@@ -588,6 +591,7 @@ def validate_split_retention(
     split: ValidatedTransition,
     response: dict[str, Any],
     *,
+    roles: tuple[str, str],
     owner: int,
     live: Set[str],
     completed: Set[str],
@@ -595,7 +599,7 @@ def validate_split_retention(
     after: dict[str, Any],
 ) -> tuple[ValidatedTransition, int]:
     """Validate managed removal and return only the final retained transition."""
-    retained, discarded = split_retention_members(command, split)
+    retained, discarded = split_retention_members(command, split, roles)
     intermediate = (live - set(split.consumed)) | set(split.identities)
     inventory = observe_fixed_owner(before, owner, intermediate, completed)
     observed = normalize_response(response)
@@ -701,20 +705,77 @@ def _managed_transform_transition(
     return ValidatedTransition((target,), (target,), identity, None)
 
 
-def _oriented_partition_members(
-    command: SplitCommand, split: ValidatedTransition
+def observe_split_roles(
+    command: SplitCommand,
+    split: ValidatedTransition,
+    plane: Plane | ConstructionPlaneIR,
+    observations: dict[str, dict[str, Any]],
 ) -> tuple[str, str]:
-    """Require the original positive and unique additional negative body."""
+    """Identify both sides from the actual pieces before binding continuations.
+
+    SolidCraft 0.77 retains the initial largest piece's name, not necessarily
+    the positive side. Its two-piece split preserves that oriented assignment
+    during subsequent plane edits. Inspect only the two validated outputs.
+    """
+    if set(observations) != set(split.identities):
+        raise _invalid("Missing partition side observations.")
+    if isinstance(plane, Plane):
+        origin = (0.0, 0.0, 0.0)
+        normal = standard_frame(plane).z
+    else:
+        origin = tuple(scalar_value(value) for value in plane.origin)
+        normal = plane.basis().z
+
+    sides: dict[int, str] = {}
+    for body, response in observations.items():
+        faces = response.get("faces")
+        if response.get("body") != body or not isinstance(faces, list) or not faces:
+            raise _invalid("Invalid partition face observation.")
+        signs: set[int] = set()
+        for face in faces:
+            point = face.get("point") if isinstance(face, dict) else None
+            if (
+                not isinstance(point, list)
+                or len(point) != 3
+                or any(
+                    type(value) not in (int, float) or not math.isfinite(value)
+                    for value in point
+                )
+            ):
+                raise _invalid("Invalid partition face point.")
+            distance = sum(
+                (value - start) * axis
+                for value, start, axis in zip(point, origin, normal, strict=True)
+            )
+            # Ignore points on the section plane; never choose by name or size.
+            if abs(distance) > 1e-7:
+                signs.add(1 if distance > 0 else -1)
+        if len(signs) != 1:
+            raise _invalid("Ambiguous partition side.")
+        (side,) = signs
+        if side in sides:
+            raise _invalid("Repeated partition side.")
+        sides[side] = body
+    if set(sides) != {-1, 1}:
+        raise _invalid("Missing positive or negative partition side.")
+    return _oriented_partition_members(command, split, (sides[1], sides[-1]))
+
+
+def _oriented_partition_members(
+    command: SplitCommand, split: ValidatedTransition, roles: tuple[str, str]
+) -> tuple[str, str]:
+    """Require two distinct observed identities with an exact side assignment."""
     if (
         len(split.identities) != 2
         or split.identities[0] != command.body_name
         or len(set(split.identities)) != 2
         or split.consumed != (command.body_name,)
         or split.feature is None
+        or len(roles) != 2
+        or set(roles) != set(split.identities)
     ):
         raise _invalid("Invalid two-piece oriented partition transition.")
-    positive, negative = split.identities
-    return positive, negative
+    return roles
 
 
 def _split_transition(
