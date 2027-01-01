@@ -5,6 +5,14 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
+## Active S0192 — Complete join/cut feature mirror
+
+[CR 0475](../dhf/changes/0475-s192-join-cut-mirror.md), #475.
+The exact clevis feature group passes a direct SolidCraft probe on 0.79.
+Remove the remaining receiver-history/consuming-span restriction for the
+measured complete group; keep the API and independent model checks.
+Drawing ISO 7200 selection (#1197) remains a separate change.
+
 ## Accepted S0191 — Assembly compatibility
 
 [CR 0474](../dhf/changes/0474-s191-assembly-effects.md), issue #1191.

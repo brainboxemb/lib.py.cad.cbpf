@@ -1,5 +1,7 @@
 schema: 1
-branch: issue/1191-step0191-assembly-effects
-steps: [step0191]
-layers: [static, unit, docs, integration, backend]
+branch: issue/475-step0192-join-cut-mirror
+steps: [step0192]
+layers: [backend]
+library_tests:
+  - integration/backend/solidcraft/test_adapter_feature_spans.py
 run_strategy: continue-on-error
