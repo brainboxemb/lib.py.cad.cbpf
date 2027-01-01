@@ -34,25 +34,6 @@ class ExecutionContext:
         self.plane_owner: int | None = None
         self._planes: dict[tuple[int | None, PlaneFrameKey], int] = {}
 
-    def observes_completed_rebuilds(self) -> bool:
-        """Use the reporting correction for affected SolidCraft runtime versions.
-
-        The observed regressions start at 0.74. Preserve the earlier wire
-        contract for known older servers; an embedded or unknown version
-        must supply the same independent observations before reconciliation.
-        """
-        if not isinstance(self.session, SolidCraftSession):
-            return True
-        version = self.session.server_version
-        if version is None:
-            return True
-        fields = version.split(".")
-        return not (
-            len(fields) == 3
-            and all(field.isascii() and field.isdecimal() for field in fields)
-            and tuple(int(field) for field in fields) < (0, 74, 0)
-        )
-
     def execute(self, command: Command) -> dict[str, Any]:
         """Record one typed mutation before its native request."""
         self.record(command)

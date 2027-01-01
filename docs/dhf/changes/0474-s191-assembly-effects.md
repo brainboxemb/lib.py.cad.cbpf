@@ -96,3 +96,29 @@ The unchanged catalog models passed full verification on production-code
 candidate 785566ab4b68a83b58d277e571eec69837e2a333 in run 53133688264:
 three shelf parameter edits and reopens, and five Simple MFT model-specific
 assembly edits. Complete S0191 verification remains required.
+
+
+## Superseding decision — SolidCraft 0.79.0
+
+The exact main-built Docker v0.3.21 candidate was tested with accepted S0190,
+without the correction above. Catalog run 53137332011 reproduces both original
+errors. The new timeline.inspect effects (upstream #33876) agree with the
+previous measured feature histories: pattern 114 changes only Body22; sheet
+base 28 creates only Body2. The creating command replies still report the
+same extra earlier bodies. Reported upstream as SolidCraft #46242.
+
+Replace the earlier pre/post measurement and history reconciliation with a
+read of the exact evaluated feature only when the two known operations report
+completed bodies changed. Verify its identity, name, component, evaluated
+status, full creation/removal lists and local changes. Permit only omissions
+from the changed list of already completed foreign bodies. Verify the complete
+body inventory and observed local ownership, then use the existing strict
+transition checks. No change to session initialization, no version-specific
+wire adapter, no additional queries on successful ordinary operations, no
+inferred geometry equivalence from matching volume or bounds. Missing or
+contradictory timeline data fails closed. Retain the prior 0.77 solution and
+its evidence in Git history, but do not merge it.
+
+The intended runtime for S0191 is now SolidCraft 0.79.0. Test the production
+code candidate in the catalog before accepting the released runtime pin and
+running the full library and catalog checks.
