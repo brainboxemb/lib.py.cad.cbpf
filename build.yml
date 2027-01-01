@@ -1,7 +1,5 @@
 schema: 1
 branch: issue/475-step0192-join-cut-mirror
 steps: [step0192]
-layers: [backend]
-library_tests:
-  - integration/backend/solidcraft/test_adapter_feature_spans.py
+layers: [static, unit, docs, integration, backend]
 run_strategy: continue-on-error
