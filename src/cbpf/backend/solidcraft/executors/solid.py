@@ -46,6 +46,7 @@ from cbpf.backend.solidcraft.results import (
     feature_identity,
     has_direct_pattern_feature_result,
     observe_fixed_owner,
+    observe_split_roles,
     requires_owner_observation,
     split_retention_members,
     split_role_members,
@@ -60,9 +61,11 @@ from cbpf.ir.component import ComponentIR
 from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.model import ModelIR
+from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import Face
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep, Plane
+from cbpf.shared.geometry.plane import standard_frame
 
 
 class SolidExecutor:
@@ -117,6 +120,7 @@ class SolidExecutor:
                 execution.operand, execution.operands, execution.fixed_operands
             )
             live = execution.live
+            split_plane = command.plane if isinstance(command, SplitCommand) else None
             if isinstance(
                 command, (MirrorCommand, FeatureMirrorCommand, SplitCommand)
             ) and isinstance(command.plane, ConstructionPlaneIR):
@@ -442,16 +446,45 @@ class SolidExecutor:
             if retained_move and transition.feature in features:
                 raise invalid_response("Repeated retained Move feature identity.")
             role_members: tuple[str, str] | None = None
-            if isinstance(command, SplitCommand) and command.role_outputs:
+            oriented_members: tuple[str, str] | None = None
+            if isinstance(command, SplitCommand) and (
+                command.role_outputs or command.keep is not Keep.BOTH
+            ):
                 if transition.feature in features:
                     raise invalid_response("Repeated partition feature identity.")
-                role_members = split_role_members(command, transition)
+                assert isinstance(split_plane, (Plane, ConstructionPlaneIR))
+                if isinstance(split_plane, Plane):
+                    origin = (0.0, 0.0, 0.0)
+                    normal = standard_frame(split_plane).z
+                else:
+                    x, y, z = (scalar_value(value) for value in split_plane.origin)
+                    origin = (x, y, z)
+                    normal = split_plane.basis().z
+                oriented_members = observe_split_roles(
+                    command,
+                    transition,
+                    origin,
+                    normal,
+                    {
+                        body: native_payload(
+                            session.call(
+                                "execute",
+                                {"command": "model.faces", "params": {"body": body}},
+                            )
+                        )
+                        for body in transition.identities
+                    },
+                )
+                if command.role_outputs:
+                    role_members = split_role_members(
+                        command, transition, oriented_members
+                    )
             retention_feature = None
             if isinstance(command, SplitCommand) and command.keep is not Keep.BOTH:
-                assert fixed_owner_after is not None
-                if transition.feature in features:
-                    raise invalid_response("Repeated partition feature identity.")
-                _, discarded = split_retention_members(command, transition)
+                assert fixed_owner_after is not None and oriented_members is not None
+                _, discarded = split_retention_members(
+                    command, transition, oriented_members
+                )
                 removed = self._context.execute(RemoveCommand(discarded))
                 after = native_payload(
                     session.call("execute", {"command": "component.list", "params": {}})
@@ -460,6 +493,7 @@ class SolidExecutor:
                     command,
                     transition,
                     removed,
+                    roles=oriented_members,
                     owner=0 if native_owner is None else native_owner,
                     live=live,
                     completed=self._context.completed_body_names,

@@ -39,8 +39,13 @@ def test_retention_effect(keep):
     """
     command = SplitCommand(Plane.YZ, "Stock", keep)
     split = ValidatedTransition(("Stock", "New"), ("Stock",), 42, None)
-    retained, discarded = split_retention_members(command, split)
-    assert retained == ("Stock" if keep is Keep.POSITIVE else "New")
+    roles = ("Stock", "New")
+    reverse = ("New", "Stock")
+    assert split_retention_members(command, split, reverse) == (
+        reverse if keep is Keep.POSITIVE else roles
+    )
+    retained, discarded = split_retention_members(command, split, roles)
+    assert retained == roles[0 if keep is Keep.POSITIVE else 1]
     before = {"components": [{"id": 0, "bodies": ["Stock", "New", "Witness"]}]}
     after = {"components": [{"id": 0, "bodies": [retained, "Witness"]}]}
     response = {
@@ -56,6 +61,7 @@ def test_retention_effect(keep):
             command,
             split,
             reply,
+            roles=roles,
             owner=0,
             live={"Stock", "Witness"},
             completed=set(),
@@ -83,6 +89,7 @@ def test_retention_effect(keep):
         split_retention_members(
             command,
             ValidatedTransition(("Stock", "New", "Extra"), ("Stock",), 42, None),
+            roles,
         )
 
 

@@ -96,7 +96,7 @@ def test_retain_oriented_convex_side(
         result = backend.execute(model)
         assert len(result.created_bodies) == 2
         (kept,) = set(result.created_bodies) - {"Sentinel"}
-        assert (kept == "Stock") is (side > 0)
+        assert (kept == "Stock") is (side < 0)
         partition, removal = result.created_features[-2:]
         partition_name = native_query(
             backend, "timeline.inspect", {"feature": partition}
@@ -110,7 +110,7 @@ def test_retain_oriented_convex_side(
         assert split["params"]["body"] == "Stock"
         (discarded,) = remove["params"]["bodies"]
         assert discarded != kept
-        assert (discarded == "Stock") is (side < 0)
+        assert (discarded == "Stock") is (side > 0)
         verify(backend)
         backend.save(design)
     with native_session(
@@ -389,7 +389,7 @@ def test_move_retained_convex_side(side, native_case, native_session, native_que
     with native_session(output, command, role="build") as backend:
         result = backend.execute(model)
         (kept,) = set(result.created_bodies) - {"Sentinel"}
-        assert (kept == "Stock") is (side > 0)
+        assert (kept == "Stock") is (side < 0)
         partition, removal, first_move, second_move = result.created_features[-4:]
         feature_ids = (partition, removal, first_move, second_move)
         assert all(type(identity) is int for identity in feature_ids)

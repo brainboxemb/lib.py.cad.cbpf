@@ -261,6 +261,24 @@ retain the detailed feature history and limitations.
   executable examples remain separate.
 - Current API reference and Stable milestone history through S0185.
 
+## [Step 0189] - 2027-01-01
+
+### Runtime compatibility
+
+- **Changed:** Update the SolidCraft runtime to 0.77.0, using Docker
+  v0.3.20. Existing Python modeling signatures and neutral IR remain
+  unchanged.
+- **Fixed:** For supported two-piece convex Split operations, determine
+  the positive and negative pieces from their positions relative to
+  the cutting plane. SolidCraft 0.77.0 initially assigns the original
+  body name to the largest piece, which need not be the positive side.
+  Explicit side selection, independent relative moves and subsequent
+  saved parameter edits retain their intended orientation.
+
+The existing scope restrictions and geometric tolerances are unchanged.
+No model-source migration is intended. Compatibility with older
+SolidCraft saved-file formats is not established.
+
 ## [Step 0188] - 2026-12-27
 
 ### Runtime compatibility
