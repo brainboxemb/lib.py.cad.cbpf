@@ -627,7 +627,10 @@ def test_applied_span_requires_exact_bound_target(
     }
     context.step.side_effect = steps.__getitem__
     assert (
-        has_applied_feature_targets(context, (1, 3), consuming_index=consuming_index)
+        has_applied_feature_targets(
+            context, (1, 3),
+            consuming_indices=() if consuming_index is None else (consuming_index,),
+        )
         is expected
     )
 
@@ -702,3 +705,46 @@ def test_literal_moved_cylinder_keeps_applied_pattern_span(group):
     assert plan[-1].command.feature_sources == ((1, 2) if group else (1,))
     assert joined.geometry.right is tool
     assert tool.geometry.source is seed
+
+
+@pytest.mark.parametrize("refs, plane, accepted", [
+    ((2, 1, 0), Plane.YZ, True),
+    ((2, 0), Plane.YZ, False),
+    ((2, 1, 0), Plane.XZ, False),
+])
+def test_complete_offset_join_cut_mirror_plan(refs, plane, accepted):
+    """Given: Two applied offset extrusions and a subsequent through cut.
+    When: Mirror the complete chain, omit a member or change the mirror plane.
+    Then: Admit only the measured consecutive operation group.
+    """
+    base = Shape3DIR(BoxIR(60, 30, 8), name="Plate")
+    first = Shape3DIR(ExtrudeIR(
+        SketchIR("First", Plane.XY, (Rectangle2DIR(8, 10, (10, 0)),)),
+        8, start_offset=2,
+    ))
+    raised = Shape3DIR(BooleanIR(base, first, "join"))
+    second = Shape3DIR(ExtrudeIR(
+        SketchIR("Second", Plane.XY, (Rectangle2DIR(8, 10, (10, 0)),)),
+        7, start_offset=9,
+    ))
+    extended = Shape3DIR(BooleanIR(raised, second, "join"))
+    tool = Shape3DIR(ExtrudeIR(
+        SketchIR("Bore", Plane.XY, (Circle2DIR(4, (10, 0)),)),
+        22, start_offset=-5,
+    ))
+    cut = Shape3DIR(BooleanIR(extended, tool, "cut"))
+    root = Shape3DIR(FeatureMirrorIR(cut, plane, refs))
+    if not accepted:
+        with pytest.raises(ForgeError, match="Feature mirror requires"):
+            ShapeTranslator().translate_shape(root)
+        return
+    plan = ShapeTranslator().translate_shape(root)
+    indices = tuple(i for i, step in enumerate(plan)
+                    if isinstance(step.command, CombineCommand))
+    assert len(indices) == 3
+    assert tuple(plan[i].command.operation for i in indices) == ("join", "join", "cut")
+    assert all(plan[i].tool is not None and plan[i].pattern_source for i in indices)
+    assert tuple(plan[i].target for i in indices[1:]) == indices[:-1]
+    assert isinstance(plan[-1].command, FeatureMirrorCommand)
+    assert plan[-1].command.feature_sources == indices
+    assert plan[-1].target == indices[-1]

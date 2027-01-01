@@ -11,7 +11,14 @@ from cbpf.ir.parameter import ParameterIR
 from cbpf.ir.primitives3d import CylinderIR
 from cbpf.ir.scalar import LiteralIR
 from cbpf.ir.shape import BodyPatternIR, BooleanIR, EdgeModifierIR, FeatureMirrorIR
-from cbpf.ir.sketch import LineSegmentIR, PathIR, PathVertexIR, Rectangle2DIR, SketchIR
+from cbpf.ir.sketch import (
+    Circle2DIR,
+    LineSegmentIR,
+    PathIR,
+    PathVertexIR,
+    Rectangle2DIR,
+    SketchIR,
+)
 from cbpf.shared.geometry import Edges, Plane
 
 
@@ -564,3 +571,86 @@ def test_consuming_extrusion_cut_and_its_row_mirror(
             )
             assert edit["errors"] == []
             verify(backend, spacing)
+
+
+@pytest.mark.verifies(
+    "VER-SOLPAT-ADDITIVE-GROUP-GEOMETRY", id="TEST-SOLPAT-CONSUMING-JOIN-CUT-MIRROR"
+)
+def test_complete_offset_join_cut_mirror_geometry(native_case, native_session, native_query):
+    """Given: A plate, two joined offset extrusions and a through cut.
+    When: Mirror the entire group and edit the saved bore diameter.
+    Then: Both stepped posts and both bores remain on one body.
+    """
+    output, command = native_case("complete_join_cut_mirror")
+    diameter = ParameterIR("diameter_mm", LiteralIR(4), "mm")
+    plate = Shape3DIR(BoxIR(60, 30, 8), name="Plate")
+    first = Shape3DIR(ExtrudeIR(
+        SketchIR("First", Plane.XY, (Rectangle2DIR(8, 10, (10, 0)),)),
+        8, start_offset=2,
+    ))
+    raised = Shape3DIR(BooleanIR(plate, first, "join"))
+    second = Shape3DIR(ExtrudeIR(
+        SketchIR("Second", Plane.XY, (Rectangle2DIR(8, 10, (10, 0)),)),
+        7, start_offset=9,
+    ))
+    extended = Shape3DIR(BooleanIR(raised, second, "join"))
+    tool = Shape3DIR(ExtrudeIR(
+        SketchIR("Bore", Plane.XY, (Circle2DIR(diameter, (10, 0)),)),
+        22, start_offset=-5,
+    ))
+    cut = Shape3DIR(BooleanIR(extended, tool, "cut"))
+    root = Shape3DIR(FeatureMirrorIR(cut, Plane.YZ, (2, 1, 0)), name="Plate")
+    design = output / "model.sc"
+
+    def verify(backend, d):
+        (body,) = backend.measure()
+        assert body.name == "Plate" and body.closed
+        assert body.minimum == pytest.approx((-30, -15, -4), abs=1e-6)
+        assert body.maximum == pytest.approx((30, 15, 16), abs=1e-6)
+        assert body.volume_mm3 == pytest.approx(
+            60 * 30 * 8 + 2 * 8 * 10 * 12 - 2 * math.pi * (d / 2) ** 2 * 20,
+            abs=1e-4, rel=0,
+        )
+        faces = native_query(backend, "model.faces", {"body": "Plate"})["faces"]
+        bores = [face for face in faces if face.get("cylinder")]
+        assert len(bores) == 2
+        assert all(face["cylinder"]["radius"] == pytest.approx(d / 2) for face in bores)
+        assert {
+            tuple(round(v, 6) for v in face["cylinder"]["origin"][:2])
+            for face in bores
+        } == {(-10, 0), (10, 0)}
+
+    with native_session(output, command, role="build") as backend:
+        assert backend.execute(ModelIR((root,))).created_bodies == ("Plate",)
+        commands = [c.to_dict() for c in backend.last_commands]
+        combines = [c for c in commands if c["command"] == "solid.combine"]
+        assert [c["params"]["operation"] for c in combines] == ["join", "join", "cut"]
+        (mirror,) = [c for c in commands if c["command"] == "solid.mirror"]
+        requests = [
+            row["request"] for row in backend.trace
+            if row.get("request", {}).get("params", {}).get("arguments", {}).get("command")
+            == "solid.combine"
+        ]
+        names = []
+        for request in requests:
+            (response,) = [
+                row["response"] for row in backend.trace
+                if row.get("response", {}).get("id") == request["id"]
+            ]
+            identity = backend._payload(response["result"])["feature"]
+            names.append(native_query(backend, "timeline.inspect", {"feature": identity})["name"])
+        assert mirror["params"] == {"features": names, "plane": "YZ"}
+        verify(backend, 4)
+        backend.save(design)
+    with native_session(output, command, "reopen-session.json", role="verify") as backend:
+        native_query(backend, "doc.open", {"path": str(design)})
+        verify(backend, 4)
+        for d in (5, 4):
+            edit = native_query(
+                backend, "parameters.change", {"name": "diameter_mm", "expression": d}
+            )
+            assert edit["errors"] == []
+            verify(backend, d)
+            backend.save(design)
+            native_query(backend, "doc.open", {"path": str(design)})
+            verify(backend, d)
