@@ -8,9 +8,12 @@ Inspect live GitHub issues, PRs and accepted evidence before acting.
 ## Active S0191 — Assembly compatibility
 
 [CR 0474](../dhf/changes/0474-s191-assembly-effects.md), issue #1191.
-Investigate and correct the two actual catalog assembly regressions before
-Sketch Offset. Preserve S0190 and the existing public modeling behavior.
-The clevis group mirror and Star Knob drawing failures are separate work.
+The simplified assembly correction passed full verification on the exact
+0.79 main-built image and both original catalog assemblies. Pin Docker
+v0.3.21 with its verified tagged-image digest and complete the full
+candidate, permanent and archive checks. Preserve S0190 and the existing
+public modeling behavior. Drawing ISO 7200 selection (#1197) and the clevis
+group mirror (#475) remain separate work before complete catalog adoption.
 
 ## Accepted S0190 — Sweep, Pipe and Coil
 
