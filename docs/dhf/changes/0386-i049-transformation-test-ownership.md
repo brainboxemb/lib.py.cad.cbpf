@@ -17,3 +17,9 @@ The two flat test modules combine public mirror intent, scripted response reject
 ## Qualification checkpoint
 
 Draft 48514975266 passed the source feedback and independent build, verification and Pages jobs. Ready 48519909381 passed on the original base `88dc767a`, but DEV advanced to `e050b5d5` through the independent reader parity PR #869. Its ten changed files do not overlap this package. The prior Ready result cannot authorize integration on the new base. Synchronize only the issue branch and repeat exact-tree qualification; retain the previously observed result as historical feedback.
+
+## Acceptance evidence
+
+PR #875 integrated at `003e37e3`. The [permanent manifest](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/a89050a0b0930f0a0659767c3c6d30a236ca9d9f/current/step0136/manifest.json) belongs to DEV `003e37e3`. Ready 48520710635, permanent 48521419303 and Extended 48522173841 passed. Permanent reuse was declined on runner identity mismatch; the fresh run took 193.769 s, including 121.570 s SolidCraft, with 770 CLI launches. The earlier Ready 48519909381 became stale after #869. All eight JUnit sets match the accepted reader baseline `f1ef8b6a` (itself identical in cases and outcomes to I048), after six within-unit and seventeen unit-to-integration mappings: 1,544 unit, 324 integration, 2,934 total. All 360 logical tests, 826 linked outcomes, 253 diagnostic outcomes, model selection, 26 composition records and runtime identities match after the explicit path and composition source SHA normalization.
+
+Inventory: 717 documented and 353 legacy-pending functions in 95 files. Five mirror VER owners follow the moved tests; IDs and criteria are retained. The 120 s target is not met. No product, gate, archive or CAD scope changes.
