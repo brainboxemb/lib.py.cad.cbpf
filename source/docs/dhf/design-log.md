@@ -1,3 +1,14 @@
+# Step0193 — ISO 7200 drawing title block (Candidate)
+
+[CR 0476](changes/0476-s193-iso7200.md), #1197.
+Compared with [SCPF v0.30.9](https://github.com/brainboxemb/lib.py.cad.scpf/tree/v0.30.9),
+CBPF adds one supported style to the same drawing declaration signature.
+The previous choices retain their behavior. DrawingIR validates the style;
+the existing SolidCraft drawing adapter forwards it without a new path.
+No change to the model geometry, template default or export mechanism.
+The focused drawing test passed, including six persisted fields and PDF/PNG.
+Full and permanent verification and archive remain required.
+
 # Step0192 — Complete join/cut feature mirror (Candidate)
 
 [CR 0475](changes/0475-s192-join-cut-mirror.md), #475.

@@ -7,7 +7,7 @@ excludeSearch: true
 
 Define a technical drawing of a completed component or selected occurrence.
 
-Snapshot **step0192** · passed
+Snapshot **step0193** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -52,7 +52,7 @@ model.with_drawing(
 )
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/verification.json) · [Saved-edit trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/reopen-session.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/execution.json)
 
 ## Expected behavior
 
@@ -62,6 +62,7 @@ model.with_drawing(
 | {{< forge-anchor "spec-drawing-explicit" "Explicit creation and export" >}} | Execute geometry first. Create drawing sheets explicitly and export realized model and drawing results synchronously using one interface. Invalid or foreign results must be rejected. |
 | {{< forge-anchor "spec-drawing-associative" "Native associative dimensions" >}} | Standard drawing views, notes, metadata and dimensions are native sheet records. Saved geometry edits update native dimensions without reexecuting Python model source. |
 | {{< forge-anchor "spec-drawing-tangent-edges" "Explicit tangent-edge presentation" >}} | Drawing-wide and individual view tangent-edge settings may explicitly show or hide smooth face transitions. Omitted values retain native template and view inheritance. Presentation does not change model geometry. |
+| {{< forge-anchor "spec-drawing-title-block" "Explicit title block style" >}} | Drawing declarations accept built-in, compact and iso-7200 title block styles. None retains the template setting. Unknown styles are rejected. Selecting a style preserves the supplied named text cells and does not change model geometry. |
 
 {{< forge-details "API definition — signatures, parameters and examples" >}}
 
@@ -69,9 +70,9 @@ model.with_drawing(
 
 ## API definition
 
-Snapshot: **step0192**
+Snapshot: **step0193**
 
-Qualified source: `0448a6f533ddb8c2750bd98ca1b0e667121e96b8`
+Qualified source: `3d95ca4464c562d75219dde6dac15ce894dfe9a3`
 
 Qualification: **passed**
 
@@ -83,7 +84,7 @@ Declare a drawing of the completed model. For a standalone component, omit targe
 
 **Sheet and views.** Specify the sheet template, sheet name and default paper-to-model scale. The default template is iso-a4-part. Automatic view placement uses gap_mm in paper millimeters, from 0 to 1000. Use views to provide settings for front, top, right or iso views. Tangent_edges sets the drawing-wide default. Linked views can inherit a parent view's setting; an explicit per-view setting overrides that inheritance.
 
-**Drawing information.** Supply supported properties such as project, part_number, revision, author, organization, description and license. Use title_block to provide text for named title block cells; select built-in or compact style, or retain the template style. Optional revision, notes and dimensions describe annotations and model measurements.
+**Drawing information.** Supply supported properties such as project, part_number, revision, author, organization, description and license. Use title_block to provide text for named title block cells; select built-in, compact or iso-7200, or retain the template style. Use iso-7200 when the drawing needs identification_number and document_status cells. Optional revision, notes and dimensions describe annotations and model measurements.
 
 **Creation and export.** This method records the drawing definition; it does not immediately create a sheet or change the reusable component geometry. Build the model first, then explicitly create its drawings using Forge.create_drawings(model). The drawing name identifies the drawing and determines its artifact filename.
 
@@ -119,7 +120,7 @@ model.with_drawing(
 | views | dict&#91;str, DrawingView&#93; &#124; None | — | None | Standard view names mapped to DrawingView settings.  |
 | properties | dict&#91;str, str&#93; &#124; None | — | None | Drawing properties, such as project, part_number, revision or author.  |
 | title_block | dict&#91;str, str &#124; None&#93; &#124; None | — | None | Title block cells mapped to text or None.  |
-| title_block_style | str &#124; None | — | None | Title block style: built-in, compact or None for the template setting.  |
+| title_block_style | str &#124; None | — | None | Title block style: built-in, compact, iso-7200 or None for the template setting.  |
 | revision | DrawingRevision &#124; None | — | None | Optional DrawingRevision value.  |
 | notes | Iterable&#91;DrawingNote&#93; &#124; None | — | None | DrawingNote values to place on the sheet.  |
 | dimensions | Iterable&#91;DrawingDimension&#93; &#124; None | — | None | DrawingDimension values identifying measurements on the model.  |
@@ -178,11 +179,11 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/component_context/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/component_context/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/component_context/verification.json)
-- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/stub_component_context/execution.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/api-examples/components.with-drawing/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/component_context/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/component_context/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/component_context/verification.json)
+- [Stub Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/stub_component_context/execution.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/components.with-drawing/1.json)
 
 #### DrawingView {#components-drawing-view}
 
@@ -270,10 +271,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/api-examples/components.drawing-view/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/components.drawing-view/1.json)
 
 #### DrawingNote {#components-drawing-note}
 
@@ -358,10 +359,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/api-examples/components.drawing-note/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/components.drawing-note/1.json)
 
 #### DrawingRevision {#components-drawing-revision}
 
@@ -446,10 +447,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/api-examples/components.drawing-revision/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/components.drawing-revision/1.json)
 
 #### DrawingDimension {#components-drawing-dimension}
 
@@ -546,10 +547,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/api-examples/components.drawing-dimension/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/components.drawing-dimension/1.json)
 
 #### linear {#components-drawing-linear}
 
@@ -643,10 +644,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/api-examples/components.drawing-linear/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/components.drawing-linear/1.json)
 
 #### faces {#components-drawing-faces}
 
@@ -740,10 +741,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/api-examples/components.drawing-faces/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/components.drawing-faces/1.json)
 
 #### radial {#components-drawing-radial}
 
@@ -834,10 +835,10 @@ model.with_drawing(
 | SolidCraft | not verified |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/examples/technical_drawing/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/api-examples/components.drawing-radial/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/examples/technical_drawing/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/api-examples/components.drawing-radial/1.json)
 
 
 {{< /forge-details >}}
@@ -860,11 +861,11 @@ Realizes: [`SPEC-DRAWING-ASSOCIATIVE`](#spec-drawing-associative), [`SPEC-DRAWIN
 
 ## Verification evidence
 
-**4 verification obligations** · 4 functional specifications · 2 backend specifications
+**4 verification obligations** · 5 functional specifications · 2 backend specifications
 
-Snapshot: **step0192** · Qualification: **passed**
+Snapshot: **step0193** · Qualification: **passed**
 
-Qualified source: `0448a6f533ddb8c2750bd98ca1b0e667121e96b8`
+Qualified source: `3d95ca4464c562d75219dde6dac15ce894dfe9a3`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -886,15 +887,15 @@ Verifies: [`SPEC-DRAWING-FINAL-TARGET`](#spec-drawing-final-target)
 
 Owner: integration.source
 
-Test: **[TEST-DRAWING-SOURCE-TARGET](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0448a6f533ddb8c2750bd98ca1b0e667121e96b8/tests/integration/source/test_drawing_source.py#L19)**
+Test: **[TEST-DRAWING-SOURCE-TARGET](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/source/test_drawing_source.py#L19)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/source/test_drawing_source.py::test_final_drawing_declaration | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/tests/integration.xml) |
+| tests/integration/source/test_drawing_source.py::test_final_drawing_declaration | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/tests/integration.xml) |
 
 {{< /forge-record >}}
 
-{{< forge-record "ver-drawing-sc-export" "Native drawing and model export" "SolidCraft native" "ok" "1 passed" >}}
+{{< forge-record "ver-drawing-sc-export" "Native drawing and model export" "SolidCraft native" "ok" "2 passed" >}}
 
 Execute neutral IR with two components and two drawing declarations.
 
@@ -913,11 +914,17 @@ Verifies: [`BKS-SC-DRAWING-OCCURRENCE`](#bks-sc-drawing-occurrence), [`SPEC-DRAW
 
 Owner: integration.backend.solidcraft
 
-Test: **[TEST-DRAWING-SC-EXPORT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0448a6f533ddb8c2750bd98ca1b0e667121e96b8/tests/integration/backend/solidcraft/test_adapter_drawing.py#L21)**
+Test: **[TEST-DRAWING-SC-EXPORT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/backend/solidcraft/test_adapter_drawing.py#L21)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/backend/solidcraft/test_adapter_drawing.py::test_native_drawing_and_export | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/backend/solidcraft/test_adapter_drawing.py::test_native_drawing_and_export | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
+
+Test: **[TEST-DRAWING-SC-ISO7200](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/backend/solidcraft/test_adapter_drawing.py#L218)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/backend/solidcraft/test_adapter_drawing.py::test_iso7200_title_block | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -935,11 +942,11 @@ Verifies: [`BKS-SC-DRAWING-DIMENSIONS`](#bks-sc-drawing-dimensions)
 
 Owner: integration.forge
 
-Test: **[TEST-DRAWING-SC-SAVED-DIMENSION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0448a6f533ddb8c2750bd98ca1b0e667121e96b8/tests/integration/forge/test_drawing_native.py#L14)**
+Test: **[TEST-DRAWING-SC-SAVED-DIMENSION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/forge/test_drawing_native.py#L14)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_drawing_native.py::test_public_drawing_saved_dimension | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_drawing_native.py::test_public_drawing_saved_dimension | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -960,11 +967,11 @@ Verifies: [`SPEC-DRAWING-TANGENT-EDGES`](#spec-drawing-tangent-edges)
 
 Owner: integration.forge
 
-Test: **[TEST-DRAWING-SC-TANGENT-EDGES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/0448a6f533ddb8c2750bd98ca1b0e667121e96b8/tests/integration/forge/test_drawing_native.py#L69)**
+Test: **[TEST-DRAWING-SC-TANGENT-EDGES](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/3d95ca4464c562d75219dde6dac15ce894dfe9a3/tests/integration/forge/test_drawing_native.py#L69)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_drawing_native.py::test_public_drawing_tangent_edges | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/17e27d4b124fc8025dca14523edf484faae9e218/step0192/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_drawing_native.py::test_public_drawing_tangent_edges | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/04ef484172e2e792cae5cd1aabe0b30042b08e60/step0193/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -976,6 +983,7 @@ Test: **[TEST-DRAWING-SC-TANGENT-EDGES](https://github.com/brainboxemb/lib.py.ca
 | [`SPEC-DRAWING-EXPLICIT`](#spec-drawing-explicit) | Explicit creation and export | — |
 | [`SPEC-DRAWING-ASSOCIATIVE`](#spec-drawing-associative) | Native associative dimensions | — |
 | [`SPEC-DRAWING-TANGENT-EDGES`](#spec-drawing-tangent-edges) | Explicit tangent-edge presentation | — |
+| [`SPEC-DRAWING-TITLE-BLOCK`](#spec-drawing-title-block) | Explicit title block style | — |
 | [`BKS-SC-DRAWING-OCCURRENCE`](#bks-sc-drawing-occurrence) | Observe drawing and occurrence identity | [`SPEC-DRAWING-FINAL-TARGET`](#spec-drawing-final-target), [`SPEC-DRAWING-EXPLICIT`](#spec-drawing-explicit) |
 | [`BKS-SC-DRAWING-DIMENSIONS`](#bks-sc-drawing-dimensions) | Preserve native sheet and dimensions | [`SPEC-DRAWING-ASSOCIATIVE`](#spec-drawing-associative), [`SPEC-DRAWING-EXPLICIT`](#spec-drawing-explicit) |
 
