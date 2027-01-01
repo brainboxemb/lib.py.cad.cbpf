@@ -14,7 +14,7 @@ usage:
           Rectangle2D(1, 1).move(x=10.5)
       model = section.coil(axis=Axis.Z, pitch=8, height=20)
 parameters:
-  - {name: axis, type: "Axis", kind: keyword-only, default: Axis.Z, description: Axis.Z is the supported helix axis.}
+  - {name: axis, type: "Axis", kind: keyword-only, default: Axis.Z, default_kind: symbol, description: Axis.Z is the supported helix axis.}
   - {name: pitch, type: "Scalar | None", kind: keyword-only, default: null, description: Axial rise per turn in mm.}
   - {name: height, type: "Scalar | None", kind: keyword-only, default: null, description: Total helix rise in mm excluding the axial extent of the section.}
   - {name: turns, type: "Scalar | None", kind: keyword-only, default: null, description: Positive number of revolutions. Fractions are allowed.}
