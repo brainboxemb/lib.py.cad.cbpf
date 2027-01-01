@@ -1,0 +1,26 @@
+id: features.coil
+name: Coil
+form: function
+summary: Wind round wire about Z.
+description: |
+  Supply exactly two of pitch, height and turns. Height equals pitch times turns. Three turns at 8 mm pitch give a 24 mm rise and a 26 mm overall height with 2 mm wire.
+usage:
+  - description: Wind round wire about Z.
+    code: |
+      from cbpf import Coil
+
+      model = Coil(d=40, section_d=2, pitch=8, turns=3)
+parameters:
+  - {name: d, type: "Scalar", kind: keyword-only, description: Helix centerline diameter in mm.}
+  - {name: section_d, type: "Scalar", kind: keyword-only, description: Circular wire diameter in mm.}
+  - {name: axis, type: "Axis", kind: keyword-only, default: Axis.Z, default_kind: symbol, description: Axis.Z is the supported helix axis.}
+  - {name: pitch, type: "Scalar | None", kind: keyword-only, default: null, description: Axial rise per turn in mm.}
+  - {name: height, type: "Scalar | None", kind: keyword-only, default: null, description: Total helix rise in mm excluding the axial extent of the section.}
+  - {name: turns, type: "Scalar | None", kind: keyword-only, default: null, description: Positive number of revolutions. Fractions are allowed.}
+  - {name: name, type: "str | None", kind: keyword-only, default: null, description: Optional body name.}
+returns: Shape3D
+return_description: One closed solid.
+examples:
+  - name: Wind round wire about Z
+    file: examples/profile_coil/model.py
+    expected_file: examples/profile_coil/expected-ir.yml

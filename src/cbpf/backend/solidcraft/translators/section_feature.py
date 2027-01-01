@@ -9,6 +9,10 @@ from cbpf.ir.sketch import SketchIR
 class SectionFeaturePlan(ABC):
     """Retain original section dependencies and bind observed sketch identities."""
 
+    def guide(self) -> SketchIR | None:
+        """Return a separate open guide when the operation needs one."""
+        return None
+
     @abstractmethod
     def sketch_dependencies(self) -> tuple[SketchIR, ...]:
         """Return the exact ordered closed sketch sections."""

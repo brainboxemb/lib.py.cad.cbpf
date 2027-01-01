@@ -1,0 +1,25 @@
+verifications:
+  - id: VER-PROFILE-PATH-REPLAY
+    verifies: [SPEC-PROFILE-PATH, BKS-SC-PROFILE-PATH, features.sweep, features.pipe, features.coil, features.section_coil]
+    owner: integration.forge
+    method: Save and reopen public solids and edit each independent quantity.
+    criteria:
+      - Check volume by section area and guide length or screw displacement, axial reach, feature identity, witness and recovery.
+  - id: VER-PROFILE-PATH-EXAMPLES
+    verifies: [SPEC-PROFILE-PATH, BKS-SC-PROFILE-PATH, features.sweep, features.pipe, features.coil, features.section_coil]
+    owner: integration.forge
+    method: Execute each documented model and save its evidence.
+    criteria:
+      - Exact neutral intent, closed volume and actual sketch count agree.
+  - id: VER-PROFILE-PATH-INTENT
+    verifies: [SPEC-PROFILE-PATH]
+    owner: unit.frontend
+    method: Check invalid authoring before consuming the section and guide.
+    criteria:
+      - Invalid dimensions and input pairs fail and only supplied quantities persist.
+  - id: VER-PROFILE-PATH-WIRE
+    verifies: [SPEC-PROFILE-PATH, BKS-SC-PROFILE-PATH]
+    owner: unit.backend
+    method: Bind known profile and guide identities without CAD execution.
+    criteria:
+      - Exact ordered curve references and supplied quantities, with no synthetic sections.

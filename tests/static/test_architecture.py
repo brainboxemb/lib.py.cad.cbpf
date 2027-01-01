@@ -7,6 +7,48 @@ SOURCE = Path(__file__).resolve().parents[2] / "src/cbpf"
 
 def test_layer_dependencies() -> None:
     allowed = {
+        "ir/profile_path.py": {
+            "cbpf.ir.coordinates",
+            "cbpf.ir.dimensions",
+            "cbpf.ir.operations.history",
+            "cbpf.ir.primitives2d.path",
+            "cbpf.ir.scalar",
+            "cbpf.ir.sketch",
+            "cbpf.shared.diagnostics",
+            "dataclasses",
+        },
+        "frontend/primitives3d/coil.py": {
+            "cbpf.frontend.operations.profile_path",
+            "cbpf.frontend.parameters",
+            "cbpf.frontend.shapes.shape3d",
+            "cbpf.shared.geometry.axis",
+        },
+        "frontend/operations/profile_path.py": {
+            "__future__",
+            "cbpf.frontend.authoring",
+            "cbpf.frontend.parameters",
+            "cbpf.frontend.shapes.shape3d",
+            "cbpf.frontend.sketches.sketch",
+            "cbpf.ir.coordinates",
+            "cbpf.ir.profile_path",
+            "cbpf.shared.diagnostics",
+            "cbpf.shared.geometry.axis",
+            "typing",
+        },
+        "backend/solidcraft/translators/profile_path.py": {
+            "cbpf.backend.solidcraft.commands.command",
+            "cbpf.backend.solidcraft.commands.profile_path",
+            "cbpf.backend.solidcraft.translators.parameters",
+            "cbpf.backend.solidcraft.translators.section_feature",
+            "cbpf.ir.profile_path",
+            "cbpf.ir.sketch",
+            "cbpf.shared.diagnostics",
+            "dataclasses",
+        },
+        "backend/solidcraft/commands/profile_path.py": {
+            "cbpf.backend.solidcraft.commands.command",
+            "dataclasses",
+        },
         "frontend/operations/pattern.py": {
             "cbpf.frontend.authoring",
             "cbpf.frontend.features.feature",
@@ -963,6 +1005,7 @@ def test_layer_dependencies() -> None:
             "cbpf.backend.solidcraft.commands.command",
         },
         "frontend/sketches/sketch.py": {
+            "cbpf.frontend.operations",
             "cbpf.frontend.operations.sheet_metal",
             "cbpf.frontend.operations.revolve",
             "__future__",
@@ -1098,6 +1141,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.shapes.shape2d",
         },
         "frontend/primitives3d/__init__.py": {
+            "cbpf.frontend.primitives3d.coil",
             "cbpf.frontend.primitives3d.tapered_box",
             "cbpf.frontend.primitives3d.tube",
             "cbpf.frontend.primitives3d.box",
@@ -1982,6 +2026,7 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "backend/solidcraft/executors/solid.py": {
+            "cbpf.backend.solidcraft.commands.profile_path",
             "cbpf.ir.scalar",
             "cbpf.shared.geometry.plane",
             "cbpf.backend.solidcraft.commands.move",
@@ -2275,6 +2320,8 @@ def test_layer_dependencies() -> None:
             "cbpf.ir.sketch",
         },
         "backend/solidcraft/translators/sketch_features.py": {
+            "cbpf.backend.solidcraft.translators.profile_path",
+            "cbpf.ir.profile_path",
             "typing",
             "cbpf.backend.solidcraft.translators.section_feature",
             "cbpf.ir.operations.history",

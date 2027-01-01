@@ -10,6 +10,7 @@ from cbpf.frontend.authoring import atomic_registration, register
 from cbpf.frontend.axis_line import AxisLine
 from cbpf.frontend.construction.path import PathBuilder
 from cbpf.frontend.construction.sketch import SketchBuilder, _scope_error, active_sketch
+from cbpf.frontend.operations import profile_path
 from cbpf.frontend.operations.extrusion import ExtentSide, extrude_sketch
 from cbpf.frontend.operations.pattern import (
     sketch_circular_pattern,
@@ -200,6 +201,59 @@ class Sketch:
             from_object=from_object,
             to_next=to_next,
         )
+
+    def sweep(
+        self, *, path: Sketch, scale: Scalar = 1, name: str | None = None
+    ) -> Shape3D:
+        """Carry a closed section along a straight or tangent guide.
+
+        Args:
+            path: Completed open guide sketch starting at the section.
+            scale: Ratio of end size to start size.
+            name: Optional body name.
+
+        Returns:
+            One swept solid.
+        """
+        return profile_path.sweep(self, path, scale, name)
+
+    def pipe(
+        self, *, d: Scalar, wall: Scalar | None = None, name: str | None = None
+    ) -> Shape3D:
+        """Carry a circular section along this open guide.
+
+        Args:
+            d: Outside diameter in mm.
+            wall: Inward thickness below half the diameter. Omit for solid stock.
+            name: Optional body name.
+
+        Returns:
+            One rod or hollow tube.
+        """
+        return profile_path.pipe(self, d, wall, name)
+
+    def coil(
+        self,
+        *,
+        axis: Axis = Axis.Z,
+        pitch: Scalar | None = None,
+        height: Scalar | None = None,
+        turns: Scalar | None = None,
+        name: str | None = None,
+    ) -> Shape3D:
+        """Wind this radial profile using exactly two of pitch, height and turns.
+
+        Args:
+            axis: Helix axis, currently Axis.Z.
+            pitch: Rise per turn in mm.
+            height: Helix rise in mm, excluding the section's axial span.
+            turns: Positive turn count, including fractions.
+            name: Optional body name.
+
+        Returns:
+            One helical solid with the original section.
+        """
+        return profile_path.coil(self, axis, pitch, height, turns, name)
 
     def revolve(
         self,

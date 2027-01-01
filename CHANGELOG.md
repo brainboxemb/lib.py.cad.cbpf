@@ -261,6 +261,27 @@ retain the detailed feature history and limitations.
   executable examples remain separate.
 - Current API reference and Stable milestone history through S0185.
 
+## [Step 0190] - 2027-01-01
+
+### Public API and behavior
+
+- **Added** `profile.sweep(path=guide, scale=1)` carries a closed
+  section along an open sketch. Use a straight line or a line with
+  a tangent arc. A scale of 2 doubles both dimensions at the end.
+- **Added** `guide.pipe(d=10)` makes a solid rod. Add `wall=2` for
+  a 6 mm bore with the same 10 mm outside diameter.
+- **Added** `Coil` winds circular wire and `section.coil` winds a
+  custom radial profile around Z. Choose two of `height`, `pitch` and
+  `turns`. Fractional turns are allowed. Height measures helix rise.
+  Existing models need no changes.
+
+```python
+from cbpf import Coil
+
+# The centerline rises 24 mm. The wire spans 26 mm in Z.
+spring = Coil(d=40, section_d=2, pitch=8, turns=3)
+```
+
 ## [Step 0189] - 2027-01-01
 
 ### Runtime compatibility
