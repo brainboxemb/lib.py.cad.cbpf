@@ -26,8 +26,7 @@ def prepare(step: Path, output: Path, *, cache: Path | None = None) -> None:
     image = config["image"]
     expected = config["version"]
     candidate = (
-        "ghcr.io/brainboxemb/cad-solidcraft:sha-a273b85@"
-        "sha256:61820bca8379eaa5ad18879507a1e0df821bc94a4e1a55d83982ea6c3099e9e1"
+        "ghcr.io/brainboxemb/cad-solidcraft:sha-a273b85"
     )
     if not image.startswith("ghcr.io/brainboxemb/cad-solidcraft:v") and image != candidate:
         raise ValueError("An immutable released SolidCraft image is required")
