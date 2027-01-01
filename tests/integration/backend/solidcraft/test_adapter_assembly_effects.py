@@ -25,6 +25,34 @@ def test_sheet_base_component_effects(native_case, native_session, native_query)
     _exercise_effects("sheet", native_case, native_session, native_query)
 
 
+@pytest.mark.verifies(
+    "VER-SOLPAT-GROUP-RECTANGULAR", id="TEST-ASSEMBLY-CUT-ROW-REBUILD"
+)
+@pytest.mark.parametrize("prior", ["rename", "material"])
+def test_cut_row_after_completed_definitions(
+    prior, native_case, native_session, native_query
+):
+    """Given: Earlier component bodies with renamed or assigned properties.
+    When: Apply a parameter-driven cut row in the next component.
+    Then: The earlier material and component histories stay unchanged.
+    """
+    _exercise_rebuild("pattern", prior, native_case, native_session, native_query)
+
+
+@pytest.mark.verifies(
+    "VER-SC-SHEET-COMPONENT-EDIT", id="TEST-ASSEMBLY-SHEET-BASE-REBUILD"
+)
+@pytest.mark.parametrize("prior", ["rename", "material"])
+def test_sheet_after_completed_definitions(
+    prior, native_case, native_session, native_query
+):
+    """Given: Earlier component bodies with renamed or assigned properties.
+    When: Create a sheet base after activating a different component.
+    Then: The earlier material and component histories stay unchanged.
+    """
+    _exercise_rebuild("sheet", prior, native_case, native_session, native_query)
+
+
 def _exercise_effects(kind, native_case, native_session, query):
     output, command = native_case(f"assembly_effects_{kind}")
     design = output / "model.sc"
@@ -235,3 +263,139 @@ def _verify(backend, query, owner, target, kind, offset, pitch, depth):
         assert body.maximum == pytest.approx((offset + 6, y + 4, 3), abs=1e-5)
     nodes = {node["id"]: node for node in query(backend, "component.list", {})["components"]}
     assert nodes[owner]["bodies"] == [target]
+
+
+def _exercise_rebuild(kind, prior, native_case, native_session, query):
+    output, command = native_case(f"assembly_rebuild_{kind}_{prior}")
+    with native_session(output, command, role="build") as backend:
+        query(
+            backend,
+            "parameters.add",
+            {"name": "pitch_mm", "expression": 20, "unit": "mm"},
+        )
+        root = query(
+            backend, "component.create",
+            {"name": "Fixture", "parent": 0, "grounded": False},
+        )["component"]
+        group = query(
+            backend, "component.create",
+            {"name": "Previous", "parent": root, "grounded": False},
+        )["component"]
+        if prior == "material":
+            query(
+                backend, "material.create",
+                {"name": "MDF", "density_g_cm3": 0.7, "color": "#C8A46A"},
+            )
+        previous = []
+        for index in range(2):
+            part = query(
+                backend, "component.create",
+                {"name": f"Witness part {index}", "parent": group},
+            )
+            if prior == "rename":
+                (solid,) = query(
+                    backend, "solid.cylinder",
+                    {"diameter": 8, "height": 5, "axis": "Y",
+                     "base": [100 + 20 * index, 0, 0], "body_name": "Cylinder"},
+                )["created_bodies"]
+                query(
+                    backend, "solid.cylinder",
+                    {"diameter": 4, "height": 7, "axis": "Y",
+                     "base": [100 + 20 * index, -1, 0], "operation": "cut",
+                     "targets": [solid]},
+                )
+                name = f"Witness{index}"
+                query(backend, "body.rename", {"body": solid, "name": name})
+            else:
+                (name,) = query(
+                    backend, "solid.box",
+                    {"length": 6, "width": 4, "height": 3,
+                     "corner": [100 + 20 * index, 0, 0], "body_name": "Box"},
+                )["created_bodies"]
+                query(
+                    backend, "material.assign", {"bodies": [name], "material": "MDF"}
+                )
+            previous.append((part["component"], name))
+            query(backend, "component.activate", {"component": group})
+        query(backend, "component.activate", {"component": root})
+        group = query(
+            backend, "component.create",
+            {"name": "Current", "parent": root, "grounded": False},
+        )["component"]
+        owner = query(
+            backend, "component.create", {"name": "Part", "parent": group}
+        )["component"]
+        if kind == "pattern":
+            query(
+                backend, "solid.box",
+                {"length": 60, "width": 40, "height": 5,
+                 "corner": [-30, -20, 0], "body_name": "Plate"},
+            )
+            sketch = query(
+                backend, "sketch.create",
+                {"name": "Groove", "plane": "XY", "offset": -1},
+            )["sketch"]
+            query(
+                backend, "sketch.rectangle.two_point",
+                {"p0": [-14, "-pitch_mm / 2 - 3 mm"],
+                 "p1": [-10, "-pitch_mm / 2 + 3 mm"]},
+            )
+            query(backend, "sketch.finish", {})
+            (tool,) = query(
+                backend, "solid.extrude",
+                {"sketch": sketch, "distance": 7, "operation": "new"},
+            )["created_bodies"]
+            cut = query(
+                backend, "solid.combine",
+                {"target": "Plate", "tools": [tool], "operation": "cut",
+                 "keep_tools": False},
+            )
+            arguments = {
+                "features": [cut["name"]], "dir1": [0, 1, 0],
+                "count1": 2, "spacing1": "pitch_mm", "alignment": "right",
+            }
+            operation = "solid.pattern.rectangular"
+        else:
+            query(
+                backend, "sheet.manage_rules",
+                {"name": "Rail rule", "thickness": 2, "bend_radius": 2,
+                 "k_factor": 0.5, "active": True},
+            )
+            sketch = query(
+                backend, "sketch.create", {"name": "Rail blank", "plane": "XY"}
+            )["sketch"]
+            query(
+                backend, "sketch.rectangle.center",
+                {"center": [0, 10], "corner": [20, 20]},
+            )
+            query(backend, "sketch.finish", {})
+            arguments = {"type": "base", "sketch": sketch, "rule": "Rail rule"}
+            operation = "sheet.flange"
+        before = {body.name: body for body in backend.measure()}
+        histories = {
+            entry["body"]: entry["features"]
+            for entry in query(backend, "model.body_features", {})["bodies"]
+        }
+        identities = [identity for identity, _ in previous]
+        ownership = _witness_inventory(backend, query, identities)
+        response = query(backend, operation, arguments)
+        after = {body.name: body for body in backend.measure()}
+        after_histories = {
+            entry["body"]: entry["features"]
+            for entry in query(backend, "model.body_features", {})["bodies"]
+        }
+        print(f"ASSEMBLY REBUILD {kind} {prior}: {response}", flush=True)
+        for _, name in previous:
+            assert after[name] == before[name]
+            assert histories[name] == after_histories[name]
+        assert _witness_inventory(backend, query, identities) == ownership
+        target = "Plate" if kind == "pattern" else response["created_bodies"][0]
+        assert after[target].closed
+        assert after[target].volume_mm3 == pytest.approx(
+            11760 if kind == "pattern" else 1600
+        )
+        assert response["feature"] in {
+            item["id"] for item in after_histories[target]
+        }
+        nodes = query(backend, "component.list", {})["components"]
+        assert next(node["bodies"] for node in nodes if node["id"] == owner) == [target]
