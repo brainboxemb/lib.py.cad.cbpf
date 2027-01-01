@@ -23,9 +23,9 @@ with Sketch("Guide", plane=Plane.XZ) as guide:
 model = section.sweep(path=guide, scale=2)
 ```
 
-[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_sweep/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_sweep/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_sweep/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_sweep/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_sweep/execution.json)
+[Native model](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_sweep/model.sc) · [Geometry verification](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_sweep/verification.json) · [Native session trace](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_sweep/session.json) · [IR](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_sweep/ir.json) · [Execution evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_sweep/execution.json)
 
-![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_sweep/preview.png)
+![Native model preview](https://raw.githubusercontent.com/brainboxemb/lib.py.cad.cbpf/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_sweep/preview.png)
 
 ## Expected behavior
 
@@ -100,10 +100,10 @@ model = section.sweep(path=guide, scale=2)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_sweep/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_sweep/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_sweep/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/api-examples/features.sweep/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_sweep/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_sweep/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_sweep/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/api-examples/features.sweep/1.json)
 
 #### pipe {#features-pipe}
 
@@ -154,10 +154,10 @@ model = guide.pipe(d=10, wall=2)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_pipe/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_pipe/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_pipe/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/api-examples/features.pipe/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_pipe/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_pipe/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_pipe/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/api-examples/features.pipe/1.json)
 
 #### Coil {#features-coil}
 
@@ -208,10 +208,10 @@ model = Coil(d=40, section_d=2, pitch=8, turns=3)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_coil/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_coil/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_coil/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/api-examples/features.coil/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_coil/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_coil/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_coil/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/api-examples/features.coil/1.json)
 
 #### coil {#features-section_coil}
 
@@ -264,10 +264,10 @@ model = section.coil(axis=Axis.Z, pitch=8, height=20)
 | SolidCraft | observed |
 | Stub | not verified |
 
-- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_section_coil/ir.json)
-- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_section_coil/execution.json)
-- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/examples/profile_section_coil/verification.json)
-- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/api-examples/features.section_coil/1.json)
+- [Ir Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_section_coil/ir.json)
+- [Execution Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_section_coil/execution.json)
+- [Verification Evidence](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/examples/profile_section_coil/verification.json)
+- [Example 1 Ir](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/api-examples/features.section_coil/1.json)
 
 
 {{< /forge-details >}}
@@ -314,32 +314,32 @@ Test: **[TEST-GUIDE-REPLAY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_profile_path.py::test_guide_replay&#91;rod-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_guide_replay&#91;rod-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_guide_replay&#91;scale-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_guide_replay&#91;sweep-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_guide_replay&#91;sweep-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_guide_replay&#91;tube-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_guide_replay&#91;tube-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_guide_replay&#91;rod-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_guide_replay&#91;rod-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_guide_replay&#91;scale-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_guide_replay&#91;sweep-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_guide_replay&#91;sweep-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_guide_replay&#91;tube-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_guide_replay&#91;tube-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
 
 Test: **[TEST-COIL-REPLAY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4637acbbc44f036f464c97236fd5f8be5cd607a/tests/integration/forge/test_public_profile_path.py#L74)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_profile_path.py::test_coil_replay&#91;height-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_coil_replay&#91;height-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_coil_replay&#91;pitch-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_coil_replay&#91;pitch-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_coil_replay&#91;turns-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_coil_replay&#91;turns-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_coil_replay&#91;height-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_coil_replay&#91;height-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_coil_replay&#91;pitch-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_coil_replay&#91;pitch-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_coil_replay&#91;turns-False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_coil_replay&#91;turns-True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
 
 Test: **[TEST-PROFILE-PATH-MOVE](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/f4637acbbc44f036f464c97236fd5f8be5cd607a/tests/integration/forge/test_public_profile_path.py#L150)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_profile_path.py::test_move_profile_path&#91;coil&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_move_profile_path&#91;pipe&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_move_profile_path&#91;sweep&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_move_profile_path&#91;coil&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_move_profile_path&#91;pipe&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_move_profile_path&#91;sweep&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -361,10 +361,10 @@ Test: **[TEST-PROFILE-PATH-EXAMPLES](https://github.com/brainboxemb/lib.py.cad.c
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_profile_path.py::test_profile_path_examples&#91;profile_coil-1184.352528130723-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_profile_path_examples&#91;profile_pipe-1005.3096491487338-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_profile_path_examples&#91;profile_section_coil-164.93361431346415-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_path.py::test_profile_path_examples&#91;profile_sweep-373.3333333333333-2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_profile_path_examples&#91;profile_coil-1184.352528130723-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_profile_path_examples&#91;profile_pipe-1005.3096491487338-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_profile_path_examples&#91;profile_section_coil-164.93361431346415-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_path.py::test_profile_path_examples&#91;profile_sweep-373.3333333333333-2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/native-workers/worker-3/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -386,7 +386,7 @@ Test: **[TEST-PROFILE-PATH-INTENT](https://github.com/brainboxemb/lib.py.cad.cbp
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_profile_path.py::test_section_and_guide_inputs | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/tests/unit.xml) |
+| tests/unit/frontend/test_profile_path.py::test_section_and_guide_inputs | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -408,7 +408,7 @@ Test: **[TEST-PROFILE-PATH-WIRE](https://github.com/brainboxemb/lib.py.cad.cbpf/
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_profile_path_commands.py::test_section_and_guide_binding | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/d23ed3beca7f0497fa4de1c8161305cc3ba2c4a6/step0191/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_profile_path_commands.py::test_section_and_guide_binding | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8932ad561cab27d3953042b9acbd934aa703f4bc/step0191/tests/unit.xml) |
 
 {{< /forge-record >}}
 
