@@ -1,0 +1,51 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "sketch",
+      "name": "Plate",
+      "plane": "XY",
+      "entities": [
+        {
+          "type": "rectangle2d",
+          "length": 60.0,
+          "width": 40.0,
+          "position": [
+            0,
+            0
+          ]
+        },
+        {
+          "type": "move2d",
+          "source": {
+            "type": "circle2d",
+            "diameter": 8.0,
+            "position": [
+              0,
+              0
+            ]
+          },
+          "offset": [
+            -20,
+            0
+          ]
+        },
+        {
+          "type": "move2d",
+          "source": {
+            "type": "circle2d",
+            "diameter": 8.0,
+            "position": [
+              0,
+              0
+            ]
+          },
+          "offset": [
+            20,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}
