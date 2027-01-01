@@ -5,6 +5,13 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
+## Active S0191 — Assembly compatibility
+
+[CR 0474](../dhf/changes/0474-s191-assembly-effects.md), issue #1191.
+Investigate and correct the two actual catalog assembly regressions before
+Sketch Offset. Preserve S0190 and the existing public modeling behavior.
+The clevis group mirror and Star Knob drawing failures are separate work.
+
 ## Accepted S0190 — Sweep, Pipe and Coil
 
 [CR 0473](../dhf/changes/0473-s190-profile-path.md) added Sketch.sweep,
