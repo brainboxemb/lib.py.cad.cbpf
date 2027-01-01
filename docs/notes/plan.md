@@ -5,6 +5,14 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
+## Accepted S0189 — SolidCraft 0.77.0 compatibility
+
+[CR 0472](../dhf/changes/0472-s189-solidcraft-077.md) merged at `026cba2b`.
+Primary and Extended passed. Snapshot `e062dc4f` matches DEV exactly.
+[Completion review](../dhf/history/reviews/step0189-solidcraft-077.md).
+Use this runtime for [S0190](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/1190)
+Sweep, Pipe and Coil. MAIN promotion remains a separate decision.
+
 ## Release recovery — 2026-12-26
 
 Rollback under CR 0466 accepted on MAIN and DEV at `b2411b5f`.
