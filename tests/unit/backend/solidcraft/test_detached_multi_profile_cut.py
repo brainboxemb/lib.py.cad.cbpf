@@ -77,7 +77,8 @@ def test_detached_multi_profile_cut_targets_receiver(select_points):
 
 @pytest.mark.verifies("VER-EXTRUDE-DETACHED-PLAN", id="TEST-EXTRUDE-DETACHED-CONTROLS")
 @pytest.mark.parametrize(
-    "case", ["standalone", "single", "named", "shifted", "copied", "join-single", "intersect"]
+    "case",
+    ["standalone", "single", "named", "shifted", "copied", "join", "join-single", "intersect"],
 )
 def test_detached_cut_preserves_other_tool_histories(case):
     """Given: A standalone or intentionally independent extrusion operand.
@@ -97,8 +98,10 @@ def test_detached_cut_preserves_other_tool_histories(case):
     if case == "standalone":
         model = ModelIR((tool,))
     else:
-        operation = "join" if case == "join-single" else (
-            "intersect" if case == "intersect" else "cut"
+        operation = (
+            "join"
+            if case in {"join", "join-single"}
+            else ("intersect" if case == "intersect" else "cut")
         )
         result = Shape3DIR(BooleanIR(plate, tool, operation), name="Plate")
         objects = (result,)
@@ -111,18 +114,20 @@ def test_detached_cut_preserves_other_tool_histories(case):
     (extrusion,) = [
         step.command for step in plan if isinstance(step.command, ExtrudeCommand)
     ]
-    assert extrusion.operation == "new"
+    assert extrusion.operation == ("join" if case == "join" else "new")
     combines = [
         step.command for step in plan if isinstance(step.command, CombineCommand)
     ]
-    if case == "standalone":
+    if case in {"standalone", "join"}:
         assert not combines
     else:
         (combine,) = combines
         assert combine.operation == operation
 
 
-@pytest.mark.verifies("VER-EXTRUDE-DETACHED-JOIN-PLAN", id="TEST-EXTRUDE-DETACHED-JOIN-PLAN")
+@pytest.mark.verifies(
+    "VER-EXTRUDE-DETACHED-JOIN-PLAN", id="TEST-EXTRUDE-DETACHED-JOIN-PLAN"
+)
 @pytest.mark.parametrize("select_points", [False, True])
 def test_detached_multi_profile_join_targets_receiver(select_points):
     """Given: Three half-embedded circle regions and a symmetric extent.
