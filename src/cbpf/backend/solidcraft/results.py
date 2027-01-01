@@ -36,11 +36,8 @@ from cbpf.backend.solidcraft.commands.sheet_metal import (
 )
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
 from cbpf.backend.solidcraft.commands.split import SplitCommand
-from cbpf.ir.construction_plane import ConstructionPlaneIR
-from cbpf.ir.scalar import scalar_value
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry import Keep, Plane
-from cbpf.shared.geometry.plane import standard_frame
+from cbpf.shared.geometry import Keep
 
 
 @dataclass(frozen=True)
@@ -565,6 +562,56 @@ def observe_fixed_owner(
     return definitions
 
 
+def observe_split_roles(
+    command: SplitCommand,
+    split: ValidatedTransition,
+    origin: tuple[float, float, float],
+    normal: tuple[float, float, float],
+    observations: dict[str, dict[str, Any]],
+) -> tuple[str, str]:
+    """Identify both sides from the actual pieces before binding continuations.
+
+    SolidCraft 0.77 retains the initial largest piece's name, not necessarily
+    the positive side. Its two-piece split preserves that oriented assignment
+    during subsequent plane edits. Inspect only the two validated outputs.
+    """
+    if set(observations) != set(split.identities):
+        raise _invalid("Missing partition side observations.")
+    sides: dict[int, str] = {}
+    for body, response in observations.items():
+        faces = response.get("faces")
+        if response.get("body") != body or not isinstance(faces, list) or not faces:
+            raise _invalid("Invalid partition face observation.")
+        signs: set[int] = set()
+        for face in faces:
+            point = face.get("point") if isinstance(face, dict) else None
+            if (
+                not isinstance(point, list)
+                or len(point) != 3
+                or any(
+                    type(value) not in (int, float) or not math.isfinite(value)
+                    for value in point
+                )
+            ):
+                raise _invalid("Invalid partition face point.")
+            distance = sum(
+                (value - start) * axis
+                for value, start, axis in zip(point, origin, normal, strict=True)
+            )
+            # Ignore points on the section plane; never choose by name or size.
+            if abs(distance) > 1e-7:
+                signs.add(1 if distance > 0 else -1)
+        if len(signs) != 1:
+            raise _invalid("Ambiguous partition side.")
+        (side,) = signs
+        if side in sides:
+            raise _invalid("Repeated partition side.")
+        sides[side] = body
+    if set(sides) != {-1, 1}:
+        raise _invalid("Missing positive or negative partition side.")
+    return _oriented_partition_members(command, split, (sides[1], sides[-1]))
+
+
 def split_retention_members(
     command: SplitCommand, split: ValidatedTransition, roles: tuple[str, str]
 ) -> tuple[str, str]:
@@ -703,63 +750,6 @@ def _managed_transform_transition(
         else "Missing managed retained Move identity.",
     )
     return ValidatedTransition((target,), (target,), identity, None)
-
-
-def observe_split_roles(
-    command: SplitCommand,
-    split: ValidatedTransition,
-    plane: Plane | ConstructionPlaneIR,
-    observations: dict[str, dict[str, Any]],
-) -> tuple[str, str]:
-    """Identify both sides from the actual pieces before binding continuations.
-
-    SolidCraft 0.77 retains the initial largest piece's name, not necessarily
-    the positive side. Its two-piece split preserves that oriented assignment
-    during subsequent plane edits. Inspect only the two validated outputs.
-    """
-    if set(observations) != set(split.identities):
-        raise _invalid("Missing partition side observations.")
-    if isinstance(plane, Plane):
-        origin = (0.0, 0.0, 0.0)
-        normal = standard_frame(plane).z
-    else:
-        x, y, z = (scalar_value(value) for value in plane.origin)
-        origin = (x, y, z)
-        normal = plane.basis().z
-
-    sides: dict[int, str] = {}
-    for body, response in observations.items():
-        faces = response.get("faces")
-        if response.get("body") != body or not isinstance(faces, list) or not faces:
-            raise _invalid("Invalid partition face observation.")
-        signs: set[int] = set()
-        for face in faces:
-            point = face.get("point") if isinstance(face, dict) else None
-            if (
-                not isinstance(point, list)
-                or len(point) != 3
-                or any(
-                    type(value) not in (int, float) or not math.isfinite(value)
-                    for value in point
-                )
-            ):
-                raise _invalid("Invalid partition face point.")
-            distance = sum(
-                (value - start) * axis
-                for value, start, axis in zip(point, origin, normal, strict=True)
-            )
-            # Ignore points on the section plane; never choose by name or size.
-            if abs(distance) > 1e-7:
-                signs.add(1 if distance > 0 else -1)
-        if len(signs) != 1:
-            raise _invalid("Ambiguous partition side.")
-        (side,) = signs
-        if side in sides:
-            raise _invalid("Repeated partition side.")
-        sides[side] = body
-    if set(sides) != {-1, 1}:
-        raise _invalid("Missing positive or negative partition side.")
-    return _oriented_partition_members(command, split, (sides[1], sides[-1]))
 
 
 def _oriented_partition_members(

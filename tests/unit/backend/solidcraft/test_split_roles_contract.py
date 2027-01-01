@@ -257,7 +257,10 @@ def test_exact_operand_keys_do_not_flatten_roles():
 
 @pytest.mark.parametrize("positive", ["Stock", "New"])
 def test_observed_split_sides(positive):
-    """Bind the two actual half-spaces independently of engine body naming."""
+    """Given: Two observed pieces with either engine body-name assignment.
+    When: Bind the pieces using points relative to the cutting plane.
+    Then: Identify the correct sides and reject ambiguous observations.
+    """
     command = SplitCommand(Plane.YZ, "Stock", role_outputs=True)
     split = ValidatedTransition(("Stock", "New"), ("Stock",), 42, None)
     negative = "New" if positive == "Stock" else "Stock"
@@ -265,10 +268,9 @@ def test_observed_split_sides(positive):
         positive: {"body": positive, "faces": [{"point": [2, 0, 0]}]},
         negative: {"body": negative, "faces": [{"point": [-2, 0, 0]}]},
     }
-    assert observe_split_roles(command, split, Plane.YZ, observations) == (
-        positive,
-        negative,
-    )
+    assert observe_split_roles(
+        command, split, (0, 0, 0), (1, 0, 0), observations
+    ) == (positive, negative)
     for points in (
         [],
         [{"point": [0, 0, 0]}],
@@ -280,6 +282,7 @@ def test_observed_split_sides(positive):
             observe_split_roles(
                 command,
                 split,
-                Plane.YZ,
+                (0, 0, 0),
+                (1, 0, 0),
                 {**observations, positive: {"body": positive, "faces": points}},
             )

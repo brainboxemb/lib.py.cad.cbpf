@@ -1982,6 +1982,8 @@ def test_layer_dependencies() -> None:
             "math",
         },
         "backend/solidcraft/executors/solid.py": {
+            "cbpf.ir.scalar",
+            "cbpf.shared.geometry.plane",
             "cbpf.backend.solidcraft.commands.move",
             "cbpf.shared.geometry",
             "cbpf.backend.solidcraft.commands.scale",

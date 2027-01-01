@@ -61,9 +61,11 @@ from cbpf.ir.component import ComponentIR
 from cbpf.ir.configuration import SuppressionSwitchIR
 from cbpf.ir.construction_plane import ConstructionPlaneIR
 from cbpf.ir.model import ModelIR
+from cbpf.ir.scalar import scalar_value
 from cbpf.ir.shape import Face
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Keep, Plane
+from cbpf.shared.geometry.plane import standard_frame
 
 
 class SolidExecutor:
@@ -451,10 +453,18 @@ class SolidExecutor:
                 if transition.feature in features:
                     raise invalid_response("Repeated partition feature identity.")
                 assert isinstance(split_plane, (Plane, ConstructionPlaneIR))
+                if isinstance(split_plane, Plane):
+                    origin = (0.0, 0.0, 0.0)
+                    normal = standard_frame(split_plane).z
+                else:
+                    x, y, z = (scalar_value(value) for value in split_plane.origin)
+                    origin = (x, y, z)
+                    normal = split_plane.basis().z
                 oriented_members = observe_split_roles(
                     command,
                     transition,
-                    split_plane,
+                    origin,
+                    normal,
                     {
                         body: native_payload(
                             session.call(
