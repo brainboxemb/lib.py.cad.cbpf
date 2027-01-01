@@ -1,5 +1,6 @@
 schema: 1
-branch: issue/1187-step0189-solidcraft-077
+branch: issue/947-profile-path-probes-s189
 steps: [step0189]
-layers: [static, unit, docs, integration, backend]
-run_strategy: continue-on-error
+layers: [static, backend]
+library_tests:
+  - integration/backend/solidcraft/test_profile_path_feature_probe.py
