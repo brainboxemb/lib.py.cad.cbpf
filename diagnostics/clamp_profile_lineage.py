@@ -70,7 +70,13 @@ def select(records, pairs, first, second):
         index for index, pair in pairs
         if pair & first and pair & second
     ]
-    assert indices and all(records[n]["exact"] for n in first | second)
+    selected_pairs = [pair for index, pair in pairs if index in indices]
+    inexact = sorted({n for pair in selected_pairs for n in pair if not records[n]["exact"]})
+    print("PAIR_EVIDENCE", json.dumps({
+        "first": sorted(first), "second": sorted(second),
+        "indices": indices, "inexact_selected": inexact,
+    }), flush=True)
+    assert indices and not inexact
     return indices
 
 def run_fillets(forge, backend, body, groups):
