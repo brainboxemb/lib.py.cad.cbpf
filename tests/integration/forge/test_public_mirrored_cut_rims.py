@@ -7,6 +7,10 @@ import pytest
 
 @pytest.mark.verifies("VER-REPEATED-RIM-GEOMETRY", id="TEST-REPEATED-RIM-GEOMETRY")
 def test_mirrored_patterned_blind_rims(native_case, forge_session, native_query):
+    """Given: Four patterned blind openings and their feature mirror.
+    When: Fillet their entrances, reopen and edit dimensions.
+    Then: Measure all eight rims and unchanged floors and unrelated bore.
+    """
     output, command = native_case("mirrored_patterned_blind_rims")
     source = """
 from cbpf import Box, Circle2D, Direction, Edges, Faces, Hole, Plane, Sketch, feature

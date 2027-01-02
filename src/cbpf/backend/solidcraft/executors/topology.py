@@ -9,7 +9,6 @@ from typing import Any
 from cbpf.backend.solidcraft.commands import CombineCommand, Command
 from cbpf.backend.solidcraft.commands.draft import DraftCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
-from cbpf.backend.solidcraft.commands.mirror import FeatureMirrorCommand
 from cbpf.backend.solidcraft.commands.scale import ScaleCommand
 from cbpf.backend.solidcraft.commands.sheet_metal import (
     SheetEdgeFlangeCommand,
@@ -92,12 +91,19 @@ class TopologyExecutor:
             for operand in pair
             if isinstance(operand, int)
         )
-        self._operation_required.update(
-            index
-            for step in plan
-            for group in step.operation_repeats
-            for index in group
-        )
+        self._repeat_sources: dict[int, int] = {}
+        for step in plan:
+            if not step.operation_repeats:
+                continue
+            for source, repeats in zip(
+                step.operation_sources, step.operation_repeats, strict=True
+            ):
+                if source is not None:
+                    for repeat in repeats:
+                        previous = self._repeat_sources.setdefault(repeat, source)
+                        if previous != source:
+                            raise invalid_response("Conflicting repeat face source.")
+        self._operation_required.update(self._repeat_sources)
         self._operation_faces: dict[int, frozenset[str]] = {}
         self._join_required: dict[int, list[JoinEdgePlan]] = {}
         self._join_observed: dict[JoinEdgePlan, tuple[str, str | None]] = {}
@@ -390,6 +396,7 @@ class TopologyExecutor:
 
     def observe_transition(
         self,
+        index: int,
         step: PlannedCommand,
         target: str | None,
         response: dict[str, Any],
@@ -428,8 +435,8 @@ class TopologyExecutor:
                     {"command": "model.faces", "params": {"body": target}},
                 )
             )["faces"]
-            if isinstance(step.command, FeatureMirrorCommand):
-                (source,) = step.command.feature_sources
+            source = self._repeat_sources.get(index)
+            if source is not None:
                 generated_observation = mirrored_faces(
                     before_faces, after_faces, identity, self._operation_faces[source]
                 )

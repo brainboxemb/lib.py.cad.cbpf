@@ -268,7 +268,9 @@ def select_operation_edges(
     if any(records[name].get("exact") is not True for name in generated):
         raise _invalid("Generated operation topology is not exact.")
     pairs = tuple(_provenance_pairs(edges, set(records)))
-    adjacent = {name for _, pair in pairs if pair & generated for name in pair - generated}
+    adjacent = {
+        name for _, pair in pairs if pair & generated for name in pair - generated
+    }
     chosen: set[str] = set()
     for cardinal in selection.faces:
         matches = [

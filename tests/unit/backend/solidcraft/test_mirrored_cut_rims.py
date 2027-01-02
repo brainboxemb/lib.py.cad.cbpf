@@ -14,6 +14,10 @@ def face(name, normal=None, exact=True):
 @pytest.mark.verifies("VER-REPEATED-RIM-TOPOLOGY", id="TEST-REPEATED-RIM-TOPOLOGY")
 @pytest.mark.parametrize("fault", [None, "missing", "foreign", "inexact"])
 def test_mirrored_cut_faces(fault):
+    """Given: Exact source walls and blind floors before reflection.
+    When: Observe the corresponding mirror names or invalid replacements.
+    Then: Retain precisely the repeated faces or reject the observation.
+    """
     source = frozenset(("F9:side:c1", "F9:bottom#[F9:side:c1]"))
     before = [face(name) for name in source] + [face("F2:top")]
     mirror = [
@@ -38,6 +42,10 @@ def test_mirrored_cut_faces(fault):
 
 @pytest.mark.verifies("VER-REPEATED-RIM-TOPOLOGY", id="TEST-REPEATED-RIM-BOUNDARY")
 def test_only_adjacent_receiver_caps_exclude_floors_and_unrelated_rims():
+    """Given: Two openings, blind floors and an unrelated planar face.
+    When: Select original and mirrored entrance rims by cardinal faces.
+    Then: Bind only the two entrance edges; retain default strictness.
+    """
     faces = [
         face("front", [0, -1, 0]),
         face("rear", [0, 1, 0]),
@@ -71,9 +79,15 @@ def test_only_adjacent_receiver_caps_exclude_floors_and_unrelated_rims():
 
 @pytest.mark.verifies("VER-REPEATED-RIM-INTENT", id="TEST-REPEATED-RIM-INTENT")
 def test_opt_in_serialization_and_validation():
+    """Given: The original named operation selector.
+    When: Opt in to repeated rims with and without explicit faces.
+    Then: Preserve default serialization and reject incomplete intent.
+    """
     original = Edges.from_operation("Opening", faces=(Faces.TOP,))
     assert "include_repeated" not in original.to_dict()
-    repeated = Edges.from_operation("Opening", faces=(Faces.TOP,), include_repeated=True)
+    repeated = Edges.from_operation(
+        "Opening", faces=(Faces.TOP,), include_repeated=True
+    )
     assert repeated.to_dict()["include_repeated"] is True
     with pytest.raises(ForgeError):
         Edges.from_operation("Opening", include_repeated=True)

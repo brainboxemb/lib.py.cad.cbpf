@@ -419,7 +419,7 @@ class SolidExecutor:
             configuration_key: int | None = None
             operation_features: list[int] = []
             topology_observation = self.topology.observe_transition(
-                step, target, response, shell_before, before_faces
+                index, step, target, response, shell_before, before_faces
             )
             if (
                 step.named_feature is not None
