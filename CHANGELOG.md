@@ -14,6 +14,16 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [Step 0200] - 2027-01-02
+
+### Public API and behavior
+
+- **Fixed:** `Sketch.extrude(..., taper_deg=...)` and independent profile
+  extrusion no longer restrict taper to rectangles and circles. Taper is
+  an extrusion option; ordinary sketch region selection and result rules
+  apply. The finite one-sided extent and angle limits remain unchanged.
+  Existing models need no source migration.
+
 ## [Step 0199] - 2027-01-02
 
 ### Public API and behavior

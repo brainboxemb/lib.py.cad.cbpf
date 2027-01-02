@@ -17,8 +17,7 @@ cut surfaces. No existing model source migration. The existing receiver
 history and observed sketch curve groups bind the selected surfaces; no
 geometry-class rules or alternate coordinate path. Whole-body copies,
 transforms and generated sketch patterns are outside this bounded scope.
-MitCAD coverage is unchanged. Primary, Extended and archive acceptance
-remain required. Catalog #694 tracks the separate bore corner difference.
+MitCAD coverage is unchanged. Primary, Extended and archive acceptance passed. Catalog #694 tracks the separate bore corner difference.
 
 # Step0193 — ISO 7200 drawing title block (Candidate)
 

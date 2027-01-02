@@ -160,19 +160,8 @@ class ExtrudeIR(Shape3DOperationIR):
         if not _finite(angle) or abs(angle) >= 90:
             raise _invalid_taper()
         if isinstance(taper, ScalarIR) or angle != 0:
-            profile = self.source
-            if isinstance(profile, SketchIR):
-                if (
-                    profile.dimensions is not None
-                    or profile.patterns
-                    or len(profile.entities) != 1
-                ):
-                    raise _invalid_taper()
-                profile = profile.entity_geometry(0)
             if (
-                not isinstance(profile, (Rectangle2DIR, Circle2DIR))
-                or self.profiles is not None
-                or self.has_extended_extent
+                self.has_extended_extent
                 or self.through_all
                 or self.direction is Direction.BOTH
                 or isinstance(self.distance, tuple)
@@ -441,7 +430,7 @@ def _invalid_taper() -> ForgeError:
     return ForgeError(
         "INVALID_TAPER",
         "Expected finite taper strictly between -90 and 90 degrees on a "
-        "single finite one-sided rectangle or circle extrusion.",
+        "finite one-sided extrusion.",
         "model_definition",
     )
 
