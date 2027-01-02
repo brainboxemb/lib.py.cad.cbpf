@@ -132,11 +132,16 @@ def test_tapered_box_invalid_dimensions(from_z, inset):
 
 
 @pytest.mark.verifies("VER-EXTRUDE-TAPER-PLAN", id="TEST-EXTRUDE-TAPER-PROFILES")
-@pytest.mark.parametrize("kind", ["polygon", "path", "selected_region"])
+@pytest.mark.parametrize("kind", ["polygon", "path", "selected_region", "independent"])
 def test_taper_keeps_the_ordinary_profile(kind):
     """Taper preserves the same source and selection as a straight extrusion."""
     angle = Parameter("draft_deg", -5)
     points = [(-30, -20), (30, -20), (30, 20), (-30, 20)]
+    if kind == "independent":
+        geometry = Polygon2D(points).extrude(10, taper_deg=angle).to_ir().geometry
+        assert isinstance(geometry, ExtrudeIR)
+        assert geometry.taper_deg == angle.ir
+        return
     with Sketch("Profile") as sketch:
         if kind == "polygon":
             Polygon2D(points)

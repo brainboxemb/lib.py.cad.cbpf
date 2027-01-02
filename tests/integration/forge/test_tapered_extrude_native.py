@@ -264,7 +264,6 @@ def test_tapered_sketch_regions(native_case, forge_session, native_query, kind):
 from cbpf import *
 size_mm = 100
 height_mm = 12
-draft_deg = -5
 c_mm = 30
 h = half(size_mm)
 c = c_mm
@@ -292,10 +291,10 @@ flat = size_mm - 2*c
     Polygon2D([(-20,-20), (20,-20), (20,20), (-20,20)])
 """,
     }
-    source = common
+    initial = -30 if kind == "join" else -5
+    source = common + f"draft_deg = {initial}\n".replace("\n", "\\n")
     if kind == "join":
         source += """
-draft_deg = -30
 with Sketch("Flange") as flange_profile:
     Path2D([Start(-h+10,-h), Right(size_mm-20), LineBy(10,10),
             Up(size_mm-20), LineBy(-10,10), Left(size_mm-20),
@@ -320,9 +319,7 @@ with Sketch("Pocket", plane=base.top) as profile:
         )
     else:
         selection = ", profiles=[(35,0)]" if kind == "annulus" else ""
-        source += (
-            f"model = profile.extrude(height_mm, taper_deg=draft_deg{selection})\n"
-        )
+        source += f"model = profile.extrude(height_mm, taper_deg=draft_deg{selection})\n"
     output, command = native_case(f"taper_region_{kind}")
     design = output / "model.sc"
 
@@ -352,7 +349,10 @@ with Sketch("Pocket", plane=base.top) as profile:
         (body,) = forge.measure()
         assert body.closed
         assert body.volume_mm3 == pytest.approx(expected, abs=0.05, rel=0)
-        z = 30 - height if kind == "cut" else height + (3 if kind == "join" else 0)
+        top = 30 if kind == "cut" else height + (3 if kind == "join" else 0)
+        assert body.minimum == pytest.approx((-size / 2, -size / 2, 0), abs=0.01)
+        assert body.maximum == pytest.approx((size / 2, size / 2, top), abs=0.01)
+        z = 30 - height if kind == "cut" else top
         faces = native_query(backend, "model.faces", {"body": body.name})["faces"]
         (cap,) = [
             face
@@ -363,7 +363,6 @@ with Sketch("Pocket", plane=base.top) as profile:
         ]
         assert cap["area"] == pytest.approx(cap_area, abs=0.01, rel=0)
 
-    initial = -30 if kind == "join" else -5
     with forge_session(output, command) as (forge, backend):
         forge.execute(forge.load_model(source, filename="taper_regions.py"))
         commands = [item.to_dict() for item in backend.last_commands]
