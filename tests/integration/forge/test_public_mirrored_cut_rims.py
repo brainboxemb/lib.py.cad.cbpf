@@ -36,11 +36,11 @@ model = body.fillet(radius_mm, edges=Edges.from_operation(
 """
     if historical:
         source = source.replace(
-            "plate = Box(100, 80, 20, name=\"Plate\")",
+            'plate = Box(100, 80, 20, name="Plate")',
             "from cbpf import Rectangle2D\n"
-            "with Sketch(\"Base\", plane=Plane.XY) as base_sketch:\n"
+            'with Sketch("Base", plane=Plane.XY) as base_sketch:\n'
             "    Rectangle2D(100, 80)\n"
-            "base = base_sketch.extrude(20, dir=Direction.BOTH, name=\"Plate\")\n"
+            'base = base_sketch.extrude(20, dir=Direction.BOTH, name="Plate")\n'
             "plate = base",
         ).replace("plane=plate.face(Faces.TOP)", "plane=base.top")
     design = output / "model.sc"

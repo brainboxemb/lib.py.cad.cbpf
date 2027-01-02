@@ -52,6 +52,7 @@ def test_named_cut_rim_binds_exact_operation(modifier, later_hole):
     assert plan[index].target is not None
     assert plan[index].tool is None
 
+
 @pytest.mark.parametrize("historical", [False, True])
 def test_mirrored_cut_rim_binds_original_and_mirror(historical):
     """Given: A named cut on a face or an associative historical cap.
