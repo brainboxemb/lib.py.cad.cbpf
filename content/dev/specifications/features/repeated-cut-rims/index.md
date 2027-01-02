@@ -5,7 +5,7 @@ sidebar:
 excludeSearch: true
 ---
 
-Snapshot **step0199** · passed
+Snapshot **step0200** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -22,9 +22,9 @@ Snapshot **step0199** · passed
 
 ## API definition
 
-Snapshot: **step0199**
+Snapshot: **step0200**
 
-Qualified source: `b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e`
+Qualified source: `6d2b76301be9a7c050006934770d679d36d46f5e`
 
 Qualification: **passed**
 
@@ -328,9 +328,9 @@ Realizes: [`SPEC-REPEATED-RIM-INTENT`](#spec-repeated-rim-intent), [`SPEC-REPEAT
 
 **4 verification obligations** · 2 functional specifications · 1 backend specifications
 
-Snapshot: **step0199** · Qualification: **passed**
+Snapshot: **step0200** · Qualification: **passed**
 
-Qualified source: `b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e`
+Qualified source: `6d2b76301be9a7c050006934770d679d36d46f5e`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -352,11 +352,11 @@ Verifies: [`SPEC-REPEATED-RIM-INTENT`](#spec-repeated-rim-intent)
 
 Owner: unit.backend
 
-Test: **[TEST-REPEATED-RIM-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e/tests/unit/backend/solidcraft/test_mirrored_cut_rims.py#L81)**
+Test: **[TEST-REPEATED-RIM-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d2b76301be9a7c050006934770d679d36d46f5e/tests/unit/backend/solidcraft/test_mirrored_cut_rims.py#L81)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_mirrored_cut_rims.py::test_opt_in_serialization_and_validation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_mirrored_cut_rims.py::test_opt_in_serialization_and_validation | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -374,20 +374,20 @@ Verifies: [`BKS-SC-REPEATED-RIM`](#bks-sc-repeated-rim)
 
 Owner: unit.backend
 
-Test: **[TEST-REPEATED-RIM-TOPOLOGY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e/tests/unit/backend/solidcraft/test_mirrored_cut_rims.py#L16)**
+Test: **[TEST-REPEATED-RIM-TOPOLOGY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d2b76301be9a7c050006934770d679d36d46f5e/tests/unit/backend/solidcraft/test_mirrored_cut_rims.py#L16)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_mirrored_cut_rims.py::test_mirrored_cut_faces&#91;None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_mirrored_cut_rims.py::test_mirrored_cut_faces&#91;foreign&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_mirrored_cut_rims.py::test_mirrored_cut_faces&#91;inexact&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_mirrored_cut_rims.py::test_mirrored_cut_faces&#91;missing&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_mirrored_cut_rims.py::test_mirrored_cut_faces&#91;None&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_mirrored_cut_rims.py::test_mirrored_cut_faces&#91;foreign&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_mirrored_cut_rims.py::test_mirrored_cut_faces&#91;inexact&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_mirrored_cut_rims.py::test_mirrored_cut_faces&#91;missing&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/tests/unit.xml) |
 
-Test: **[TEST-REPEATED-RIM-BOUNDARY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e/tests/unit/backend/solidcraft/test_mirrored_cut_rims.py#L44)**
+Test: **[TEST-REPEATED-RIM-BOUNDARY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d2b76301be9a7c050006934770d679d36d46f5e/tests/unit/backend/solidcraft/test_mirrored_cut_rims.py#L44)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_mirrored_cut_rims.py::test_only_adjacent_receiver_caps_exclude_floors_and_unrelated_rims | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_mirrored_cut_rims.py::test_only_adjacent_receiver_caps_exclude_floors_and_unrelated_rims | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -405,12 +405,12 @@ Verifies: [`SPEC-REPEATED-RIM-GEOMETRY`](#spec-repeated-rim-geometry), [`BKS-SC-
 
 Owner: integration.forge
 
-Test: **[TEST-REPEATED-RIM-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e/tests/integration/forge/test_public_mirrored_cut_rims.py#L10)**
+Test: **[TEST-REPEATED-RIM-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d2b76301be9a7c050006934770d679d36d46f5e/tests/integration/forge/test_public_mirrored_cut_rims.py#L10)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_mirrored_cut_rims.py::test_mirrored_patterned_blind_rims&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/native-workers/worker-4/tests/backend.xml) |
-| tests/integration/forge/test_public_mirrored_cut_rims.py::test_mirrored_patterned_blind_rims&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_public_mirrored_cut_rims.py::test_mirrored_patterned_blind_rims&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/native-workers/worker-4/tests/backend.xml) |
+| tests/integration/forge/test_public_mirrored_cut_rims.py::test_mirrored_patterned_blind_rims&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/native-workers/worker-4/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -428,11 +428,11 @@ Verifies: `geometry.edges`, `SPEC-SHELL-RIM-EDGE`
 
 Owner: unit.frontend
 
-Test: **[TEST-SHELL-PAIR-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e/tests/unit/frontend/test_shell.py#L53)**
+Test: **[TEST-SHELL-PAIR-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d2b76301be9a7c050006934770d679d36d46f5e/tests/unit/frontend/test_shell.py#L53)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_shell.py::test_shell_relative_edge_pair_is_explicit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/tests/unit.xml) |
+| tests/unit/frontend/test_shell.py::test_shell_relative_edge_pair_is_explicit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/tests/unit.xml) |
 
 {{< /forge-record >}}
 

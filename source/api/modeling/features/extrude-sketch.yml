@@ -106,12 +106,18 @@ description: |
   The result cannot be given one body name or used as a single-body operand.
   Existing face-attached raised and engraved lettering remains supported.
 
-  **Taper.** A nonzero or symbolic taper_deg is supported for one finite,
-  one-sided rectangle or circle. Positive angles expand the extrusion;
-  negative angles contract it. Zero produces a straight extrusion.
-  Taper currently excludes through-all, symmetric or interval extents,
-  explicit region selection and patterned taper. A parameter-driven
-  signed distance must initially be positive when taper is used.
+  **Taper.** Use taper_deg on a finite one-sided extrusion of a closed
+  profile or selected sketch region, independently of its drawing entities.
+  Positive angles expand away from the sketch plane; negative angles
+  contract. Literal zero produces a straight extrusion; a parameter
+  initially equal to zero remains editable. Ordinary region selection
+  and result restrictions still apply. The CAD system must be able to
+  construct the offset geometry; an invalid offset fails.
+  Taper excludes through-all, symmetric, interval and shifted/reference
+  extents. A parameter-driven signed distance must initially be positive.
+  Verified examples cover straight-sided contours, curved boundaries,
+  selected annular regions and joined or cut material. Other combinations
+  depend on the existing extrusion support and CAD geometry validity.
 usage:
   - description: Extrude an annular sketch into a 40 mm long tube.
     code: |

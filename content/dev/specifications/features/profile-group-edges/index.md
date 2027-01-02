@@ -5,7 +5,7 @@ sidebar:
 excludeSearch: true
 ---
 
-Snapshot **step0199** · passed
+Snapshot **step0200** · passed
 
 [API reference](../../../api/) · [Expected behavior](#expected-behavior) · [Verification evidence](#verification-evidence)
 
@@ -21,9 +21,9 @@ Snapshot **step0199** · passed
 
 ## API definition
 
-Snapshot: **step0199**
+Snapshot: **step0200**
 
-Qualified source: `b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e`
+Qualified source: `6d2b76301be9a7c050006934770d679d36d46f5e`
 
 Qualification: **passed**
 
@@ -327,9 +327,9 @@ Realizes: [`SPEC-PROFILE-GROUP`](#spec-profile-group)
 
 **4 verification obligations** · 1 functional specifications · 1 backend specifications
 
-Snapshot: **step0199** · Qualification: **passed**
+Snapshot: **step0200** · Qualification: **passed**
 
-Qualified source: `b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e`
+Qualified source: `6d2b76301be9a7c050006934770d679d36d46f5e`
 
 Expand a check to see its acceptance criteria, test implementation and observed cases. A declared test is not evidence that it passed or that its assertions are sufficient.
 
@@ -351,17 +351,17 @@ Verifies: [`SPEC-PROFILE-GROUP`](#spec-profile-group)
 
 Owner: unit.frontend
 
-Test: **[TEST-PROFILE-GROUP-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e/tests/unit/frontend/test_profile_group_intent.py#L11)**
+Test: **[TEST-PROFILE-GROUP-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d2b76301be9a7c050006934770d679d36d46f5e/tests/unit/frontend/test_profile_group_intent.py#L11)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_profile_group_intent.py::test_original_profiles_are_resolved_by_identity | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/tests/unit.xml) |
+| tests/unit/frontend/test_profile_group_intent.py::test_original_profiles_are_resolved_by_identity | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/tests/unit.xml) |
 
-Test: **[TEST-PROFILE-GROUP-FOREIGN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e/tests/unit/frontend/test_profile_group_intent.py#L27)**
+Test: **[TEST-PROFILE-GROUP-FOREIGN](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d2b76301be9a7c050006934770d679d36d46f5e/tests/unit/frontend/test_profile_group_intent.py#L27)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_profile_group_intent.py::test_foreign_profile_is_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/tests/unit.xml) |
+| tests/unit/frontend/test_profile_group_intent.py::test_foreign_profile_is_rejected | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -379,20 +379,20 @@ Verifies: [`BKS-SC-PROFILE-GROUP`](#bks-sc-profile-group)
 
 Owner: unit.backend
 
-Test: **[TEST-PROFILE-GROUP-TOPOLOGY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e/tests/unit/backend/solidcraft/test_profile_group_edges.py#L14)**
+Test: **[TEST-PROFILE-GROUP-TOPOLOGY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d2b76301be9a7c050006934770d679d36d46f5e/tests/unit/backend/solidcraft/test_profile_group_edges.py#L14)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_profile_group_edges.py::test_split_profile_roots_and_coverage | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_profile_group_edges.py::test_split_profile_roots_and_coverage | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/tests/unit.xml) |
 
-Test: **[TEST-PROFILE-GROUP-CAPS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e/tests/unit/backend/solidcraft/test_profile_group_edges.py#L59)**
+Test: **[TEST-PROFILE-GROUP-CAPS](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d2b76301be9a7c050006934770d679d36d46f5e/tests/unit/backend/solidcraft/test_profile_group_edges.py#L59)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/backend/solidcraft/test_profile_group_edges.py::test_original_cap_roles&#91;negative-start-bottom&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_profile_group_edges.py::test_original_cap_roles&#91;positive-top-bottom&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_profile_group_edges.py::test_original_cap_roles&#91;positive-top-start&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/tests/unit.xml) |
-| tests/unit/backend/solidcraft/test_profile_group_edges.py::test_original_cap_roles&#91;symmetric-top-bottom&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_profile_group_edges.py::test_original_cap_roles&#91;negative-start-bottom&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_profile_group_edges.py::test_original_cap_roles&#91;positive-top-bottom&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_profile_group_edges.py::test_original_cap_roles&#91;positive-top-start&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/tests/unit.xml) |
+| tests/unit/backend/solidcraft/test_profile_group_edges.py::test_original_cap_roles&#91;symmetric-top-bottom&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/tests/unit.xml) |
 
 {{< /forge-record >}}
 
@@ -412,32 +412,32 @@ Verifies: [`SPEC-PROFILE-GROUP`](#spec-profile-group), [`BKS-SC-PROFILE-GROUP`](
 
 Owner: integration.forge
 
-Test: **[TEST-PROFILE-GROUP-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e/tests/integration/forge/test_public_profile_group_edges.py#L21)**
+Test: **[TEST-PROFILE-GROUP-GEOMETRY](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d2b76301be9a7c050006934770d679d36d46f5e/tests/integration/forge/test_public_profile_group_edges.py#L21)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_rims&#91;asymmetric_bottom-(-3, 7)-bottom-centers6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_rims&#91;asymmetric_top-(-3, 7)-top-centers5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_rims&#91;negative_both--10-both-centers2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_rims&#91;negative_top--10-top-centers3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_rims&#91;positive_both-10-both-centers0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_rims&#91;positive_bottom-10-bottom-centers1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_rims&#91;symmetric_both-10, dir=Direction.BOTH-both-centers4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_rims&#91;asymmetric_bottom-(-3, 7)-bottom-centers6&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_rims&#91;asymmetric_top-(-3, 7)-top-centers5&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_rims&#91;negative_both--10-both-centers2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_rims&#91;negative_top--10-top-centers3&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_rims&#91;positive_both-10-both-centers0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_rims&#91;positive_bottom-10-bottom-centers1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_rims&#91;symmetric_both-10, dir=Direction.BOTH-both-centers4&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/native-workers/worker-2/tests/backend.xml) |
 
-Test: **[TEST-PROFILE-GROUP-INTERSECTION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e/tests/integration/forge/test_public_profile_group_edges.py#L80)**
-
-| Exact pytest case | Outcome |
-| --- | --- |
-| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_intersection&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_intersection&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/native-workers/worker-2/tests/backend.xml) |
-
-Test: **[TEST-PROFILE-GROUP-CHAMFER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e/tests/integration/forge/test_public_profile_group_edges.py#L138)**
+Test: **[TEST-PROFILE-GROUP-INTERSECTION](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d2b76301be9a7c050006934770d679d36d46f5e/tests/integration/forge/test_public_profile_group_edges.py#L80)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_chamfers&#91;both_profiles-Edges.from_profile(outer.profile, bore.profile)-2-2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_chamfers&#91;combined-Edges.from_profile(outer.profile, sides="top") + Edges.from_profile(bore.profile, sides="bottom")-1-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/native-workers/worker-2/tests/backend.xml) |
-| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_chamfers&#91;outer-Edges.from_profile(outer.profile, sides="top")-1-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_intersection&#91;False&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_intersection&#91;True&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/native-workers/worker-2/tests/backend.xml) |
+
+Test: **[TEST-PROFILE-GROUP-CHAMFER](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d2b76301be9a7c050006934770d679d36d46f5e/tests/integration/forge/test_public_profile_group_edges.py#L138)**
+
+| Exact pytest case | Outcome |
+| --- | --- |
+| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_chamfers&#91;both_profiles-Edges.from_profile(outer.profile, bore.profile)-2-2&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_chamfers&#91;combined-Edges.from_profile(outer.profile, sides="top") + Edges.from_profile(bore.profile, sides="bottom")-1-1&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/native-workers/worker-2/tests/backend.xml) |
+| tests/integration/forge/test_public_profile_group_edges.py::test_original_profile_chamfers&#91;outer-Edges.from_profile(outer.profile, sides="top")-1-0&#93; | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/native-workers/worker-2/tests/backend.xml) |
 
 {{< /forge-record >}}
 
@@ -455,11 +455,11 @@ Verifies: `geometry.edges`, `SPEC-SHELL-RIM-EDGE`
 
 Owner: unit.frontend
 
-Test: **[TEST-SHELL-PAIR-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e/tests/unit/frontend/test_shell.py#L53)**
+Test: **[TEST-SHELL-PAIR-INTENT](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/6d2b76301be9a7c050006934770d679d36d46f5e/tests/unit/frontend/test_shell.py#L53)**
 
 | Exact pytest case | Outcome |
 | --- | --- |
-| tests/unit/frontend/test_shell.py::test_shell_relative_edge_pair_is_explicit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/e88025c8eb495bd0b1f3b0eebe0b18909ef15319/step0199/tests/unit.xml) |
+| tests/unit/frontend/test_shell.py::test_shell_relative_edge_pair_is_explicit | [passed](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/8619c00287585af531f34f93711e6b32d02d7aa1/step0200/tests/unit.xml) |
 
 {{< /forge-record >}}
 

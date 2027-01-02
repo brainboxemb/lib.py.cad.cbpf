@@ -48,7 +48,7 @@ verifications:
   - id: VER-EXTRUDE-TAPER-PLAN
     verifies: [SPEC-EXTRUDE-TAPER]
     owner: unit.frontend
-    method: "Author rectangle/circle taper and compare neutral serialization; reject invalid extent, shape and unit combinations."
+    method: "Author equivalent rectangle/path profiles, multi-entity sketches and selected regions; compare neutral serialization and reject invalid extent and unit combinations."
     criteria:
       - "Default and literal zero retain previous intent."
       - "Angular parameter including initial zero is retained with deg role and explicit negative direction."
@@ -61,7 +61,7 @@ verifications:
   - id: VER-EXTRUDE-TAPER-TRANSLATE
     verifies: [BKS-SC-EXTRUDE-TAPER]
     owner: unit.backend
-    method: "Translate neutral rectangle and explicit sketch extrusion IR with symbolic and literal taper."
+    method: "Translate neutral profile and explicit selected-sketch extrusion IR with symbolic and literal taper."
     criteria:
       - "Angular parameter survives native translation, including initial zero; default literal zero omits taper. Explicit negative direction and nonzero literal angle map exactly."
   - id: VER-EXTRUDE-OWNER-LABEL
@@ -172,3 +172,10 @@ verifications:
     method: "Mirror an applied half-embedded circle extrusion in both positioned-sketch and start-offset forms; edit the saved offset, length and diameter."
     criteria:
       - "One closed body, independent volume and bounds, two correctly positioned cylindrical walls, and one applied extrusion plus feature mirror; no separate cutter or start plane."
+  - id: VER-EXTRUDE-TAPER-REGIONS
+    verifies: [SPEC-EXTRUDE-TAPER, BKS-SC-EXTRUDE-TAPER]
+    owner: integration.forge
+    method: "Execute equivalent rectangular profiles, a rounded rectangle, a selected annulus, the octagonal housing join and an applied tapered cut. Reopen and edit independent angle, extent and sketch dimensions."
+    criteria:
+      - "The ordinary extrusion commands preserve the selected region, signed angle and receiver; no alternate geometric construction."
+      - "Independent volume, closed body and far-end section area agree before and after the edits."
