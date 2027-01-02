@@ -273,3 +273,40 @@ not S0196 acceptance.
 | 53282157248 | cleanup | — | 10:04:30–10:04:22 (-8s) | skipped |
 | 53282276913 | qualify-read-only | GitHub Actions 1000123599 | 10:05:32–10:11:19 (347s) | success |
 | 53282276913 | dispatch-next | GitHub Actions 1000123600 | 10:11:21–10:11:26 (5s) | success |
+| 53282912824 | dispatch | GitHub Actions 1000123601 | 10:11:27–10:11:42 (15s) | success |
+| 53282940669 | Select affected modules | GitHub Actions 1000123602 | 10:11:43–10:11:53 (10s) | success |
+| 53282940669 | build | GitHub Actions 1000123607 | 10:11:55–10:12:33 (38s) | success |
+| 53282940669 | verification | GitHub Actions 1000123603 | 10:11:56–10:12:52 (56s) | success |
+| 53282940669 | common | GitHub Actions 1000123605 | 10:12:12–10:12:35 (23s) | success |
+| 53282940669 | archive | GitHub Actions 1000123604 | 10:12:14–10:12:38 (24s) | success |
+| 53282940669 | documentation | GitHub Actions 1000123606 | 10:11:55–10:12:18 (23s) | success |
+| 53282940669 | pages | GitHub Actions 1000123608 | 10:11:56–10:12:28 (32s) | success |
+| 53282940669 | dispatch-next | GitHub Actions 1000123609 | 10:12:54–10:12:58 (4s) | success |
+| 53283072808 | dispatch | GitHub Actions 1000123610 | 10:13:15–10:13:31 (16s) | success |
+| 53283130791 | publish-results | GitHub Actions 1000123611 | 10:13:33–10:15:49 (136s) | success |
+| 53283369319 | archive-accepted | GitHub Actions 1000123612 | 10:15:48–10:16:20 (32s) | success |
+| 53283372651 | extended | GitHub Actions 1000123613 | 10:16:08–10:17:30 (82s) | success |
+| 53283420020 | prepare | GitHub Actions 1000123614 | 10:16:15–10:16:39 (24s) | success |
+| 53283420020 | bootstrap | — | 10:16:14–10:16:14 (0s) | skipped |
+| 53283420020 | verify-history | — | 10:16:14–10:16:14 (0s) | skipped |
+| 53283420020 | publish | GitHub Actions 1000123616 | 10:16:56–10:17:24 (28s) | success |
+| 53283428795 | publish-agent | GitHub Actions 1000123615 | 10:16:21–10:18:09 (108s) | success |
+| 53283535190 | build | — | 10:17:21–10:17:22 (1s) | cancelled |
+| 53283535190 | report-build-status | — | 10:17:23–10:17:22 (-1s) | cancelled |
+| 53283535190 | deploy | — | 10:17:23–10:17:22 (-1s) | cancelled |
+| 53283537806 | build | GitHub Actions 1000123619 | 10:17:25–10:18:45 (80s) | success |
+| 53283537806 | report-build-status | GitHub Actions 1000123622 | 10:18:47–10:18:52 (5s) | success |
+| 53283537806 | deploy | GitHub Actions 1000123623 | 10:18:48–10:20:33 (105s) | success |
+| 53283617929 | generate-documents | GitHub Actions 1000123620 | 10:18:10–10:19:18 (68s) | success |
+| 53283617929 | verify-publisher | GitHub Actions 1000123621 | 10:18:10–10:18:23 (13s) | success |
+| 53283617929 | preview-context | — | 10:18:08–10:18:08 (0s) | skipped |
+| 53283617929 | render-test | — | 10:18:08–10:18:08 (0s) | skipped |
+| 53283617929 | reconcile-test-claim | — | 10:18:08–10:18:08 (0s) | skipped |
+| 53283617929 | verify-current-templates | — | 10:18:08–10:18:08 (0s) | skipped |
+| 53283617929 | render-preview | — | 10:18:08–10:18:08 (0s) | skipped |
+| 53283617929 | verify-workspace-browser | — | 10:18:08–10:18:08 (0s) | skipped |
+| 53283617929 | prepare-test | — | 10:18:15–10:18:07 (-8s) | skipped |
+| 53283617929 | publish-test | — | 10:18:24–10:18:23 (-1s) | skipped |
+| 53283617929 | publish-documents | GitHub Actions 1000123624 | 10:19:27–10:19:46 (19s) | success |
+| 53283617929 | render-lane | GitHub Actions 1000123625 | 10:19:47–10:20:31 (44s) | success |
+| 53283617929 | publish-lane | — | 10:20:32–10:20:31 (-1s) | skipped |
