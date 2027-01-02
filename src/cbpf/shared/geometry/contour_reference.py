@@ -19,3 +19,23 @@ class SegmentReference:
     source: object
     index: int
     name: str
+
+
+@dataclass(frozen=True, eq=False)
+class ProfileReference:
+    """Identify one exact authored sketch entity."""
+
+    source: object
+
+
+@dataclass(frozen=True)
+class ProfileAddress:
+    """Identify one profile or segment in the receiver's authored history."""
+
+    history: int
+    entity: int
+    segment: str | None = None
+
+    def to_dict(self) -> dict[str, object]:
+        """Serialize the address without a backend topology identity."""
+        return {"history": self.history, "entity": self.entity, "segment": self.segment}

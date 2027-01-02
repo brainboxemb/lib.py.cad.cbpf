@@ -126,6 +126,21 @@ __all__ = [
 class Shape3DIR(ShapeIR):
     """One primitive or composite geometry with local XYZ position."""
 
+    def extrusion_sketch(self) -> SketchIR | None:
+        """Return the finite sketch applied at this exact history result."""
+        operation = self.geometry
+        if isinstance(operation, BooleanIR):
+            if operation.operation not in ("join", "cut"):
+                return None
+            operation = operation.right.geometry
+        if (
+            isinstance(operation, ExtrudeIR)
+            and not operation.is_unbounded
+            and isinstance(operation.source, SketchIR)
+        ):
+            return operation.source
+        return None
+
     @property
     def producer(self) -> Shape3DOperationIR:
         """Return the actual producing operation, including a partition role."""

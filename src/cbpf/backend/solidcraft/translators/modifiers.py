@@ -18,6 +18,7 @@ from cbpf.backend.solidcraft.translators.plan import (
     JoinEdgePlan,
     PlanContext,
     PlannedCommand,
+    ProfileGroupPlan,
     authored_source_path,
     planning_error,
 )
@@ -40,6 +41,7 @@ from cbpf.ir.shape import (
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges, Plane
+from cbpf.shared.geometry.contour_reference import ProfileAddress
 from cbpf.shared.geometry.plane import standard_frame
 from cbpf.shared.geometry.rotation import Matrix4
 
@@ -193,6 +195,10 @@ def plan_modifier(
             expected_name=shape.name,
             named_picks=picks,
             named_groups=groups,
+            profile_groups=tuple(
+                _profile_groups(context, source, geometry.source, member, position)
+                for member in members
+            ),
             operation_sources=operations,
             operation_repeats=repeats if any(repeats) else (),
             face_pairs=tuple(
@@ -339,6 +345,40 @@ def _face_pair(
         if second in operations
         else second,
     )
+
+
+def _profile_groups(
+    context: PlanContext,
+    source: int,
+    receiver: Shape3DIR,
+    member: Edges,
+    position: tuple[float, float, float],
+) -> tuple[ProfileGroupPlan, ...]:
+    if member.kind not in ("profile_group", "profile_between"):
+        return ()
+    if position != (0, 0, 0):
+        raise _named_history_error("Profile groups require an unshifted receiver.")
+    history = tuple(receiver.operations.snapshots())
+    result = []
+    for address in member.names:
+        if not isinstance(address, ProfileAddress) or not 0 <= address.history < len(history):
+            raise _named_history_error("Missing resolved profile address.")
+        origin = history[address.history]
+        sketch = origin.extrusion_sketch()
+        if (
+            sketch is None or sketch.patterns or not 0 <= address.entity < len(sketch.entities)
+            or any(
+                (link := lineage_of(node)) is not None and link.use in (MaterialUse.MOVE, MaterialUse.ROTATE, MaterialUse.SCALE)
+                for node in history[:address.history]
+            )
+        ):
+            raise _named_history_error("Unsupported profile group history.")
+        index = authored_source_path(context, source, origin)[-1]
+        step = context.step(index)
+        if not isinstance(step.command, ExtrudeCommand) or step.extrusion is None or step.tool is not None:
+            raise _named_history_error("Expected a directly applied sketch extrusion.")
+        result.append(ProfileGroupPlan(index, address.entity, address.segment))
+    return tuple(result)
 
 
 def _named_origin(

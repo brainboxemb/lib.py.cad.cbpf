@@ -68,6 +68,7 @@ class SketchExecutor:
         selection: PatternProfileSelectionIR | None = None,
         named_bindings: dict[str, str] | None = None,
         *,
+        profile_bindings: dict[tuple[int, str], str] | None = None,
         datum: CardinalDatumPlan | None = None,
         require_single_profile: bool = False,
         allow_independent_text: bool = False,
@@ -237,6 +238,11 @@ class SketchExecutor:
                 if len(names) != expected or set(names).intersection(bindings):
                     raise invalid_response("Invalid semantic curve binding.")
                 bindings.update(zip(names, ids, strict=True))
+                if profile_bindings is not None:
+                    profile_bindings.update(
+                        ((len(boundaries) - 1, name), curve)
+                        for name, curve in zip(names, ids, strict=True)
+                    )
                 if named_bindings is not None:
                     if set(names).intersection(named_bindings):
                         raise invalid_response("Ambiguous named contour binding.")

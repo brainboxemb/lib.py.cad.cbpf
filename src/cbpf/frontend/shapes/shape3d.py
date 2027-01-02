@@ -21,6 +21,7 @@ from cbpf.frontend.named_references import (
     NamedReferences,
     SegmentReference,
     VertexReference,
+    profile_address,
     segments,
     vertices,
 )
@@ -985,6 +986,11 @@ class Shape3D(Shape):
                 members=tuple(
                     self._normalize_edges(member) for member in selection.members
                 ),
+            )
+        if selection.kind in ("profile_group", "profile_between"):
+            return replace(
+                selection,
+                names=tuple(profile_address(self._intent, item) for item in selection.names),
             )
         if selection.kind in ("vertices", "profile"):
             collection = (
