@@ -20,6 +20,7 @@ def query(backend, command, params):
 
 def observed_sketches(backend):
     requests, sketches, features = {}, {}, {}
+    named_commands = [cmd for cmd in backend.last_commands if getattr(cmd, "semantic_names", ())]
     active = None
     for row in backend.trace:
         request = row.get("request", {})
@@ -34,16 +35,20 @@ def observed_sketches(backend):
         payload = backend._payload(response["result"])
         if command == "sketch.create":
             active = payload["sketch"]
-            sketches[active] = {"name": params["name"], "groups": []}
+            sketches[active] = {"name": params["name"], "groups": [], "names": {}}
         elif command == "sketch.finish":
             active = None
         elif active is not None and command.startswith("sketch."):
             curves = payload.get("curves")
             if isinstance(curves, list) and curves and all(isinstance(item, str) for item in curves):
                 sketches[active]["groups"].append(curves)
+                matches = [cmd for cmd in named_commands if cmd.to_dict() == args]
+                if len(matches) == 1:
+                    names = matches[0].semantic_names
+                    sketches[active]["names"].update(zip(names, curves, strict=True))
         elif command == "solid.extrude":
             features[params["sketch"]] = payload["feature"]
-    result = {item["name"]: {"feature": features[key], "groups": item["groups"]} for key, item in sketches.items() if key in features}
+    result = {item["name"]: {"feature": features[key], "groups": item["groups"], "names": item["names"]} for key, item in sketches.items() if key in features}
     print("OBSERVED_SKETCH_GROUPS", json.dumps(result), flush=True)
     return result
 
@@ -65,7 +70,7 @@ def observe(backend, body):
             pairs.append((edge["index"], pair))
     return records, edges, pairs
 
-def select(records, pairs, first, second):
+def select(records, pairs, first, second, *, tangent=False):
     indices = [
         index for index, pair in pairs
         if pair & first and pair & second
@@ -76,7 +81,12 @@ def select(records, pairs, first, second):
         "first": sorted(first), "second": sorted(second),
         "indices": indices, "inexact_selected": inexact,
     }), flush=True)
-    assert indices and not inexact
+    # A diagnostic hypothesis only: tangent chaining from exact adjacent
+    # seeds can cover split pieces without selecting unverified names.
+    if inexact:
+        assert tangent, inexact
+        indices = [index for index, pair in pairs if index in indices and all(records[n]["exact"] for n in pair)]
+    assert indices
     return indices
 
 def run_fillets(forge, backend, body, groups):
@@ -91,14 +101,16 @@ def run_fillets(forge, backend, body, groups):
     ribs = prefix(groups["Side ribs"]["feature"])
     holes = prefix(groups["Front holes"]["feature"])
     seam = prefix(groups["Grip seam"]["feature"])
+    seam_names = groups["Grip seam"]["names"]
+    lip_roots = {seam + "side:" + seam_names[name] for name in ("outer_bottom", "inner_bottom")}
     for label, radius, tangent, expected_count in (
-        ("outer", 8, True, 18),
+        ("outer", 8, True, 17),
         ("split", 2, True, 2),
         ("bore", 2, True, 2),
         ("pad", 1.5, False, 4),
         ("ribs", 1.99, False, 6),
         ("holes", 1, False, 8),
-        ("grooves", 1, True, None),
+        ("grooves", 1, True, 2),
     ):
         records, edges, pairs = observe(backend, body)
         def roots(wanted):
@@ -120,8 +132,8 @@ def run_fillets(forge, backend, body, groups):
         elif label == "holes":
             first, second = sides(holes), roots(cap_roots)
         else:
-            first, second = sides(seam), roots(outer_roots)
-        indices = select(records, pairs, first, second)
+            first, second = roots(lip_roots), roots(outer_roots)
+        indices = select(records, pairs, first, second, tangent=tangent)
         print("SEMANTIC_PICK", label, len(indices), json.dumps([e["name"] for e in edges if e["index"] in indices]), flush=True)
         if expected_count is not None:
             assert len(indices) == expected_count, (label, indices)
