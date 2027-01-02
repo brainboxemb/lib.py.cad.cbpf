@@ -5,11 +5,16 @@ import pytest
 from cbpf import (
     Anchor,
     Circle2D,
+    Close,
     Direction,
     ForgeError,
+    LineTo,
     Parameter,
+    Path2D,
+    Polygon2D,
     Rectangle2D,
     Sketch,
+    Start,
     TaperedBox,
 )
 from cbpf.ir import ModelIR
@@ -124,3 +129,35 @@ def test_tapered_box_invalid_dimensions(from_z, inset):
     """
     with pytest.raises(ForgeError):
         TaperedBox(60, 40, 20, from_z=from_z, inset=inset)
+
+
+@pytest.mark.verifies("VER-EXTRUDE-TAPER-PLAN", id="TEST-EXTRUDE-TAPER-PROFILES")
+@pytest.mark.parametrize("kind", ["polygon", "path", "selected_region", "independent"])
+def test_taper_keeps_the_ordinary_profile(kind):
+    """Given: Equivalent polygon and path contours and a selected nested region.
+    When: Author a finite extrusion with an angle parameter.
+    Then: Keep the ordinary source, selection and angle dependency.
+    """
+    angle = Parameter("draft_deg", -5)
+    points = [(-30, -20), (30, -20), (30, 20), (-30, 20)]
+    if kind == "independent":
+        geometry = Polygon2D(points).extrude(10, taper_deg=angle).to_ir().geometry
+        assert isinstance(geometry, ExtrudeIR)
+        assert geometry.taper_deg == angle.ir
+        return
+    with Sketch("Profile") as sketch:
+        if kind == "polygon":
+            Polygon2D(points)
+        elif kind == "path":
+            Path2D([Start(*points[0]), *(LineTo(*p) for p in points[1:]), Close()])
+        else:
+            Rectangle2D(60, 40)
+            Circle2D(d=10)
+    selection = [(-20, 0)] if kind == "selected_region" else None
+    shape = sketch.extrude(10, profiles=selection, taper_deg=angle)
+    geometry = shape.to_ir().geometry
+    assert isinstance(geometry, ExtrudeIR)
+    assert isinstance(geometry.source, SketchIR)
+    assert len(geometry.source.entities) == (2 if selection else 1)
+    assert (geometry.profiles is not None) == bool(selection)
+    assert geometry.taper_deg == angle.ir

@@ -1,4 +1,14 @@
-# Step0199 — Original profile edge groups (Candidate)
+# Step0200 — Geometry-independent extrusion taper (Candidate)
+
+[CR 0483](changes/0483-s200-sketch-taper.md), #450.
+SCPF v0.30.9 retains a specialized box taper; CBPF preserves its
+existing extrude(taper_deg=...) API and removes the taper-only source
+type and sketch-composition guard. Normal source, region, extent and
+receiver validation remain in their current owners. The existing
+SolidCraft extrusion command carries the angle. No new geometry
+translation path or MitCAD coverage change.
+
+# Step0199 — Original profile edge groups (Accepted)
 
 [CR 0482](changes/0482-s199-original-profile-groups.md), #1205.
 Compare production SCPF v0.30.9: preserve existing named segment selectors;
@@ -7,8 +17,7 @@ cut surfaces. No existing model source migration. The existing receiver
 history and observed sketch curve groups bind the selected surfaces; no
 geometry-class rules or alternate coordinate path. Whole-body copies,
 transforms and generated sketch patterns are outside this bounded scope.
-MitCAD coverage is unchanged. Primary, Extended and archive acceptance
-remain required. Catalog #694 tracks the separate bore corner difference.
+MitCAD coverage is unchanged. Primary, Extended and archive acceptance passed. Catalog #694 tracks the separate bore corner difference.
 
 # Step0193 — ISO 7200 drawing title block (Candidate)
 
