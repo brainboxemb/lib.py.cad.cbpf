@@ -19,7 +19,12 @@ path for ordinary finite sketch extrusions selected for repetition, with
 join and cut treated consistently. In booleans.py the existing direct
 repeat branch only admits joins and excludes extended extents; retain the
 existing reference extent branch and allow the scalar start offset for
-ordinary finite applied repeat sources. Do not select by sketch entity
+ordinary finite sources selected alone by a feature mirror. Preserve the
+established complete offset join/cut group and pattern histories: their
+SolidCraft Combine spans have separate acceptance evidence. The copy plan
+already records repeat source identities; record single-source mirror
+membership there, independently of geometry. This is a bounded compatibility
+boundary, not another geometry-specific translator. Do not select by sketch entity
 type. The existing ExtrudeTranslator already preserves the offset and
 profile selection, and the existing repeat planner verifies exact
 receiver-bound command spans. Do not widen consuming Combine eligibility.

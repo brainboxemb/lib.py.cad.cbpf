@@ -206,11 +206,20 @@ def plan_boolean(
                 )
             )
             or (
-                context.is_pattern_source(shape)
-                and not valid_sheet_history(geometry.left)
+                not valid_sheet_history(geometry.left)
                 and (
-                    not right_geometry.has_extended_extent
-                    or right_geometry.start_offset != 0
+                    (
+                        geometry.operation == "join"
+                        and context.is_pattern_source(shape)
+                        and not right_geometry.has_extended_extent
+                    )
+                    or (
+                        context.is_single_mirror_source(shape)
+                        and (
+                            not right_geometry.has_extended_extent
+                            or right_geometry.start_offset != 0
+                        )
+                    )
                 )
             )
         )

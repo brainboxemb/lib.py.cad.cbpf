@@ -237,6 +237,10 @@ class PlanContext(Protocol):
         """Whether an authored applied operation demands an exact native span."""
         ...
 
+    def is_single_mirror_source(self, node: Shape3DIR) -> bool:
+        """Whether a mirror selects this operation alone."""
+        ...
+
     def can_apply_primitive(self, shape: Shape3DIR) -> bool:
         """Whether the primitive can be emitted directly without losing a dependency."""
         ...
