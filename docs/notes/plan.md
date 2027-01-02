@@ -5,6 +5,12 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
+## Active S0196 — Repeat positioned applied sketch extrusions
+
+[CR 0479](../dhf/changes/0479-s196-applied-extrusion-repeat.md), #1206.
+Remove the need for an auxiliary start plane in the clamp seam mirror.
+Semantic edge selection #1205 remains a separate next work package.
+
 ## Active S0195 — Apply a patterned sketch
 
 [CR 0478](../dhf/changes/0478-s195-patterned-sketch-boolean.md), #1203.
