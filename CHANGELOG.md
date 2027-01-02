@@ -14,13 +14,6 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
-### Step 0196 — Positioned applied extrusion repeats (candidate)
-
-- Fix finite applied sketch extrusions selected for feature repetition:
-  the join or cut retains the sketch position or scalar `start_offset`
-  and can be mirrored using its original tool variable. No auxiliary
-  start plane is required. Existing API signatures are unchanged.
-
 
 ## [0.2.3] - 2026-12-27
 
@@ -268,6 +261,18 @@ retain the detailed feature history and limitations.
   and verification in thirteen chapters. Detailed API contracts and
   executable examples remain separate.
 - Current API reference and Stable milestone history through S0185.
+
+## [Step 0196] - 2027-01-02
+
+### Public API and behavior
+
+- **Fixed:** A finite unnamed sketch extrusion selected alone for feature
+  mirroring can be joined or cut at an editable sketch position or scalar
+  `start_offset` without creating an auxiliary start plane. For example,
+  `tool = sketch.extrude(5, start_offset=12)`, followed by
+  `body = (body - tool).mirror(Plane.XZ, source=tool)`.
+  Existing grouped feature and independent-tool histories remain unchanged.
+  No source migration is required.
 
 ## [Step 0195] - 2027-01-01
 
