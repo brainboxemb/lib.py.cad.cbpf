@@ -247,7 +247,6 @@ def test_parameter_edits_preserve_checks_at_explicit_save_boundaries(
         verify_parameter_edits(adapter, path, values, verify, ([],))
 
 
-
 def test_forge_roles_reuse_reset_and_retire(request, monkeypatch, tmp_path):
     """Given: A real Forge with a dummy adapter and separate role workspaces.
     When: Reuse a build, open a verify role, and fail the reused build.

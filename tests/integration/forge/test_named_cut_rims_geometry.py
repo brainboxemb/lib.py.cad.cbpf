@@ -235,9 +235,10 @@ model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
         )
         verify(forge, backend)
         forge.save(design)
-    with forge_session(
-        output, command, "reopen-session.json", role="verify"
-    ) as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         verify(forge, backend)
         edits = [("thickness_mm", 12), ("size_mm", 0.7)]

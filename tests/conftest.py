@@ -87,9 +87,10 @@ def native_session(request, native_query):
             backend = SolidCraftBackend(command, workspace=workspace)
             return backend, backend
 
-        with _persistent_role(
-            request, output, trace, role, native_query, create
-        ) as (_, backend):
+        with _persistent_role(request, output, trace, role, native_query, create) as (
+            _,
+            backend,
+        ):
             yield backend
 
     return open_session

@@ -98,9 +98,10 @@ bottom = top.chamfer(setback_mm, edges=[(23, 0, 0)], name="BottomChamfer")
         assert sum(c["command"] == "solid.chamfer" for c in commands) == 2
         _verify_chamfered_disc(forge, backend, native_query, values)
         forge.save(design)
-    with forge_session(
-        output, command, "reopen-session.json", role="verify"
-    ) as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_chamfered_disc(forge, backend, native_query, values)
         for name, value in (
@@ -265,9 +266,10 @@ plate = plate.rectangular_pattern(
         assert sum(c["command"] == "solid.chamfer" for c in commands) == int(grouped)
         _verify_omitted_grid(forge, backend, native_query, layout, values, grouped)
         forge.save(design)
-    with forge_session(
-        output, command, "reopen-session.json", role="verify"
-    ) as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_omitted_grid(forge, backend, native_query, layout, values, grouped)
         for name, value in (
@@ -397,9 +399,10 @@ plate = plate.rectangular_pattern(
         assert not any(c["command"] == "solid.combine" for c in commands)
         _verify_alternative_grid(forge, backend, native_query, kind, values)
         forge.save(design)
-    with forge_session(
-        output, command, "reopen-session.json", role="verify"
-    ) as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_alternative_grid(forge, backend, native_query, kind, values)
         edits = [
@@ -508,9 +511,10 @@ plate = beveled.rectangular_pattern([hole, beveled], count=(2, 2), spacing=pitch
         assert len(pattern["params"]["features"]) == 2
         _verify_semantic_rim(forge, backend, native_query, values)
         forge.save(design)
-    with forge_session(
-        output, command, "reopen-session.json", role="verify"
-    ) as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_semantic_rim(forge, backend, native_query, values)
         for name, value in (

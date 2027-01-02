@@ -94,9 +94,10 @@ beveled = plate.{modifier}(
             assert all(p["path"] == patterns[0]["path"] for p in patterns)
         _verify_modes(forge, backend, native_query, kind, modifier, values)
         forge.save(design)
-    with forge_session(
-        output, command, "reopen-session.json", role="verify"
-    ) as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_modes(forge, backend, native_query, kind, modifier, values)
         edits = [("diameter_mm", 7), ("thickness_mm", 10), ("size_mm", 0.7)]
@@ -238,9 +239,10 @@ plate = plate.chamfer(
             forge, backend, native_query, modifier, values, centers
         )
         forge.save(design)
-    with forge_session(
-        output, command, "reopen-session.json", role="verify"
-    ) as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         centers = _omission_centers(case, full, values)
         _verify_station_geometry(
