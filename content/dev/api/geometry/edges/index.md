@@ -17,14 +17,14 @@ Select edges for modeling operations such as fillet and chamfer. Use the constan
 
 **Adjacent geometry.** Use between, at_start and at_end for shared boundaries or directed segment endpoints. The examples below distinguish original profile segments, named operations, shell surfaces and joined bodies.
 
-**Named cuts.** Name an applied through hole or direct face-attached sketch cut with feature and select its top rim using from_operation and Faces.TOP. A slot cut selects its two straight and two semicircular upper edges, not the lower rim or unrelated openings. The original rim can also be selected after a feature pattern if its exact geometry survives. Copies of the rim are not selected implicitly.
+**Named cuts.** Name an applied through hole or direct face-attached sketch cut with feature and select its top rim using from_operation and Faces.TOP. A slot cut selects its two straight and two semicircular upper edges, not the lower rim or unrelated openings. The original rim can also be selected after a feature pattern if its exact geometry survives. Copies of the rim are not selected implicitly. For a directly applied sketch cut followed by its single-source feature mirror, pass include_repeated=True and explicit cardinal faces to select the original and mirrored entrance rims together. Only adjacent receiver faces qualify; blind floors and unrelated rims are excluded. Other repeat histories are rejected with this option.
 
 **Combining selections.** Use + to combine supported selectors for one operation. An edge selected more than once is used only once. Fixed coordinate-point lists cannot be combined this way.
 
 A selection must resolve to the intended surviving geometry. Missing names, removed geometry and ambiguous boundaries are rejected. The supported cases are shown below; the selectors do not identify arbitrary edges of all possible resulting shapes.
 
 ```python
-Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both', 'top', 'bottom'], members: tuple[Edges, ...], VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)
+Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both', 'top', 'bottom'], members: tuple[Edges, ...], include_repeated: bool, VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)
 ```
 
 | Field | Type |
@@ -36,6 +36,7 @@ Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair'
 | `names` | tuple&#91;str &#124; VertexReference &#124; SegmentReference, ...&#93; |
 | `sides` | Literal&#91;'both', 'top', 'bottom'&#93; |
 | `members` | tuple&#91;Edges, ...&#93; |
+| `include_repeated` | bool |
 | `VERTICAL` | Edges |
 | `HORIZONTAL` | Edges |
 | `ALL` | Edges |
@@ -91,10 +92,10 @@ Edges.at_end(cls, segment: str) -> Edges
 Select the extrusion edge at the end of the named segment.
 
 ```python
-Edges.from_operation(cls, name: str, faces: tuple[Faces, ...]) -> Edges
+Edges.from_operation(cls, name: str, faces: tuple[Faces, ...], include_repeated: bool) -> Edges
 ```
 
-Select boundaries of faces created by the named operation.
+Select named operation boundaries, optionally including applied mirrors.
 
 ```python
 Edges.constituents() -> tuple[Edges, ...]
@@ -232,5 +233,19 @@ from cbpf import Edges, Faces, Rectangle2D
 base = Rectangle2D(10, 10).move(-5, -5).extrude(20, name="Base")
 lip = Rectangle2D(6, 3).move(2, -6.5).extrude(16, name="Lip").move(z=2)
 model = (base + lip).fillet(0.8, edges=Edges.between("Base", "Lip", faces=(Faces.RIGHT, Faces.BACK)))
+```
+
+Round the entrances of the original and mirrored blind cut without selecting its floors.
+
+```python
+from cbpf import Box, Circle2D, Direction, Edges, Faces, Plane, Sketch, feature
+plate = Box(80, 60, 20)
+with Sketch("Opening", plane=plate.top) as opening:
+    Circle2D(d=8)
+tool = opening.extrude(3, dir=Direction.NEGATIVE)
+with feature("Opening"):
+    plate = plate - tool
+plate = plate.mirror(Plane.XY, source=tool)
+model = plate.fillet(0.5, edges=Edges.from_operation("Opening", faces=(Faces.TOP, Faces.BOTTOM), include_repeated=True))
 ```
 

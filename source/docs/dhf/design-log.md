@@ -568,3 +568,11 @@ require a reference plane. Preserve separate-tool ownership and existing
 Combine repeat restrictions. Public signatures remain unchanged. Production
 Forge v0.30.3 is not changed; full parity is not claimed. Semantic edge
 selection and standalone multiple-body extrusion remain separate.
+
+## S0197 — Original and mirrored cut rims (CR 0480)
+
+Reuse exact operation observations and adjacent face selection for directly
+mirrored named cut rims. The opt-in retains the exact repeat indices in the
+modifier plan; only the backend interprets SolidCraft face identities. Do not
+change default selector membership or the original feature sequence. No
+production Forge change; other semantic edge selections remain #1205.
