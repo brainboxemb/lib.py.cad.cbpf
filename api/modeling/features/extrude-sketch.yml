@@ -43,6 +43,13 @@ description: |
   join. These modes do not add support for arbitrary faces, occurrences,
   taper, independent text or sheet-specific operations.
 
+  **Repeating a finite applied extrusion.** An ordinary unnamed finite
+  sketch extrusion selected as an applied feature can use a positioned
+  standard sketch or a scalar start_offset. Its join or cut is applied
+  directly to the exact receiver. Retain the tool variable and use it
+  as the feature mirror source. No construction plane is needed for a
+  scalar start offset. The independent tool and sheet restrictions remain.
+
   **Profile selection.** Use local XY points to select the closed material
   regions to extrude. Each point identifies a region, not a radius or
   selection area. Nested boundaries form distinct regions.

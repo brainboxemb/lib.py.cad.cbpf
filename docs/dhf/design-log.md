@@ -559,3 +559,12 @@ contract. Extend the existing detached applied operation path to joins
 without separate temporary bodies. Production Forge compatibility is
 unchanged at the source API; independent multiple-body result selection
 remains deferred. No runtime or experimental MitCAD expansion.
+
+## S0196 — Repeat positioned applied sketch extrusions (CR 0479)
+
+Reuse the existing direct receiver-bound extrusion path for a finite
+sketch extrusion selected for repetition. A scalar start offset does not
+require a reference plane. Preserve separate-tool ownership and existing
+Combine repeat restrictions. Public signatures remain unchanged. Production
+Forge v0.30.3 is not changed; full parity is not claimed. Semantic edge
+selection and standalone multiple-body extrusion remain separate.

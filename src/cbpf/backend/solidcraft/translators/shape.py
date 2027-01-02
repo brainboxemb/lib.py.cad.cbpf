@@ -1069,6 +1069,7 @@ class _CopyPlan:
     names: set[str] = field(default_factory=set)
     named_features: set[str] = field(default_factory=set)
     pattern_sources: set[int] = field(default_factory=set)
+    single_mirror_sources: set[int] = field(default_factory=set)
     repeat_join_placements: dict[int, tuple[Shape3DIR, ...]] = field(
         default_factory=dict
     )
@@ -1089,9 +1090,11 @@ class _CopyPlan:
         if isinstance(geometry, FeatureMirrorIR) or (
             isinstance(geometry, BodyPatternIR) and geometry.has_feature_source
         ):
-            for source in geometry.feature_sources():
-                selected = id(source)
-                self.pattern_sources.add(selected)
+            sources = geometry.feature_sources()
+            for source in sources:
+                self.pattern_sources.add(id(source))
+            if isinstance(geometry, FeatureMirrorIR) and len(sources) == 1:
+                self.single_mirror_sources.add(id(sources[0]))
         if isinstance(geometry, BodyCopyIR):
             self.dependencies.setdefault(id(geometry.source), []).append(shape)
         # Relative placement has its own support scheduling; do not treat its
@@ -1175,6 +1178,10 @@ class _PlanContext:
 
     def is_pattern_source(self, node: Shape3DIR) -> bool:
         return id(node) in self.copies.pattern_sources
+
+    def is_single_mirror_source(self, node: Shape3DIR) -> bool:
+        """Whether one mirror selects this operation without a feature group."""
+        return id(node) in self.copies.single_mirror_sources
 
     def can_apply_primitive(self, shape: Shape3DIR) -> bool:
         """Check the same initial placement rule for a direct primitive tool."""
