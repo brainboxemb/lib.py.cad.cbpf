@@ -7,25 +7,25 @@ import pytest
 
 @pytest.mark.verifies("VER-PROFILE-GROUP-GEOMETRY", id="TEST-PROFILE-GROUP-GEOMETRY")
 @pytest.mark.parametrize(
-    ("extent", "sides", "centers"),
+    ("case", "extent", "sides", "centers"),
     [
-        ("10", "both", (1, 9)),
-        ("10", "bottom", (1,)),
-        ("-10", "both", (-9, -1)),
-        ("-10", "top", (-1,)),
-        ("10, dir=Direction.BOTH", "both", (-4, 4)),
-        ("(-3, 7)", "top", (6,)),
-        ("(-3, 7)", "bottom", (-2,)),
+        ("positive_both", "10", "both", (1, 9)),
+        ("positive_bottom", "10", "bottom", (1,)),
+        ("negative_both", "-10", "both", (-9, -1)),
+        ("negative_top", "-10", "top", (-1,)),
+        ("symmetric_both", "10, dir=Direction.BOTH", "both", (-4, 4)),
+        ("asymmetric_top", "(-3, 7)", "top", (6,)),
+        ("asymmetric_bottom", "(-3, 7)", "bottom", (-2,)),
     ],
 )
 def test_original_profile_rims(
-    native_case, forge_session, native_query, extent, sides, centers
+    native_case, forge_session, native_query, case, extent, sides, centers
 ):
     """Given: A rounded rectangle and circular bore in one sketch.
     When: Round selected bore rims and edit the diameter after reopening.
     Then: Preserve the outer profile and verify the rim locations and volume.
     """
-    output, command = native_case("original_profile_rims")
+    output, command = native_case(f"original_profile_rims_{case}")
     source = f"""
 from cbpf import Circle2D, Direction, Edges, RoundedRectangle2D, Sketch
 
