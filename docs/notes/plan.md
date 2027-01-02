@@ -5,11 +5,18 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Active S0196 — Repeat positioned applied sketch extrusions
+## Active S0197 — Original and mirrored cut rims
+
+[CR 0480](../dhf/changes/0480-s197-repeated-cut-rims.md), first bounded
+part of #1205. Extend the existing operation selector explicitly for
+mirrored cut rims; retain the other semantic edge requirements as follow-up.
+
+## Accepted S0196 — Repeat positioned applied sketch extrusions
 
 [CR 0479](../dhf/changes/0479-s196-applied-extrusion-repeat.md), #1206.
 Remove the need for an auxiliary start plane in the clamp seam mirror.
-Semantic edge selection #1205 remains a separate next work package.
+Accepted DEV `d244c15a`, snapshot `15a52fa9`. Permanent and Extended passed.
+Semantic edge selection #1205 is the active next work package.
 
 ## Active S0195 — Apply a patterned sketch
 

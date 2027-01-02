@@ -258,7 +258,7 @@ def test_topology_executor_stages_and_resets_generated_faces():
         observed = executor.before_operation(0, "Body")
         assert observed == before
         observation = executor.observe_transition(
-            source, "Body", {"feature": 7}, None, observed
+            0, source, "Body", {"feature": 7}, None, observed
         )
         assert observation.generated == frozenset({"F7:side"})
         executor.commit(0, observation)

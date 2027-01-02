@@ -11,7 +11,7 @@ description: |
 
   **Adjacent geometry.** Use between, at_start and at_end for shared boundaries or directed segment endpoints. The examples below distinguish original profile segments, named operations, shell surfaces and joined bodies.
 
-  **Named cuts.** Name an applied through hole or direct face-attached sketch cut with feature and select its top rim using from_operation and Faces.TOP. A slot cut selects its two straight and two semicircular upper edges, not the lower rim or unrelated openings. The original rim can also be selected after a feature pattern if its exact geometry survives. Copies of the rim are not selected implicitly.
+  **Named cuts.** Name an applied through hole or direct face-attached sketch cut with feature and select its top rim using from_operation and Faces.TOP. A slot cut selects its two straight and two semicircular upper edges, not the lower rim or unrelated openings. The original rim can also be selected after a feature pattern if its exact geometry survives. Copies of the rim are not selected implicitly. For a directly applied sketch cut followed by its single-source feature mirror, pass include_repeated=True and explicit cardinal faces to select the original and mirrored entrance rims together. Only adjacent receiver faces qualify; blind floors and unrelated rims are excluded. Other repeat histories are rejected with this option.
 
   **Combining selections.** Use + to combine supported selectors for one operation. An edge selected more than once is used only once. Fixed coordinate-point lists cannot be combined this way.
 
@@ -105,3 +105,14 @@ usage:
       base = Rectangle2D(10, 10).move(-5, -5).extrude(20, name="Base")
       lip = Rectangle2D(6, 3).move(2, -6.5).extrude(16, name="Lip").move(z=2)
       model = (base + lip).fillet(0.8, edges=Edges.between("Base", "Lip", faces=(Faces.RIGHT, Faces.BACK)))
+  - description: Round the entrances of the original and mirrored blind cut without selecting its floors.
+    code: |
+      from cbpf import Box, Circle2D, Direction, Edges, Faces, Plane, Sketch, feature
+      plate = Box(80, 60, 20)
+      with Sketch("Opening", plane=plate.top) as opening:
+          Circle2D(d=8)
+      tool = opening.extrude(3, dir=Direction.NEGATIVE)
+      with feature("Opening"):
+          plate = plate - tool
+      plate = plate.mirror(Plane.XY, source=tool)
+      model = plate.fillet(0.5, edges=Edges.from_operation("Opening", faces=(Faces.TOP, Faces.BOTTOM), include_repeated=True))
