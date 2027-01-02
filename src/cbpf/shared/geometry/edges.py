@@ -47,7 +47,8 @@ class Edges:
     direction: tuple[float, float, float] | None = None
 
     names: tuple[
-        str | VertexReference | SegmentReference | ProfileReference | ProfileAddress, ...
+        str | VertexReference | SegmentReference | ProfileReference | ProfileAddress,
+        ...
     ] = ()
     sides: Literal["both", "top", "bottom"] = "both"
     members: tuple[Edges, ...] = ()
@@ -158,7 +159,10 @@ class Edges:
                     )
                 )
                 and (
-                    (self.kind == "profile_group" and self.sides in ("both", "top", "bottom"))
+                    (
+                        self.kind == "profile_group"
+                        and self.sides in ("both", "top", "bottom")
+                    )
                     or (
                         self.kind == "profile_between"
                         and len(self.names) == 2

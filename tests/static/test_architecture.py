@@ -1168,6 +1168,7 @@ def test_layer_dependencies() -> None:
             "typing",
         },
         "frontend/shapes/shape3d.py": {
+            "cbpf.shared.geometry.contour_reference",
             "cbpf.frontend.operations.modifiers",
             "cbpf.frontend.operations.pattern",
             "cbpf.frontend.operations.transforms",

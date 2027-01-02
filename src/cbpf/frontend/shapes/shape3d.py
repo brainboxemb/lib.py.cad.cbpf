@@ -64,6 +64,7 @@ from cbpf.ir.sheet_metal import (
 )
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Anchor, Axis, Edges, Faces, Keep, Plane, Vector
+from cbpf.shared.geometry.contour_reference import ProfileReference
 from cbpf.shared.geometry.frame import XYZ
 from cbpf.shared.geometry.plane import ConstructionPlane
 from cbpf.shared.geometry.scale_pivot import ScalePivot
@@ -988,12 +989,16 @@ class Shape3D(Shape):
                 ),
             )
         if selection.kind in ("profile_group", "profile_between"):
-            return replace(
-                selection,
-                names=tuple(
-                    profile_address(self._intent, item) for item in selection.names
-                ),
-            )
+            addresses = []
+            for item in selection.names:
+                if not isinstance(item, (ProfileReference, SegmentReference)):
+                    raise ForgeError(
+                        "INVALID_EDGE_SELECTION",
+                        "Expected an original profile reference.",
+                        "model_definition",
+                    )
+                addresses.append(profile_address(self._intent, item))
+            return replace(selection, names=tuple(addresses))
         if selection.kind in ("vertices", "profile"):
             collection = (
                 self.vertices if selection.kind == "vertices" else self.segments
@@ -1007,7 +1012,7 @@ class Shape3D(Shape):
                         matches = [
                             name for name in collection if fnmatchcase(name, item)
                         ]
-                else:
+                elif isinstance(item, (VertexReference, SegmentReference)):
                     actual = collection.get(item.name)
                     matches = (
                         [item.name]
@@ -1016,6 +1021,8 @@ class Shape3D(Shape):
                         and actual.index == item.index
                         else []
                     )
+                else:
+                    matches = []
                 if not matches:
                     raise ForgeError(
                         "INVALID_EDGE_SELECTION",

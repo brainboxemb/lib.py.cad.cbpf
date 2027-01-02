@@ -623,9 +623,14 @@ class SolidExecutor:
                     step.material,
                     step.appearance,
                 )
-            self.topology.observe_profiles(
-                index, transition.feature, profile_curves, profile_bindings, identities
-            )
+            if self.topology.requires_profile_source(index):
+                self.topology.observe_profiles(
+                    index,
+                    feature_identity(response, "Missing original extrusion identity."),
+                    profile_curves,
+                    profile_bindings,
+                    identities,
+                )
             self.topology.observe_named(
                 index,
                 source_sketch,

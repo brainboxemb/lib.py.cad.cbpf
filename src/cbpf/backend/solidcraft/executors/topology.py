@@ -273,22 +273,26 @@ class TopologyExecutor:
                         observed[1][0],
                         edges["edges"],
                         faces["faces"],
-                        tangent_chain=command.tangent_chain and command.kind == "fillet",
+                        tangent_chain=command.tangent_chain
+                        and command.kind == "fillet",
                     )
                     self._profile_coverage += coverage
                 else:
-                    group_indices = []
+                    group_indices: list[int] = []
                     for sides, caps in observed:
                         if member.sides != "both":
                             caps = frozenset(
-                                name for name in caps if name.endswith(":" + member.sides)
+                                name
+                                for name in caps
+                                if name.endswith(":" + member.sides)
                             )
                         bound, coverage = select_profile_group_edges(
                             sides,
                             caps,
                             edges["edges"],
                             faces["faces"],
-                            tangent_chain=command.tangent_chain and command.kind == "fillet",
+                            tangent_chain=command.tangent_chain
+                            and command.kind == "fillet",
                         )
                         group_indices.extend(bound)
                         self._profile_coverage += coverage
@@ -299,7 +303,7 @@ class TopologyExecutor:
                 )
                 if joined is None:
                     raise invalid_response("Missing observed join edge.")
-                indices: tuple[int, ...] = (joined,)
+                indices = (joined,)
             elif member.kind == "pair" and any(
                 face not in CARDINAL_FACES for face in member.faces
             ):
