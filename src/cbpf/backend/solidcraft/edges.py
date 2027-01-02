@@ -330,12 +330,23 @@ def select_provenance_edges(
 
 
 def observe_profile_group(
-    feature: int, curves: tuple[str, ...], faces: list[dict[str, Any]]
-) -> tuple[frozenset[str], frozenset[str]]:
-    """Observe the original side and cap identities of a material profile."""
+    feature: int,
+    curves: tuple[str, ...],
+    faces: list[dict[str, Any]],
+    direction: str,
+) -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
+    """Observe the profile sides and upper/lower caps along the sketch normal."""
     records = _face_records(faces)
     sides = {f"F{feature}:side:{curve}" for curve in curves}
-    caps = {f"F{feature}:top", f"F{feature}:bottom"}
+    upper = {f"F{feature}:top"}
+    lower = {f"F{feature}:bottom"}
+    # A one-sided extrusion calls its sketch-side cap "start".
+    if direction == "positive":
+        lower.add(f"F{feature}:start")
+    elif direction == "negative":
+        upper.add(f"F{feature}:start")
+    elif direction != "symmetric":
+        raise _invalid("Unsupported profile extrusion direction.")
     roots = {
         name.split("#", 1)[0]
         for name, face in records.items()
@@ -343,7 +354,11 @@ def observe_profile_group(
     }
     if not sides & roots:
         raise _invalid("No exact original profile surfaces.")
-    return frozenset(sides & roots), frozenset(caps & roots)
+    return (
+        frozenset(sides & roots),
+        frozenset(upper & roots),
+        frozenset(lower & roots),
+    )
 
 
 def select_profile_group_edges(

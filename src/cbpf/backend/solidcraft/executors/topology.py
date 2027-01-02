@@ -113,7 +113,7 @@ class TopologyExecutor:
         self._operation_required.update(self._repeat_sources)
         self._profile_required: dict[int, set[ProfileGroupPlan]] = {}
         self._profile_observed: dict[
-            ProfileGroupPlan, tuple[frozenset[str], frozenset[str]]
+            ProfileGroupPlan, tuple[frozenset[str], frozenset[str], frozenset[str]]
         ] = {}
         self._profile_coverage: tuple[str, ...] = ()
         for step in plan:
@@ -154,6 +154,7 @@ class TopologyExecutor:
         curves: tuple[tuple[str, ...], ...],
         bindings: dict[tuple[int, str], str],
         identities: tuple[str, ...],
+        direction: str,
     ) -> None:
         """Capture the requested entity groups on the evaluated extrusion."""
         if index not in self._profile_required:
@@ -178,7 +179,7 @@ class TopologyExecutor:
                     raise invalid_response("Missing observed profile segment.")
                 selected = (curve,)
             self._profile_observed[group] = observe_profile_group(
-                feature, selected, data["faces"]
+                feature, selected, data["faces"], direction
             )
 
     def requires_named_source(self, index: int) -> bool:
@@ -279,13 +280,14 @@ class TopologyExecutor:
                     self._profile_coverage += coverage
                 else:
                     group_indices: list[int] = []
-                    for sides, caps in observed:
-                        if member.sides != "both":
-                            caps = frozenset(
-                                name
-                                for name in caps
-                                if name.endswith(":" + member.sides)
-                            )
+                    for sides, upper, lower in observed:
+                        caps = (
+                            upper | lower
+                            if member.sides == "both"
+                            else upper
+                            if member.sides == "top"
+                            else lower
+                        )
                         bound, coverage = select_profile_group_edges(
                             sides,
                             caps,

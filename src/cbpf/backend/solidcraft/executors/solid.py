@@ -624,12 +624,15 @@ class SolidExecutor:
                     step.appearance,
                 )
             if self.topology.requires_profile_source(index):
+                if not isinstance(command, ExtrudeCommand):
+                    raise invalid_response("Expected original profile extrusion.")
                 self.topology.observe_profiles(
                     index,
                     feature_identity(response, "Missing original extrusion identity."),
                     profile_curves,
                     profile_bindings,
                     identities,
+                    command.direction,
                 )
             self.topology.observe_named(
                 index,

@@ -20,9 +20,11 @@ def test_split_profile_roots_and_coverage():
         {"name": name, "exact": True}
         for name in ("F2:side:a", "F2:top", "F2:bottom", "F2:side:b")
     ]
-    side, cap = observe_profile_group(2, ("a",), original)
+    side, upper, lower = observe_profile_group(2, ("a",), original, "symmetric")
     assert side == frozenset(("F2:side:a",))
-    assert cap == frozenset(("F2:top", "F2:bottom"))
+    assert upper == frozenset(("F2:top",))
+    assert lower == frozenset(("F2:bottom",))
+    cap = upper | lower
     split = "F2:side:a#[F4:side:c]#1"
     faces = [*original, {"name": split, "exact": False}]
     edges = [
@@ -42,3 +44,28 @@ def test_split_profile_roots_and_coverage():
     verify_profile_chain(
         5, coverage, [{"name": f"F5:blend({coverage[0]})", "exact": True}]
     )
+
+
+@pytest.mark.verifies("VER-PROFILE-GROUP-TOPOLOGY", id="TEST-PROFILE-GROUP-CAPS")
+@pytest.mark.parametrize(
+    ("direction", "top", "bottom"),
+    [
+        ("positive", "top", "start"),
+        ("negative", "start", "bottom"),
+        ("symmetric", "top", "bottom"),
+        ("positive", "top", "bottom"),
+    ],
+)
+def test_original_cap_roles(direction, top, bottom):
+    """Given: The exact cap names returned for a signed extrusion.
+    When: Observe upper and lower profile boundaries.
+    Then: Assign the start cap to the correct side of the sketch.
+    """
+    faces = [
+        {"name": name, "exact": True}
+        for name in ("F2:side:a", f"F2:{top}", f"F2:{bottom}")
+    ]
+    side, upper, lower = observe_profile_group(2, ("a",), faces, direction)
+    assert side == frozenset(("F2:side:a",))
+    assert upper == frozenset((f"F2:{top}",))
+    assert lower == frozenset((f"F2:{bottom}",))
