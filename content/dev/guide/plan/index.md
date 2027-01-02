@@ -4,4 +4,4 @@ title: "Development plan"
 
 The development plan is a live, non-normative work record. It coordinates work order; it is not an accepted contract.
 
-[Open current development plan](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/184f318ad9bf47b8ae961cd575efcee31b3a67c2/docs/notes/plan.md)
+[Open current development plan](https://github.com/brainboxemb/lib.py.cad.cbpf/blob/ea1969e10e9b1f842f2fb8b08a6f0df76257216c/docs/notes/plan.md)
