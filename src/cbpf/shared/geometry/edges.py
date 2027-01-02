@@ -48,7 +48,7 @@ class Edges:
 
     names: tuple[
         str | VertexReference | SegmentReference | ProfileReference | ProfileAddress,
-        ...
+        ...,
     ] = ()
     sides: Literal["both", "top", "bottom"] = "both"
     members: tuple[Edges, ...] = ()
