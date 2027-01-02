@@ -1,0 +1,132 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "type": "component",
+      "name": "Display",
+      "objects": [
+        {
+          "type": "component",
+          "name": "Screen",
+          "objects": [
+            {
+              "geometry": {
+                "type": "box",
+                "length": 80.0,
+                "width": 10.0,
+                "height": 50.0
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "material": {
+            "name": "DisplaySteel",
+            "density_g_cm3": 7.85,
+            "color": null
+          }
+        },
+        {
+          "type": "component",
+          "name": "FrontPlate",
+          "objects": [
+            {
+              "geometry": {
+                "type": "box",
+                "length": 80.0,
+                "width": 2.0,
+                "height": 50.0
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "feature": "PlateBox"
+            }
+          ],
+          "material": {
+            "name": "DisplaySteel",
+            "density_g_cm3": 7.85,
+            "color": null
+          }
+        },
+        {
+          "type": "component",
+          "name": "RearPlate",
+          "objects": [
+            {
+              "geometry": {
+                "type": "box",
+                "length": 80.0,
+                "width": 2.0,
+                "height": 50.0
+              },
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "feature": "PlateBox"
+            }
+          ],
+          "material": {
+            "name": "DisplaySteel",
+            "density_g_cm3": 7.85,
+            "color": null
+          }
+        },
+        {
+          "type": "placement",
+          "target": 1,
+          "operation": "at",
+          "xyz": [
+            0,
+            8,
+            0
+          ]
+        },
+        {
+          "type": "placement",
+          "target": 2,
+          "operation": "at",
+          "xyz": [
+            0,
+            -8,
+            0
+          ]
+        }
+      ],
+      "assembly": true
+    }
+  ],
+  "configuration": {
+    "active": "Front",
+    "columns": [
+      "feature:0/1:PlateBox",
+      "feature:0/2:PlateBox"
+    ],
+    "rows": {
+      "Front": [
+        false,
+        true
+      ],
+      "Rear": [
+        true,
+        false
+      ],
+      "Both": [
+        false,
+        false
+      ],
+      "None": [
+        true,
+        true
+      ]
+    },
+    "drives": []
+  }
+}
