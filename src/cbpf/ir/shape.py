@@ -613,13 +613,20 @@ class BooleanIR(Shape3DOperationIR):
         return super().allows_feature_name() or self.is_direct_revolve_join()
 
     def provides_named_feature_faces(self) -> bool:
-        """Recognize the qualified face-attached sketch cut."""
+        """Recognize face-attached and associative datum sketch cuts."""
         geometry = self.right.geometry
         return (
             self.operation == "cut"
             and isinstance(geometry, ExtrudeIR)
             and isinstance(geometry.source, SketchIR)
-            and isinstance(geometry.source.plane, Face)
+            and (
+                isinstance(geometry.source.plane, Face)
+                or (
+                    isinstance(geometry.source.plane, Reference)
+                    and geometry.source.plane.is_extrusion_datum
+                    and not geometry.is_unbounded
+                )
+            )
         )
 
     left: Shape3DIR

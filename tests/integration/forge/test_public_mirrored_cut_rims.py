@@ -5,13 +5,16 @@ from math import pi
 import pytest
 
 
+@pytest.mark.parametrize("historical", [False, True])
 @pytest.mark.verifies("VER-REPEATED-RIM-GEOMETRY", id="TEST-REPEATED-RIM-GEOMETRY")
-def test_mirrored_patterned_blind_rims(native_case, forge_session, native_query):
+def test_mirrored_patterned_blind_rims(
+    historical, native_case, forge_session, native_query
+):
     """Given: Four patterned blind openings and their feature mirror.
     When: Fillet their entrances, reopen and edit dimensions.
     Then: Measure all eight rims and unchanged floors and unrelated bore.
     """
-    output, command = native_case("mirrored_patterned_blind_rims")
+    output, command = native_case(f"mirrored_patterned_blind_rims_{historical}")
     source = """
 from cbpf import Box, Circle2D, Direction, Edges, Faces, Hole, Plane, Sketch, feature
 
@@ -21,7 +24,7 @@ pitch_mm = 24
 radius_mm = 0.5
 plate = Box(100, 80, 20, name="Plate")
 plate = plate + Hole(d=4).on(plate.top)
-with Sketch("Openings", plane=plate.top) as openings:
+with Sketch("Opening profiles", plane=plate.face(Faces.TOP)) as openings:
     seed = Circle2D(d=diameter_mm).move(-12, -12)
     openings.rectangular_pattern(seed, count=(2, 2), spacing=pitch_mm)
 tool = openings.extrude(depth_mm, dir=Direction.NEGATIVE)
@@ -31,6 +34,15 @@ body = cut.mirror(Plane.XY, source=tool)
 model = body.fillet(radius_mm, edges=Edges.from_operation(
     "Openings", faces=(Faces.TOP, Faces.BOTTOM), include_repeated=True))
 """
+    if historical:
+        source = source.replace(
+            "plate = Box(100, 80, 20, name=\"Plate\")",
+            "from cbpf import Rectangle2D\n"
+            "with Sketch(\"Base\", plane=Plane.XY) as base_sketch:\n"
+            "    Rectangle2D(100, 80)\n"
+            "base = base_sketch.extrude(20, dir=Direction.BOTH, name=\"Plate\")\n"
+            "plate = base",
+        ).replace("plane=plate.face(Faces.TOP)", "plane=base.top")
     design = output / "model.sc"
 
     def check(forge, backend, diameter, depth, pitch):
