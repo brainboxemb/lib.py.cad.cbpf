@@ -119,7 +119,7 @@ def main() -> None:
     expected_modules = inventory["primary"]
     if targeted:
         paths = requested["effective"]
-        expected_modules = {Path(path).name for path in paths}
+        expected_modules = frozenset(Path(path).name for path in paths)
         if (
             not expected_modules
             or len(expected_modules) != len(paths)
