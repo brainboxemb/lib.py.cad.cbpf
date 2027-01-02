@@ -1,0 +1,22 @@
+name: Clamp saved dimension and count diagnostic
+on:
+  push:
+    branches: [diagnostic/1205-clamp-parameter-edits]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: |
+          docker pull ghcr.io/brainboxemb/cad-solidcraft@sha256:94764077166e5ec3f655a3c4cf79c4078172d99cf403334a606b8c6c9f5aefb1
+          PYTHONPATH=src python -u diagnostics/clamp_parameter_edits.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: clamp-parameter-edits
+          path: diagnostic-output/
