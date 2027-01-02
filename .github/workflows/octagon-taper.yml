@@ -15,6 +15,7 @@ jobs:
       - run: |
           docker pull ghcr.io/brainboxemb/cad-solidcraft@sha256:94764077166e5ec3f655a3c4cf79c4078172d99cf403334a606b8c6c9f5aefb1
           PYTHONPATH=src python -u diagnostics/octagon_taper.py
+          PYTHONPATH=src python -u diagnostics/octagon_taper_join.py
       - uses: actions/upload-artifact@v7
         if: always()
         with:
