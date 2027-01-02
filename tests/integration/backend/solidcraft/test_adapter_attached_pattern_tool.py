@@ -19,10 +19,15 @@ from cbpf.shared.geometry import Anchor, Edges, Faces
 @pytest.mark.parametrize("kind", ["rectangle", "annulus"])
 @pytest.mark.parametrize("initial_count", [1, 2])
 def test_adapter_attached_pattern_tool(
-    kind, initial_count, native_case, native_session, native_query
+    kind,
+    initial_count,
+    native_case,
+    native_session,
+    native_query,
+    verify_parameter_edits,
 ):
     """Given: An ordinary attached rectangle or annulus grid.
-    When: Join it, edit grid and height, and save/reopen each state.
+    When: Join it, measure every edit, and reopen representative edited states.
     Then: Only one receiver remains with the calculated geometry.
     """
     output, command = native_case(f"attached_tool_{kind}_{initial_count}")
@@ -167,19 +172,19 @@ def test_adapter_attached_pattern_tool(
         edits.extend([("height_mm", 5), ("pitch_y_mm", 47 if annulus else 18)])
         if annulus:
             edits.append(("wall_mm", 3))
-        edits.extend([("nx", 1), ("ny", 1), ("nx", 2), ("ny", 2)])
-        if initial_count == 1:
-            edits.extend([("nx", 1), ("ny", 1)])
-        edits.extend(
+        final = [("nx", 1), ("ny", 1)] if initial_count == 1 else []
+        final.extend(
             (name, value) for name, value in initial.items() if name not in {"nx", "ny"}
         )
-        for name, value in edits:
-            change = native_query(
-                backend, "parameters.change", {"name": name, "expression": value}
-            )
-            assert change["errors"] == [], (name, change)
-            values[name] = value
-            verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+        verify_parameter_edits(
+            backend,
+            design,
+            values,
+            verify,
+            (
+                edits,
+                [("nx", 1), ("ny", 1)],
+                [("nx", 2), ("ny", 2)],
+                final,
+            ),
+        )

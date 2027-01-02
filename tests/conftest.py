@@ -154,6 +154,28 @@ def native_query():
 
 
 @pytest.fixture
+def verify_parameter_edits(native_query):
+    """Measure each edit; save and reopen only at explicit phase boundaries."""
+
+    def replay(backend, path, values, verify, phases):
+        if not phases or any(not phase for phase in phases):
+            raise ValueError("Parameter replay requires nonempty edit phases")
+        for phase in phases:
+            for name, value in phase:
+                change = native_query(
+                    backend, "parameters.change", {"name": name, "expression": value}
+                )
+                assert change["errors"] == [], (name, change)
+                values[name] = value
+                verify(backend)
+            backend.save(path)
+            native_query(backend, "doc.open", {"path": str(path)})
+            verify(backend)
+
+    return replay
+
+
+@pytest.fixture
 def snapshot_examples():
     """Use the accepted snapshot's executable documentation sources."""
     return Path(os.environ["FORGE_STEP"]) / "examples"

@@ -699,3 +699,16 @@ approved roots. For the managed, non-root Linux Docker image the
 qualification pin explicitly allows `/usr/share/fonts`. Do not use
 `--allow-any-path` or change the authored font or geometry to hide
 the regression. Embedded/remote connectors own their own policy.
+
+### Test execution cost
+
+Use the cheapest test layer that independently establishes the required
+behavior. Measure all changed geometric states when testing parameter edits.
+When testing persistence, save and reopen the initial model and explicitly
+selected edited states covering the required changes and topology transitions.
+Reopening after every edit needs a specific persistence requirement. Keep
+isolation and failure tests separate. Review existing coverage and measured
+cost before adding another CAD case. Use focused requests during development;
+complete Ready and permanent verification remain mandatory. The normal fresh
+PR budget is 120 seconds (CR 0296); report measured overruns rather than
+treating partial results as acceptance.

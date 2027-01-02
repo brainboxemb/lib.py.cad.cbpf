@@ -16,7 +16,7 @@ def runtime_batch():
 
 @pytest.fixture
 def native_query():
-    return lambda backend, command, params: backend.query(command)
+    return lambda backend, command, params: backend.query(command, params)
 
 
 def test_persistent_native_roles_and_failure_cleanup(request, monkeypatch, tmp_path):
@@ -129,7 +129,7 @@ class _LifecycleBackend:
         self.session.trace.append("measure")
         return ("residual",) if self.leak else ()
 
-    def query(self, command):
+    def query(self, command, params=None):
         self.session.trace.append(command)
         if command == "document.revision":
             return {"document_id": f"document-{self.document}"}
@@ -171,3 +171,69 @@ class _LifecycleBackend:
 class _Trace:
     def __init__(self):
         self.trace = []
+
+
+def test_parameter_edits_preserve_checks_at_explicit_save_boundaries(
+    verify_parameter_edits, tmp_path
+):
+    """Measure every dummy edit and only reopen explicit saved states."""
+    events = []
+    values = {"count": 1, "pitch": 10}
+    path = tmp_path / "model.sc"
+
+    class Adapter:
+        def save(self, target):
+            assert target == path
+            events.append(("save", dict(values)))
+
+        def query(self, command, params):
+            if command == "parameters.change":
+                events.append(("edit", params["name"], params["expression"]))
+                return {"errors": ["invalid"] if params["expression"] < 0 else []}
+            assert command == "doc.open" and params == {"path": str(path)}
+            events.append(("open", dict(values)))
+            return {}
+
+    adapter = Adapter()
+
+    def verify(backend):
+        assert backend is adapter
+        events.append(("check", dict(values)))
+
+    verify_parameter_edits(
+        adapter,
+        path,
+        values,
+        verify,
+        ([("count", 3), ("pitch", 12)], [("count", 1)], [("count", 3)]),
+    )
+    assert [event[0] for event in events] == [
+        "edit",
+        "check",
+        "edit",
+        "check",
+        "save",
+        "open",
+        "check",
+        "edit",
+        "check",
+        "save",
+        "open",
+        "check",
+        "edit",
+        "check",
+        "save",
+        "open",
+        "check",
+    ]
+    assert [event[1] for event in events if event[0] == "save"] == [
+        {"count": 3, "pitch": 12},
+        {"count": 1, "pitch": 12},
+        {"count": 3, "pitch": 12},
+    ]
+    events.clear()
+    with pytest.raises(AssertionError):
+        verify_parameter_edits(adapter, path, values, verify, ([("count", -1)],))
+    assert events == [("edit", "count", -1)]
+    with pytest.raises(ValueError):
+        verify_parameter_edits(adapter, path, values, verify, ([],))
