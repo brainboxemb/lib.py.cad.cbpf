@@ -261,6 +261,13 @@ retain the detailed feature history and limitations.
   executable examples remain separate.
 - Current API reference and Stable milestone history through S0185.
 
+## [Step 0195] - 2027-01-01
+
+### Public API and behavior
+
+- **Fixed:** Apply a finite detached patterned sketch to an existing body
+  with one extrusion join or cut, retaining the editable sketch pattern.
+
 ## [Step 0194] - 2027-01-01
 
 ### Public API and behavior

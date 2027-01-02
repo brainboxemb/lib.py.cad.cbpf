@@ -27,3 +27,6 @@ specifications:
   - id: BKS-SC-EXTRUDE-DETACHED-JOIN
     realizes: [SPEC-EXTRUDE-DETACHED-JOIN]
     statement: "Bind one SolidCraft extrusion join to the existing receiver with all selected regions and the authored symmetric extent. Do not create temporary tool bodies."
+  - id: BKS-SC-EXTRUDE-PATTERNED-BOOLEAN
+    realizes: [SPEC-EXTRUDE-PATTERNED-BOOLEAN]
+    statement: "Use the existing applied extrusion path for a patterned sketch; select all profiles unless the author selected specific regions. Preserve the receiver and reject unexpected body effects."

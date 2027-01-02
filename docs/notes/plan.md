@@ -5,6 +5,12 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
+## Active S0195 — Apply a patterned sketch
+
+[CR 0478](../dhf/changes/0478-s195-patterned-sketch-boolean.md), #1203.
+Apply the complete detached patterned sketch in one finite join or cut.
+Independent multi-body creation remains #1202.
+
 ## Active S0194 — Join a complete detached sketch
 
 [CR 0477](../dhf/changes/0477-s194-multi-profile-join.md), #440. Correct
