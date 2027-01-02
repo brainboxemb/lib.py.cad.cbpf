@@ -72,7 +72,7 @@ try:
             query(backend,"parameters.add",{"name":name,"expression":value,"unit":unit})
         # Pick the center of the actual top face only in this direct CAD probe.
         sketch = query(backend,"sketch.create",{
-            "name":"Upper housing","plane":{"face":[0,0,3],"body":body},
+            "name":"Upper housing","plane":{"face":[0,0,3]},
             "project_edges":False,
         })["sketch"]
         line = query(backend,"sketch.line",{"sketch":sketch,"closed":True,"points":[
