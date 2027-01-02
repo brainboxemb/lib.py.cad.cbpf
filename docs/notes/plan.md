@@ -5,7 +5,14 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Active S0197 — Original and mirrored cut rims
+## Active S0198 — End rims of named sketch joins
+
+[CR 0481](../dhf/changes/0481-s198-joined-extrusion-rims.md), #1205.
+Select exposed pad and patterned rib ends through the named operation.
+
+## Accepted S0197 — Original and mirrored cut rims
+
+DEV `50930c5d`, snapshot `43352418`. Permanent and Extended passed.
 
 [CR 0480](../dhf/changes/0480-s197-repeated-cut-rims.md), first bounded
 part of #1205. Extend the existing operation selector explicitly for

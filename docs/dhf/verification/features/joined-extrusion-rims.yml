@@ -1,0 +1,13 @@
+verifications:
+  - id: VER-JOINED-RIM-TOPOLOGY
+    verifies: [BKS-SC-JOINED-RIM]
+    owner: unit.backend
+    method: "Bind two generated cap pieces to their sides; reject missing and inexact topology."
+    criteria:
+      - "Select only the two expected cap edges, never the attachment boundary."
+  - id: VER-JOINED-RIM-GEOMETRY
+    verifies: [SPEC-JOINED-RIM, BKS-SC-JOINED-RIM]
+    owner: integration.forge
+    method: "Round one raised pad and six patterned rib ends; reopen and edit diameter, pitch and length."
+    criteria:
+      - "One body, seven exact entrance picks, independent volume, bounds, cap area and saved edits."
