@@ -249,3 +249,16 @@ plate = plate.mirror(Plane.XY, source=tool)
 model = plate.fillet(0.5, edges=Edges.from_operation("Opening", faces=(Faces.TOP, Faces.BOTTOM), include_repeated=True))
 ```
 
+Select the exposed top rim of a named sketch join, excluding the join boundary.
+
+```python
+from cbpf import Box, Circle2D, Edges, Faces, Plane, Sketch, feature
+plate = Box(80, 60, 20)
+with Sketch("Pad profile", plane=Plane.XY, offset=10) as pad:
+    Circle2D(d=20)
+tool = pad.extrude(5)
+with feature("Pad"):
+    plate = plate + tool
+model = plate.fillet(1, edges=Edges.from_operation("Pad", faces=(Faces.TOP,)))
+```
+

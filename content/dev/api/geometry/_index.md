@@ -4,9 +4,9 @@ title: "Geometry"
 
 ## Reference {#modeling-api}
 
-Step: **step0197** · Qualification: **passed**
+Step: **step0198** · Qualification: **passed**
 
-Source revision: `50930c5d0e2a20551a3fe26ed2085cc885a1f4b4`
+Source revision: `8655ec500f89c4fd953978e3e43c6bcc6365856c`
 
 {{< forge-anchor "forge-api-reference-marker" "" >}}
 
@@ -486,6 +486,19 @@ with feature("Opening"):
     plate = plate - tool
 plate = plate.mirror(Plane.XY, source=tool)
 model = plate.fillet(0.5, edges=Edges.from_operation("Opening", faces=(Faces.TOP, Faces.BOTTOM), include_repeated=True))
+```
+
+Select the exposed top rim of a named sketch join, excluding the join boundary.
+
+```python
+from cbpf import Box, Circle2D, Edges, Faces, Plane, Sketch, feature
+plate = Box(80, 60, 20)
+with Sketch("Pad profile", plane=Plane.XY, offset=10) as pad:
+    Circle2D(d=20)
+tool = pad.extrude(5)
+with feature("Pad"):
+    plate = plate + tool
+model = plate.fillet(1, edges=Edges.from_operation("Pad", faces=(Faces.TOP,)))
 ```
 
 #### Faces {#geometry-faces}
