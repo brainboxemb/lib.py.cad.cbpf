@@ -1,0 +1,568 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"c67d4dd50716c7e2f5b8ef810b8155f7-4\",\n  \"revision\": 3299601064921406\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "file.new",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"c67d4dd50716c7e2f5b8ef810b8155f7-5\",\n  \"name\": \"Untitled\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.revision",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"document_id\": \"c67d4dd50716c7e2f5b8ef810b8155f7-5\",\n  \"revision\": 3299601064921408\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 27,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [],\n  \"body_count\": 0,\n  \"total\": {\n    \"volume_mm3\": 0.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 28,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.list",
+          "params": {
+            "filter": "all"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 28,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"count\": 0,\n  \"cycles\": [],\n  \"parameters\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "document.inspect",
+          "params": {
+            "bodies": "names",
+            "timeline": "summary"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 29,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active_sketch\": null,\n  \"bodies\": [],\n  \"dirty\": false,\n  \"hidden_origin\": [],\n  \"marker\": 0,\n  \"metadata\": {},\n  \"name\": \"Untitled\",\n  \"params\": [],\n  \"path\": null,\n  \"redo\": 0,\n  \"revision\": 2,\n  \"selection\": [],\n  \"sketches\": [],\n  \"timeline\": [],\n  \"timeline_folders\": [],\n  \"undo\": 0,\n  \"units\": \"mm\"\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {
+            "compact": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 30,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": 0,\n      \"children\": [],\n      \"construction\": 0,\n      \"features\": 0,\n      \"id\": 0,\n      \"name\": \"Untitled\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": 0\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0200/native-workers/worker-3/examples/assembly_effects_sheet/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 31,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 4,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0200/native-workers/worker-3/examples/assembly_effects_sheet/model.sc\",\n  \"print_faces_left_out\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 32,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          20.0,\n          2.0\n        ],\n        \"min\": [\n          -20.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 1600.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          106.0,\n          4.0,\n          3.0\n        ],\n        \"min\": [\n          100.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness0\",\n      \"volume_mm3\": 72.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          106.0,\n          14.0,\n          3.0\n        ],\n        \"min\": [\n          100.0,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness0 (Earlier group:1/Hardware A:2)\",\n      \"volume_mm3\": 72.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          106.0,\n          24.0,\n          3.0\n        ],\n        \"min\": [\n          100.0,\n          20.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness1\",\n      \"volume_mm3\": 72.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          106.0,\n          34.0,\n          3.0\n        ],\n        \"min\": [\n          100.0,\n          30.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness1 (Earlier group:1/Hardware B:2)\",\n      \"volume_mm3\": 72.0\n    }\n  ],\n  \"body_count\": 5,\n  \"total\": {\n    \"bbox\": {\n      \"max\": [\n        106.0,\n        34.0,\n        3.0\n      ],\n      \"min\": [\n        -20.0,\n        0.0,\n        0.0\n      ]\n    },\n    \"volume_mm3\": 1888.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 33,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 2,\n          \"name\": \"Earlier group:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 11,\n          \"grounded\": false,\n          \"id\": 12,\n          \"name\": \"Target part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Hardware A:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Hardware A:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 7,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Hardware B:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 7,\n          \"grounded\": false,\n          \"id\": 10,\n          \"name\": \"Hardware B:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              30.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 1,\n      \"name\": \"Earlier group\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 2,\n          \"name\": \"Earlier group:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Witness0\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 3,\n      \"name\": \"Hardware A\",\n      \"occurrences\": [\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Hardware A:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Hardware A:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 1,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Witness1\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\"\n      ],\n      \"id\": 7,\n      \"name\": \"Hardware B\",\n      \"occurrences\": [\n        {\n          \"component\": 7,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Hardware B:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 7,\n          \"grounded\": false,\n          \"id\": 10,\n          \"name\": \"Hardware B:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              100.0,\n              30.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 1,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"BaseFlange1\"\n      ],\n      \"id\": 11,\n      \"name\": \"Target part\",\n      \"occurrences\": [\n        {\n          \"component\": 11,\n          \"grounded\": false,\n          \"id\": 12,\n          \"name\": \"Target part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": [\n        \"Rail blank\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 34,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "witness_offset_mm",
+            "expression": 110
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 34,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 110.0,\n  \"errors\": [],\n  \"expression\": \"110\",\n  \"name\": \"witness_offset_mm\",\n  \"recomputed\": 0,\n  \"restored\": 0,\n  \"value\": 110.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 35,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "pitch_mm",
+            "expression": 15
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 35,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 15.0,\n  \"errors\": [],\n  \"expression\": \"15\",\n  \"name\": \"pitch_mm\",\n  \"recomputed\": 0,\n  \"restored\": 0,\n  \"value\": 15.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 36,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "sheet_depth_mm",
+            "expression": 24
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 36,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 24.0,\n  \"errors\": [],\n  \"expression\": \"24\",\n  \"name\": \"sheet_depth_mm\",\n  \"recomputed\": 2,\n  \"restored\": 0,\n  \"value\": 24.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 37,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 37,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          24.0,\n          2.0\n        ],\n        \"min\": [\n          -20.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 1920.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          116.0,\n          4.0,\n          3.0\n        ],\n        \"min\": [\n          110.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness0\",\n      \"volume_mm3\": 72.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          116.0,\n          14.0,\n          3.0\n        ],\n        \"min\": [\n          110.0,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness0 (Earlier group:1/Hardware A:2)\",\n      \"volume_mm3\": 72.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          116.0,\n          24.0,\n          3.0\n        ],\n        \"min\": [\n          110.0,\n          20.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness1\",\n      \"volume_mm3\": 72.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          116.0,\n          34.0,\n          3.0\n        ],\n        \"min\": [\n          110.0,\n          30.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness1 (Earlier group:1/Hardware B:2)\",\n      \"volume_mm3\": 72.0\n    }\n  ],\n  \"body_count\": 5,\n  \"total\": {\n    \"bbox\": {\n      \"max\": [\n        116.0,\n        34.0,\n        3.0\n      ],\n      \"min\": [\n        -20.0,\n        0.0,\n        0.0\n      ]\n    },\n    \"volume_mm3\": 2208.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 38,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 38,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 2,\n          \"name\": \"Earlier group:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 11,\n          \"grounded\": false,\n          \"id\": 12,\n          \"name\": \"Target part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Hardware A:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Hardware A:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 7,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Hardware B:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 7,\n          \"grounded\": false,\n          \"id\": 10,\n          \"name\": \"Hardware B:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              30.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 1,\n      \"name\": \"Earlier group\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 2,\n          \"name\": \"Earlier group:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Witness0\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 3,\n      \"name\": \"Hardware A\",\n      \"occurrences\": [\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Hardware A:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Hardware A:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 1,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Witness1\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\"\n      ],\n      \"id\": 7,\n      \"name\": \"Hardware B\",\n      \"occurrences\": [\n        {\n          \"component\": 7,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Hardware B:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 7,\n          \"grounded\": false,\n          \"id\": 10,\n          \"name\": \"Hardware B:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              30.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 1,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"BaseFlange1\"\n      ],\n      \"id\": 11,\n      \"name\": \"Target part\",\n      \"occurrences\": [\n        {\n          \"component\": 11,\n          \"grounded\": false,\n          \"id\": 12,\n          \"name\": \"Target part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": [\n        \"Rail blank\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 39,
+      "method": "tools/call",
+      "params": {
+        "name": "save",
+        "arguments": {
+          "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0200/native-workers/worker-3/examples/assembly_effects_sheet/model.sc",
+          "overwrite": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 39,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bytes\": 27001,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0200/native-workers/worker-3/examples/assembly_effects_sheet/model.sc\",\n  \"print_faces_left_out\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 40,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0200/native-workers/worker-3/examples/assembly_effects_sheet/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 40,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 4,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0200/native-workers/worker-3/examples/assembly_effects_sheet/model.sc\",\n  \"print_faces_left_out\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 41,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 41,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          20.0,\n          24.0,\n          2.0\n        ],\n        \"min\": [\n          -20.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Body1\",\n      \"volume_mm3\": 1920.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          116.0,\n          4.0,\n          3.0\n        ],\n        \"min\": [\n          110.0,\n          0.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness0\",\n      \"volume_mm3\": 72.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          116.0,\n          14.0,\n          3.0\n        ],\n        \"min\": [\n          110.0,\n          10.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness0 (Earlier group:1/Hardware A:2)\",\n      \"volume_mm3\": 72.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          116.0,\n          24.0,\n          3.0\n        ],\n        \"min\": [\n          110.0,\n          20.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness1\",\n      \"volume_mm3\": 72.0\n    },\n    {\n      \"bbox\": {\n        \"max\": [\n          116.0,\n          34.0,\n          3.0\n        ],\n        \"min\": [\n          110.0,\n          30.0,\n          0.0\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 6,\n      \"name\": \"Witness1 (Earlier group:1/Hardware B:2)\",\n      \"volume_mm3\": 72.0\n    }\n  ],\n  \"body_count\": 5,\n  \"total\": {\n    \"bbox\": {\n      \"max\": [\n        116.0,\n        34.0,\n        3.0\n      ],\n      \"min\": [\n        -20.0,\n        0.0,\n        0.0\n      ]\n    },\n    \"volume_mm3\": 2208.0\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 42,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "component.list",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 42,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"active\": 0,\n  \"active_path\": [],\n  \"components\": [\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 2,\n          \"name\": \"Earlier group:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 11,\n          \"grounded\": false,\n          \"id\": 12,\n          \"name\": \"Target part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 0,\n      \"name\": \"model\",\n      \"occurrences\": [],\n      \"parent\": null,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [],\n      \"children\": [\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Hardware A:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Hardware A:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 7,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Hardware B:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 7,\n          \"grounded\": false,\n          \"id\": 10,\n          \"name\": \"Hardware B:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              30.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"construction\": [],\n      \"features\": [],\n      \"id\": 1,\n      \"name\": \"Earlier group\",\n      \"occurrences\": [\n        {\n          \"component\": 1,\n          \"grounded\": false,\n          \"id\": 2,\n          \"name\": \"Earlier group:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Witness0\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box1\"\n      ],\n      \"id\": 3,\n      \"name\": \"Hardware A\",\n      \"occurrences\": [\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 4,\n          \"name\": \"Hardware A:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 3,\n          \"grounded\": false,\n          \"id\": 6,\n          \"name\": \"Hardware A:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              10.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 1,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Witness1\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"Box2\"\n      ],\n      \"id\": 7,\n      \"name\": \"Hardware B\",\n      \"occurrences\": [\n        {\n          \"component\": 7,\n          \"grounded\": false,\n          \"id\": 8,\n          \"name\": \"Hardware B:1\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              20.0,\n              0.0,\n              1.0\n            ]\n          ]\n        },\n        {\n          \"component\": 7,\n          \"grounded\": false,\n          \"id\": 10,\n          \"name\": \"Hardware B:2\",\n          \"parent\": 1,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              110.0,\n              30.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 1,\n      \"sketches\": []\n    },\n    {\n      \"bodies\": [\n        \"Body1\"\n      ],\n      \"children\": [],\n      \"construction\": [],\n      \"features\": [\n        \"BaseFlange1\"\n      ],\n      \"id\": 11,\n      \"name\": \"Target part\",\n      \"occurrences\": [\n        {\n          \"component\": 11,\n          \"grounded\": false,\n          \"id\": 12,\n          \"name\": \"Target part:1\",\n          \"parent\": 0,\n          \"transform\": [\n            [\n              1.0,\n              0.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              1.0,\n              0.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              1.0,\n              0.0\n            ],\n            [\n              0.0,\n              0.0,\n              0.0,\n              1.0\n            ]\n          ]\n        }\n      ],\n      \"parent\": 0,\n      \"sketches\": [\n        \"Rail blank\"\n      ]\n    }\n  ],\n  \"pending_moves\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]
