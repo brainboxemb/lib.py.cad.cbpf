@@ -4,6 +4,7 @@ from math import pi
 
 import pytest
 
+
 @pytest.mark.verifies("VER-REPEATED-RIM-GEOMETRY", id="TEST-REPEATED-RIM-GEOMETRY")
 def test_mirrored_patterned_blind_rims(native_case, forge_session, native_query):
     output, command = native_case("mirrored_patterned_blind_rims")
@@ -38,9 +39,7 @@ model = body.fillet(radius_mm, edges=Edges.from_operation(
         area = blend**2 * (1 - pi / 4)
         moment = blend**3 * (5 / 6 - pi / 4)
         removal = 2 * pi * (radius * area + moment)
-        expected = 160000 - pi * 4 * 20 - 8 * (
-            pi * radius**2 * depth + removal
-        )
+        expected = 160000 - pi * 4 * 20 - 8 * (pi * radius**2 * depth + removal)
         assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
         faces = native_query(backend, "model.faces", {"body": "Plate"})["faces"]
         cylinders = [face for face in faces if face.get("cylinder")]
@@ -73,7 +72,8 @@ model = body.fillet(radius_mm, edges=Edges.from_operation(
         ]
         assert unrelated["area"] == pytest.approx(2 * pi * 2 * 20)
         floors = [
-            face for face in faces
+            face
+            for face in faces
             if abs(abs(face["centroid"][2]) - (10 - depth)) < 1e-6
             and face.get("plane_normal")
         ]

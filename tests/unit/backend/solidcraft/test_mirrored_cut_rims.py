@@ -73,9 +73,7 @@ def test_only_adjacent_receiver_caps_exclude_floors_and_unrelated_rims():
 def test_opt_in_serialization_and_validation():
     original = Edges.from_operation("Opening", faces=(Faces.TOP,))
     assert "include_repeated" not in original.to_dict()
-    repeated = Edges.from_operation(
-        "Opening", faces=(Faces.TOP,), include_repeated=True
-    )
+    repeated = Edges.from_operation("Opening", faces=(Faces.TOP,), include_repeated=True)
     assert repeated.to_dict()["include_repeated"] is True
     with pytest.raises(ForgeError):
         Edges.from_operation("Opening", include_repeated=True)

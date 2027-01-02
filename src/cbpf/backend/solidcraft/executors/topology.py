@@ -244,7 +244,10 @@ class TopologyExecutor:
                 indices = select_operation_edges(
                     member,
                     frozenset().union(
-                        *(self._operation_faces[index] for index in (operation, *repeats))
+                        *(
+                            self._operation_faces[index]
+                            for index in (operation, *repeats)
+                        )
                     ),
                     edges["edges"],
                     faces["faces"],
