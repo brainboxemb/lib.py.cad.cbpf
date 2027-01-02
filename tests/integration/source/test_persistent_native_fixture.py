@@ -176,7 +176,10 @@ class _Trace:
 def test_parameter_edits_preserve_checks_at_explicit_save_boundaries(
     verify_parameter_edits, tmp_path
 ):
-    """Measure every dummy edit and only reopen explicit saved states."""
+    """Given: A dummy adapter and explicit edit phases.
+    When: Replay edits, save checkpoints, and reject an invalid edit.
+    Then: Measure every edit, reopen only phase boundaries, and propagate failure.
+    """
     events = []
     values = {"count": 1, "pitch": 10}
     path = tmp_path / "model.sc"
