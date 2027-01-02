@@ -292,7 +292,7 @@ flat = size_mm - 2*c
 """,
     }
     initial = -30 if kind == "join" else -5
-    source = common + f"draft_deg = {initial}\n".replace("\n", "\\n")
+    source = common + f"draft_deg = {initial}\n"
     if kind == "join":
         source += """
 with Sketch("Flange") as flange_profile:
