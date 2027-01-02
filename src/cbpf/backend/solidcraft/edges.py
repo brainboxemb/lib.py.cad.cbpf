@@ -303,42 +303,6 @@ def select_operation_edges(
     return tuple(result)
 
 
-def _joined_extrusion_rims(
-    selection: Edges,
-    generated: frozenset[str],
-    pairs: tuple[tuple[int, frozenset[str]], ...],
-    records: dict[str, dict[str, Any]],
-) -> tuple[int, ...]:
-    """Select exposed cap/side edges of an exact applied sketch join."""
-    if not selection.faces or selection.include_repeated:
-        raise _invalid("Joined extrusion rims require explicit cardinal cap faces.")
-
-    def role(name: str) -> str:
-        return name.split("#", 1)[0].split(":")[1]
-
-    sides = {name for name in generated if role(name) == "side"}
-    caps: set[str] = set()
-    for cardinal in selection.faces:
-        matches = {
-            name
-            for name in generated
-            if role(name) in {"top", "bottom"}
-            and _matches_normal(records[name].get("plane_normal"), _NORMALS[cardinal])
-        }
-        if not matches:
-            raise _invalid(f"No generated extrusion {cardinal.value} cap.")
-        caps.update(matches)
-    selected: list[int] = []
-    contributed: set[str] = set()
-    for index, pair in pairs:
-        if pair & caps and pair & sides:
-            contributed.update(pair & caps)
-            selected.append(index)
-    if not selected or contributed != caps:
-        raise _invalid("Missing exact joined extrusion cap boundary.")
-    return tuple(selected)
-
-
 def select_provenance_edges(
     first: frozenset[str],
     second: frozenset[str],
@@ -442,6 +406,42 @@ def adjacent_faces(name: str, names: set[str]) -> frozenset[str] | None:
     if len(matches) != 1:
         return None
     return next(iter(matches))
+
+
+def _joined_extrusion_rims(
+    selection: Edges,
+    generated: frozenset[str],
+    pairs: tuple[tuple[int, frozenset[str]], ...],
+    records: dict[str, dict[str, Any]],
+) -> tuple[int, ...]:
+    """Select exposed cap/side edges of an exact applied sketch join."""
+    if not selection.faces or selection.include_repeated:
+        raise _invalid("Joined extrusion rims require explicit cardinal cap faces.")
+
+    def role(name: str) -> str:
+        return name.split("#", 1)[0].split(":")[1]
+
+    sides = {name for name in generated if role(name) == "side"}
+    caps: set[str] = set()
+    for cardinal in selection.faces:
+        matches = {
+            name
+            for name in generated
+            if role(name) in {"top", "bottom"}
+            and _matches_normal(records[name].get("plane_normal"), _NORMALS[cardinal])
+        }
+        if not matches:
+            raise _invalid(f"No generated extrusion {cardinal.value} cap.")
+        caps.update(matches)
+    selected: list[int] = []
+    contributed: set[str] = set()
+    for index, pair in pairs:
+        if pair & caps and pair & sides:
+            contributed.update(pair & caps)
+            selected.append(index)
+    if not selected or contributed != caps:
+        raise _invalid("Missing exact joined extrusion cap boundary.")
+    return tuple(selected)
 
 
 def _provenance_pairs(
