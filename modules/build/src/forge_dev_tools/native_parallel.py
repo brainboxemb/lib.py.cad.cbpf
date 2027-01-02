@@ -110,7 +110,9 @@ def main() -> None:
         or os.environ.get("FORGE_NATIVE_BATCH_MODE", "batch") != "batch"
         or (requested["requested"] and not targeted)
     ):
-        raise ValueError("Parallel execution requires primary or explicit path selection")
+        raise ValueError(
+            "Parallel execution requires primary or explicit path selection"
+        )
     inventory = load_scope(step)
     if inventory is None:
         raise ValueError("Missing primary inventory")
