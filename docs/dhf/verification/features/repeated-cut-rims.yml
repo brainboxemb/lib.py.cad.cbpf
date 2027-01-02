@@ -1,0 +1,19 @@
+verifications:
+  - id: VER-REPEATED-RIM-INTENT
+    verifies: [SPEC-REPEATED-RIM-INTENT]
+    owner: unit.backend
+    method: "Inspect opt-in and default serialization and reject missing cardinal faces."
+    criteria:
+      - "Existing serialization is unchanged; explicit repeat membership is retained."
+  - id: VER-REPEATED-RIM-TOPOLOGY
+    verifies: [BKS-SC-REPEATED-RIM]
+    owner: unit.backend
+    method: "Observe exact mirror face suffixes, including blind floor split names, and resolve receiver rim adjacency."
+    criteria:
+      - "Reject missing, foreign and inexact copies; select only the two expected entrances, not floors or unrelated faces."
+  - id: VER-REPEATED-RIM-GEOMETRY
+    verifies: [SPEC-REPEATED-RIM-GEOMETRY, BKS-SC-REPEATED-RIM]
+    owner: integration.forge
+    method: "Round four patterned blind holes and their four mirrored copies, reopen and edit diameter, depth and pitch."
+    criteria:
+      - "Exactly eight entrance picks, independent volume, bounds, cylinder positions and lengths, eight sharp floors and an unchanged unrelated hole."

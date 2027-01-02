@@ -2254,6 +2254,8 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/translators/modifiers.py": {
+            "cbpf.backend.solidcraft.commands.mirror",
+            "cbpf.backend.solidcraft.commands.pattern",
             "cbpf.backend.solidcraft.commands.draft",
             "cbpf.backend.solidcraft.commands.extrude",
             "collections.abc",

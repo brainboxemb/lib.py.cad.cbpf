@@ -17,6 +17,7 @@ from cbpf.backend.solidcraft.commands.sheet_metal import (
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
 from cbpf.backend.solidcraft.edges import (
     generated_faces,
+    mirrored_faces,
     observe_join_inputs,
     select_edges,
     select_operation_edges,
@@ -90,6 +91,19 @@ class TopologyExecutor:
             for operand in pair
             if isinstance(operand, int)
         )
+        self._repeat_sources: dict[int, int] = {}
+        for step in plan:
+            if not step.operation_repeats:
+                continue
+            for source, repeats in zip(
+                step.operation_sources, step.operation_repeats, strict=True
+            ):
+                if source is not None:
+                    for repeat in repeats:
+                        previous = self._repeat_sources.setdefault(repeat, source)
+                        if previous != source:
+                            raise invalid_response("Conflicting repeat face source.")
+        self._operation_required.update(self._repeat_sources)
         self._operation_faces: dict[int, frozenset[str]] = {}
         self._join_required: dict[int, list[JoinEdgePlan]] = {}
         self._join_observed: dict[JoinEdgePlan, tuple[str, str | None]] = {}
@@ -180,12 +194,13 @@ class TopologyExecutor:
             )
         )
         selected_edges: list[int] = []
-        for member, picks, operation, pair, join_edge in zip(
+        for member, picks, operation, pair, join_edge, repeats in zip(
             command.selection.constituents(),
             step.named_groups,
             step.operation_sources,
             step.face_pairs,
             step.join_edges or (None,) * len(step.named_groups),
+            step.operation_repeats or ((),) * len(step.named_groups),
             strict=True,
         ):
             if join_edge is not None:
@@ -234,7 +249,12 @@ class TopologyExecutor:
             elif operation is not None:
                 indices = select_operation_edges(
                     member,
-                    self._operation_faces[operation],
+                    frozenset().union(
+                        *(
+                            self._operation_faces[index]
+                            for index in (operation, *repeats)
+                        )
+                    ),
                     edges["edges"],
                     faces["faces"],
                 )
@@ -376,6 +396,7 @@ class TopologyExecutor:
 
     def observe_transition(
         self,
+        index: int,
         step: PlannedCommand,
         target: str | None,
         response: dict[str, Any],
@@ -414,7 +435,15 @@ class TopologyExecutor:
                     {"command": "model.faces", "params": {"body": target}},
                 )
             )["faces"]
-            generated_observation = generated_faces(before_faces, after_faces, identity)
+            source = self._repeat_sources.get(index)
+            if source is not None:
+                generated_observation = mirrored_faces(
+                    before_faces, after_faces, identity, self._operation_faces[source]
+                )
+            else:
+                generated_observation = generated_faces(
+                    before_faces, after_faces, identity
+                )
         return TopologyObservation(shell_observation, generated_observation)
 
     def verify_join(self, index: int, target: str | None) -> None:

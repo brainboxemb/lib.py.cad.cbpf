@@ -2,7 +2,19 @@
 
 import pytest
 
-from cbpf import Box, Edges, Faces, Hole, Sketch, SlotCenterToCenter2D, feature
+from cbpf import (
+    Box,
+    Circle2D,
+    Direction,
+    Edges,
+    Faces,
+    Hole,
+    Plane,
+    Rectangle2D,
+    Sketch,
+    SlotCenterToCenter2D,
+    feature,
+)
 from cbpf.backend.solidcraft.translators import ShapeTranslator
 
 
@@ -39,3 +51,35 @@ def test_named_cut_rim_binds_exact_operation(modifier, later_hole):
     assert plan[index].command.operation == "cut"
     assert plan[index].target is not None
     assert plan[index].tool is None
+
+
+@pytest.mark.parametrize("historical", [False, True])
+def test_mirrored_cut_rim_binds_original_and_mirror(historical):
+    """Given: A named cut on a face or an associative historical cap.
+    When: Mirror that cut and select its two entrance directions.
+    Then: Plan the same exact cut and mirror provenance for both supports.
+    """
+    if historical:
+        base = Rectangle2D(100, 80).extrude(20, dir=Direction.BOTH)
+        support = base.top
+    else:
+        base = Box(100, 80, 20)
+        support = base.face(Faces.TOP)
+    with Sketch("Profiles", plane=support) as marks:
+        Circle2D(d=8).move(12, 12)
+    tool = marks.extrude(3, dir=Direction.NEGATIVE)
+    with feature("Marks"):
+        cut = base - tool
+    body = cut.mirror(Plane.XY, source=tool)
+    result = body.fillet(
+        0.5,
+        edges=Edges.from_operation(
+            "Marks", faces=(Faces.TOP, Faces.BOTTOM), include_repeated=True
+        ),
+    )
+    plan = ShapeTranslator().translate_shape(result.to_ir())
+    (origin,) = plan[-1].operation_sources
+    ((mirror,),) = plan[-1].operation_repeats
+    assert plan[origin].named_feature == "Marks"
+    assert plan[origin].command.operation == "cut"
+    assert plan[mirror].command.feature_sources == (origin,)
