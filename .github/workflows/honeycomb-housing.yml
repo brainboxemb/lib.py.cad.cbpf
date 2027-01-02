@@ -1,0 +1,22 @@
+name: S0200 Honeycomb Grille consumer verification
+on:
+  push:
+    branches: [diagnostic/450-s0200-housing]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: |
+          docker pull ghcr.io/brainboxemb/cad-solidcraft@sha256:94764077166e5ec3f655a3c4cf79c4078172d99cf403334a606b8c6c9f5aefb1
+          PYTHONPATH=src python -u diagnostics/honeycomb_housing.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: honeycomb-housing
+          path: diagnostic-output/
