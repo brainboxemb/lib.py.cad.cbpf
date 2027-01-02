@@ -46,7 +46,9 @@ class Edges:
     points: tuple[tuple[float, float, float], ...] = ()
     direction: tuple[float, float, float] | None = None
 
-    names: tuple[str | VertexReference | SegmentReference | ProfileReference | ProfileAddress, ...] = ()
+    names: tuple[
+        str | VertexReference | SegmentReference | ProfileReference | ProfileAddress, ...
+    ] = ()
     sides: Literal["both", "top", "bottom"] = "both"
     members: tuple[Edges, ...] = ()
     include_repeated: bool = False
@@ -150,11 +152,18 @@ class Edges:
                 and bool(self.names)
                 and (
                     all(isinstance(item, ProfileAddress) for item in self.names)
-                    or all(isinstance(item, (ProfileReference, SegmentReference)) for item in self.names)
+                    or all(
+                        isinstance(item, (ProfileReference, SegmentReference))
+                        for item in self.names
+                    )
                 )
                 and (
                     (self.kind == "profile_group" and self.sides in ("both", "top", "bottom"))
-                    or (self.kind == "profile_between" and len(self.names) == 2 and self.sides == "both")
+                    or (
+                        self.kind == "profile_between"
+                        and len(self.names) == 2
+                        and self.sides == "both"
+                    )
                 )
             )
         elif self.kind in ("at_start", "at_end"):
@@ -365,9 +374,13 @@ class Edges:
             result["direction"] = list(self.direction)
         if self.names:
             result["names"] = [
-                name if isinstance(name, str) else
-                name.to_dict() if isinstance(name, ProfileAddress) else
-                {"profile": "unresolved"} if isinstance(name, ProfileReference) else name.name
+                name
+                if isinstance(name, str)
+                else name.to_dict()
+                if isinstance(name, ProfileAddress)
+                else {"profile": "unresolved"}
+                if isinstance(name, ProfileReference)
+                else name.name
                 for name in self.names
             ]
             if self.kind in ("profile", "profile_group"):

@@ -990,7 +990,9 @@ class Shape3D(Shape):
         if selection.kind in ("profile_group", "profile_between"):
             return replace(
                 selection,
-                names=tuple(profile_address(self._intent, item) for item in selection.names),
+                names=tuple(
+                    profile_address(self._intent, item) for item in selection.names
+                ),
             )
         if selection.kind in ("vertices", "profile"):
             collection = (

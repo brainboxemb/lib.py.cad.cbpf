@@ -51,7 +51,11 @@ from cbpf.backend.solidcraft.shell_faces import (
     observe_shell_faces,
     shell_face_name,
 )
-from cbpf.backend.solidcraft.translators.plan import JoinEdgePlan, PlannedCommand, ProfileGroupPlan
+from cbpf.backend.solidcraft.translators.plan import (
+    JoinEdgePlan,
+    PlannedCommand,
+    ProfileGroupPlan,
+)
 from cbpf.ir.shape import Face
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges
@@ -108,7 +112,9 @@ class TopologyExecutor:
                             raise invalid_response("Conflicting repeat face source.")
         self._operation_required.update(self._repeat_sources)
         self._profile_required: dict[int, set[ProfileGroupPlan]] = {}
-        self._profile_observed: dict[ProfileGroupPlan, tuple[frozenset[str], frozenset[str]]] = {}
+        self._profile_observed: dict[
+            ProfileGroupPlan, tuple[frozenset[str], frozenset[str]]
+        ] = {}
         self._profile_coverage: tuple[str, ...] = ()
         for step in plan:
             for group in step.profile_groups:
@@ -142,8 +148,12 @@ class TopologyExecutor:
         return index in self._profile_required
 
     def observe_profiles(
-        self, index: int, feature: int | None, curves: tuple[tuple[str, ...], ...],
-        bindings: dict[tuple[int, str], str], identities: tuple[str, ...],
+        self,
+        index: int,
+        feature: int | None,
+        curves: tuple[tuple[str, ...], ...],
+        bindings: dict[tuple[int, str], str],
+        identities: tuple[str, ...],
     ) -> None:
         """Capture the requested entity groups on the evaluated extrusion."""
         if index not in self._profile_required:
@@ -151,9 +161,11 @@ class TopologyExecutor:
         if feature is None or len(identities) != 1:
             raise invalid_response("Missing original profile result.")
         body = identities[0]
-        data = native_payload(self._context.session.call(
-            "execute", {"command": "model.faces", "params": {"body": body}}
-        ))
+        data = native_payload(
+            self._context.session.call(
+                "execute", {"command": "model.faces", "params": {"body": body}}
+            )
+        )
         if data.get("body") != body:
             raise invalid_response("Missing exact profile receiver.")
         for group in self._profile_required[index]:
@@ -165,7 +177,9 @@ class TopologyExecutor:
                 if curve not in selected:
                     raise invalid_response("Missing observed profile segment.")
                 selected = (curve,)
-            self._profile_observed[group] = observe_profile_group(feature, selected, data["faces"])
+            self._profile_observed[group] = observe_profile_group(
+                feature, selected, data["faces"]
+            )
 
     def requires_named_source(self, index: int) -> bool:
         """Return whether an extrusion must supply named profile provenance."""
@@ -255,7 +269,10 @@ class TopologyExecutor:
                 observed = [self._profile_observed[group] for group in profile_group]
                 if member.kind == "profile_between":
                     indices, coverage = select_profile_group_edges(
-                        observed[0][0], observed[1][0], edges["edges"], faces["faces"],
+                        observed[0][0],
+                        observed[1][0],
+                        edges["edges"],
+                        faces["faces"],
                         tangent_chain=command.tangent_chain and command.kind == "fillet",
                     )
                     self._profile_coverage += coverage
@@ -263,9 +280,14 @@ class TopologyExecutor:
                     group_indices = []
                     for sides, caps in observed:
                         if member.sides != "both":
-                            caps = frozenset(name for name in caps if name.endswith(":" + member.sides))
+                            caps = frozenset(
+                                name for name in caps if name.endswith(":" + member.sides)
+                            )
                         bound, coverage = select_profile_group_edges(
-                            sides, caps, edges["edges"], faces["faces"],
+                            sides,
+                            caps,
+                            edges["edges"],
+                            faces["faces"],
                             tangent_chain=command.tangent_chain and command.kind == "fillet",
                         )
                         group_indices.extend(bound)
@@ -496,9 +518,11 @@ class TopologyExecutor:
             )
         if self._profile_coverage:
             identity = feature_identity(response, "Missing profile blend identity.")
-            after = native_payload(session.call(
-                "execute", {"command": "model.faces", "params": {"body": target}}
-            ))
+            after = native_payload(
+                session.call(
+                    "execute", {"command": "model.faces", "params": {"body": target}}
+                )
+            )
             verify_profile_chain(identity, self._profile_coverage, after["faces"])
             self._profile_coverage = ()
         if before_faces is not None:

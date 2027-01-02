@@ -361,21 +361,30 @@ def _profile_groups(
     history = tuple(receiver.operations.snapshots())
     result = []
     for address in member.names:
-        if not isinstance(address, ProfileAddress) or not 0 <= address.history < len(history):
+        if not isinstance(address, ProfileAddress) or not (
+            0 <= address.history < len(history)
+        ):
             raise _named_history_error("Missing resolved profile address.")
         origin = history[address.history]
         sketch = origin.extrusion_sketch()
         if (
-            sketch is None or sketch.patterns or not 0 <= address.entity < len(sketch.entities)
+            sketch is None
+            or sketch.patterns
+            or not 0 <= address.entity < len(sketch.entities)
             or any(
-                (link := lineage_of(node)) is not None and link.use in (MaterialUse.MOVE, MaterialUse.ROTATE, MaterialUse.SCALE)
+                (link := lineage_of(node)) is not None
+                and link.use in (MaterialUse.MOVE, MaterialUse.ROTATE, MaterialUse.SCALE)
                 for node in history[:address.history]
             )
         ):
             raise _named_history_error("Unsupported profile group history.")
         index = authored_source_path(context, source, origin)[-1]
         step = context.step(index)
-        if not isinstance(step.command, ExtrudeCommand) or step.extrusion is None or step.tool is not None:
+        if (
+            not isinstance(step.command, ExtrudeCommand)
+            or step.extrusion is None
+            or step.tool is not None
+        ):
             raise _named_history_error("Expected a directly applied sketch extrusion.")
         result.append(ProfileGroupPlan(index, address.entity, address.segment))
     return tuple(result)

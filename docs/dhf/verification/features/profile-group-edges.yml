@@ -1,0 +1,19 @@
+verifications:
+  - id: VER-PROFILE-GROUP-INTENT
+    verifies: [SPEC-PROFILE-GROUP]
+    owner: unit.frontend
+    method: "Resolve original entities by identity and reject a foreign reference."
+    criteria:
+      - "Retain the receiver history address, never substitute another entity."
+  - id: VER-PROFILE-GROUP-TOPOLOGY
+    verifies: [BKS-SC-PROFILE-GROUP]
+    owner: unit.backend
+    method: "Observe exact original roots, select split descendants and verify chain coverage."
+    criteria:
+      - "Reject inexact direct picks and missing resulting blends."
+  - id: VER-PROFILE-GROUP-GEOMETRY
+    verifies: [SPEC-PROFILE-GROUP, BKS-SC-PROFILE-GROUP]
+    owner: integration.forge
+    method: "Round two bore rims in a multi-entity profile, reopen and edit diameter."
+    criteria:
+      - "Two edge picks and independent rounded bore volume at both diameters."

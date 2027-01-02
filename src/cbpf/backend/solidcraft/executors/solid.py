@@ -230,7 +230,11 @@ class SolidExecutor:
                     source_bindings
                     if self.topology.requires_named_source(index)
                     else None,
-                    profile_bindings=profile_bindings if self.topology.requires_profile_source(index) else None,
+                    profile_bindings=(
+                        profile_bindings
+                        if self.topology.requires_profile_source(index)
+                        else None
+                    ),
                     datum=datum,
                     allow_independent_text=step.extrusion.independent_text,
                     projected_sources=tuple(

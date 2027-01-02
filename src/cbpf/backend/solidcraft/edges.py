@@ -337,7 +337,8 @@ def observe_profile_group(
     sides = {f"F{feature}:side:{curve}" for curve in curves}
     caps = {f"F{feature}:top", f"F{feature}:bottom"}
     roots = {
-        name.split("#", 1)[0] for name, face in records.items()
+        name.split("#", 1)[0]
+        for name, face in records.items()
         if face.get("exact") is True
     }
     if not sides & roots:
@@ -347,8 +348,10 @@ def observe_profile_group(
 
 def select_profile_group_edges(
     first: frozenset[str], second: frozenset[str],
-    edges: list[dict[str, Any]], faces: list[dict[str, Any]],
-    *, tangent_chain: bool = False,
+    edges: list[dict[str, Any]],
+    faces: list[dict[str, Any]],
+    *,
+    tangent_chain: bool = False,
 ) -> tuple[tuple[int, ...], tuple[str, ...]]:
     """Bind surviving source surfaces, retaining any split-chain obligations."""
     records = _face_records(faces)
