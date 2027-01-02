@@ -1,0 +1,40 @@
+name: Split clamp checks with isolated SolidCraft 0.80
+on:
+  push:
+    branches: [diagnostic/1205-solidcraft-080]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Prepare isolated official 0.80 runtime
+        run: |
+          set -eux
+          docker pull ghcr.io/brainboxemb/cad-solidcraft@sha256:94764077166e5ec3f655a3c4cf79c4078172d99cf403334a606b8c6c9f5aefb1
+          curl --proto '=https' -fsSL --retry 3 https://github.com/tangency-labs/solidcraft/releases/download/v0.80.0/solidcraft-0.80.0-linux-x86_64.tar.gz -o runtime080.tar.gz
+          echo 'a48ef15749f2df57cfca549b9ed5a9f7547a5b94bbb9633d5568683f3f85d272  runtime080.tar.gz' | sha256sum -c -
+          mkdir runtime080
+          tar -xzf runtime080.tar.gz --strip-components=1 -C runtime080
+          test -x runtime080/bin/solidcraft-cli
+          docker run --rm --network none -v "$PWD/runtime080:/opt/solidcraft:ro" --entrypoint solidcraft-cli ghcr.io/brainboxemb/cad-solidcraft@sha256:94764077166e5ec3f655a3c4cf79c4078172d99cf403334a606b8c6c9f5aefb1 --version
+      - name: Minimal corner geometry
+        id: corner
+        run: PYTHONPATH=src python -u diagnostics/bore_corner.py
+      - name: Independent STEP comparison
+        if: steps.corner.outcome == 'success'
+        run: |
+          python -m pip install cadquery==2.6.1
+          python -u diagnostics/bore_corner_occt.py
+      - name: Full model saved dimension and count edits
+        if: "!cancelled()"
+        run: PYTHONPATH=src python -u diagnostics/clamp_parameter_edits.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: isolated-solidcraft-080
+          path: diagnostic-output/
