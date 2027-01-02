@@ -139,7 +139,7 @@ class SplitClampBlock:
                 Left(span - 2 * line),
                 Close(),
             ])
-        groove = seam.extrude(self.groove_depth_mm, profiles=[(0, 70.5)])
+        groove = seam.extrude(self.groove_depth_mm, profiles=[(0, num(bottom + half(line)))])
         return groove, outer.segments["outer_bottom"], inner.segments["inner_bottom"]
 
     def _build_wrap_groove(self):

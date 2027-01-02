@@ -5,6 +5,7 @@ This tests regeneration, not independent dimensional acceptance.
 import json
 from pathlib import Path
 import re
+import shutil
 
 from cbpf.forge import Forge
 from cbpf.backend.solidcraft import SolidCraftBackend
@@ -87,7 +88,9 @@ def nominal(forge, backend):
 
 
 def edited(forge, backend, parameter, value):
-    query(backend, "doc.open", {"path": str(saved)})
+    local = root / f"{parameter}_{value}_saved" / "model.sc"
+    shutil.copy2(saved, local)
+    query(backend, "doc.open", {"path": str(local)})
     response = query(backend, "parameters.change", {"name": parameter, "expression": value})
     assert response["errors"] == [], response
     result = snapshot(forge, backend)
