@@ -30,3 +30,6 @@ specifications:
   - id: BKS-SC-EXTRUDE-PATTERNED-BOOLEAN
     realizes: [SPEC-EXTRUDE-PATTERNED-BOOLEAN]
     statement: "Use the existing applied extrusion path for a patterned sketch; select all profiles unless the author selected specific regions. Preserve the receiver and reject unexpected body effects."
+  - id: BKS-SC-EXTRUDE-POSITIONED-REPEAT
+    realizes: [SPEC-EXTRUDE-POSITIONED-REPEAT]
+    statement: "Apply the selected extrusion to its receiver in one SolidCraft extrusion command and bind the repeat to that feature. Preserve the scalar start offset and profile selection; do not broaden consuming Combine eligibility."

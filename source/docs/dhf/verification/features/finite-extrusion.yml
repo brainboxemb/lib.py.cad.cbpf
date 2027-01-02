@@ -160,3 +160,15 @@ verifications:
     method: "Apply one symmetric patterned row, save, reopen, edit diameter, length and pitch, and restore."
     criteria:
       - "One closed body, independent volume and bounds, three correctly positioned cylindrical faces; one applied extrusion with all profiles."
+  - id: VER-EXTRUDE-POSITIONED-REPEAT-PLAN
+    verifies: [SPEC-EXTRUDE-POSITIONED-REPEAT, BKS-SC-EXTRUDE-POSITIONED-REPEAT]
+    owner: unit.backend
+    method: "Plan finite single-profile joins and cuts, followed by a feature mirror, using a positioned sketch or scalar start offset."
+    criteria:
+      - "One receiver-bound extrusion, no separate tool, original offset and length expressions, exact mirror source."
+  - id: VER-EXTRUDE-POSITIONED-REPEAT-GEOMETRY
+    verifies: [SPEC-EXTRUDE-POSITIONED-REPEAT, BKS-SC-EXTRUDE-POSITIONED-REPEAT]
+    owner: integration.forge
+    method: "Mirror an applied half-embedded circle extrusion in both positioned-sketch and start-offset forms; edit the saved offset, length and diameter."
+    criteria:
+      - "One closed body, independent volume and bounds, two correctly positioned cylindrical walls, and one applied extrusion plus feature mirror; no separate cutter or start plane."
