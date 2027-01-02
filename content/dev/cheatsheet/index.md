@@ -5,9 +5,9 @@ type: "docs"
 
 ## Syntax {#modeling-cheatsheet}
 
-Step: **step0198**
+Step: **step0199**
 
-Source revision: `8655ec500f89c4fd953978e3e43c6bcc6365856c`
+Source revision: `b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e`
 
 Qualification: **passed**
 
@@ -331,7 +331,7 @@ Qualification: **passed**
 | [AxisLine](../api/geometry/axisline/#geometry-axisline) | `AxisLine(direction: Axis | Vector, origin: tuple[Scalar, Scalar, Scalar])` |
 | [ConstructionPlane](../api/geometry/constructionplane/#geometry-constructionplane) | `ConstructionPlane(base: Plane, moves: tuple[tuple[PlaneArgument, PlaneArgument, PlaneArgument], ...], rotations: tuple[tuple[PlaneArgument, PlaneArgument, PlaneArgument], ...])` |
 | [Direction](../api/geometry/direction/#geometry-direction) | `Direction.POSITIVE` |
-| [Edges](../api/geometry/edges/#geometry-edges) | `Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference, ...], sides: Literal['both', 'top', 'bottom'], members: tuple[Edges, ...], include_repeated: bool, VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)` |
+| [Edges](../api/geometry/edges/#geometry-edges) | `Edges(kind: Literal['vertical', 'horizontal', 'all', 'parallel', 'faces', 'pair', 'points', 'vertices', 'profile', 'profile_group', 'profile_between', 'between', 'join_between', 'at_start', 'at_end', 'union', 'operation'], faces: tuple[Faces, ...], points: tuple[tuple[float, float, float], ...], direction: tuple[float, float, float] | None, names: tuple[str | VertexReference | SegmentReference | ProfileReference | ProfileAddress, ...], sides: Literal['both', 'top', 'bottom'], members: tuple[Edges, ...], include_repeated: bool, VERTICAL: Edges, HORIZONTAL: Edges, ALL: Edges)` |
 | [Faces](../api/geometry/faces/#geometry-faces) | `Faces.TOP` |
 | [Keep](../api/geometry/keep/#geometry-keep) | `Keep.POSITIVE` |
 | [Plane](../api/geometry/plane/#geometry-plane) | `Plane.XY` |
