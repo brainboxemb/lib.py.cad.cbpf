@@ -309,7 +309,9 @@ with Sketch("Upper", plane=base.top) as profile:
 """
     elif kind == "cut":
         source += """
-base = Box(size_mm, size_mm, 30, anchor=Anchor.BOTTOM)
+with Sketch("Stock") as stock:
+    Rectangle2D(size_mm, size_mm)
+base = stock.extrude(30)
 with Sketch("Pocket", plane=base.top) as profile:
 """
     else:

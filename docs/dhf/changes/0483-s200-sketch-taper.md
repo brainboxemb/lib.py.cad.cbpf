@@ -104,3 +104,21 @@ through the existing commands. Check analytic geometry before and after
 saved edits. Existing test identities and assertions remain. Record any
 unsupported CAD combination separately with concrete evidence, without
 reinstating a profile-class whitelist.
+
+## Draft failure review — run 53311603510
+
+Static, unit and source integration passed. Five of six new native
+region cases passed (path, polygon, rounded rectangle, annulus and
+joined housing). The tapered cut case failed before sending its cut:
+SketchTranslator tried to resolve a literal Box datum from symbolic
+stock dimensions. The failing owner is the existing sketch attachment
+path, not angle translation. The revised cut test uses an equivalent
+100 × 100 × 30 mm stock made by a straight sketch extrusion, retaining
+all size, angle, depth, volume, cap, bounds and native cut checks.
+The original parameterized Box attachment is investigated independently
+against S0199 with an ordinary straight cut; do not broaden S0200 to
+change datum support. An existing tangent-chain chamfer test also logged
+a failure before the parallel run stopped; its cause has not yet been
+established. Compare that exact test on S0199 and the candidate. Docs
+and composition evidence failed as a consequence of incomplete native
+verification. No acceptance criterion is relaxed.
