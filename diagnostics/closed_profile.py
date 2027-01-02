@@ -15,15 +15,14 @@ with Sketch("Profiles") as profile:
     bore = Circle2D(d=diameter_mm)
 body = profile.extrude(10, profiles=[(30, 0)], name="Plate")
 """
-for tail in ("model = body", "model = body.fillet(1, edges=Edges.from_profile(bore.profile))"):
+for label,extent in (("positive","10"), ("negative","-10"), ("symmetric","10, dir=Direction.BOTH"), ("asymmetric","(-3, 7)")):
     forge = Forge()
     backend = SolidCraftBackend(command, workspace=root)
     forge.configure_backend(backend)
     with forge:
-        result = forge.execute(forge.load_model(source + tail + "\n", filename="profiles.py"))
+        model = source.replace("Circle2D, Edges", "Circle2D, Direction, Edges").replace("extrude(10,", f"extrude({extent},")
+        result = forge.execute(forge.load_model(model + "model = body\n", filename="profiles.py"))
         (body,) = result.created_bodies
-        for query in ("model.faces", "model.edges"):
-            records = backend._payload(backend._require_session().call("execute", {"command":query, "params":{"body":body}}))
-            print(tail, query, json.dumps(records), flush=True)
-        print("PICKS", [cmd.to_dict() for cmd in backend.last_commands if cmd.to_dict()["command"]=="solid.fillet"], "VOLUME", forge.measure()[0].volume_mm3, flush=True)
-    (root / ("fillet.json" if "fillet" in tail else "base.json")).write_text(json.dumps(backend.trace, indent=2))
+        records = backend._payload(backend._require_session().call("execute", {"command":"model.faces", "params":{"body":body}}))
+        print(label, "CAPS", json.dumps([{"name":f["name"],"normal":f["plane_normal"],"centroid":f["centroid"]} for f in records["faces"] if f["name"].split(":")[-1] in ("start","top","bottom")]), flush=True)
+    (root / f"{label}.json").write_text(json.dumps(backend.trace, indent=2))
