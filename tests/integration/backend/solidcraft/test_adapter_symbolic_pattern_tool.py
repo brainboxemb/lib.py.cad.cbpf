@@ -153,7 +153,7 @@ def test_symbolic_cylinder_grid(
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        for key, value in (
+        edits = (
             ("nx_count", 2),
             ("ny_count", 2),
             ("length_mm", 68),
@@ -168,16 +168,25 @@ def test_symbolic_cylinder_grid(
             ("ny_count", 1),
             ("nx_count", 2),
             ("ny_count", 2),
-        ):
+        )
+        for index, (key, value) in enumerate(edits):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
             )
             assert edit["errors"] == [], (key, edit)
             values[key] = value
             verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+            # Save the grown grid, fully edited grid, reduced grid and
+            # regrown grid. Measure every individual parameter change.
+            if (
+                index == 1
+                or key == "diameter_mm"
+                or key == "ny_count" and value == 1
+                or index == len(edits) - 1
+            ):
+                backend.save(design)
+                native_query(backend, "doc.open", {"path": str(design)})
+                verify(backend)
 
 
 @pytest.mark.verifies(
@@ -326,16 +335,22 @@ def test_symbolic_cylinder_overlap_outside(
             ("inset_mm", initial["inset_mm"]),
         ]
         edits += list(initial.items())
-        for key, value in edits:
+        for index, (key, value) in enumerate(edits):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
             )
             assert edit["errors"] == [], (key, edit)
             values[key] = value
             verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+            if (
+                index == 0
+                or key == "height_mm" and value == initial["height_mm"] + 1
+                or key == "tool_count" and value == 1
+                or index == len(edits) - 1
+            ):
+                backend.save(design)
+                native_query(backend, "doc.open", {"path": str(design)})
+                verify(backend)
 
 
 def _model(plate, moved, operation, counts, spacing):

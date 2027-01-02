@@ -22,7 +22,7 @@ def test_adapter_attached_pattern_tool(
     kind, initial_count, native_case, native_session, native_query
 ):
     """Given: An ordinary attached rectangle or annulus grid.
-    When: Join it, edit grid and height, and save/reopen each state.
+    When: Join it, edit every parameter, and reopen selected grid states.
     Then: Only one receiver remains with the calculated geometry.
     """
     output, command = native_case(f"attached_tool_{kind}_{initial_count}")
@@ -173,13 +173,22 @@ def test_adapter_attached_pattern_tool(
         edits.extend(
             (name, value) for name, value in initial.items() if name not in {"nx", "ny"}
         )
-        for name, value in edits:
+        for index, (name, value) in enumerate(edits):
             change = native_query(
                 backend, "parameters.change", {"name": name, "expression": value}
             )
             assert change["errors"] == [], (name, change)
             values[name] = value
             verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+            # Retain saved growth, the combined changed dimensions, one
+            # station and the final state; measure all intermediate edits.
+            if (
+                name == "nx" and value == 3
+                or name == ("wall_mm" if annulus else "pitch_y_mm")
+                and value == (3 if annulus else 18)
+                or name == "ny" and value == 1
+                or index == len(edits) - 1
+            ):
+                backend.save(design)
+                native_query(backend, "doc.open", {"path": str(design)})
+                verify(backend)

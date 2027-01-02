@@ -7,9 +7,9 @@ runtimes:
     allowed_paths: [/usr/share/fonts]
     path_policy: host
 run_strategy: continue-on-error
-active_step: step0200
+active_step: step0201
 steps:
-  step0200: [static, unit, docs, integration, backend]
+  step0201: [static, unit, docs, integration, backend]
 modules:
   draft: auto
   static: [common, verification, documentation, build, archive, pages]

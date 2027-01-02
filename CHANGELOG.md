@@ -14,6 +14,12 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+### Test infrastructure
+
+- Separate cumulative pattern parameter edits from selected saved-model
+  checkpoints. All parameter edits and independent geometry checks remain;
+  intermediate states are no longer individually saved and reopened.
+
 ## [Step 0200] - 2027-01-02
 
 ### Public API and behavior

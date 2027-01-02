@@ -99,7 +99,7 @@ verifications:
     owner: integration.backend.solidcraft
     method: Execute neutral ordinary cylinder pattern joins and cuts, including overlapping rows and an outside original cut, through count, pitch, size edits and reopening.
     criteria:
-      - One closed receiver, exact observed seed feature, independent volumes, bounds and surface positions agree in all tested saved states.
+      - One closed receiver, exact observed seed feature, independent volumes, bounds and surface positions agree after each edit and at initial, growth, combined-edit, shrink and final saved-state checkpoints.
   - id: VER-SHAPE-PATTERN-TOOL-PUBLIC
     verifies: [SPEC-SHAPE-PATTERN-TOOL, BKS-SC-SHAPE-PATTERN-TOOL]
     owner: integration.forge
@@ -117,7 +117,7 @@ verifications:
     owner: integration.backend.solidcraft
     method: Measure neutral rectangular and annular tool grids and their edited saved geometry.
     criteria:
-      - One closed receiver, exact feature repeat, independent volume, bounds and surface stations after edits and reopening.
+      - One closed receiver, exact feature repeat, independent volume, bounds and surface stations after every edit and at initial, growth, combined-edit, single-station and final saved-state checkpoints.
   - id: VER-SHAPE-ATTACHED-PATTERN-PUBLIC
     verifies: [SPEC-SHAPE-ATTACHED-PATTERN-TOOL, BKS-SC-SHAPE-ATTACHED-PATTERN-TOOL]
     owner: integration.forge
@@ -161,7 +161,7 @@ verifications:
     owner: integration.backend.solidcraft
     method: Execute neutral ordinary cylinder pattern joins and cuts, signed axes, overlap and outside original cuts; measure saved parameter edits.
     criteria:
-      - The exact observed cylinder feature and pattern leave one closed receiver with independently predicted volume, bounds and surface stations through count, pitch, position and dimension edits and reopening.
+      - The exact observed cylinder feature and pattern leave one closed receiver with independently predicted volume, bounds and surface stations after every edit; verify persistence at initial, grown, combined-edit, reduced and restored or regrown checkpoints.
   - id: VER-SHAPE-SYMBOLIC-PATTERN-PUBLIC
     verifies: [SPEC-SHAPE-SYMBOLIC-PATTERN-TOOL, BKS-SC-SHAPE-SYMBOLIC-PATTERN-TOOL]
     owner: integration.forge

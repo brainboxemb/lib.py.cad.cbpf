@@ -699,3 +699,15 @@ approved roots. For the managed, non-root Linux Docker image the
 qualification pin explicitly allows `/usr/share/fonts`. Do not use
 `--allow-any-path` or change the authored font or geometry to hide
 the regression. Embedded/remote connectors own their own policy.
+
+### Test execution cost
+
+Use the cheapest test layer that can independently observe the behavior.
+For cumulative parameter edits, measure geometry after every meaningful
+change. Test saving and reopening at explicit states that exercise distinct
+persistence behavior; repeat after every edit only when that is itself a
+requirement. Keep independent process tests cold and reuse the existing
+role fixture for eligible trusted cases. Review existing tests before adding
+another CAD case; record the reason, unique assertion and measured incremental
+cost in the PR. Ordinary full PR verification retains the 120-second elapsed
+target from CR 0296. A focused result does not replace full acceptance.

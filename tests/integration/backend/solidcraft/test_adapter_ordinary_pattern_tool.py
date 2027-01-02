@@ -32,7 +32,7 @@ def test_ordinary_pattern_tool(
     operation, layout, initial_count, native_case, native_session, native_query
 ):
     """Given: A direct cylindrical tool patterned before the ordinary Boolean.
-    When: Execute, grow and shrink counts, edit pitch and size, save and reopen.
+    When: Edit each parameter; reopen at growth, combined edits, shrink and restoration.
     Then: The receiver alone survives with exact applied feature and geometry.
     """
     output, command = native_case(
@@ -171,16 +171,23 @@ def test_ordinary_pattern_tool(
             ]
         )
         edits.extend(initial.items())
-        for name, value in edits:
+        for index, (name, value) in enumerate(edits):
             change = native_query(
                 backend, "parameters.change", {"name": name, "expression": value}
             )
             assert change["errors"] == [], (name, change)
             values[name] = value
             verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+            # Check persistence at distinct geometry states, not after every edit.
+            if (
+                index == 0
+                or name == "diameter_mm" and value == 4.6
+                or name == "tool_count" and value == 1
+                or index == len(edits) - 1
+            ):
+                backend.save(design)
+                native_query(backend, "doc.open", {"path": str(design)})
+                verify(backend)
 
 
 def _observed_seed(backend, native_query):
