@@ -329,6 +329,83 @@ def select_provenance_edges(
     return tuple(result)
 
 
+def observe_profile_group(
+    feature: int,
+    curves: tuple[str, ...],
+    faces: list[dict[str, Any]],
+    direction: str,
+) -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
+    """Observe the profile sides and upper/lower caps along the sketch normal."""
+    records = _face_records(faces)
+    sides = {f"F{feature}:side:{curve}" for curve in curves}
+    upper = {f"F{feature}:top"}
+    lower = {f"F{feature}:bottom"}
+    # A one-sided extrusion calls its sketch-side cap "start".
+    if direction == "positive":
+        lower.add(f"F{feature}:start")
+    elif direction == "negative":
+        upper.add(f"F{feature}:start")
+    elif direction != "symmetric":
+        raise _invalid("Unsupported profile extrusion direction.")
+    roots = {
+        name.split("#", 1)[0]
+        for name, face in records.items()
+        if face.get("exact") is True
+    }
+    if not sides & roots:
+        raise _invalid("No exact original profile surfaces.")
+    return (
+        frozenset(sides & roots),
+        frozenset(upper & roots),
+        frozenset(lower & roots),
+    )
+
+
+def select_profile_group_edges(
+    first: frozenset[str],
+    second: frozenset[str],
+    edges: list[dict[str, Any]],
+    faces: list[dict[str, Any]],
+    *,
+    tangent_chain: bool = False,
+) -> tuple[tuple[int, ...], tuple[str, ...]]:
+    """Bind surviving source surfaces, retaining any split-chain obligations."""
+    records = _face_records(faces)
+    if not first or not second or first & second:
+        raise _invalid("Missing or overlapping original profile surfaces.")
+    names = {edge["index"]: edge["name"] for edge in edges}
+    selected = []
+    coverage = []
+    for index, pair in _provenance_pairs(edges, set(records)):
+        roots = {name.split("#", 1)[0] for name in pair}
+        if not (roots & first and roots & second):
+            continue
+        inexact = [name for name in pair if records[name].get("exact") is not True]
+        if inexact:
+            if not tangent_chain or any(
+                "#" not in name or not name.rsplit("#", 1)[1].isdigit()
+                for name in inexact
+            ):
+                raise _invalid("Inexact profile boundary.")
+            coverage.append(names[index])
+        else:
+            selected.append(index)
+    if not selected:
+        raise _invalid("No exact matching profile boundaries.")
+    return tuple(selected), tuple(coverage)
+
+
+def verify_profile_chain(
+    feature: int, required: tuple[str, ...], faces: list[dict[str, Any]]
+) -> None:
+    """Reject an omitted split edge unless the resulting blend covers it."""
+    names = _face_records(faces)
+    for edge in required:
+        prefix = f"F{feature}:blend({edge})"
+        if not any(name == prefix or name.startswith(prefix + "#") for name in names):
+            raise _invalid("Tangent chain did not cover the original profile edge.")
+
+
 def observe_join_inputs(
     target_faces: list[dict[str, Any]],
     tool_faces: list[dict[str, Any]],

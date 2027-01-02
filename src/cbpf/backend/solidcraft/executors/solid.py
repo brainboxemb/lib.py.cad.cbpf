@@ -118,6 +118,8 @@ class SolidExecutor:
         self.topology.begin(plan)
         for index, step in enumerate(plan):
             source_bindings: dict[str, str] = {}
+            profile_bindings: dict[tuple[int, str], str] = {}
+            profile_curves: tuple[tuple[str, ...], ...] = ()
             source_sketch: int | None = None
             expected_new_bodies = 1
             command, target, tool = step.bind_material(
@@ -228,6 +230,11 @@ class SolidExecutor:
                     source_bindings
                     if self.topology.requires_named_source(index)
                     else None,
+                    profile_bindings=(
+                        profile_bindings
+                        if self.topology.requires_profile_source(index)
+                        else None
+                    ),
                     datum=datum,
                     allow_independent_text=step.extrusion.independent_text,
                     projected_sources=tuple(
@@ -237,6 +244,7 @@ class SolidExecutor:
                         )
                     ),
                 )
+                profile_curves = curves
                 if index in demanded:
                     observed_sources[index] = (sketch_id, curves)
                 if step.extrusion.independent_text:
@@ -614,6 +622,17 @@ class SolidExecutor:
                     identities[0],
                     step.material,
                     step.appearance,
+                )
+            if self.topology.requires_profile_source(index):
+                if not isinstance(command, ExtrudeCommand):
+                    raise invalid_response("Expected original profile extrusion.")
+                self.topology.observe_profiles(
+                    index,
+                    feature_identity(response, "Missing original extrusion identity."),
+                    profile_curves,
+                    profile_bindings,
+                    identities,
+                    command.direction,
                 )
             self.topology.observe_named(
                 index,

@@ -9,7 +9,12 @@ from typing import ClassVar, Literal
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry.anchor import Anchor
 from cbpf.shared.geometry.axis import Axis
-from cbpf.shared.geometry.contour_reference import SegmentReference, VertexReference
+from cbpf.shared.geometry.contour_reference import (
+    ProfileAddress,
+    ProfileReference,
+    SegmentReference,
+    VertexReference,
+)
 from cbpf.shared.geometry.faces import CARDINAL_FACES, Faces
 from cbpf.shared.geometry.vector import Vector
 
@@ -28,6 +33,8 @@ class Edges:
         "points",
         "vertices",
         "profile",
+        "profile_group",
+        "profile_between",
         "between",
         "join_between",
         "at_start",
@@ -39,7 +46,10 @@ class Edges:
     points: tuple[tuple[float, float, float], ...] = ()
     direction: tuple[float, float, float] | None = None
 
-    names: tuple[str | VertexReference | SegmentReference, ...] = ()
+    names: tuple[
+        str | VertexReference | SegmentReference | ProfileReference | ProfileAddress,
+        ...,
+    ] = ()
     sides: Literal["both", "top", "bottom"] = "both"
     members: tuple[Edges, ...] = ()
     include_repeated: bool = False
@@ -132,6 +142,32 @@ class Edges:
                     self.sides == "both"
                     or self.kind == "profile"
                     and self.sides in ("top", "bottom")
+                )
+            )
+        elif self.kind in ("profile_group", "profile_between"):
+            valid = (
+                not self.faces
+                and not self.points
+                and self.direction is None
+                and isinstance(self.names, tuple)
+                and bool(self.names)
+                and (
+                    all(isinstance(item, ProfileAddress) for item in self.names)
+                    or all(
+                        isinstance(item, (ProfileReference, SegmentReference))
+                        for item in self.names
+                    )
+                )
+                and (
+                    (
+                        self.kind == "profile_group"
+                        and self.sides in ("both", "top", "bottom")
+                    )
+                    or (
+                        self.kind == "profile_between"
+                        and len(self.names) == 2
+                        and self.sides == "both"
+                    )
                 )
             )
         elif self.kind in ("at_start", "at_end"):
@@ -251,17 +287,19 @@ class Edges:
     @classmethod
     def from_profile(
         cls,
-        *names: str | SegmentReference,
+        *names: str | SegmentReference | ProfileReference,
         sides: Literal["both", "top", "bottom"] = "both",
     ) -> Edges:
         """Select named profile edges at one or both ends of an extrusion."""
+        if any(isinstance(name, ProfileReference) for name in names):
+            return cls("profile_group", names=names, sides=sides)
         return cls("profile", names=names, sides=sides)
 
     @classmethod
     def between(
         cls,
-        first: str | Faces,
-        second: str | Faces,
+        first: str | Faces | ProfileReference | SegmentReference,
+        second: str | Faces | ProfileReference | SegmentReference,
         *,
         faces: tuple[Faces, Faces] | None = None,
     ) -> Edges:
@@ -278,6 +316,10 @@ class Edges:
                 "Expected two named join operands with cardinal faces.",
                 "model_definition",
             )
+        if isinstance(first, (ProfileReference, SegmentReference)) and isinstance(
+            second, (ProfileReference, SegmentReference)
+        ):
+            return cls("profile_between", names=(first, second))
         if isinstance(first, Faces) and isinstance(second, Faces):
             return cls("pair", faces=(first, second))
         if isinstance(first, str) and isinstance(second, str):
@@ -336,9 +378,16 @@ class Edges:
             result["direction"] = list(self.direction)
         if self.names:
             result["names"] = [
-                name if isinstance(name, str) else name.name for name in self.names
+                name
+                if isinstance(name, str)
+                else name.to_dict()
+                if isinstance(name, ProfileAddress)
+                else {"profile": "unresolved"}
+                if isinstance(name, ProfileReference)
+                else name.name
+                for name in self.names
             ]
-            if self.kind == "profile":
+            if self.kind in ("profile", "profile_group"):
                 result["sides"] = self.sides
         return result
 

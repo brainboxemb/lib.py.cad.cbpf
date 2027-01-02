@@ -4,9 +4,15 @@ from collections.abc import Iterator, Mapping
 from typing import TypeVar
 
 from cbpf.ir.operations.profile import contour_definition, contour_reference_source
+from cbpf.ir.shape import Shape3DIR
 from cbpf.ir.sketch import PathIR, Shape2DIR
 from cbpf.shared.diagnostics import ForgeError
-from cbpf.shared.geometry.contour_reference import SegmentReference, VertexReference
+from cbpf.shared.geometry.contour_reference import (
+    ProfileAddress,
+    ProfileReference,
+    SegmentReference,
+    VertexReference,
+)
 
 T = TypeVar("T", VertexReference, SegmentReference)
 
@@ -65,6 +71,36 @@ def segments(contours: tuple[Shape2DIR, ...]) -> NamedReferences[SegmentReferenc
             for i, name in enumerate(contour.segment_names())
         )
     )
+
+
+def profile_address(
+    shape: Shape3DIR, reference: ProfileReference | SegmentReference
+) -> ProfileAddress:
+    """Locate one original entity or named segment in the receiver history."""
+    matches = []
+    for history, node in enumerate(shape.operations.snapshots()):
+        sketch = node.extrusion_sketch()
+        if sketch is None:
+            continue
+        for index, entity in enumerate(sketch.entities):
+            if isinstance(reference, ProfileReference):
+                if entity is reference.source:
+                    matches.append(ProfileAddress(history, index))
+            elif contour_reference_source(entity) is reference.source:
+                contour = contour_definition(entity)
+                if (
+                    contour is not None
+                    and 0 <= reference.index < len(contour.segment_names())
+                    and contour.segment_names()[reference.index] == reference.name
+                ):
+                    matches.append(ProfileAddress(history, index, reference.name))
+    if len(matches) != 1:
+        raise ForgeError(
+            "INVALID_EDGE_SELECTION",
+            "Expected one original profile in the receiver's history.",
+            "model_definition",
+        )
+    return matches[0]
 
 
 def _contours(

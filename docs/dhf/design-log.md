@@ -1,3 +1,15 @@
+# Step0199 — Original profile edge groups (Candidate)
+
+[CR 0482](changes/0482-s199-original-profile-groups.md), #1205.
+Compare production SCPF v0.30.9: preserve existing named segment selectors;
+add exact original entity references for multiple sketch contours and applied
+cut surfaces. No existing model source migration. The existing receiver
+history and observed sketch curve groups bind the selected surfaces; no
+geometry-class rules or alternate coordinate path. Whole-body copies,
+transforms and generated sketch patterns are outside this bounded scope.
+MitCAD coverage is unchanged. Primary, Extended and archive acceptance
+remain required. Catalog #694 tracks the separate bore corner difference.
+
 # Step0193 — ISO 7200 drawing title block (Candidate)
 
 [CR 0476](changes/0476-s193-iso7200.md), #1197.

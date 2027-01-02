@@ -60,6 +60,15 @@ class JoinEdgePlan:
 
 
 @dataclass(frozen=True)
+class ProfileGroupPlan:
+    """Select an entity or segment from one exact planned extrusion."""
+
+    source: int
+    entity: int
+    segment: str | None = None
+
+
+@dataclass(frozen=True)
 class PlannedCommand:
     """One SolidCraft command with keys of prior observed material results."""
 
@@ -76,6 +85,7 @@ class PlannedCommand:
     face_pairs: tuple[tuple[int | str, int | str] | None, ...] = ()
     pattern_source: bool = False
     pattern_path: SketchIR | None = None
+    profile_groups: tuple[tuple[ProfileGroupPlan, ...], ...] = ()
     named_picks: tuple[NamedPick, ...] = ()
     named_groups: tuple[tuple[NamedPick, ...], ...] = ()
     named_source: int | None = None

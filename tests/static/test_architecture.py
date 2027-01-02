@@ -496,6 +496,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.geometry",
         },
         "frontend/named_references.py": {
+            "cbpf.ir.shape",
             "cbpf.ir.operations.profile",
             "cbpf.ir.sketch",
             "cbpf.shared.diagnostics",
@@ -1051,6 +1052,7 @@ def test_layer_dependencies() -> None:
             "cbpf.frontend.shapes.shape2d",
         },
         "frontend/shapes/shape2d.py": {
+            "cbpf.shared.geometry.contour_reference",
             "cbpf.frontend.shapes.shape",
             "cbpf.frontend.parameters",
             "__future__",
@@ -1166,6 +1168,7 @@ def test_layer_dependencies() -> None:
             "typing",
         },
         "frontend/shapes/shape3d.py": {
+            "cbpf.shared.geometry.contour_reference",
             "cbpf.frontend.operations.modifiers",
             "cbpf.frontend.operations.pattern",
             "cbpf.frontend.operations.transforms",
@@ -2254,6 +2257,7 @@ def test_layer_dependencies() -> None:
             "cbpf.shared.diagnostics",
         },
         "backend/solidcraft/translators/modifiers.py": {
+            "cbpf.shared.geometry.contour_reference",
             "cbpf.backend.solidcraft.commands.mirror",
             "cbpf.backend.solidcraft.commands.pattern",
             "cbpf.backend.solidcraft.commands.draft",

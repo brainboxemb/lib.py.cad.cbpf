@@ -19,11 +19,14 @@ from cbpf.backend.solidcraft.edges import (
     generated_faces,
     mirrored_faces,
     observe_join_inputs,
+    observe_profile_group,
     select_edges,
     select_operation_edges,
+    select_profile_group_edges,
     select_provenance_edges,
     select_sheet_edge_points,
     validate_join_result,
+    verify_profile_chain,
 )
 from cbpf.backend.solidcraft.executors.context import (
     ExecutionContext,
@@ -48,7 +51,11 @@ from cbpf.backend.solidcraft.shell_faces import (
     observe_shell_faces,
     shell_face_name,
 )
-from cbpf.backend.solidcraft.translators.plan import JoinEdgePlan, PlannedCommand
+from cbpf.backend.solidcraft.translators.plan import (
+    JoinEdgePlan,
+    PlannedCommand,
+    ProfileGroupPlan,
+)
 from cbpf.ir.shape import Face
 from cbpf.shared.diagnostics import ForgeError
 from cbpf.shared.geometry import Edges
@@ -104,6 +111,15 @@ class TopologyExecutor:
                         if previous != source:
                             raise invalid_response("Conflicting repeat face source.")
         self._operation_required.update(self._repeat_sources)
+        self._profile_required: dict[int, set[ProfileGroupPlan]] = {}
+        self._profile_observed: dict[
+            ProfileGroupPlan, tuple[frozenset[str], frozenset[str], frozenset[str]]
+        ] = {}
+        self._profile_coverage: tuple[str, ...] = ()
+        for step in plan:
+            for group in step.profile_groups:
+                for item in group:
+                    self._profile_required.setdefault(item.source, set()).add(item)
         self._operation_faces: dict[int, frozenset[str]] = {}
         self._joined_extrusions = {
             index
@@ -126,6 +142,45 @@ class TopologyExecutor:
                 self._required[step.named_source] = tuple(
                     dict.fromkeys((*current, *step.named_picks))
                 )
+
+    def requires_profile_source(self, index: int) -> bool:
+        """Check whether later selection needs original sketch curve groups."""
+        return index in self._profile_required
+
+    def observe_profiles(
+        self,
+        index: int,
+        feature: int | None,
+        curves: tuple[tuple[str, ...], ...],
+        bindings: dict[tuple[int, str], str],
+        identities: tuple[str, ...],
+        direction: str,
+    ) -> None:
+        """Capture the requested entity groups on the evaluated extrusion."""
+        if index not in self._profile_required:
+            return
+        if feature is None or len(identities) != 1:
+            raise invalid_response("Missing original profile result.")
+        body = identities[0]
+        data = native_payload(
+            self._context.session.call(
+                "execute", {"command": "model.faces", "params": {"body": body}}
+            )
+        )
+        if data.get("body") != body:
+            raise invalid_response("Missing exact profile receiver.")
+        for group in self._profile_required[index]:
+            if not 0 <= group.entity < len(curves):
+                raise invalid_response("Missing observed profile entity.")
+            selected = curves[group.entity]
+            if group.segment is not None:
+                curve = bindings.get((group.entity, group.segment))
+                if curve not in selected:
+                    raise invalid_response("Missing observed profile segment.")
+                selected = (curve,)
+            self._profile_observed[group] = observe_profile_group(
+                feature, selected, data["faces"], direction
+            )
 
     def requires_named_source(self, index: int) -> bool:
         """Return whether an extrusion must supply named profile provenance."""
@@ -199,23 +254,58 @@ class TopologyExecutor:
                 {"command": "model.faces", "params": {"body": target}},
             )
         )
+        self._profile_coverage = ()
         selected_edges: list[int] = []
-        for member, picks, operation, pair, join_edge, repeats in zip(
+        for member, picks, operation, pair, join_edge, repeats, profile_group in zip(
             command.selection.constituents(),
             step.named_groups,
             step.operation_sources,
             step.face_pairs,
             step.join_edges or (None,) * len(step.named_groups),
             step.operation_repeats or ((),) * len(step.named_groups),
+            step.profile_groups or ((),) * len(step.named_groups),
             strict=True,
         ):
-            if join_edge is not None:
+            if profile_group:
+                observed = [self._profile_observed[group] for group in profile_group]
+                if member.kind == "profile_between":
+                    indices, coverage = select_profile_group_edges(
+                        observed[0][0],
+                        observed[1][0],
+                        edges["edges"],
+                        faces["faces"],
+                        tangent_chain=command.tangent_chain
+                        and command.kind == "fillet",
+                    )
+                    self._profile_coverage += coverage
+                else:
+                    group_indices: list[int] = []
+                    for sides, upper, lower in observed:
+                        caps = (
+                            upper | lower
+                            if member.sides == "both"
+                            else upper
+                            if member.sides == "top"
+                            else lower
+                        )
+                        bound, coverage = select_profile_group_edges(
+                            sides,
+                            caps,
+                            edges["edges"],
+                            faces["faces"],
+                            tangent_chain=command.tangent_chain
+                            and command.kind == "fillet",
+                        )
+                        group_indices.extend(bound)
+                        self._profile_coverage += coverage
+                    indices = tuple(group_indices)
+            elif join_edge is not None:
                 joined = validate_join_result(
                     self._join_observed[join_edge], edges["edges"], faces["faces"]
                 )
                 if joined is None:
                     raise invalid_response("Missing observed join edge.")
-                indices: tuple[int, ...] = (joined,)
+                indices = (joined,)
             elif member.kind == "pair" and any(
                 face not in CARDINAL_FACES for face in member.faces
             ):
@@ -432,6 +522,15 @@ class TopologyExecutor:
                     step.shell, target, shell_before, shell_after, identity
                 ),
             )
+        if self._profile_coverage:
+            identity = feature_identity(response, "Missing profile blend identity.")
+            after = native_payload(
+                session.call(
+                    "execute", {"command": "model.faces", "params": {"body": target}}
+                )
+            )
+            verify_profile_chain(identity, self._profile_coverage, after["faces"])
+            self._profile_coverage = ()
         if before_faces is not None:
             identity = feature_identity(
                 response, "Missing named native operation identity."
