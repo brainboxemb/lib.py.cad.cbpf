@@ -90,7 +90,14 @@ def edited(forge, backend, parameter, value):
     query(backend, "doc.open", {"path": str(saved)})
     response = query(backend, "parameters.change", {"name": parameter, "expression": value})
     assert response["errors"] == [], response
-    return snapshot(forge, backend)
+    result = snapshot(forge, backend)
+    if parameter == "rib_count":
+        restore = query(
+            backend, "parameters.change", {"name": parameter, "expression": 3}
+        )
+        assert restore["errors"] == [], restore
+        result["restored"] = snapshot(forge, backend)
+    return result
 
 
 results = {"nominal": session("nominal", nominal), "edits": {}}
@@ -120,13 +127,22 @@ for parameter, value in cases:
             and fresh["signatures"] == saved_edit["signatures"]
         )
         if parameter == "rib_count":
-            same = same and fresh["fillet_seed_counts"][4] == 2 * value
+            original = results["nominal"]
+            restored = saved_edit["restored"]
+            same = (
+                same
+                and fresh["fillet_seed_counts"][4] == 2 * value
+                and abs(restored["volume"] - original["volume"]) < 1e-5
+                and restored["minimum"] == original["minimum"]
+                and restored["maximum"] == original["maximum"]
+                and restored["signatures"] == original["signatures"]
+            )
     observed["matches_fresh"] = same
     results["edits"][label] = observed
     print(
         label, "MATCH", same,
         "FRESH", {k: v for k, v in fresh.items() if k != "signatures"},
-        "SAVED", {k: v for k, v in saved_edit.items() if k != "signatures"},
+        "SAVED", {k: v for k, v in saved_edit.items() if k not in ("signatures", "restored")},
         flush=True,
     )
 (root / "comparison.json").write_text(json.dumps(results, indent=2))
