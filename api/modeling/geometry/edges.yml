@@ -42,6 +42,22 @@ usage:
       from cbpf import Edges, Polygon2D
       body = Polygon2D([("a", (0, 0)), ("b", (60, 0)), ("c", (60, 40)), ("d", (0, 40))]).extrude(15)
       model = body.chamfer(1, edges=Edges.from_profile("a", sides="both"))
+  - description: Round both bore entrances of an extruded plate without rounding its outside contour. The bore reference remains linked to the original sketch circle.
+    code: |
+      from cbpf import Circle2D, Edges, RoundedRectangle2D, Sketch
+      with Sketch("Plate profile") as profile:
+          outer = RoundedRectangle2D(80, 60, radius=5)
+          bore = Circle2D(d=20)
+      body = profile.extrude(10, profiles=[(30, 0)], name="Plate")
+      model = body.fillet(1, edges=Edges.from_profile(bore.profile))
+  - description: Round only the two vertical edges where a slit opens into the outside wall. Neither end rim is selected.
+    code: |
+      from cbpf import Edges, Rectangle2D, Sketch
+      with Sketch("Open profile") as profile:
+          outer = Rectangle2D(80, 60)
+          slit = Rectangle2D(10, 20).move(y=-30)
+      body = profile.extrude(10, profiles=[(30, 0)], name="Plate")
+      model = body.fillet(1, edges=Edges.between(outer.profile, slit.profile))
   - description: Select the top or bottom edge of a named profile segment along the original sketch normal. For sheet flanges and hems, choose one surface of a straight base segment.
     code: |
       from cbpf import Edges, Polygon2D, Sketch

@@ -113,3 +113,68 @@ body = profile.extrude(10, profiles=[(30, 0)], name="Plate")
         commands = [item.to_dict() for item in backend.last_commands]
         (fillet,) = [item for item in commands if item["command"] == "solid.fillet"]
         assert len(fillet["params"]["edges"]) == count
+
+
+@pytest.mark.verifies("VER-PROFILE-GROUP-GEOMETRY", id="TEST-PROFILE-GROUP-CHAMFER")
+@pytest.mark.parametrize(
+    ("case", "selection", "outer_count", "bore_count"),
+    [
+        ("outer", 'Edges.from_profile(outer.profile, sides="top")', 1, 0),
+        (
+            "both_profiles",
+            "Edges.from_profile(outer.profile, bore.profile)",
+            2,
+            2,
+        ),
+        (
+            "combined",
+            'Edges.from_profile(outer.profile, sides="top")'
+            ' + Edges.from_profile(bore.profile, sides="bottom")',
+            1,
+            1,
+        ),
+    ],
+)
+def test_original_profile_chamfers(
+    native_case, forge_session, native_query, case, selection, outer_count, bore_count
+):
+    """Given: Two concentric circles defining one annular plate.
+    When: Chamfer the outer rim, both profiles or a combined selection.
+    Then: Measure only the selected chamfers before and after a saved edit.
+    """
+    output, command = native_case(f"profile_chamfer_{case}")
+    source = f"""
+from cbpf import Circle2D, Edges, Sketch
+
+diameter_mm = 20
+with Sketch("Ring profile") as profile:
+    outer = Circle2D(d=80)
+    bore = Circle2D(d=diameter_mm)
+body = profile.extrude(10, profiles=[(30, 0)], name="Ring")
+model = body.chamfer(1, edges={selection})
+"""
+    design = output / "model.sc"
+
+    def check(forge, diameter):
+        r = diameter / 2
+        expected = 10 * pi * (40**2 - r**2)
+        expected -= pi * (outer_count * (40 - 1 / 3) + bore_count * (r + 1 / 3))
+        (body,) = forge.measure()
+        assert body.closed
+        assert body.volume_mm3 == pytest.approx(expected, abs=1e-4, rel=0)
+
+    with forge_session(output, command) as (forge, backend):
+        forge.execute(forge.load_model(source, filename="chamfer_profiles.py"))
+        commands = [item.to_dict() for item in backend.last_commands]
+        (chamfer,) = [item for item in commands if item["command"] == "solid.chamfer"]
+        assert len(chamfer["params"]["edges"]) == outer_count + bore_count
+        check(forge, 20)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+        native_query(backend, "doc.open", {"path": str(design)})
+        check(forge, 20)
+        edit = native_query(
+            backend, "parameters.change", {"name": "diameter_mm", "expression": 24}
+        )
+        assert edit["errors"] == []
+        check(forge, 24)

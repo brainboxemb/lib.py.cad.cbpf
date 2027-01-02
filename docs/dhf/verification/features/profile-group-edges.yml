@@ -14,6 +14,8 @@ verifications:
   - id: VER-PROFILE-GROUP-GEOMETRY
     verifies: [SPEC-PROFILE-GROUP, BKS-SC-PROFILE-GROUP]
     owner: integration.forge
-    method: "Round selected bore rims in a multi-entity profile for signed, symmetric and asymmetric extents, reopen and edit diameter."
+    method: "Measure selected bore fillets for different extrusion extents, selected slit intersections, and chamfers on an annular plate; verify saved diameter edits."
     criteria:
       - "Exact selected rim count and axial blend locations; independent rounded bore volume at both diameters."
+      - "Only the selected slit intersections are rounded, with independent removed volume."
+      - "Outer-only, multiple-profile and combined chamfer selections produce the expected edge counts and independent volumes before and after a saved edit."
