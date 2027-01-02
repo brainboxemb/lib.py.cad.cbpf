@@ -33,7 +33,10 @@ def test_native_taper_fields(explicit):
 
 @pytest.mark.verifies("VER-EXTRUDE-TAPER-TRANSLATE", id="TEST-EXTRUDE-TAPER-SELECTION")
 def test_taper_preserves_selected_sketch_regions():
-    """The same ordinary region selector is used with a signed taper."""
+    """Given: A neutral sketch with nested contours and a selected material region.
+    When: Translate its finite extrusion with a signed taper.
+    Then: The same sketch, selection point and signed angle reach the command.
+    """
     sketch = SketchIR("Profile", Plane.XY, (Rectangle2DIR(60, 40), Circle2DIR(10)))
     selection = PointProfileSelectionIR(((-20, 0),))
     geometry = ExtrudeIR(sketch, 10, profiles=selection, taper_deg=-5)

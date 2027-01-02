@@ -257,9 +257,14 @@ def _verify_circle(forge, backend, query, height, angle):
 
 
 @pytest.mark.verifies("VER-EXTRUDE-TAPER-REGIONS", id="TEST-EXTRUDE-TAPER-REGIONS")
-@pytest.mark.parametrize("kind", ["path", "polygon", "rounded", "annulus", "join", "cut"])
+@pytest.mark.parametrize(
+    "kind", ["path", "polygon", "rounded", "annulus", "join", "cut"]
+)
 def test_tapered_sketch_regions(native_case, forge_session, native_query, kind):
-    """Measure the same extrusion operation across distinct drawing methods."""
+    """Given: Closed sketch regions drawn with distinct geometry and a signed angle.
+    When: Extrude, reopen and edit dimensions and angle.
+    Then: The closed body, bounds, volume and far-end area match independent values.
+    """
     common = """
 from cbpf import *
 size_mm = 100
@@ -319,7 +324,9 @@ with Sketch("Pocket", plane=base.top) as profile:
         )
     else:
         selection = ", profiles=[(35,0)]" if kind == "annulus" else ""
-        source += f"model = profile.extrude(height_mm, taper_deg=draft_deg{selection})\n"
+        source += (
+            f"model = profile.extrude(height_mm, taper_deg=draft_deg{selection})\n"
+        )
     output, command = native_case(f"taper_region_{kind}")
     design = output / "model.sc"
 

@@ -134,7 +134,10 @@ def test_tapered_box_invalid_dimensions(from_z, inset):
 @pytest.mark.verifies("VER-EXTRUDE-TAPER-PLAN", id="TEST-EXTRUDE-TAPER-PROFILES")
 @pytest.mark.parametrize("kind", ["polygon", "path", "selected_region", "independent"])
 def test_taper_keeps_the_ordinary_profile(kind):
-    """Taper preserves the same source and selection as a straight extrusion."""
+    """Given: Equivalent polygon and path contours and a selected nested region.
+    When: Author a finite extrusion with an angle parameter.
+    Then: Keep the ordinary source, selection and angle dependency.
+    """
     angle = Parameter("draft_deg", -5)
     points = [(-30, -20), (30, -20), (30, 20), (-30, 20)]
     if kind == "independent":
