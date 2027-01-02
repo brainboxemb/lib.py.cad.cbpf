@@ -5,7 +5,17 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Active S0200 — Geometry-independent extrusion taper
+## Active S0201 — Test execution efficiency
+
+[CR 0484](../dhf/changes/0484-s201-test-execution-efficiency.md), #1216.
+Reduce repeated CAD work while preserving independent geometry, meaningful
+saved-state checks and exact full acceptance. Use focused tests during
+development. Target 120 seconds for fresh full PR verification; keep
+S0200 immutable. No product API or model migration.
+
+## Accepted S0200 — Geometry-independent extrusion taper
+
+DEV `6d2b76301`. Permanent and Extended passed; archive workflow 53315590147 passed.
 
 [CR 0483](../dhf/changes/0483-s200-sketch-taper.md), #450. Remove taper-only profile restrictions from the shared extrusion operation; preserve existing extent and result contracts.
 
