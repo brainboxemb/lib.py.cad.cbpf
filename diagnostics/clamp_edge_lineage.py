@@ -59,6 +59,27 @@ for count, label in enumerate(("before", *labels)):
             pair = adjacent_faces(edge["name"], names)
             if label == "before" or (pair and pair & added):
                 print("EDGE", json.dumps({k:edge.get(k) for k in ("name","index","length")}), flush=True)
+        if label == "before":
+            requests = {}
+            for row in backend.trace:
+                request = row.get("request", {})
+                args = request.get("params", {}).get("arguments", {})
+                if args.get("command", "").startswith("sketch."):
+                    requests[request["id"]] = args
+                response = row.get("response", {})
+                args = requests.get(response.get("id"))
+                if args and "result" in response:
+                    payload = backend._payload(response["result"])
+                    if isinstance(payload.get("curves"), list) and all(isinstance(item, str) for item in payload["curves"]):
+                        print("CURVE_GROUP", args["command"], json.dumps(payload["curves"]), flush=True)
+            for identity in result.created_sketches[:3]:
+                sketch = query(backend, "sketch.inspect", {"sketch": identity})
+                print("SKETCH", identity, json.dumps([{"id": c["id"], "type": c["type"], "construction": c.get("construction", False)} for c in sketch["curves"]]), flush=True)
+        if label in ("before", "holes", "grooves"):
+            for edge in edges:
+                pair = adjacent_faces(edge["name"], names)
+                if pair and any(n.startswith("F14:") for n in pair):
+                    print("WRAP_EDGE", label, json.dumps({k: edge.get(k) for k in ("name", "index", "length", "start", "end")}), flush=True)
         previous = current
         forge.save(output / "model.sc")
     (output / "session.json").write_text(json.dumps(backend.trace, indent=2))
