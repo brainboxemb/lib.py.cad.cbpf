@@ -14,6 +14,14 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+### Step 0196 — Positioned applied extrusion repeats (candidate)
+
+- Fix finite applied sketch extrusions selected for feature repetition:
+  the join or cut retains the sketch position or scalar `start_offset`
+  and can be mirrored using its original tool variable. No auxiliary
+  start plane is required. Existing API signatures are unchanged.
+
+
 ## [0.2.3] - 2026-12-27
 
 This release makes applied feature patterns and mirrors more consistent

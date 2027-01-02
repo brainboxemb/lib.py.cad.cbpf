@@ -185,20 +185,33 @@ def plan_boolean(
         geometry.operation in {"join", "cut"}
         and isinstance(right_geometry, ExtrudeIR)
         and isinstance(right_geometry.source, SketchIR)
-        and isinstance(right_geometry.source.plane, Plane)
+        and isinstance(right_geometry.source.plane, (Plane, ConstructionPlaneIR))
         and (
             (
-                not right_geometry.source.patterns
-                and len(right_geometry.source.entities) > 1
+                isinstance(right_geometry.source.plane, Plane)
+                and (
+                    (
+                        not right_geometry.source.patterns
+                        and len(right_geometry.source.entities) > 1
+                    )
+                    or (
+                        right_geometry.source.patterns
+                        and not valid_sheet_history(geometry.left)
+                    )
+                    or (
+                        geometry.operation == "cut"
+                        and is_direct_sheet_cut(geometry)
+                        and valid_sheet_history(geometry.left)
+                    )
+                )
             )
             or (
-                right_geometry.source.patterns
+                context.is_pattern_source(shape)
                 and not valid_sheet_history(geometry.left)
-            )
-            or (
-                geometry.operation == "cut"
-                and is_direct_sheet_cut(geometry)
-                and valid_sheet_history(geometry.left)
+                and (
+                    not right_geometry.has_extended_extent
+                    or right_geometry.start_offset != 0
+                )
             )
         )
         and not right_geometry.is_unbounded
@@ -211,30 +224,8 @@ def plan_boolean(
         and geometry.right.appearance is None
         and not context.is_copy_dependency(geometry.right)
     ):
-        # Apply all sketch regions to the receiver without creating tool bodies.
-        left = context.realize(geometry.left, position)
-        extrusion = translate(right_geometry)
-        command = replace(extrusion.command, operation=geometry.operation)
-        return context.emit(
-            PlannedCommand(command, left, extrusion=extrusion, expected_name=shape.name)
-        )
-    if (
-        geometry.operation == "join"
-        and context.is_pattern_source(shape)
-        and isinstance(right_geometry, ExtrudeIR)
-        and isinstance(right_geometry.source, SketchIR)
-        and isinstance(right_geometry.source.plane, (Plane, ConstructionPlaneIR))
-        and not right_geometry.is_unbounded
-        and not right_geometry.has_extended_extent
-        and position == (0, 0, 0)
-        and geometry.right.position == (0, 0, 0)
-        and geometry.right.name is None
-        and geometry.right.feature_name is None
-        and geometry.right.operation_name is None
-        and geometry.right.material is None
-        and geometry.right.appearance is None
-        and not context.is_copy_dependency(geometry.right)
-    ):
+        # Apply the complete sketch or a selected repeat source directly.
+        # The repeat must reference the extrusion, not a consuming Combine.
         left = context.realize(geometry.left, position)
         return _emit_face_extrusion(
             right_geometry, geometry.operation, left, shape.name, context, translate
