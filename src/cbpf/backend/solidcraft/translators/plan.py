@@ -72,6 +72,7 @@ class PlannedCommand:
     feature_suppressed: bool = False
     feature_target: Shape3DIR | None = None
     operation_sources: tuple[int | None, ...] = ()
+    operation_repeats: tuple[tuple[int, ...], ...] = ()
     face_pairs: tuple[tuple[int | str, int | str] | None, ...] = ()
     pattern_source: bool = False
     pattern_path: SketchIR | None = None

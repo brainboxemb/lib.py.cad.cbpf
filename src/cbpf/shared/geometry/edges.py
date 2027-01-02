@@ -42,6 +42,7 @@ class Edges:
     names: tuple[str | VertexReference | SegmentReference, ...] = ()
     sides: Literal["both", "top", "bottom"] = "both"
     members: tuple[Edges, ...] = ()
+    include_repeated: bool = False
 
     VERTICAL: ClassVar[Edges]
     HORIZONTAL: ClassVar[Edges]
@@ -201,6 +202,10 @@ class Edges:
             valid = False
         if self.kind != "union" and self.members:
             valid = False
+        if type(self.include_repeated) is not bool or (
+            self.include_repeated and (self.kind != "operation" or not cardinal_values)
+        ):
+            valid = False
         if not valid:
             raise ForgeError(
                 "INVALID_EDGE_SELECTION",
@@ -294,9 +299,17 @@ class Edges:
         return cls("at_end", names=(segment,))
 
     @classmethod
-    def from_operation(cls, name: str, *, faces: tuple[Faces, ...] = ()) -> Edges:
-        """Select boundaries of faces created by the named operation."""
-        return cls("operation", names=(name,), faces=faces)
+    def from_operation(
+        cls,
+        name: str,
+        *,
+        faces: tuple[Faces, ...] = (),
+        include_repeated: bool = False,
+    ) -> Edges:
+        """Select named operation boundaries, optionally including applied mirrors."""
+        return cls(
+            "operation", names=(name,), faces=faces, include_repeated=include_repeated
+        )
 
     def __add__(self, other: Edges) -> Edges:
         """Combine selectors without changing either operand."""
@@ -315,6 +328,8 @@ class Edges:
             "faces": [face.value for face in self.faces],
             "points": [list(point) for point in self.points],
         }
+        if self.include_repeated:
+            result["include_repeated"] = True
         if self.members:
             result["members"] = [member.to_dict() for member in self.members]
         if self.direction is not None:

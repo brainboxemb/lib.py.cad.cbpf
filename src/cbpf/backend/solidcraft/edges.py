@@ -219,6 +219,40 @@ def generated_faces(
     return generated
 
 
+def mirrored_faces(
+    before: list[dict[str, Any]],
+    after: list[dict[str, Any]],
+    feature: int,
+    source: frozenset[str],
+) -> frozenset[str]:
+    """Observe one mirror of an exact applied source's surviving faces."""
+    original = _face_records(before)
+    current = _face_records(after)
+    if not source or not source.issubset(original):
+        raise _invalid("Missing exact source faces before mirror.")
+    if any(original[name].get("exact") is not True for name in source):
+        raise _invalid("Inexact source faces before mirror.")
+    roots = {name.split("#", 1)[0] for name in source}
+    generated: set[str] = set()
+    counts: dict[str, int] = {}
+    suffix = f"@F{feature}.1"
+    for name, face in current.items():
+        root = name.split("#", 1)[0]
+        if name in original or not root.endswith(suffix):
+            continue
+        origin = root.removesuffix(suffix)
+        if origin not in roots or face.get("exact") is not True:
+            raise _invalid("Unexpected or inexact mirrored face.")
+        generated.add(name)
+        counts[origin] = counts.get(origin, 0) + 1
+    expected = {
+        root: sum(name.split("#", 1)[0] == root for name in source) for root in roots
+    }
+    if counts != expected:
+        raise _invalid("Missing or changed mirrored face topology.")
+    return frozenset(generated)
+
+
 def select_operation_edges(
     selection: Edges,
     generated: frozenset[str],
@@ -233,19 +267,24 @@ def select_operation_edges(
         raise _invalid("Generated operation topology is missing or changed.")
     if any(records[name].get("exact") is not True for name in generated):
         raise _invalid("Generated operation topology is not exact.")
+    pairs = tuple(_provenance_pairs(edges, set(records)))
+    adjacent = {
+        name for _, pair in pairs if pair & generated for name in pair - generated
+    }
     chosen: set[str] = set()
     for cardinal in selection.faces:
         matches = [
             name
             for name, face in records.items()
-            if _matches_normal(face.get("plane_normal"), _NORMALS[cardinal])
+            if (not selection.include_repeated or name in adjacent)
+            and _matches_normal(face.get("plane_normal"), _NORMALS[cardinal])
         ]
         if len(matches) != 1 or records[matches[0]].get("exact") is not True:
             raise _invalid(f"Expected one exact {cardinal.value} face.")
         chosen.add(matches[0])
     result: list[int] = []
     contributed: set[str] = set()
-    for index, pair in _provenance_pairs(edges, set(records)):
+    for index, pair in pairs:
         if not (pair & generated):
             continue
         opposite = pair - generated

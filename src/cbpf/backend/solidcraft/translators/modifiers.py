@@ -7,6 +7,8 @@ from cbpf.backend.solidcraft.commands.draft import DraftCommand
 from cbpf.backend.solidcraft.commands.edge_modifier import EdgeModifierCommand
 from cbpf.backend.solidcraft.commands.extrude import ExtrudeCommand
 from cbpf.backend.solidcraft.commands.hole import HoleCommand
+from cbpf.backend.solidcraft.commands.mirror import FeatureMirrorCommand
+from cbpf.backend.solidcraft.commands.pattern import PatternCommand
 from cbpf.backend.solidcraft.commands.rotate import RotateCommand
 from cbpf.backend.solidcraft.commands.shell import ShellCommand
 from cbpf.backend.solidcraft.named_edges import plan_named_edges, plan_named_member
@@ -160,6 +162,18 @@ def plan_modifier(
     provenance, transforms = (
         _named_origin(context, source, geometry.source) if picks else (None, ())
     )
+    operations = tuple(
+        _operation_source(context, source, geometry.source, str(member.names[0]))
+        if member.kind == "operation"
+        else None
+        for member in members
+    )
+    repeats = tuple(
+        _operation_repeats(context, source, index)
+        if member.include_repeated and index is not None
+        else ()
+        for member, index in zip(members, operations, strict=True)
+    )
     return context.emit(
         PlannedCommand(
             EdgeModifierCommand(
@@ -179,14 +193,8 @@ def plan_modifier(
             expected_name=shape.name,
             named_picks=picks,
             named_groups=groups,
-            operation_sources=tuple(
-                _operation_source(
-                    context, source, geometry.source, str(member.names[0])
-                )
-                if member.kind == "operation"
-                else None
-                for member in members
-            ),
+            operation_sources=operations,
+            operation_repeats=repeats if any(repeats) else (),
             face_pairs=tuple(
                 _face_pair(context, source, geometry.source, member.names, operations)
                 if operations
@@ -272,6 +280,37 @@ def _operation_source(
     ):
         return index
     raise _named_history_error("Named operation has no qualified physical lowering.")
+
+
+def _operation_repeats(
+    context: PlanContext, receiver: int, origin: int
+) -> tuple[int, ...]:
+    """Resolve the directly selected mirrors on this exact receiver history."""
+    command = context.step(origin).command
+    if not isinstance(command, ExtrudeCommand) or command.operation != "cut":
+        raise _named_history_error("Repeated rim selection requires an applied cut.")
+    history: list[int] = []
+    current = receiver
+    while current != origin:
+        step = context.step(current)
+        if not isinstance(step.target, int):
+            raise _named_history_error("Missing exact repeated operation receiver.")
+        history.append(current)
+        current = step.target
+    repeated: list[int] = []
+    for index in reversed(history):
+        command = context.step(index).command
+        if not isinstance(command, (FeatureMirrorCommand, PatternCommand)):
+            continue
+        selected = set(command.feature_sources)
+        if not selected.intersection((origin, *repeated)):
+            continue
+        if not isinstance(command, FeatureMirrorCommand) or selected != {origin}:
+            raise _named_history_error(
+                "Repeated rim selection requires a direct single-source feature mirror."
+            )
+        repeated.append(index)
+    return tuple(repeated)
 
 
 def _face_pair(
