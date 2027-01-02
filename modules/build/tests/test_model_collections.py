@@ -273,26 +273,43 @@ def test_active_root_model_selection_does_not_infer_dependencies(
 
 
 @pytest.mark.parametrize(
-    ("paths", "scope", "feedback", "expected"),
+    ("paths", "scope", "feedback", "expected", "shard"),
     [
-        (["backend/test_box.py"], "primary", True, {"box"}),
-        (["backend/test_hole.py"], "primary", True, {"hole"}),
+        (["backend/test_box.py"], "primary", True, {"box"}, None),
+        (["backend/test_hole.py"], "primary", True, {"hole"}, None),
         (
             ["backend/test_box.py", "backend/test_hole.py"],
             "primary",
             True,
             {"box", "hole"},
+            None,
         ),
-        (["backend/test_consumer.py"], "primary", True, None),
-        (["backend/test_retired.py"], "primary", True, None),
-        (["backend/test_missing.py"], "primary", True, None),
-        (["backend/test_box.py", "backend/test_missing.py"], "primary", True, None),
-        ([], "primary", True, None),
-        (["backend/test_box.py"], "all", True, None),
-        (["backend/test_box.py"], "primary", False, None),
+        (
+            ["backend/test_box.py", "backend/test_hole.py"],
+            "primary",
+            True,
+            {"box"},
+            ["test_box.py"],
+        ),
+        (
+            ["backend/test_box.py"],
+            "primary",
+            True,
+            None,
+            ["test_hole.py"],
+        ),
+        (["backend/test_consumer.py"], "primary", True, None, None),
+        (["backend/test_retired.py"], "primary", True, None, None),
+        (["backend/test_missing.py"], "primary", True, None, None),
+        (["backend/test_box.py", "backend/test_missing.py"], "primary", True, None, None),
+        ([], "primary", True, None, None),
+        (["backend/test_box.py"], "all", True, None, None),
+        (["backend/test_box.py"], "primary", False, None, None),
     ],
 )
-def test_direct_path_collection_exact_nodes(tmp_path, paths, scope, feedback, expected):
+def test_direct_path_collection_exact_nodes(
+    tmp_path, paths, scope, feedback, expected, shard
+):
     step = tmp_path / "step"
     test_dir = step / "tests/backend"
     test_dir.mkdir(parents=True)
@@ -336,6 +353,7 @@ def test_direct_path_collection_exact_nodes(tmp_path, paths, scope, feedback, ex
             "FORGE_EVIDENCE": str(evidence),
             "FORGE_NATIVE_SCOPE": scope,
             "FORGE_MODEL_PLAN": json.dumps(plan),
+            **({"FORGE_NATIVE_SHARD": json.dumps(shard)} if shard else {}),
         },
         cwd=tmp_path,
         capture_output=True,

@@ -42,19 +42,26 @@ def primary_worker_count(
     model_requested: bool,
     batch_mode: str,
     configured: str,
+    targeted_modules: int = 0,
 ) -> tuple[int, str]:
     """Resolve execution prerequisites independently of failure strategy."""
     if not backend_selected:
         return 0, "Backend not selected"
     if native_scope != "primary" or mode not in {"qualification", "focused"}:
         return 1, "Non-primary or maintenance scope"
-    if model_requested:
+    if model_requested and not targeted_modules:
         return 1, "Requested model collection retains ordered execution"
+    if targeted_modules and mode != "focused":
+        raise ValueError("Library path workers require exploratory feedback")
     if batch_mode != "batch":
         return 1, "Parallel execution requires batch runtime"
     workers = int(configured)
     if not 1 <= workers <= 4:
         raise ValueError("Expected one to four native workers")
+    if targeted_modules:
+        if targeted_modules < 3 or workers == 1:
+            return 1, "Small or single-worker library path selection"
+        return min(workers, targeted_modules), "Explicit library path selection"
     reason = "Full primary inventory" if workers > 1 else "Explicit single worker"
     return workers, reason
 
@@ -90,17 +97,33 @@ def main() -> None:
     count, strategy = args.count, args.strategy
     step = Path(os.environ["FORGE_STEP"])
     output = Path(os.environ["FORGE_EVIDENCE"])
+    requested = json.loads(os.environ["FORGE_MODEL_PLAN"])
+    targeted = (
+        requested.get("selection_kind") == "paths"
+        and requested.get("feedback_only") is True
+        and bool(requested["requested"])
+    )
     if (
         not 2 <= count <= 4
         or os.environ["FORGE_NATIVE_SCOPE"] != "primary"
         or os.environ.get("FORGE_NATIVE_SHARD")
         or os.environ.get("FORGE_NATIVE_BATCH_MODE", "batch") != "batch"
-        or json.loads(os.environ["FORGE_MODEL_PLAN"])["requested"]
+        or (requested["requested"] and not targeted)
     ):
-        raise ValueError("Parallel execution requires full primary qualification")
+        raise ValueError("Parallel execution requires primary or explicit path selection")
     inventory = load_scope(step)
     if inventory is None:
         raise ValueError("Missing primary inventory")
+    expected_modules = inventory["primary"]
+    if targeted:
+        paths = requested["effective"]
+        expected_modules = {Path(path).name for path in paths}
+        if (
+            not expected_modules
+            or len(expected_modules) != len(paths)
+            or not expected_modules <= inventory["primary"]
+        ):
+            raise ValueError("Invalid exploratory library module inventory")
     started = time.monotonic()
     work = output / "native-workers"
     work.mkdir()
@@ -111,12 +134,12 @@ def main() -> None:
     for node in nodes:
         modules[Path(node.split("::", 1)[0]).name].append(node)
     if (
-        set(modules) != inventory["primary"]
+        set(modules) != expected_modules
         or len(nodes) != len(set(nodes))
         or set(nodes) & set(plan["omitted"])
         or set(nodes) | set(plan["omitted"]) != set(plan["collected"])
     ):
-        raise RuntimeError("Primary collection differs from declared inventory")
+        raise RuntimeError("Collection differs from the requested inventory")
     weights = _weights(step)
     partitions = partition(modules, weights, min(count, len(modules)))
     roots = [work / f"worker-{i + 1}" for i in range(len(partitions))]
@@ -136,6 +159,7 @@ def main() -> None:
         "test_count": len(nodes),
         "duration_seconds": time.monotonic() - started,
         "strategy": strategy,
+        "scope": "targeted" if targeted else "primary",
         "identical_inventory": False,
         "all_passed": False,
         "partitions": [

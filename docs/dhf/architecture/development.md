@@ -718,3 +718,9 @@ Keep build and saved-model verification in separate processes; tests of
 process isolation, failed sessions, logging or Forge reconfiguration must
 retain fresh sessions. Do not retain earlier case traces or retry failures.
 Use the existing module timing weights to balance the full four-worker run.
+
+Explicit library path selections of one or two modules keep one CAD worker.
+Larger path selections may use the existing configured worker count, capped
+at the number of selected modules. Every worker must return exactly its
+assigned nodes. These runs remain exploratory; the full primary gate is
+unchanged. Legacy ordered model collections remain sequential.

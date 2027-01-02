@@ -228,7 +228,7 @@ def pytest_collection_modifyitems(
         available = {item.path.name for stage in stages.values() for item in stage}
         if (
             scope != "primary"
-            or plan["requested"]
+            or (plan["requested"] and plan.get("selection_kind") != "paths")
             or not isinstance(modules, list)
             or not modules
             or any(not isinstance(name, str) for name in modules)
