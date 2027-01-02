@@ -44,15 +44,22 @@ def test_patterned_symmetric_extrusion(
         )
         faces = native_query(backend, "model.faces", {"body": "Stock"})["faces"]
         cylinders = [face for face in faces if face.get("cylinder")]
-        assert len(cylinders) == 3
-        assert sorted(f["cylinder"]["origin"][2] for f in cylinders) == pytest.approx(
-            [-pitch, 0, pitch]
-        )
+        # The cut may split a half-cylinder at its surface seam.
+        # Check the three geometric walls, not the number of face records.
+        groups = {-pitch: [], 0: [], pitch: []}
         for face in cylinders:
-            assert face["cylinder"]["radius"] == pytest.approx(r)
-            assert face["cylinder"]["origin"][0] == pytest.approx(-20)
-            assert face["area"] == pytest.approx(pi * r * length, abs=1e-5)
+            axis = face["cylinder"]
+            assert axis["radius"] == pytest.approx(r)
+            assert axis["origin"][0] == pytest.approx(-20)
+            assert abs(axis["axis"][1]) == pytest.approx(1)
             assert face["centroid"][1] == pytest.approx(0, abs=1e-4)
+            (station,) = [z for z in groups if axis["origin"][2] == pytest.approx(z)]
+            groups[station].append(face)
+        for faces_at_station in groups.values():
+            assert faces_at_station
+            assert sum(face["area"] for face in faces_at_station) == pytest.approx(
+                pi * r * length, abs=1e-5
+            )
 
     with forge_session(output, command) as (forge, backend):
         result = forge.execute(ModelIR((body.to_ir(),)))
