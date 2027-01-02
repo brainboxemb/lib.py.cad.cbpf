@@ -3,6 +3,7 @@
 This tests regeneration, not independent dimensional acceptance.
 """
 import json
+from math import isclose
 from pathlib import Path
 import re
 import shutil
@@ -43,6 +44,16 @@ def snapshot(forge, backend):
             for face in faces
         ),
     }
+
+
+def same_bounds(first, second):
+    # Compare floating-point coordinates, not binary representations of
+    # identical geometry. This is far stricter than the catalog tolerance.
+    return all(
+        isclose(a, b, abs_tol=1e-9, rel_tol=0)
+        for key in ("minimum", "maximum")
+        for a, b in zip(first[key], second[key], strict=True)
+    )
 
 
 def query(backend, name, params):
@@ -125,8 +136,7 @@ for parameter, value in cases:
     if "error" not in fresh and "error" not in saved_edit:
         same = (
             abs(fresh["volume"] - saved_edit["volume"]) < 1e-5
-            and fresh["minimum"] == saved_edit["minimum"]
-            and fresh["maximum"] == saved_edit["maximum"]
+            and same_bounds(fresh, saved_edit)
             and fresh["signatures"] == saved_edit["signatures"]
         )
         if parameter == "rib_count":
@@ -136,8 +146,7 @@ for parameter, value in cases:
                 same
                 and fresh["fillet_seed_counts"][4] == 2 * value
                 and abs(restored["volume"] - original["volume"]) < 1e-5
-                and restored["minimum"] == original["minimum"]
-                and restored["maximum"] == original["maximum"]
+                and same_bounds(restored, original)
                 and restored["signatures"] == original["signatures"]
             )
     observed["matches_fresh"] = same
