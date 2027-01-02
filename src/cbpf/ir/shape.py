@@ -609,11 +609,30 @@ class BooleanIR(Shape3DOperationIR):
     """Composite geometry with an ordered target and tool Shape."""
 
     def allows_feature_name(self) -> bool:
-        """Permit existing named cuts and direct revolve joins."""
-        return super().allows_feature_name() or self.is_direct_revolve_join()
+        """Permit existing feature labels and finite sketch joins."""
+        return (
+            super().allows_feature_name()
+            or self.is_direct_revolve_join()
+            or self.is_named_sketch_join()
+        )
+
+    def is_named_sketch_join(self) -> bool:
+        """Identify a finite sketch join eligible for a feature label."""
+        geometry = self.right.geometry
+        return (
+            self.operation == "join"
+            and isinstance(geometry, ExtrudeIR)
+            and not geometry.is_unbounded
+            and isinstance(geometry.source, SketchIR)
+            and isinstance(geometry.source.plane, (Plane, Face, Reference))
+            and self.right.position == (0, 0, 0)
+            and self.right.name is None
+        )
 
     def provides_named_feature_faces(self) -> bool:
-        """Recognize face-attached and associative datum sketch cuts."""
+        """Recognize finite sketch joins and supported sketch cuts."""
+        if self.is_named_sketch_join():
+            return True
         geometry = self.right.geometry
         return (
             self.operation == "cut"

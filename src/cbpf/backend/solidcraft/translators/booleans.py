@@ -210,7 +210,13 @@ def plan_boolean(
                 and (
                     (
                         geometry.operation == "join"
-                        and context.is_pattern_source(shape)
+                        and (
+                            context.is_pattern_source(shape)
+                            or (
+                                shape.feature_name is not None
+                                and geometry.is_named_sketch_join()
+                            )
+                        )
                         and not right_geometry.has_extended_extent
                     )
                     or (

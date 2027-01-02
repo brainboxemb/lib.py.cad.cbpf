@@ -262,6 +262,15 @@ retain the detailed feature history and limitations.
   executable examples remain separate.
 - Current API reference and Stable milestone history through S0185.
 
+## [Step 0198] - 2027-01-02
+
+### Public API and behavior
+
+- Name a finite sketch join using the existing feature context and select
+  its exposed end rims with `Edges.from_operation(name, faces=(...))`.
+  Multiple exact cap pieces from one patterned sketch are supported.
+  The attachment boundary is excluded. No new selector parameter.
+
 ## [Step 0197] - 2027-01-02
 
 ### Public API and behavior
