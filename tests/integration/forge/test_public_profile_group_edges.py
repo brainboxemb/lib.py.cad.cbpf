@@ -50,3 +50,43 @@ model = body.fillet(1, edges=Edges.from_profile(bore.profile))
         )
         assert edit["errors"] == []
         check(forge, 24)
+
+
+@pytest.mark.verifies("VER-PROFILE-GROUP-GEOMETRY", id="TEST-PROFILE-GROUP-INTERSECTION")
+@pytest.mark.parametrize("named_segment", [False, True])
+def test_original_profile_intersection(native_case, forge_session, named_segment):
+    """Given: A rectangular profile with a slit opening through one side.
+    When: Round its two outer intersections or one named side intersection.
+    Then: Remove only the independent quarter-round volume at those edges.
+    """
+    output, command = native_case(f"original_intersection_{named_segment}")
+    source = """
+from cbpf import Close, Edges, LineTo, Path2D, Rectangle2D, Sketch, Start
+
+with Sketch("Open profile") as profile:
+    outer = Rectangle2D(80, 60)
+    slit = Path2D([
+        Start(-5, -40), LineTo(5, -40, name="bottom"),
+        LineTo(5, -20, name="right"), LineTo(-5, -20, name="top"),
+        Close(name="left"),
+    ])
+body = profile.extrude(10, profiles=[(30, 0)], name="Plate")
+"""
+    source += (
+        'model = body.fillet(1, edges=Edges.between(outer.profile, slit.segments["right"]))'
+        if named_segment
+        else "model = body.fillet(1, edges=Edges.between(outer.profile, slit.profile))"
+    )
+    count = 1 if named_segment else 2
+    with forge_session(output, command) as (forge, backend):
+        forge.execute(forge.load_model(source, filename="intersections.py"))
+        (body,) = forge.measure()
+        assert body.closed
+        assert body.volume_mm3 == pytest.approx(
+            (80 * 60 - 10 * 10) * 10 - count * 10 * (1 - pi / 4),
+            abs=1e-4,
+            rel=0,
+        )
+        commands = [item.to_dict() for item in backend.last_commands]
+        (fillet,) = [item for item in commands if item["command"] == "solid.fillet"]
+        assert len(fillet["params"]["edges"]) == count
