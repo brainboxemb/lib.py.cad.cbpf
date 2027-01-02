@@ -215,7 +215,7 @@ model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
         )
 
     design = output / "model.sc"
-    with forge_session(output, command) as (forge, backend):
+    with forge_session(output, command, role="build") as (forge, backend):
         result = forge.execute(forge.load_model(source, filename="named_slot_rim.py"))
         assert result.created_bodies == ("Plate",)
         commands = [item.to_dict() for item in backend.last_commands]
@@ -235,7 +235,9 @@ model = upper.mirror(Plane.XZ, source=[tool, finished, pair, upper])
         )
         verify(forge, backend)
         forge.save(design)
-    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+    with forge_session(
+        output, command, "reopen-session.json", role="verify"
+    ) as (forge, backend):
         native_query(backend, "doc.open", {"path": str(design)})
         verify(forge, backend)
         edits = [("thickness_mm", 12), ("size_mm", 0.7)]

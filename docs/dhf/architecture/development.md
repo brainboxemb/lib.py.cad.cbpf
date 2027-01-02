@@ -712,3 +712,9 @@ cost before adding another CAD case. Use focused requests during development;
 complete Ready and permanent verification remain mandatory. The normal fresh
 PR budget is 120 seconds (CR 0296); report measured overruns rather than
 treating partial results as acceptance.
+
+The shared role fixture also supports explicitly selected Forge geometry cases.
+Keep build and saved-model verification in separate processes; tests of
+process isolation, failed sessions, logging or Forge reconfiguration must
+retain fresh sessions. Do not retain earlier case traces or retry failures.
+Use the existing module timing weights to balance the full four-worker run.
