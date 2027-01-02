@@ -18,6 +18,7 @@ from cbpf.ir.sketch import (
     Shape2DIR,
 )
 from cbpf.shared.diagnostics import ForgeError
+from cbpf.shared.geometry.contour_reference import ProfileReference
 from cbpf.shared.geometry.direction import Direction
 
 
@@ -48,6 +49,11 @@ class Shape2D(Shape):
             return self._entity
         assert self._index is not None
         return self._owner.to_ir().entity_source(self._index)
+
+    @property
+    def profile(self) -> ProfileReference:
+        """Reference this entity for selection of its extruded boundaries."""
+        return ProfileReference(self.to_ir())
 
     def move(self, x: Scalar = 0, y: Scalar = 0) -> Self:
         """Translate locally; return a new value unless owned by a sketch."""

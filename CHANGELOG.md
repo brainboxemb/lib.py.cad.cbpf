@@ -14,6 +14,18 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [Step 0199] - 2027-01-02
+
+### Public API and behavior
+
+- **Added:** Original sketch entity references through `Shape2D.profile`.
+  `Edges.from_profile(outer.profile)` selects surviving extrusion rims;
+  `Edges.between(outer.profile, slit.profile)` selects shared side edges.
+  A named segment may also be used in the latter selection. Existing
+  named selectors do not change. Finite directly applied sketch extrusions
+  are the supported scope. Generated sketch patterns, independent body
+  copies and transforms are excluded. Existing source needs no migration.
+
 
 ## [0.2.3] - 2026-12-27
 

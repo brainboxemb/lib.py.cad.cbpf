@@ -5,7 +5,15 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Active S0198 — End rims of named sketch joins
+## Active S0199 — Original profile edge groups
+
+[CR 0482](../dhf/changes/0482-s199-original-profile-groups.md), #1205.
+Use original entity references for cap rims and shared side boundaries.
+The catalog bore corner difference is tracked separately in catalog #694.
+
+## Accepted S0198 — End rims of named sketch joins
+
+DEV `8655ec50`, snapshot `ca1e2b131`. Permanent and Extended passed.
 
 [CR 0481](../dhf/changes/0481-s198-joined-extrusion-rims.md), #1205.
 Select exposed pad and patterned rib ends through the named operation.
