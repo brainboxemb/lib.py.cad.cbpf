@@ -243,6 +243,28 @@ def test_parameter_edits_preserve_checks_at_explicit_save_boundaries(
     with pytest.raises(AssertionError):
         verify_parameter_edits(adapter, path, values, verify, ([("count", -1)],))
     assert events == [("edit", "count", -1)]
+
+    events.clear()
+
+    def save_through_forge(target):
+        assert target == path
+        events.append(("forge-save", dict(values)))
+
+    verify_parameter_edits(
+        adapter,
+        path,
+        values,
+        verify,
+        ([("count", 2)],),
+        save=save_through_forge,
+    )
+    assert [event[0] for event in events] == [
+        "edit",
+        "check",
+        "forge-save",
+        "open",
+        "check",
+    ]
     with pytest.raises(ValueError):
         verify_parameter_edits(adapter, path, values, verify, ([],))
 

@@ -11,7 +11,9 @@ from cbpf.ir.shape import BodyPatternIR, BooleanIR, Shape3DIR
 @pytest.mark.verifies(
     "VER-SHAPE-ATTACHED-PATTERN-PUBLIC", id="TEST-SHAPE-ATTACHED-PATTERN-PUBLIC"
 )
-def test_ordinary_annular_grid_followup_ports(native_case, forge_session, native_query):
+def test_ordinary_annular_grid_followup_ports(
+    native_case, forge_session, native_query, verify_parameter_edits
+):
     """Given: A rounded shell, attached annular mounting posts and three ports.
     When: Edit the ordinary tool grid, wall and height with the later face cut present.
     Then: The exact floor and front wall remain valid through saved reopening.
@@ -110,7 +112,10 @@ model = owner
         for hit, (x, z, expected_y) in zip(hits, front, strict=True):
             assert hit["point"] == pytest.approx((x, expected_y, z), abs=1e-5)
 
-    with forge_session(output, command, "initial-session.json") as (forge, backend):
+    with forge_session(output, command, "initial-session.json", role="build") as (
+        forge,
+        backend,
+    ):
         model = forge.load_model(source, filename="annular_followup_probe.py")
         (definition,) = model.objects
         assert isinstance(definition, ComponentIR)
@@ -136,27 +141,32 @@ model = owner
         assert not any(item["command"] == "solid.combine" for item in commands)
         verify(forge, backend)
         forge.save(design)
-    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        fresh,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         verify(fresh, backend)
-        for name, value in (
-            ("pitch_x_mm", 29),
-            ("count_x_count", 3),
-            ("height_mm", 5),
-            ("wall_mm", 3),
-            ("count_x_count", 1),
-            ("count_x_count", 3),
-            ("count_x_count", 2),
-            ("pitch_x_mm", 58),
-            ("wall_mm", 2),
-            ("height_mm", 4),
-        ):
-            edit = native_query(
-                backend, "parameters.change", {"name": name, "expression": value}
-            )
-            assert edit["errors"] == [], (name, edit)
-            values[name] = value
-            verify(fresh, backend)
-            fresh.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(fresh, backend)
+        verify_parameter_edits(
+            backend,
+            design,
+            values,
+            lambda current: verify(fresh, current),
+            (
+                [
+                    ("pitch_x_mm", 29),
+                    ("count_x_count", 3),
+                    ("height_mm", 5),
+                    ("wall_mm", 3),
+                ],
+                [("count_x_count", 1)],
+                [("count_x_count", 3)],
+                [
+                    ("count_x_count", 2),
+                    ("pitch_x_mm", 58),
+                    ("wall_mm", 2),
+                    ("height_mm", 4),
+                ],
+            ),
+            save=fresh.save,
+        )

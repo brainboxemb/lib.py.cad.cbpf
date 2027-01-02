@@ -58,6 +58,12 @@ live issues/PRs; resume only the assigned workstream.
 - Keep frontend and IR backend-independent. Use independent expected
   behavior and the cheapest reliable test layer; backend integration tests
   consume neutral IR, not public frontend constructors.
+- Before adding a SolidCraft test, inspect existing tests for the same
+  behavior. Prefer extending a cheap test over adding another CAD execution.
+  Explain the distinct geometry, edit or persistence obligation and expected
+  runtime cost of new CAD cases in the PR. Review the measured change against
+  the 120-second full PR workflow budget (CR 0296). Use focused tests during
+  development, and retain exact full acceptance.
 - Preserve one active root package, immutable accepted snapshots, test
   assertions and exact qualification gates. Never change production Forge.
 - Use issue branches/PRs and the owner-authorized merge policy; no direct

@@ -183,7 +183,8 @@ def native_query():
 def verify_parameter_edits(native_query):
     """Measure each edit; save and reopen only at explicit phase boundaries."""
 
-    def replay(backend, path, values, verify, phases):
+    def replay(backend, path, values, verify, phases, *, save=None):
+        save = backend.save if save is None else save
         if not phases or any(not phase for phase in phases):
             raise ValueError("Parameter replay requires nonempty edit phases")
         for phase in phases:
@@ -194,7 +195,7 @@ def verify_parameter_edits(native_query):
                 assert change["errors"] == [], (name, change)
                 values[name] = value
                 verify(backend)
-            backend.save(path)
+            save(path)
             native_query(backend, "doc.open", {"path": str(path)})
             verify(backend)
 

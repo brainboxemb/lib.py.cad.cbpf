@@ -58,7 +58,7 @@ def test_native_composed_seat_on_orthogonal_arms(
         body = body + seat.copy().at(bolt, bolt_y, wall)
         body = body + seat.copy().rotate(y=-90).at(-wall, bolt_y, -bolt)
 
-    with forge_session(output, command) as (forge, backend):
+    with forge_session(output, command, role="build") as (forge, backend):
         result = forge.execute(ModelIR((body.to_ir(),)))
         assert result.created_bodies == ("Support",)
         commands = [c.to_dict() for c in backend.last_commands]
@@ -72,7 +72,10 @@ def test_native_composed_seat_on_orthogonal_arms(
         _verify_seats(forge, backend, native_query, 12, 1, 10.4, 5.4, 0.2, 24, 18, 0)
         forge.save(output / "model.sc")
         forge.screenshot(output / "preview.png")
-    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(output / "model.sc")})
         values = [12, 1, 10.4, 5.4, 0.2, 24, 18, 0]
         _verify_seats(forge, backend, native_query, *values)

@@ -3,7 +3,12 @@ branch: issue/1218-step0201-test-efficiency
 steps: [step0201]
 layers: [static, unit, docs, integration, backend]
 library_tests:
-  - integration/forge/test_modifier_pattern_modes_native.py
-  - integration/forge/test_named_cut_rims_geometry.py
-  - integration/forge/test_direct_hole_pattern_native.py
+  - integration/forge/test_public_attached_pattern_tool.py
+  - integration/forge/test_public_ordinary_pattern_tool.py
+  - integration/forge/test_public_symbolic_pattern_tool.py
+  - integration/forge/test_applied_additive_pattern_native.py
+  - integration/forge/test_tapered_extrude_native.py
+  - integration/forge/test_combined_worktop_geometry.py
+  - integration/forge/test_hole_composition_native.py
+modules: [build]
 run_strategy: fail-fast
