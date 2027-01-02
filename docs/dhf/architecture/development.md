@@ -208,6 +208,16 @@ flowchart TD
     P --> U
 ```
 
+Review test cost with each change. State which new behavior needs a CAD
+execution, which can be proved by unit/source integration tests, and why
+each parameter variant or saved-model checkpoint is necessary. Use the
+existing timed report to identify added runtime, not the number of test
+functions alone. Verify changes to test tooling using controlled fixtures
+and a small representative CAD selection before complete acceptance.
+The normal fresh full PR target is 120 seconds (CR 0296); record the
+observed elapsed time and remaining bottlenecks in the PR. Do not waive
+a required check to meet the target.
+
 Draft feedback is not acceptance. Ready software changes require every
 configured layer. The merge policy requires a successful
 `ci.yml / qualify-read-only` check for the current PR head, base and tested

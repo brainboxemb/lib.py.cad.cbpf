@@ -156,31 +156,34 @@ def test_ordinary_pattern_tool(
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        edits = [("tool_count", 4)]
+        # Measure every edit. Reopen at count growth, layout/pitch change,
+        # changed dimensions, collapse to one, regrowth and final restoration.
+        edits = [("tool_count", 4, True)]
         if layout == "grid":
-            edits.extend([("row_count", 2), ("row_pitch_mm", 10)])
-        edits.append(("pitch_mm", 1.5 if layout == "overlap" else 8))
+            edits.extend([("row_count", 2, False), ("row_pitch_mm", 10, True)])
+        edits.append(("pitch_mm", 1.5 if layout == "overlap" else 8, True))
         edits.extend(
             [
-                ("height_mm", initial["height_mm"] + 1),
-                ("diameter_mm", 4.6),
-                ("tool_count", 2),
-                ("tool_count", 1),
-                ("tool_count", 3),
-                ("pitch_mm", 10),
+                ("height_mm", initial["height_mm"] + 1, False),
+                ("diameter_mm", 4.6, True),
+                ("tool_count", 2, False),
+                ("tool_count", 1, True),
+                ("tool_count", 3, True),
+                ("pitch_mm", 10, True),
             ]
         )
-        edits.extend(initial.items())
-        for name, value in edits:
+        edits.extend((name, value, False) for name, value in initial.items())
+        for index, (name, value, reopen) in enumerate(edits):
             change = native_query(
                 backend, "parameters.change", {"name": name, "expression": value}
             )
             assert change["errors"] == [], (name, change)
             values[name] = value
             verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+            if reopen or index == len(edits) - 1:
+                backend.save(design)
+                native_query(backend, "doc.open", {"path": str(design)})
+                verify(backend)
 
 
 def _observed_seed(backend, native_query):

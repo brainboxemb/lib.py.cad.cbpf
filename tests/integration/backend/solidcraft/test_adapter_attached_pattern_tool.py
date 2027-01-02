@@ -22,7 +22,7 @@ def test_adapter_attached_pattern_tool(
     kind, initial_count, native_case, native_session, native_query
 ):
     """Given: An ordinary attached rectangle or annulus grid.
-    When: Join it, edit grid and height, and save/reopen each state.
+    When: Join it, measure grid and height edits, and reopen saved checkpoints.
     Then: Only one receiver remains with the calculated geometry.
     """
     output, command = native_case(f"attached_tool_{kind}_{initial_count}")
@@ -161,25 +161,34 @@ def test_adapter_attached_pattern_tool(
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        edits = [("pitch_x_mm", 29 if annulus else 12), ("nx", 3)]
+        # Reopen at changed grid, dimensions, single post, regrowth
+        # and final restoration; still measure every intermediate edit.
+        edits = [("pitch_x_mm", 29 if annulus else 12, False), ("nx", 3, True)]
         if initial_count == 1:
-            edits.append(("ny", 2))
-        edits.extend([("height_mm", 5), ("pitch_y_mm", 47 if annulus else 18)])
-        if annulus:
-            edits.append(("wall_mm", 3))
-        edits.extend([("nx", 1), ("ny", 1), ("nx", 2), ("ny", 2)])
-        if initial_count == 1:
-            edits.extend([("nx", 1), ("ny", 1)])
+            edits.append(("ny", 2, True))
         edits.extend(
-            (name, value) for name, value in initial.items() if name not in {"nx", "ny"}
+            [("height_mm", 5, False), ("pitch_y_mm", 47 if annulus else 18, True)]
         )
-        for name, value in edits:
+        if annulus:
+            edits.append(("wall_mm", 3, True))
+        edits.extend(
+            [("nx", 1, False), ("ny", 1, True), ("nx", 2, False), ("ny", 2, True)]
+        )
+        if initial_count == 1:
+            edits.extend([("nx", 1, False), ("ny", 1, True)])
+        edits.extend(
+            (name, value, False)
+            for name, value in initial.items()
+            if name not in {"nx", "ny"}
+        )
+        for index, (name, value, reopen) in enumerate(edits):
             change = native_query(
                 backend, "parameters.change", {"name": name, "expression": value}
             )
             assert change["errors"] == [], (name, change)
             values[name] = value
             verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+            if reopen or index == len(edits) - 1:
+                backend.save(design)
+                native_query(backend, "doc.open", {"path": str(design)})
+                verify(backend)

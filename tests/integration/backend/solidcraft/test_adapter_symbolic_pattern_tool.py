@@ -153,21 +153,23 @@ def test_symbolic_cylinder_grid(
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        for key, value in (
-            ("nx_count", 2),
-            ("ny_count", 2),
-            ("length_mm", 68),
-            ("width_mm", 34),
-            ("inset_mm", 9),
-            ("pitch_x_mm", 50),
-            ("pitch_y_mm", 14),
-            ("depth_mm", 3),
-            ("height_mm", 5),
-            ("diameter_mm", 7),
-            ("nx_count", 1),
-            ("ny_count", 1),
-            ("nx_count", 2),
-            ("ny_count", 2),
+        # Each edit is measured; persistence checkpoints cover grid growth,
+        # symbolic position/pitch, changed dimensions, collapse and regrowth.
+        for key, value, reopen in (
+            ("nx_count", 2, False),
+            ("ny_count", 2, True),
+            ("length_mm", 68, False),
+            ("width_mm", 34, False),
+            ("inset_mm", 9, True),
+            ("pitch_x_mm", 50, False),
+            ("pitch_y_mm", 14, True),
+            ("depth_mm", 3, False),
+            ("height_mm", 5, False),
+            ("diameter_mm", 7, True),
+            ("nx_count", 1, False),
+            ("ny_count", 1, True),
+            ("nx_count", 2, False),
+            ("ny_count", 2, True),
         ):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
@@ -175,9 +177,10 @@ def test_symbolic_cylinder_grid(
             assert edit["errors"] == [], (key, edit)
             values[key] = value
             verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+            if reopen:
+                backend.save(design)
+                native_query(backend, "doc.open", {"path": str(design)})
+                verify(backend)
 
 
 @pytest.mark.verifies(
@@ -313,29 +316,32 @@ def test_symbolic_cylinder_overlap_outside(
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        edits = [("tool_count", 4), ("pitch_mm", 8 if outside else 1.5)]
+        # Reopen the changed overlap/outside geometry, symbolic position,
+        # size, collapse, regrowth and restored model.
+        edits = [("tool_count", 4, True), ("pitch_mm", 8 if outside else 1.5, True)]
         edits += [
-            ("length_mm", 66),
-            ("inset_mm", 5 if outside else 12),
-            ("y_mm", -7),
-            ("diameter_mm", 4.6),
-            ("height_mm", initial["height_mm"] + 1),
-            ("tool_count", 1),
-            ("tool_count", 3),
-            ("pitch_mm", 10 if outside else 6),
-            ("inset_mm", initial["inset_mm"]),
+            ("length_mm", 66, False),
+            ("inset_mm", 5 if outside else 12, True),
+            ("y_mm", -7, False),
+            ("diameter_mm", 4.6, False),
+            ("height_mm", initial["height_mm"] + 1, True),
+            ("tool_count", 1, True),
+            ("tool_count", 3, True),
+            ("pitch_mm", 10 if outside else 6, True),
+            ("inset_mm", initial["inset_mm"], False),
         ]
-        edits += list(initial.items())
-        for key, value in edits:
+        edits += [(key, value, False) for key, value in initial.items()]
+        for index, (key, value, reopen) in enumerate(edits):
             edit = native_query(
                 backend, "parameters.change", {"name": key, "expression": value}
             )
             assert edit["errors"] == [], (key, edit)
             values[key] = value
             verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+            if reopen or index == len(edits) - 1:
+                backend.save(design)
+                native_query(backend, "doc.open", {"path": str(design)})
+                verify(backend)
 
 
 def _model(plate, moved, operation, counts, spacing):
