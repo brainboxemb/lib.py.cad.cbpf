@@ -1,0 +1,140 @@
+# S0196 — Applied extrusion repeat without an auxiliary plane
+
+A single applied sketch extrusion can be mirrored using its original
+positioned sketch or a scalar start offset. The Split Clamp Block's
+wrap seam no longer needs a construction plane merely to repeat a cut.
+
+[CR 0479](../../changes/0479-s196-applied-extrusion-repeat.md) ·
+[Issue #1206](https://github.com/brainboxemb/lib.py.cad.cbpf/issues/1206) ·
+[PR #1207](https://github.com/brainboxemb/lib.py.cad.cbpf/pull/1207).
+
+## Modeling result and limits
+
+The existing extrusion signature is unchanged:
+
+```python
+tool = seam.extrude(width, start_offset=-half(span))
+body = body - tool
+body = body.mirror(Plane.XZ, source=tool)
+```
+
+S0195 could lower a single detached cut as a consuming Combine, leaving
+no supported single-source extrusion to mirror. S0196 records single
+mirror source identity alongside existing repeat demands, and uses the
+existing direct receiver-bound extrusion emitter. The grouped offset
+join/cut paths, independent-copy ownership, sheet checks and metadata
+restrictions remain. The direct emission branches in booleans.py now
+share one emitter instead of two. This is a bounded adapter correction.
+
+Production SCPF software and runtime are unchanged. No cross-library
+parity claim is made. Independent consumer diagnostic
+[53283511512](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53283511512) built the
+original clamp through all eight unfilleted stages on accepted S0196,
+without the extra plane. The final volume was 1266875.2791637033 mm³,
+matching the prior independent unfilleted reference. This is a nominal
+diagnostic, not catalog acceptance. Semantic fillets (#1205) and
+standalone independent multi-body extrusion (#1202) remain open.
+
+## Acceptance
+
+| Check | Result |
+| --- | --- |
+| [Draft](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53277857245), [Ready](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53278674695) | Passed; final Ready head `cbf90fc1cbcb0c4684663bd762bd421f58662b24` |
+| [DEV permanent](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53282276913) | Passed; `d244c15af690b0c90e526b74d6f4929b30698c22`, 13 architecture, 2,847 unit, 518 integration, 1,027 SolidCraft tests (260/235/290/242) |
+| [Archive](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53283369319) | `15a52fa9aff57c30572cc81ee36768cabfad7ea4`; identical DEV and archive tree `fa8fba79bce75323f2dc2b90113369ea65f122c3` |
+| [Extended](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53283372651) | 4/4 passed; backend 30.1 s |
+| Packages, results, agent, history, Pages | Passed, see run inventory |
+
+No MAIN promotion or CBPF package release is claimed.
+
+## Execution efficiency and improvement
+
+Three production files changed (+48/-37 lines). Four unit and four
+backend cases cover positioned sketches and scalar start offsets,
+joins and cuts, including saved edits. The initial wider repeat path
+was narrowed to preserve accepted grouped histories, not handled
+through a second geometry-specific lowering implementation.
+
+On January 2 (UTC), first draft began 09:21:33; it was cancelled by
+the narrower implementation. The replacement passed at 09:27:34,
+a changelog-only correction passed at 09:29:36, Ready passed 09:35:47,
+packages finished 09:37:40. The merge command was not issued until
+10:04:20. That gap required a user continuation; it was avoidable to
+stop at the completed gate. DEV merged 10:05:09, permanent finished
+10:11:27, archive finished 10:16:21 and Extended finished 10:17:31.
+Wall time from first draft to archive was 54m48s. Active engineering
+time is not measured. The 26m40s gap between completed packages and
+merge command is a wall interval, not a measured idle duration.
+
+S0195 permanent run 53264044816 took 385s; S0196 took 358s.
+The backend layer decreased from 273.6s to 262.1s while test count
+increased from 1,023 to 1,027; unit count increased 2,843 to 2,847.
+Extended wall time increased from 85s to 106s while the backend layer
+decreased 33.4s to 30.1s. These are execution comparisons, not evidence
+of improved total development productivity. Avoidable events were the
+over-broad first candidate and stopping before the available merge.
+Required waits were exact Ready, package, permanent and archive gates.
+Correction: the controlled merge was performed and the independent
+clamp topology diagnostic was executed rather than leaving the next
+work package at analysis. S0197 now has a candidate implementation.
+The earlier S0195 retrospective is absent from the accepted source;
+comparison is based on actual run evidence.
+
+## Actions run review
+
+UTC inventory from first issue comment through accepted publication.
+Run duration is start to last update, not runner CPU time.
+Skipped comment workflows and duplicate Pages events are included;
+the cancelled first draft was superseded and the cancelled Pages
+event was replaced by a successful deployment. The separate
+53283511512 diagnostic and later #1205 comments are forward work,
+not S0196 acceptance.
+
+| Run | Workflow / trigger | Head | UTC start–end (wall) | Outcome |
+| --- | --- | --- | --- | --- |
+| [53277643381](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53277643381) | Publish CBPF release / issue_comment | e0e84495 | 09:20:27–09:20:28 (1s) | skipped |
+| [53277643437](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53277643437) | Merge policy / issue_comment | e0e84495 | 09:20:27–09:20:28 (1s) | skipped |
+| [53277644130](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53277644130) | Branch cleanup / issue_comment | e0e84495 | 09:20:27–09:20:28 (1s) | skipped |
+| [53277763995](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53277763995) | Draft PR #1207 / pull_request | 8180c2ac | 09:21:33–09:22:43 (70s) | cancelled |
+| [53277857245](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53277857245) | Draft PR #1207 / pull_request | f6a832ca | 09:22:25–09:27:34 (309s) | success |
+| [53277857247](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53277857247) | PR claim change / pull_request | f6a832ca | 09:22:25–09:22:26 (1s) | skipped |
+| [53277861692](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53277861692) | Pages: workflow_run / workflow_run | e0e84495 | 09:22:28–09:22:29 (1s) | skipped |
+| [53277891296](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53277891296) | PR follow-up trigger / workflow_run | e0e84495 | 09:22:45–09:22:46 (1s) | skipped |
+| [53277891699](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53277891699) | Pages: workflow_run / workflow_run | e0e84495 | 09:22:45–09:22:54 (9s) | success |
+| [53278394256](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53278394256) | Pages: workflow_run / workflow_run | e0e84495 | 09:27:35–09:27:45 (10s) | success |
+| [53278394349](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53278394349) | PR follow-up trigger / workflow_run | e0e84495 | 09:27:35–09:27:45 (10s) | success |
+| [53278567556](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53278567556) | Draft PR #1207 / pull_request | cbf90fc1 | 09:29:24–09:29:36 (12s) | success |
+| [53278567557](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53278567557) | PR claim change / pull_request | cbf90fc1 | 09:29:24–09:29:25 (1s) | skipped |
+| [53278571672](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53278571672) | Pages: workflow_run / workflow_run | e0e84495 | 09:29:26–09:29:28 (2s) | skipped |
+| [53278589141](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53278589141) | PR follow-up trigger / workflow_run | e0e84495 | 09:29:38–09:29:50 (12s) | success |
+| [53278589178](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53278589178) | Pages: workflow_run / workflow_run | e0e84495 | 09:29:38–09:29:54 (16s) | success |
+| [53278673195](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53278673195) | Publish CBPF release / issue_comment | e0e84495 | 09:30:25–09:30:35 (10s) | skipped |
+| [53278673267](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53278673267) | Merge policy / issue_comment | e0e84495 | 09:30:25–09:30:33 (8s) | skipped |
+| [53278673906](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53278673906) | Branch cleanup / issue_comment | e0e84495 | 09:30:25–09:30:32 (7s) | skipped |
+| [53278674695](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53278674695) | Ready PR #1207 / pull_request | cbf90fc1 | 09:30:25–09:35:47 (322s) | success |
+| [53279247162](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53279247162) | Pages: workflow_run / workflow_run | e0e84495 | 09:35:49–09:36:04 (15s) | success |
+| [53279247263](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53279247263) | PR follow-up trigger / workflow_run | e0e84495 | 09:35:49–09:36:11 (22s) | success |
+| [53279281380](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53279281380) | Packages after 53278674695:1 / workflow_dispatch | ea1969e1 | 09:36:08–09:37:40 (92s) | success |
+| [53282154226](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53282154226) | Publish CBPF release / issue_comment | e0e84495 | 10:04:20–10:04:21 (1s) | skipped |
+| [53282154365](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53282154365) | Merge policy / issue_comment | e0e84495 | 10:04:20–10:04:21 (1s) | skipped |
+| [53282154780](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53282154780) | Branch cleanup / issue_comment | e0e84495 | 10:04:20–10:04:30 (10s) | skipped |
+| [53282156876](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53282156876) | Publish CBPF release / issue_comment | e0e84495 | 10:04:21–10:04:22 (1s) | skipped |
+| [53282156944](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53282156944) | Merge policy / issue_comment | e0e84495 | 10:04:21–10:05:32 (71s) | success |
+| [53282157248](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53282157248) | Branch cleanup / issue_comment | e0e84495 | 10:04:22–10:04:22 (0s) | skipped |
+| [53282276913](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53282276913) | dev integration / verification / workflow_dispatch | d244c15a | 10:05:29–10:11:27 (358s) | success |
+| [53282912824](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53282912824) | PR follow-up trigger / workflow_dispatch | e0e84495 | 10:11:24–10:11:42 (18s) | success |
+| [53282940669](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53282940669) | Packages after 53282276913:1 / workflow_dispatch | d244c15a | 10:11:39–10:12:58 (79s) | success |
+| [53283072808](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53283072808) | PR follow-up trigger / workflow_dispatch | e0e84495 | 10:12:56–10:13:31 (35s) | success |
+| [53283130791](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53283130791) | Publish results after 53282276913:1 / workflow_dispatch | d244c15a | 10:13:29–10:15:49 (140s) | success |
+| [53283369319](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53283369319) | Archive d244c15af690b0c90e526b74d6f4929b30698c22 / workflow_dispatch | d244c15a | 10:15:44–10:16:21 (37s) | success |
+| [53283372651](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53283372651) | Extended step0196 at d244c15af690b0c90e526b74d6f4929b30698c22 / workflow_dispatch | d244c15a | 10:15:45–10:17:31 (106s) | success |
+| [53283420020](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53283420020) | Independent History Update / workflow_dispatch | e0e84495 | 10:16:13–10:17:25 (72s) | success |
+| [53283428795](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53283428795) | Publish agent after 53282276913:1 / workflow_dispatch | d244c15a | 10:16:18–10:18:10 (112s) | success |
+| [53283535190](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53283535190) | pages build and deployment / dynamic | a5371abd | 10:17:19–10:17:23 (4s) | cancelled |
+| [53283537806](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53283537806) | pages build and deployment / dynamic | a5371abd | 10:17:21–10:20:34 (193s) | success |
+| [53283617929](https://github.com/brainboxemb/lib.py.cad.cbpf/actions/runs/53283617929) | Pages: dev / workflow_dispatch | e0e84495 | 10:18:06–10:20:32 (146s) | success |
+
+### Job observations
+
+| Run | Job | Runner | UTC start–end (wall) | Outcome |
+| --- | --- | --- | --- | --- |
