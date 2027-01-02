@@ -373,8 +373,9 @@ def _profile_groups(
             or not 0 <= address.entity < len(sketch.entities)
             or any(
                 (link := lineage_of(node)) is not None
-                and link.use in (MaterialUse.MOVE, MaterialUse.ROTATE, MaterialUse.SCALE)
-                for node in history[:address.history]
+                and link.use
+                in (MaterialUse.MOVE, MaterialUse.ROTATE, MaterialUse.SCALE)
+                for node in history[: address.history]
             )
         ):
             raise _named_history_error("Unsupported profile group history.")

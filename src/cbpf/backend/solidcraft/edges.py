@@ -347,7 +347,8 @@ def observe_profile_group(
 
 
 def select_profile_group_edges(
-    first: frozenset[str], second: frozenset[str],
+    first: frozenset[str],
+    second: frozenset[str],
     edges: list[dict[str, Any]],
     faces: list[dict[str, Any]],
     *,
