@@ -1,0 +1,46 @@
+name: S0200 focused cut and baseline tangent comparison
+on:
+  push:
+    branches: [diagnostic/450-cut-and-tangent]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest==8.3.5 PyYAML
+      - name: Compare exact baseline and candidate
+        shell: bash
+        run: |
+          set -eu
+          git worktree add --detach /tmp/s0199 b42ac80d5eb5ce9d2da6161cf7cf61e5ac5d2a1e
+          export FORGE_NATIVE_BATCH_MODE=batch
+          root="$PWD"
+          mkdir -p "$root/diagnostic-output/baseline" "$root/diagnostic-output/candidate"
+          run_case() (
+            cd "$1"
+            export FORGE_STEP="$PWD"
+            export FORGE_EVIDENCE="$2"
+            export PYTHONPATH="$PWD/src:$PWD/modules/common/src:$PWD/modules/build/src:$PWD/modules/verification/src:$PWD/modules/documentation/src"
+            python -m forge_dev_tools.runtime "$FORGE_STEP" "$FORGE_EVIDENCE"
+            shift 2
+            python -m pytest -vv "$@"
+          )
+          set +e
+          run_case /tmp/s0199 "$root/diagnostic-output/baseline" tests/native_legacy/test_tangent_chain_native.py
+          baseline_status=$?
+          run_case "$root" "$root/diagnostic-output/candidate" tests/native_legacy/test_tangent_chain_native.py tests/integration/forge/test_tapered_extrude_native.py
+          candidate_status=$?
+          echo "BASELINE_STATUS=$baseline_status CANDIDATE_STATUS=$candidate_status"
+          test "$baseline_status" = 0 && test "$candidate_status" = 0
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: focused-native-comparison
+          path: diagnostic-output/
