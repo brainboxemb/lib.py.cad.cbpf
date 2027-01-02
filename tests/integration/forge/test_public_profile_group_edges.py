@@ -52,7 +52,9 @@ model = body.fillet(1, edges=Edges.from_profile(bore.profile))
         check(forge, 24)
 
 
-@pytest.mark.verifies("VER-PROFILE-GROUP-GEOMETRY", id="TEST-PROFILE-GROUP-INTERSECTION")
+@pytest.mark.verifies(
+    "VER-PROFILE-GROUP-GEOMETRY", id="TEST-PROFILE-GROUP-INTERSECTION"
+)
 @pytest.mark.parametrize("named_segment", [False, True])
 def test_original_profile_intersection(native_case, forge_session, named_segment):
     """Given: A rectangular profile with a slit opening through one side.
