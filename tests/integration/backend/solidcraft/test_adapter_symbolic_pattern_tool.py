@@ -18,7 +18,12 @@ from cbpf.shared.geometry import Anchor, Axis
 @pytest.mark.parametrize("operation", ["join", "cut"])
 @pytest.mark.parametrize("axis", [Axis.Z, -Axis.Z])
 def test_symbolic_cylinder_grid(
-    operation, axis, native_case, native_session, native_query
+    operation,
+    axis,
+    native_case,
+    native_session,
+    native_query,
+    verify_parameter_edits,
 ):
     """Given: An ordinary cylinder grid with parameter-dependent position.
     When: Join or cut the grid and edit count, pitch, position, depth and diameter.
@@ -153,31 +158,28 @@ def test_symbolic_cylinder_grid(
     ) as backend:
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        for key, value in (
-            ("nx_count", 2),
-            ("ny_count", 2),
-            ("length_mm", 68),
-            ("width_mm", 34),
-            ("inset_mm", 9),
-            ("pitch_x_mm", 50),
-            ("pitch_y_mm", 14),
-            ("depth_mm", 3),
-            ("height_mm", 5),
-            ("diameter_mm", 7),
-            ("nx_count", 1),
-            ("ny_count", 1),
-            ("nx_count", 2),
-            ("ny_count", 2),
-        ):
-            edit = native_query(
-                backend, "parameters.change", {"name": key, "expression": value}
-            )
-            assert edit["errors"] == [], (key, edit)
-            values[key] = value
-            verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+        verify_parameter_edits(
+            backend,
+            design,
+            values,
+            verify,
+            (
+                [
+                    ("nx_count", 2),
+                    ("ny_count", 2),
+                    ("length_mm", 68),
+                    ("width_mm", 34),
+                    ("inset_mm", 9),
+                    ("pitch_x_mm", 50),
+                    ("pitch_y_mm", 14),
+                    ("depth_mm", 3),
+                    ("height_mm", 5),
+                    ("diameter_mm", 7),
+                ],
+                [("nx_count", 1), ("ny_count", 1)],
+                [("nx_count", 2), ("ny_count", 2)],
+            ),
+        )
 
 
 @pytest.mark.verifies(
@@ -193,7 +195,13 @@ def test_symbolic_cylinder_grid(
     ],
 )
 def test_symbolic_cylinder_overlap_outside(
-    operation, layout, initial_count, native_case, native_session, native_query
+    operation,
+    layout,
+    initial_count,
+    native_case,
+    native_session,
+    native_query,
+    verify_parameter_edits,
 ):
     """Given: A moved symbolic cylinder with overlapping or initially external stations.
     When: Apply its exact SolidCraft feature and change position, pitch and count.
@@ -320,22 +328,23 @@ def test_symbolic_cylinder_overlap_outside(
             ("y_mm", -7),
             ("diameter_mm", 4.6),
             ("height_mm", initial["height_mm"] + 1),
-            ("tool_count", 1),
-            ("tool_count", 3),
-            ("pitch_mm", 10 if outside else 6),
-            ("inset_mm", initial["inset_mm"]),
         ]
-        edits += list(initial.items())
-        for key, value in edits:
-            edit = native_query(
-                backend, "parameters.change", {"name": key, "expression": value}
-            )
-            assert edit["errors"] == [], (key, edit)
-            values[key] = value
-            verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+        verify_parameter_edits(
+            backend,
+            design,
+            values,
+            verify,
+            (
+                edits,
+                [("tool_count", 1)],
+                [
+                    ("tool_count", 3),
+                    ("pitch_mm", 10 if outside else 6),
+                    ("inset_mm", initial["inset_mm"]),
+                ],
+                list(initial.items()),
+            ),
+        )
 
 
 def _model(plate, moved, operation, counts, spacing):

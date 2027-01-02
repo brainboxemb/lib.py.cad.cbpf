@@ -73,7 +73,10 @@ def test_applied_additive_pattern_native(
     name = "Tray" if tray else "Plate"
     px, py = (58, 49) if tray else (40, 20)
     source = _TRAY if tray else _BASE
-    with forge_session(output, command, "initial-session.json") as (forge, backend):
+    with forge_session(output, command, "initial-session.json", role="build") as (
+        forge,
+        backend,
+    ):
         model = forge.load_model(
             source + _SEEDS[kind] + _PATTERN, filename=f"additive_{kind}.py"
         )
@@ -100,7 +103,10 @@ def test_applied_additive_pattern_native(
         assert not any(item["command"] == "solid.combine" for item in commands)
         _verify(forge, backend, native_query, kind, 4, px, py)
         forge.save(design)
-    with forge_session(output, command, "reopen-session.json") as (fresh, reopened):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        fresh,
+        reopened,
+    ):
         native_query(reopened, "doc.open", {"path": str(design.resolve())})
         _verify(fresh, reopened, native_query, kind, 4, px, py)
         edits = [
@@ -352,7 +358,10 @@ plate = plate.linear_pattern(
         )["hits"]
         assert [hit["point"][2] for hit in hits] == pytest.approx([6] * count + [2])
 
-    with forge_session(output, command, "initial-session.json") as (forge, backend):
+    with forge_session(output, command, "initial-session.json", role="build") as (
+        forge,
+        backend,
+    ):
         model = forge.load_model(source, filename=f"additive_row_{kind}.py")
         assert forge.execute(model).created_bodies == ("Plate",)
         commands = [item.to_dict() for item in backend.last_commands]
@@ -383,7 +392,10 @@ plate = plate.linear_pattern(
         )
         verify(forge, backend, 3, 15)
         forge.save(design)
-    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design.resolve())})
         verify(forge, backend, 3, 15)
         for parameter, value, count, pitch in (
@@ -478,7 +490,7 @@ plate = plate.rectangular_pattern(
     parameter = "angle_deg" if mode == "circular" else "pitch_mm"
     initial = 180 if mode == "circular" else 20
     changed = 120 if mode == "circular" else 18
-    with forge_session(output, command) as (forge, backend):
+    with forge_session(output, command, role="build") as (forge, backend):
         model = forge.load_model(source, filename=f"additive_{mode}.py")
         assert forge.execute(model).created_bodies == ("Plate",)
         commands = [c.to_dict() for c in backend.last_commands]
@@ -494,7 +506,10 @@ plate = plate.rectangular_pattern(
         assert "bodies" not in pattern["params"]
         verify(forge, backend, 3, initial)
         forge.save(design)
-    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design.resolve())})
         verify(forge, backend, 3, initial)
         for name, value, count, distance in (
@@ -568,7 +583,10 @@ plate = plate.linear_pattern(
             [15 if operation == "join" else 5] * count + [10]
         )
 
-    with forge_session(output, command, "initial-session.json") as (forge, backend):
+    with forge_session(output, command, "initial-session.json", role="build") as (
+        forge,
+        backend,
+    ):
         model = forge.load_model(source, filename=f"loft_row_{operation}.py")
         assert forge.execute(model).created_bodies == ("Plate",)
         commands = [item.to_dict() for item in backend.last_commands]
@@ -585,7 +603,10 @@ plate = plate.linear_pattern(
         assert "bodies" not in pattern["params"]
         verify(forge, backend, 2, 20)
         forge.save(design)
-    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design.resolve())})
         verify(forge, backend, 2, 20)
         for parameter, value, count, pitch in (

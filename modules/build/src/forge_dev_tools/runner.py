@@ -337,6 +337,7 @@ def run_step(
             model_requested=bool(models.requested),
             batch_mode=env["FORGE_NATIVE_BATCH_MODE"],
             configured=os.environ.get("FORGE_NATIVE_WORKERS", "3"),
+            targeted_modules=len(models.effective) if selection.library_tests else 0,
         )
         print(
             f"Native execution plan: workers={workers}; {worker_reason}; "

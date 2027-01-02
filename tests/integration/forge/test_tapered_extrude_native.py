@@ -30,7 +30,7 @@ def test_tapered_rectangle_saved_edits(native_case, forge_session, native_query)
     output, command = native_case("tapered_rectangle")
     design = output / "model.sc"
 
-    with forge_session(output, command) as (forge, backend):
+    with forge_session(output, command, role="build") as (forge, backend):
         result = forge.execute(ModelIR((shape.to_ir(),)))
         assert result.created_bodies == ("Draft",)
         (extrusion,) = [
@@ -43,7 +43,10 @@ def test_tapered_rectangle_saved_edits(native_case, forge_session, native_query)
         _verify(forge, backend, native_query, 20, -5)
         forge.save(design)
 
-    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        fresh,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         _verify(fresh, backend, native_query, 20, -5)
         for name, value, h, angle in (
@@ -100,7 +103,7 @@ def test_tapered_box_saved_edits(native_case, forge_session, native_query):
     output, command = native_case("tapered_box_saved_edits")
     design = output / "model.sc"
 
-    with forge_session(output, command) as (forge, backend):
+    with forge_session(output, command, role="build") as (forge, backend):
         result = forge.execute(ModelIR((shape.to_ir(),)))
         assert result.created_bodies == ("DraftBox",)
         commands = [item.to_dict() for item in backend.last_commands]
@@ -116,7 +119,10 @@ def test_tapered_box_saved_edits(native_case, forge_session, native_query):
         _verify_box(forge, backend, native_query, 20, 2, 5)
         forge.save(design)
 
-    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        fresh,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_box(fresh, backend, native_query, 20, 2, 5)
         for name, value, h, i, t in (
@@ -205,7 +211,7 @@ def test_tapered_circle_negative_direction(native_case, forge_session, native_qu
     output, command = native_case("tapered_circle_negative")
     design = output / "model.sc"
 
-    with forge_session(output, command) as (forge, backend):
+    with forge_session(output, command, role="build") as (forge, backend):
         result = forge.execute(ModelIR((shape.to_ir(),)))
         assert result.created_bodies == ("Draft",)
         (extrusion,) = [
@@ -219,7 +225,10 @@ def test_tapered_circle_negative_direction(native_case, forge_session, native_qu
         _verify_circle(forge, backend, native_query, 12, 0)
         forge.save(design)
 
-    with forge_session(output, command, "reopen-session.json") as (fresh, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        fresh,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_circle(fresh, backend, native_query, 12, 0)
         for name, value, h, angle in (
@@ -372,7 +381,7 @@ with Sketch("Pocket", plane=base.top) as profile:
         ]
         assert cap["area"] == pytest.approx(cap_area, abs=0.01, rel=0)
 
-    with forge_session(output, command) as (forge, backend):
+    with forge_session(output, command, role="build") as (forge, backend):
         forge.execute(forge.load_model(source, filename="taper_regions.py"))
         commands = [item.to_dict() for item in backend.last_commands]
         (taper,) = [
@@ -386,7 +395,10 @@ with Sketch("Pocket", plane=base.top) as profile:
             assert taper["operation"] == kind
         check(forge, backend, 100, 12, initial, 30)
         forge.save(design)
-    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         check(forge, backend, 100, 12, initial, 30)
         angle = -20 if kind == "join" else -10

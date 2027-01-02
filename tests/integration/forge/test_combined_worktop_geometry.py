@@ -59,7 +59,7 @@ part.copy().at(x=300, y=50, rotation=(0, 0, 90))
     output, command = native_case("combined_worktop")
     values = {"thickness_mm": 10, "pitch_mm": 25, "bevel_mm": 0.5}
     design = output / "model.sc"
-    with forge_session(output, command) as (forge, backend):
+    with forge_session(output, command, role="build") as (forge, backend):
         result = forge.execute(forge.load_model(source, filename="combined_worktop.py"))
         (part,) = result.created_components
         (linked,) = result.created_occurrences
@@ -68,7 +68,10 @@ part.copy().at(x=300, y=50, rotation=(0, 0, 90))
         _verify_history(backend, native_query)
         _verify_geometry(forge, backend, native_query, part, linked, values)
         forge.save(design)
-    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_geometry(forge, backend, native_query, part, linked, values)
         for name, value in (

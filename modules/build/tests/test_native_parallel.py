@@ -221,9 +221,19 @@ def test_real_pytest_stop_preserves_teardown_and_does_not_run_next_case(
 
 
 @pytest.mark.parametrize("strategy", ["fail-fast", "continue-on-error"])
-@pytest.mark.parametrize("failure", ["none", "process", "missing", "duplicate"])
+@pytest.mark.parametrize(
+    ("failure", "targeted"),
+    [
+        ("none", False),
+        ("process", False),
+        ("missing", False),
+        ("duplicate", False),
+        ("none", True),
+        ("missing", True),
+    ],
+)
 def test_parallel_scheduler_publishes_only_complete_passing_evidence(
-    tmp_path, monkeypatch, strategy, failure
+    tmp_path, monkeypatch, strategy, failure, targeted
 ):
     step = tmp_path / "source"
     step.mkdir()
@@ -244,12 +254,23 @@ def test_parallel_scheduler_publishes_only_complete_passing_evidence(
     monkeypatch.setenv("FORGE_EVIDENCE", str(output))
     monkeypatch.setenv("FORGE_NATIVE_SCOPE", "primary")
     monkeypatch.setenv("FORGE_NATIVE_BATCH_MODE", "batch")
-    monkeypatch.setenv("FORGE_MODEL_PLAN", json.dumps({"requested": []}))
+    model_plan = {"requested": []}
+    expected = collected
+    if targeted:
+        paths = ["backend/test_a.py", "backend/test_b.py"]
+        model_plan = {
+            "requested": paths,
+            "effective": paths,
+            "selection_kind": "paths",
+            "feedback_only": True,
+        }
+        expected = [nodes["test_a.py"], nodes["test_b.py"]]
+    monkeypatch.setenv("FORGE_MODEL_PLAN", json.dumps(model_plan))
     monkeypatch.delenv("FORGE_NATIVE_SHARD", raising=False)
     monkeypatch.setattr(sys, "argv", ["native_parallel", "3", "--strategy", strategy])
 
     def run_shard(step, root, paths, *, collect_only=False, stop_file=None):
-        selected = collected if collect_only else [nodes[name] for name in paths]
+        selected = expected if collect_only else [nodes[name] for name in paths]
         (root / "tests/model-selection.json").write_text(
             json.dumps(
                 {
@@ -301,7 +322,7 @@ def test_parallel_scheduler_publishes_only_complete_passing_evidence(
     monkeypatch.setattr(native_parallel, "_pytest", run_shard)
     if failure == "none":
         native_parallel.main()
-        verify_junit(ET.parse(output / "tests/backend.xml").getroot(), set(collected))
+        verify_junit(ET.parse(output / "tests/backend.xml").getroot(), set(expected))
         assert (output / "runtime-batch.json").is_file()
     else:
         with pytest.raises(RuntimeError):
@@ -309,11 +330,29 @@ def test_parallel_scheduler_publishes_only_complete_passing_evidence(
         assert not (output / "tests/backend.xml").exists()
         assert not (output / "runtime-batch.json").exists()
     summary = json.loads((output / "native-parallel.json").read_text())
-    assert summary["workers"] == 3
+    assert summary["workers"] == (2 if targeted else 3)
+    assert summary["scope"] == ("targeted" if targeted else "primary")
     assert summary["strategy"] == strategy
     assert summary["all_passed"] == (failure == "none")
     assert summary["identical_inventory"] == (failure == "none")
     if strategy == "continue-on-error":
         # No worker is cancelled even if a different process fails.
         assert all(p["returncode"] is not None for p in summary["partitions"])
-        assert len(list((output / "native-workers").glob("*/tests/backend.xml"))) == 3
+        assert len(list((output / "native-workers").glob("*/tests/backend.xml"))) == (
+            2 if targeted else 3
+        )
+
+
+def test_library_paths_use_workers_only_for_larger_focused_selections():
+    options = dict(
+        native_scope="primary",
+        mode="focused",
+        backend_selected=True,
+        model_requested=True,
+        batch_mode="batch",
+        configured="4",
+    )
+    assert primary_worker_count(**options, targeted_modules=1)[0] == 1
+    assert primary_worker_count(**options, targeted_modules=2)[0] == 1
+    assert primary_worker_count(**options, targeted_modules=3)[0] == 3
+    assert primary_worker_count(**options, targeted_modules=8)[0] == 4

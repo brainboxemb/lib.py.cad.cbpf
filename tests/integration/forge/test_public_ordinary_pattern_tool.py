@@ -13,7 +13,7 @@ from cbpf.ir.shape import BodyPatternIR, BooleanIR, Shape3DIR
 )
 @pytest.mark.parametrize("operator", ["+", "|", "-"])
 def test_public_ordinary_pattern_tool(
-    operator, native_case, forge_session, native_query
+    operator, native_case, forge_session, native_query, verify_parameter_edits
 ):
     """Given: An ordinary public rectangular pattern of cylindrical tools.
     When: Combine it with a named component-local plate and edit after reopen.
@@ -75,7 +75,7 @@ model = owner
             [expected_z, 5] * (2 * n), abs=1e-5
         )
 
-    with forge_session(output, command) as (forge, backend):
+    with forge_session(output, command, role="build") as (forge, backend):
         model = forge.load_model(source, filename="ordinary_pattern_tool.py")
         (definition,) = model.objects
         assert isinstance(definition, ComponentIR)
@@ -92,24 +92,21 @@ model = owner
         owner_id = owner.component
         verify(backend)
         forge.save(design)
-    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         verify(backend)
-        for name, value in (
-            ("tool_count", 4),
-            ("pitch_mm", 12),
-            ("height_mm", height + 1),
-            ("tool_count", 1),
-            ("tool_count", 3),
-            ("pitch_mm", 10),
-            ("height_mm", height),
-        ):
-            edit = native_query(
-                backend, "parameters.change", {"name": name, "expression": value}
-            )
-            assert edit["errors"] == [], (name, edit)
-            values[name] = value
-            verify(backend)
-            forge.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+        verify_parameter_edits(
+            backend,
+            design,
+            values,
+            verify,
+            (
+                [("tool_count", 4), ("pitch_mm", 12), ("height_mm", height + 1)],
+                [("tool_count", 1)],
+                [("tool_count", 3), ("pitch_mm", 10), ("height_mm", height)],
+            ),
+            save=forge.save,
+        )

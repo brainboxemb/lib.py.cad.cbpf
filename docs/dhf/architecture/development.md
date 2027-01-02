@@ -699,3 +699,28 @@ approved roots. For the managed, non-root Linux Docker image the
 qualification pin explicitly allows `/usr/share/fonts`. Do not use
 `--allow-any-path` or change the authored font or geometry to hide
 the regression. Embedded/remote connectors own their own policy.
+
+### Test execution cost
+
+Use the cheapest test layer that independently establishes the required
+behavior. Measure all changed geometric states when testing parameter edits.
+When testing persistence, save and reopen the initial model and explicitly
+selected edited states covering the required changes and topology transitions.
+Reopening after every edit needs a specific persistence requirement. Keep
+isolation and failure tests separate. Review existing coverage and measured
+cost before adding another CAD case. Use focused requests during development;
+complete Ready and permanent verification remain mandatory. The normal fresh
+PR budget is 120 seconds (CR 0296); report measured overruns rather than
+treating partial results as acceptance.
+
+The shared role fixture also supports explicitly selected Forge geometry cases.
+Keep build and saved-model verification in separate processes; tests of
+process isolation, failed sessions, logging or Forge reconfiguration must
+retain fresh sessions. Do not retain earlier case traces or retry failures.
+Use the existing module timing weights to balance the full four-worker run.
+
+Explicit library path selections of one or two modules keep one CAD worker.
+Larger path selections may use the existing configured worker count, capped
+at the number of selected modules. Every worker must return exactly its
+assigned nodes. These runs remain exploratory; the full primary gate is
+unchanged. Legacy ordered model collections remain sequential.

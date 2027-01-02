@@ -16,7 +16,7 @@ def runtime_batch():
 
 @pytest.fixture
 def native_query():
-    return lambda backend, command, params: backend.query(command)
+    return lambda backend, command, params: backend.query(command, params)
 
 
 def test_persistent_native_roles_and_failure_cleanup(request, monkeypatch, tmp_path):
@@ -95,7 +95,12 @@ def test_persistent_native_roles_and_failure_cleanup(request, monkeypatch, tmp_p
 
 class _CommandBatch:
     def command(self, output, *, role):
-        assert output.name in ("_persistent_native_build", "_persistent_native_verify")
+        assert output.name in (
+            "_persistent_native_build",
+            "_persistent_native_verify",
+            "_persistent_native_forge_build",
+            "_persistent_native_forge_verify",
+        )
         assert role == "solidcraft"
         return ("persistent",)
 
@@ -129,7 +134,7 @@ class _LifecycleBackend:
         self.session.trace.append("measure")
         return ("residual",) if self.leak else ()
 
-    def query(self, command):
+    def query(self, command, params=None):
         self.session.trace.append(command)
         if command == "document.revision":
             return {"document_id": f"document-{self.document}"}
@@ -171,3 +176,147 @@ class _LifecycleBackend:
 class _Trace:
     def __init__(self):
         self.trace = []
+
+
+def test_parameter_edits_preserve_checks_at_explicit_save_boundaries(
+    verify_parameter_edits, tmp_path
+):
+    """Given: A dummy adapter and explicit edit phases.
+    When: Replay edits, save checkpoints, and reject an invalid edit.
+    Then: Measure every edit, reopen only phase boundaries, and propagate failure.
+    """
+    events = []
+    values = {"count": 1, "pitch": 10}
+    path = tmp_path / "model.sc"
+
+    class Adapter:
+        def save(self, target):
+            assert target == path
+            events.append(("save", dict(values)))
+
+        def query(self, command, params):
+            if command == "parameters.change":
+                events.append(("edit", params["name"], params["expression"]))
+                return {"errors": ["invalid"] if params["expression"] < 0 else []}
+            assert command == "doc.open" and params == {"path": str(path)}
+            events.append(("open", dict(values)))
+            return {}
+
+    adapter = Adapter()
+
+    def verify(backend):
+        assert backend is adapter
+        events.append(("check", dict(values)))
+
+    verify_parameter_edits(
+        adapter,
+        path,
+        values,
+        verify,
+        ([("count", 3), ("pitch", 12)], [("count", 1)], [("count", 3)]),
+    )
+    assert [event[0] for event in events] == [
+        "edit",
+        "check",
+        "edit",
+        "check",
+        "save",
+        "open",
+        "check",
+        "edit",
+        "check",
+        "save",
+        "open",
+        "check",
+        "edit",
+        "check",
+        "save",
+        "open",
+        "check",
+    ]
+    assert [event[1] for event in events if event[0] == "save"] == [
+        {"count": 3, "pitch": 12},
+        {"count": 1, "pitch": 12},
+        {"count": 3, "pitch": 12},
+    ]
+    events.clear()
+    with pytest.raises(AssertionError):
+        verify_parameter_edits(adapter, path, values, verify, ([("count", -1)],))
+    assert events == [("edit", "count", -1)]
+
+    events.clear()
+
+    def save_through_forge(target):
+        assert target == path
+        events.append(("forge-save", dict(values)))
+
+    verify_parameter_edits(
+        adapter,
+        path,
+        values,
+        verify,
+        ([("count", 2)],),
+        save=save_through_forge,
+    )
+    assert [event[0] for event in events] == [
+        "edit",
+        "check",
+        "forge-save",
+        "open",
+        "check",
+    ]
+    with pytest.raises(ValueError):
+        verify_parameter_edits(adapter, path, values, verify, ([],))
+
+
+def test_forge_roles_reuse_reset_and_retire(request, monkeypatch, tmp_path):
+    """Given: A real Forge with a dummy adapter and separate role workspaces.
+    When: Reuse a build, open a verify role, and fail the reused build.
+    Then: Reset each case, retain independent traces, and retire failed roles.
+    """
+    monkeypatch.setattr(solidcraft, "SolidCraftBackend", _LifecycleBackend)
+    monkeypatch.setattr(native_batch, "_active", _CommandBatch())
+    monkeypatch.setenv("FORGE_EVIDENCE", str(tmp_path))
+    monkeypatch.setenv("FORGE_NATIVE_BATCH_MODE", "batch")
+    forge_session = request.getfixturevalue("forge_session")
+
+    def workspace(name):
+        output = tmp_path / "examples" / name
+        output.mkdir(parents=True)
+        return output
+
+    first = workspace("forge-first")
+    with forge_session(first, ("cold",), role="build") as (forge, backend):
+        backend.session.trace.append("first")
+        assert forge.measure() == ()
+    assert backend.closed == 0
+    second = workspace("forge-second")
+    with forge_session(second, ("cold",), role="build") as (again, reused):
+        assert again is forge and reused is backend
+        assert reused.document == 2
+        assert "first" not in reused.trace
+    assert "first" in json.loads((first / "session.json").read_text())
+    assert "first" not in json.loads((second / "session.json").read_text())
+    with forge_session(second, ("cold",), "verify.json", role="verify") as (
+        verification,
+        independent,
+    ):
+        assert verification is not forge and independent is not backend
+
+    with pytest.raises(RuntimeError, match="sentinel"):
+        with forge_session(second, ("cold",), "failure.json", role="build"):
+            raise RuntimeError("sentinel")
+    assert backend.closed == 1
+    with forge_session(workspace("replacement"), ("cold",), role="build") as (
+        replacement,
+        fresh,
+    ):
+        assert replacement is not forge and fresh is not backend
+
+    monkeypatch.setenv("FORGE_NATIVE_BATCH_MODE", "isolated")
+    with forge_session(workspace("isolated-forge"), ("cold",), role="verify") as (
+        _,
+        cold,
+    ):
+        assert cold is not independent
+    assert cold.closed == 1

@@ -79,6 +79,7 @@ def test_summary_appends_without_rewriting_original_evidence(
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(destination))
     summary = {
         "mode": "qualification",
+        "scope": "active-step",
         "result": "passed",
         "run_strategy": "continue-on-error",
         "strategy_source": "default",
@@ -136,6 +137,8 @@ def test_summary_appends_without_rewriting_original_evidence(
     assert "CAD test execution plan: 4 workers; Full inventory" in observed
     assert "9.5s batch elapsed time" in observed
     assert "session wall time" not in observed
+    assert "Full PR workflow budget: 120 s" in observed
+    assert "runner duration alone cannot establish workflow compliance" in observed
     if adopted:
         assert "Adopted qualification from run 41." in observed
         assert "Original execution: " + "a" * 40 in observed
@@ -146,3 +149,18 @@ def test_summary_appends_without_rewriting_original_evidence(
     else:
         assert "Adopted qualification" not in observed
     assert json.dumps(summary) == original
+
+
+def test_full_budget_overrun_is_reported_without_changing_result(capsys):
+    summary = {
+        "mode": "qualification",
+        "scope": "active-step",
+        "result": "passed",
+        "run_strategy": "continue-on-error",
+        "strategy_source": "default",
+        "duration_seconds": 145.0,
+        "steps": [],
+    }
+    write_job_summary(summary)
+    assert "runner alone exceeds budget by 25.0 s" in capsys.readouterr().out
+    assert summary["result"] == "passed"

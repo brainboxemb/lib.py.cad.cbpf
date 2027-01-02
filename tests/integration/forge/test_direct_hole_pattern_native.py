@@ -32,7 +32,7 @@ def test_direct_hole_pattern_native(kind, native_case, native_query, forge_sessi
             Polygon2D([(0, 0), (100, 0), (100, 60), (0, 60)])
         plate = plate.path_pattern(hole, path=path, count=3, spacing=20)
         expected = {(0, 0), (20, 0), (40, 0)}
-    with forge_session(output, command) as (forge, backend):
+    with forge_session(output, command, role="build") as (forge, backend):
         forge.execute(ModelIR((plate.to_ir(),)))
         (body,) = forge.measure()
         assert body.closed
@@ -82,7 +82,7 @@ bottom = top.chamfer(setback_mm, edges=[(23, 0, 0)], name="BottomChamfer")
     source += f"disc = bottom.circular_pattern({sources}, count=count_count)\n"
     values = {"thickness_mm": 10, "diameter_mm": 6, "setback_mm": 0.5, "count_count": 6}
     design = output / "model.sc"
-    with forge_session(output, command) as (forge, backend):
+    with forge_session(output, command, role="build") as (forge, backend):
         model = forge.load_model(source, filename="chamfered_disc.py")
         assert len(model.objects) == 1
         forge.execute(model)
@@ -98,7 +98,10 @@ bottom = top.chamfer(setback_mm, edges=[(23, 0, 0)], name="BottomChamfer")
         assert sum(c["command"] == "solid.chamfer" for c in commands) == 2
         _verify_chamfered_disc(forge, backend, native_query, values)
         forge.save(design)
-    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_chamfered_disc(forge, backend, native_query, values)
         for name, value in (
@@ -245,7 +248,7 @@ plate = plate.rectangular_pattern(
         "pitch_x_mm": 12,
         "pitch_y_mm": 15,
     }
-    with forge_session(output, command) as (forge, backend):
+    with forge_session(output, command, role="build") as (forge, backend):
         model = forge.load_model(source, filename="omitted_grid.py")
         (root,) = model.objects
         assert root.geometry.to_dict()["suppress"] == [
@@ -263,7 +266,10 @@ plate = plate.rectangular_pattern(
         assert sum(c["command"] == "solid.chamfer" for c in commands) == int(grouped)
         _verify_omitted_grid(forge, backend, native_query, layout, values, grouped)
         forge.save(design)
-    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_omitted_grid(forge, backend, native_query, layout, values, grouped)
         for name, value in (
@@ -380,7 +386,7 @@ plate = plate.rectangular_pattern(
         "radius_mm": 3,
         "recess_mm": 6,
     }
-    with forge_session(output, command) as (forge, backend):
+    with forge_session(output, command, role="build") as (forge, backend):
         forge.execute(forge.load_model(source, filename="alternative_cut.py"))
         commands = [c.to_dict() for c in backend.last_commands]
         seed = "solid.hole" if kind == "countersink" else "solid.revolve"
@@ -393,7 +399,10 @@ plate = plate.rectangular_pattern(
         assert not any(c["command"] == "solid.combine" for c in commands)
         _verify_alternative_grid(forge, backend, native_query, kind, values)
         forge.save(design)
-    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_alternative_grid(forge, backend, native_query, kind, values)
         edits = [
@@ -491,7 +500,7 @@ plate = beveled.rectangular_pattern([hole, beveled], count=(2, 2), spacing=pitch
         "bevel_mm": 0.5,
         "station_mm": -10,
     }
-    with forge_session(output, command) as (forge, backend):
+    with forge_session(output, command, role="build") as (forge, backend):
         forge.execute(forge.load_model(source, filename="semantic_rim.py"))
         commands = [c.to_dict() for c in backend.last_commands]
         (bevel,) = [c for c in commands if c["command"] == "solid.chamfer"]
@@ -502,7 +511,10 @@ plate = beveled.rectangular_pattern([hole, beveled], count=(2, 2), spacing=pitch
         assert len(pattern["params"]["features"]) == 2
         _verify_semantic_rim(forge, backend, native_query, values)
         forge.save(design)
-    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+    with forge_session(output, command, "reopen-session.json", role="verify") as (
+        forge,
+        backend,
+    ):
         native_query(backend, "doc.open", {"path": str(design)})
         _verify_semantic_rim(forge, backend, native_query, values)
         for name, value in (

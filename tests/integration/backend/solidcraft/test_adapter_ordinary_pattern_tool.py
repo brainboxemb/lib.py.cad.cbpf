@@ -29,7 +29,13 @@ from cbpf.shared.geometry import Anchor
     ],
 )
 def test_ordinary_pattern_tool(
-    operation, layout, initial_count, native_case, native_session, native_query
+    operation,
+    layout,
+    initial_count,
+    native_case,
+    native_session,
+    native_query,
+    verify_parameter_edits,
 ):
     """Given: A direct cylindrical tool patterned before the ordinary Boolean.
     When: Execute, grow and shrink counts, edit pitch and size, save and reopen.
@@ -164,23 +170,21 @@ def test_ordinary_pattern_tool(
             [
                 ("height_mm", initial["height_mm"] + 1),
                 ("diameter_mm", 4.6),
-                ("tool_count", 2),
-                ("tool_count", 1),
-                ("tool_count", 3),
-                ("pitch_mm", 10),
             ]
         )
-        edits.extend(initial.items())
-        for name, value in edits:
-            change = native_query(
-                backend, "parameters.change", {"name": name, "expression": value}
-            )
-            assert change["errors"] == [], (name, change)
-            values[name] = value
-            verify(backend)
-            backend.save(design)
-            native_query(backend, "doc.open", {"path": str(design)})
-            verify(backend)
+        # Persist grown/resized, suppressed, restored and final designs.
+        verify_parameter_edits(
+            backend,
+            design,
+            values,
+            verify,
+            (
+                edits,
+                [("tool_count", 2), ("tool_count", 1)],
+                [("tool_count", 3), ("pitch_mm", 10)],
+                list(initial.items()),
+            ),
+        )
 
 
 def _observed_seed(backend, native_query):

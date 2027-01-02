@@ -14,6 +14,15 @@ and API of the step in which they appear.
 
 ## [Unreleased]
 
+## [Step 0201] - 2027-01-02
+
+### Test infrastructure
+
+- Separate repeated parameter-edit checks from representative saved-model
+  checks. Preserve independent geometry measurements and test identities.
+- Reduce unnecessary SolidCraft process starts and measure test execution costs.
+  No public CAD API changes.
+
 ## [Step 0200] - 2027-01-02
 
 ### Public API and behavior

@@ -37,6 +37,20 @@ def write_job_summary(
         [
             f"Strategy: {summary['run_strategy']} ({summary['strategy_source']})",
             f"{duration_label}: {summary['duration_seconds']:.1f} seconds",
+        ]
+    )
+    if summary["mode"] == "qualification" and summary.get("scope") == "active-step":
+        seconds = summary["duration_seconds"]
+        budget = 120.0
+        if seconds > budget:
+            assessment = f"runner alone exceeds budget by {seconds - budget:.1f} s"
+        else:
+            assessment = "runner duration alone cannot establish workflow compliance"
+        lines.append(
+            f"Full PR workflow budget: {budget:.0f} s (CR 0296); {assessment}."
+        )
+    lines.extend(
+        [
             "",
             "| Step | Static | Unit | Integration | Docs | Backend | Result |",
             "| --- | --- | --- | --- | --- | --- | --- |",
