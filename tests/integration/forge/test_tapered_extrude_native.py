@@ -254,3 +254,152 @@ def _verify_circle(forge, backend, query, height, angle):
         and face["point"][2] == pytest.approx(-height)
     ]
     assert cap["area"] == pytest.approx(math.pi * radius**2, rel=1e-7)
+
+
+@pytest.mark.verifies("VER-EXTRUDE-TAPER-REGIONS", id="TEST-EXTRUDE-TAPER-REGIONS")
+@pytest.mark.parametrize(
+    "kind", ["path", "polygon", "rounded", "annulus", "join", "cut"]
+)
+def test_tapered_sketch_regions(native_case, forge_session, native_query, kind):
+    """Given: Closed sketch regions drawn with distinct geometry and a signed angle.
+    When: Extrude, reopen and edit dimensions and angle.
+    Then: The closed body, bounds, volume and far-end area match independent values.
+    """
+    common = """
+from cbpf import *
+size_mm = 100
+height_mm = 12
+c_mm = 30
+h = half(size_mm)
+c = c_mm
+flat = size_mm - 2*c
+"""
+    profiles = {
+        "path": """
+    Path2D([Start(-h,-h), Right(size_mm), Up(size_mm), Left(size_mm), Close()])
+""",
+        "polygon": """
+    Polygon2D([(-h,-h), (h,-h), (h,h), (-h,h)])
+""",
+        "rounded": """
+    RoundedRectangle2D(size_mm, size_mm, radius=10)
+""",
+        "annulus": """
+    Circle2D(d=size_mm)
+    Circle2D(d=40)
+""",
+        "join": """
+    Path2D([Start(-h+c,-h), Right(flat), LineBy(c,c), Up(flat),
+            LineBy(-c,c), Left(flat), LineBy(-c,-c), Down(flat), Close()])
+""",
+        "cut": """
+    Polygon2D([(-20,-20), (20,-20), (20,20), (-20,20)])
+""",
+    }
+    initial = -30 if kind == "join" else -5
+    source = common + f"draft_deg = {initial}\n"
+    if kind == "join":
+        source += """
+with Sketch("Flange") as flange_profile:
+    Path2D([Start(-h+10,-h), Right(size_mm-20), LineBy(10,10),
+            Up(size_mm-20), LineBy(-10,10), Left(size_mm-20),
+            LineBy(-10,-10), Down(size_mm-20), Close()])
+base = flange_profile.extrude(3)
+with Sketch("Upper", plane=base.top) as profile:
+"""
+    elif kind == "cut":
+        source += """
+with Sketch("Stock") as stock:
+    Rectangle2D(size_mm, size_mm)
+base = stock.extrude(30)
+with Sketch("Pocket", plane=base.top) as profile:
+"""
+    else:
+        source += 'with Sketch("Profile") as profile:\n'
+    source += profiles[kind]
+    if kind == "join":
+        source += "model = base + profile.extrude(height_mm, taper_deg=draft_deg)\n"
+    elif kind == "cut":
+        source += (
+            "model = base - profile.extrude(height_mm, dir=Direction.NEGATIVE, "
+            "taper_deg=draft_deg)\n"
+        )
+    else:
+        selection = ", profiles=[(35,0)]" if kind == "annulus" else ""
+        source += (
+            f"model = profile.extrude(height_mm, taper_deg=draft_deg{selection})\n"
+        )
+    output, command = native_case(f"taper_region_{kind}")
+    design = output / "model.sc"
+
+    def check(forge, backend, size, height, angle, corner):
+        d = height * math.tan(math.radians(angle))
+        extra = 0
+        if kind == "rounded":
+            area = size**2 - (4 - math.pi) * 100
+            perimeter = 4 * (size - 20) + 20 * math.pi
+            k = math.pi
+        elif kind == "annulus":
+            area = math.pi * ((size / 2) ** 2 - 20**2)
+            perimeter = 2 * math.pi * (size / 2 + 20)
+            k = 0
+        elif kind == "join":
+            area = size**2 - 2 * corner**2
+            perimeter = 4 * (size - 2 * corner) + 4 * math.sqrt(2) * corner
+            k = 8 * (math.sqrt(2) - 1)
+            extra = 3 * (size**2 - 200)
+        elif kind == "cut":
+            area, perimeter, k = 1600, 160, 4
+        else:
+            area, perimeter, k = size**2, 4 * size, 4
+        volume = height * (area + perimeter * d / 2 + k * d**2 / 3)
+        cap_area = area + perimeter * d + k * d**2
+        expected = 30 * size**2 - volume if kind == "cut" else extra + volume
+        (body,) = forge.measure()
+        assert body.closed
+        assert body.volume_mm3 == pytest.approx(expected, abs=0.05, rel=0)
+        top = 30 if kind == "cut" else height + (3 if kind == "join" else 0)
+        assert body.minimum == pytest.approx((-size / 2, -size / 2, 0), abs=0.01)
+        assert body.maximum == pytest.approx((size / 2, size / 2, top), abs=0.01)
+        z = 30 - height if kind == "cut" else top
+        faces = native_query(backend, "model.faces", {"body": body.name})["faces"]
+        (cap,) = [
+            face
+            for face in faces
+            if face.get("plane_normal") is not None
+            and face["plane_normal"][2] == pytest.approx(1)
+            and face["point"][2] == pytest.approx(z, abs=1e-5)
+        ]
+        assert cap["area"] == pytest.approx(cap_area, abs=0.01, rel=0)
+
+    with forge_session(output, command) as (forge, backend):
+        forge.execute(forge.load_model(source, filename="taper_regions.py"))
+        commands = [item.to_dict() for item in backend.last_commands]
+        (taper,) = [
+            item["params"]
+            for item in commands
+            if item["command"] == "solid.extrude" and "taper" in item["params"]
+        ]
+        assert taper["taper"] == "draft_deg"
+        assert taper["distance"] == "height_mm"
+        if kind in ("join", "cut"):
+            assert taper["operation"] == kind
+        check(forge, backend, 100, 12, initial, 30)
+        forge.save(design)
+    with forge_session(output, command, "reopen-session.json") as (forge, backend):
+        native_query(backend, "doc.open", {"path": str(design)})
+        check(forge, backend, 100, 12, initial, 30)
+        angle = -20 if kind == "join" else -10
+        edits = [
+            ("height_mm", 14, 100, 14, initial, 30),
+            ("draft_deg", angle, 100, 14, angle, 30),
+            ("size_mm", 110, 110, 14, angle, 30),
+        ]
+        if kind == "join":
+            edits.append(("c_mm", 25, 110, 14, angle, 25))
+        for name, value, size, height, draft, corner in edits:
+            result = native_query(
+                backend, "parameters.change", {"name": name, "expression": value}
+            )
+            assert result["errors"] == []
+            check(forge, backend, size, height, draft, corner)

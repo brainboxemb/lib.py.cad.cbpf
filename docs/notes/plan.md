@@ -5,7 +5,13 @@ selected experimental track, consult that track's plan and handoff instead.
 Main is a stable release snapshot, not an independently maintained live plan.
 Inspect live GitHub issues, PRs and accepted evidence before acting.
 
-## Active S0199 — Original profile edge groups
+## Active S0200 — Geometry-independent extrusion taper
+
+[CR 0483](../dhf/changes/0483-s200-sketch-taper.md), #450. Remove taper-only profile restrictions from the shared extrusion operation; preserve existing extent and result contracts.
+
+## Accepted S0199 — Original profile edge groups
+
+DEV `b42ac80d`, snapshot `d512c0c8`. Permanent and Extended passed.
 
 [CR 0482](../dhf/changes/0482-s199-original-profile-groups.md), #1205.
 Use original entity references for cap rims and shared side boundaries.
