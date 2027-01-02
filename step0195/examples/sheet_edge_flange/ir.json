@@ -1,0 +1,78 @@
+{
+  "type": "model",
+  "objects": [
+    {
+      "geometry": {
+        "type": "sheet_edge_flange",
+        "source": {
+          "geometry": {
+            "type": "sheet_base",
+            "blank": {
+              "type": "sketch",
+              "name": "Blank",
+              "plane": "XY",
+              "entities": [
+                {
+                  "type": "rectangle2d",
+                  "length": 80.0,
+                  "width": 40.0,
+                  "position": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            "rule": {
+              "name": "Forge Sheet",
+              "thickness": 2.0,
+              "bend_radius": 2.0,
+              "k_factor": 0.5
+            }
+          },
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "edges": [
+          [
+            40.0,
+            0.0,
+            2.0
+          ]
+        ],
+        "height": {
+          "type": "parameter",
+          "name": "height_mm",
+          "unit": "mm",
+          "expression": {
+            "type": "literal",
+            "value": 20.0
+          }
+        },
+        "angle": 90.0,
+        "height_from": null,
+        "position": null,
+        "flip": false
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "type": "parameter",
+      "name": "height_mm",
+      "unit": "mm",
+      "expression": {
+        "type": "literal",
+        "value": 20.0
+      }
+    }
+  ]
+}
