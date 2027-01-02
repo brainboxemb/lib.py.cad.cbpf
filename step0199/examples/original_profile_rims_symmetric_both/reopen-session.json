@@ -1,0 +1,232 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "forge-dev",
+          "version": "0.1.0"
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "completions": {},
+          "prompts": {
+            "listChanged": true
+          },
+          "resources": {
+            "listChanged": true,
+            "subscribe": true
+          },
+          "tools": {
+            "listChanged": true
+          }
+        },
+        "instructions": "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\nStart: for anything beyond one primitive, call `skill_reference {\"skill\":\"solidcraft-modeling\"}` first (command shapes, ids, plane axes, worked examples and the known traps of this version; `file: \"SKILL.md\"` has the workflow); when asked for Conjure mode, call `conjure_mode {}` first. Then `inspect_design {\"measure\":false,\"sketches\":false}` to see what is already there.\n\nBuild, check, fix: before building, write down the checks the result must pass, each with the number you expect: critical dimensions and fits (an M6 clearance hole 6.4 to 6.6 mm), hole count and positions, walls and minimum thickness, clearance and interference, joint travel and dof, mass only against a weight budget, capacity only for a container, manufacturability, and that it still rebuilds after a parameter change. Build, run the checks with analysis commands (numbers, not screenshots), fix and repeat until all pass. Report each result and say plainly what still fails; never say done without a passing check. The command for each check: `skill_reference {\"skill\":\"solidcraft-checking\",\"file\":\"reference/check-loop.md\"}`.\n\nEach step: before a command, say what it should change; read what it did (`delta: true` on a call, `report: true` on a `batch`, or step mode) and compare. Then judge that step: a refusal, a failing feature, or a result that succeeded but is wrong. Give the cause in one line and fix the cause.\n\nPlan: work the numbers out first (the parameters and the checks above, the world point you will use for each edge or face pick). Then build the part in one `run_script` program: TypeScript in which each command is a function, with your own loops and maths and an `{expect}` on the steps that matter. It stops at the first wrong step, names its line and puts the design back, so fix that line and send the program again (`skill_reference` file `code-mode.md` has examples). For a few fixed steps a `batch` call is enough (all-or-nothing; each step is {command, params}; the reply names the failing step; `save`, `measure` and `set_parameter` can be steps, never `screenshot` or `body_topology`). Use `verbose: false`. Name every feature. `find_commands {\"query\": words}` gives the matching command ids with their parameters; `call_command {\"id\", \"params\"}` runs one (argument is id, not command), checked against its schema first.\n\nRoutes: a plate, block, boss, standoff or hole is cheapest as a primitive with expression fields (`solid.box` {length, width, height} placed by corner: [x,y,z] (minimum corner, default origin) or center: [x,y,z] (3D centroid in mm, never booleans); `solid.cylinder` uses bottom center base [x,y,z], not center/position, plus operation; `solid.combine` for booleans; `solid.hole`, `solid.fillet`, `solid.shell`, patterns and mirror), no sketch. Sketch when the profile is not a box or a circle (`sketch.line {\"points\": [[0,0],[30,0],[0,20]], \"closed\": true}`; `sketch.constraint.fix` takes entity/entities, horizontal/vertical take line). Appearance uses top-level fields via `call_command` or `batch`: `appearance.assign {\"bodies\": [\"Body1\"], \"color\": \"#2f353d\", \"opacity\": 1, \"pbr\": {\"metallic\": 0.8, \"roughness\": 0.35, \"dielectric_ior\": 1.5}}` (body is only for faces; appearance is a preset string, never an object). Fillet outside edges before shelling, build inside features after the shell, then the holes and cuts through walls. Give a blind hole or a hole through one wall of a hollow part its depth.\n\nParametric: a size or position that must follow a parameter is an expression in a feature field (`\"L/2 - 10\"`), a sketch dimension to `\"origin\"` or an edge, or a pattern spacing; a plain number never follows a parameter. Every sketch must end at dof 0 (`sketch.solve` reports it). A pick (`edges: [[x,y,z]]`, `faces: [[x,y,z]]`) is a number that snaps to the nearest edge or face and follows it when parameters change \u2014 for edges, give an edge midpoint (from `body_topology`), never a corner vertex where 3 edges meet.\n\nVerify: `ok: true` alone proves nothing: a cut whose delta shows no body changed has missed, a join that adds a separate body did not touch. Sizes and positions of holes and bosses come from `body_topology` (cylinder origin, axis and radius) or `inspect.holes`, walls from `inspect.thickness`, overlaps from `inspect.interference`, extents from `measure {}` (bbox; omit args for all bodies or pass body for one, no bodies arg). `screenshot {}` returns a picture of the design as an image, with no window too: look at the shape with it, and use it whenever the user asks to see the part. To check that the design follows its parameters, change them in one `batch` with `coalesce_parameters: true` (one rebuild), `measure`, then set them back the same way before saving.\n\nFit: you cannot judge fit from pictures. After building a part of two or more bodies, and before a screenshot or saving, run the full `inspect.interference {}` and fix or declare every overlap: an unintended one is a mistake (move, resize or combine the bodies), and one that is meant to be there is declared with its reason, `exclude_pairs: [[a, b, \"why\"]]`. Between steps, `inspect.interference {\"bodies\": [...], \"against\": \"*\"}` checks only the bodies a step added or moved against the rest (a call made with `delta: true` names them in its hint), never two others against each other, so it does not replace the full check. A result with a non-empty `unchecked: [...]`, `budget_exceeded: true` or `truncated: true` is incomplete: `count: 0` does not clear those bodies, so check them another way or say which were not checked.\n\nFix, don't rebuild: `set_parameter` is for user parameters only (a feature's field is not a parameter: use `timeline.edit`). To change a feature's field in place, call `call_command` with id `timeline.inspect` (params {feature}) to see its stored keys, then `call_command` with id `timeline.edit` (params {feature, set: {...}}; Cylinder stores radius, Extrude stores extent.distance, Box stores corner/centred), or `parameters.change` on its input (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\nPython: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\nThe user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\nA call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\nThese are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or as a `batch` step. Backend: headless in-process SolidCraft session.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "solidcraft",
+          "title": "SolidCraft",
+          "version": "0.79.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "doc.open",
+          "params": {
+            "path": "/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0199/native-workers/worker-2/examples/original_profile_rims_symmetric_both/model.sc"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"errors\": 0,\n  \"features\": 3,\n  \"name\": \"model\",\n  \"path\": \"/home/runner/work/lib.py.cad.cbpf/lib.py.cad.cbpf/build/step0199/native-workers/worker-2/examples/original_profile_rims_symmetric_both/model.sc\",\n  \"print_faces_left_out\": []\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "notifications/resources/list_changed"
+    }
+  },
+  {
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          40.0,\n          30.0,\n          5.000000000000002\n        ],\n        \"min\": [\n          -40.0,\n          -30.0,\n          -5.000000000000002\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 13,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 44616.23547656408\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"bbox\": {\n      \"max\": [\n        40.0,\n        30.0,\n        5.000000000000002\n      ],\n      \"min\": [\n        -40.0,\n        -30.0,\n        -5.000000000000002\n      ]\n    },\n    \"volume_mm3\": 44616.23547656408\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Plate"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Plate\",\n  \"faces\": [\n    {\n      \"area\": 102.28246310480341,\n      \"centroid\": [\n        4.108463092094973e-15,\n        1.721802539641834e-15,\n        4.64501228971956\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F3:blend(F2:side:c1|F2:top)\",\n      \"plane_normal\": null,\n      \"point\": [\n        -7.399634470646344,\n        -7.261146032038337,\n        4.774315133182231\n      ],\n      \"surface_type\": \"torus\",\n      \"torus\": {\n        \"axis\": [\n          2.7730976245880244e-32,\n          1.2246467991473522e-16,\n          1.0\n        ],\n        \"center\": [\n          3.552713678800501e-15,\n          2.205602199738411e-15,\n          4.0\n        ],\n        \"major\": 10.999999999999996,\n        \"minor\": 1.0\n      }\n    },\n    {\n      \"area\": 102.28246310480384,\n      \"centroid\": [\n        3.220284672394846e-15,\n        2.2775519529363e-15,\n        -4.645012289719562\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F3:blend(F2:bottom|F2:side:c1)\",\n      \"plane_normal\": null,\n      \"point\": [\n        8.623326470513877,\n        5.754743485221428,\n        -4.77431513318223\n      ],\n      \"surface_type\": \"torus\",\n      \"torus\": {\n        \"axis\": [\n          2.7730976245880244e-32,\n          1.2246467991473522e-16,\n          1.0\n        ],\n        \"center\": [\n          3.552713678800501e-15,\n          1.2258847604205292e-15,\n          -4.0\n        ],\n        \"major\": 10.999999999999996,\n        \"minor\": 1.0\n      }\n    },\n    {\n      \"area\": 502.6548245743669,\n      \"centroid\": [\n        1.7313779000997938e-16,\n        1.6176007182002923e-15,\n        -4.8054464572113355e-17\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          2.7730976245880244e-32,\n          1.2246467991473522e-16,\n          1.0\n        ],\n        \"origin\": [\n          3.552713678800501e-15,\n          1.103420080505794e-15,\n          -5.0\n        ],\n        \"radius\": 9.999999999999996\n      },\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:c1\",\n      \"plane_normal\": null,\n      \"point\": [\n        -6.108380983992935,\n        7.91755528900136,\n        3.219630325424209\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 4398.407105255378,\n      \"centroid\": [\n        5.524855017162968e-15,\n        -7.57971337442358e-15,\n        -5.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        -24.942242810076483,\n        -1.219663583460567e-13,\n        -5.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 78.53981633974485,\n      \"centroid\": [\n        38.183098861837905,\n        -28.183098861837905,\n        -5.4514550172047763e-17\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          35.0,\n          -25.0,\n          -5.0\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:a2\",\n      \"plane_normal\": null,\n      \"point\": [\n        38.09150507441285,\n        -28.92970690699441,\n        4.56274464494933\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 78.53981633974485,\n      \"centroid\": [\n        38.183098861837905,\n        28.183098861837905,\n        -8.520338961511473e-17\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          35.0,\n          25.0,\n          -5.0\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:a3\",\n      \"plane_normal\": null,\n      \"point\": [\n        38.212843497662625,\n        28.831140386298443,\n        1.229411311615996\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 78.53981633974483,\n      \"centroid\": [\n        -38.183098861837905,\n        28.183098861837905,\n        -4.326023542274397e-18\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          -35.0,\n          25.0,\n          -5.0\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:a4\",\n      \"plane_normal\": null,\n      \"point\": [\n        -38.212843497662625,\n        28.831140386298443,\n        -1.229411311615999\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 78.53981633974485,\n      \"centroid\": [\n        -38.183098861837905,\n        -28.183098861837905,\n        -8.520338961511473e-17\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          -35.0,\n          -25.0,\n          -5.0\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:side:a1\",\n      \"plane_normal\": null,\n      \"point\": [\n        -38.212843497662625,\n        -28.831140386298443,\n        1.229411311615996\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 4398.407105255379,\n      \"centroid\": [\n        1.0713695460182687e-14,\n        -5.066065887082766e-15,\n        5.0\n      ],\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F2:top\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        -24.942242810076408,\n        1.3244784226642072e-13,\n        5.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 700.0,\n      \"centroid\": [\n        -3.2481953634747437e-16,\n        -30.0,\n        -4.85722573273506e-17\n      ],\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        -33.3729934027144,\n        -30.0,\n        3.293673263952269\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 500.0,\n      \"centroid\": [\n        -40.0,\n        -4.547473508864641e-16,\n        -4.85722573273506e-17\n      ],\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        -40.0,\n        23.38882729728818,\n        3.277839369378486\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 700.0,\n      \"centroid\": [\n        3.2481953634747437e-16,\n        30.0,\n        -4.85722573273506e-17\n      ],\n      \"exact\": true,\n      \"index\": 11,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        33.3729934027144,\n        30.0,\n        3.293673263952269\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 500.0,\n      \"centroid\": [\n        40.0,\n        4.547473508864641e-16,\n        -4.85722573273506e-17\n      ],\n      \"exact\": true,\n      \"index\": 12,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        40.0,\n        -23.38882729728818,\n        3.277839369378486\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "parameters.change",
+          "params": {
+            "name": "diameter_mm",
+            "expression": 24
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"display_value\": 24.0,\n  \"errors\": [],\n  \"expression\": \"24\",\n  \"name\": \"diameter_mm\",\n  \"recomputed\": 3,\n  \"restored\": 0,\n  \"value\": 24.0\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "measure",
+        "arguments": {
+          "summary": true
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"bodies\": [\n    {\n      \"bbox\": {\n        \"max\": [\n          40.0,\n          30.0,\n          5.000000000000002\n        ],\n        \"min\": [\n          -40.0,\n          -30.0,\n          -5.000000000000002\n        ]\n      },\n      \"closed\": true,\n      \"faces\": 13,\n      \"name\": \"Plate\",\n      \"volume_mm3\": 43228.54117655803\n    }\n  ],\n  \"body_count\": 1,\n  \"total\": {\n    \"bbox\": {\n      \"max\": [\n        40.0,\n        30.0,\n        5.000000000000002\n      ],\n      \"min\": [\n        -40.0,\n        -30.0,\n        -5.000000000000002\n      ]\n    },\n    \"volume_mm3\": 43228.54117655803\n  }\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "execute",
+        "arguments": {
+          "command": "model.faces",
+          "params": {
+            "body": "Plate"
+          }
+        }
+      }
+    }
+  },
+  {
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"body\": \"Plate\",\n  \"faces\": [\n    {\n      \"area\": 122.02167190698215,\n      \"centroid\": [\n        1.484571533462733e-15,\n        1.3975407312269928e-15,\n        4.643654648492411\n      ],\n      \"exact\": true,\n      \"index\": 0,\n      \"name\": \"F3:blend(F2:side:c1|F2:top)\",\n      \"plane_normal\": null,\n      \"point\": [\n        -8.711956303365097,\n        -8.572573760091954,\n        4.628766457312664\n      ],\n      \"surface_type\": \"torus\",\n      \"torus\": {\n        \"axis\": [\n          3.625682862525042e-32,\n          1.224646799147353e-16,\n          1.0\n        ],\n        \"center\": [\n          3.263114576272538e-31,\n          1.7157434800794711e-15,\n          4.0\n        ],\n        \"major\": 13.0,\n        \"minor\": 1.0\n      }\n    },\n    {\n      \"area\": 122.02167190698265,\n      \"centroid\": [\n        -8.011476174643928e-16,\n        1.018724623053724e-15,\n        -4.643654648492412\n      ],\n      \"exact\": true,\n      \"index\": 1,\n      \"name\": \"F3:blend(F2:bottom|F2:side:c1)\",\n      \"plane_normal\": null,\n      \"point\": [\n        -6.770495101459239,\n        10.175834097757114,\n        -4.628766457312661\n      ],\n      \"surface_type\": \"torus\",\n      \"torus\": {\n        \"axis\": [\n          3.625682862525042e-32,\n          1.224646799147353e-16,\n          1.0\n        ],\n        \"center\": [\n          3.625682862525042e-32,\n          7.360260407615888e-16,\n          -4.0\n        ],\n        \"major\": 13.0,\n        \"minor\": 1.0\n      }\n    },\n    {\n      \"area\": 603.1857894892403,\n      \"centroid\": [\n        -1.1484661026542547e-15,\n        4.56055980799312e-16,\n        9.058511545511515e-18\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          3.625682862525042e-32,\n          1.224646799147353e-16,\n          1.0\n        ],\n        \"origin\": [\n          0.0,\n          6.135613608468534e-16,\n          -5.0\n        ],\n        \"radius\": 12.0\n      },\n      \"exact\": true,\n      \"index\": 2,\n      \"name\": \"F2:side:c1\",\n      \"plane_normal\": null,\n      \"point\": [\n        7.836743688718288,\n        -9.087653622213713,\n        0.884909520600849\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 4247.610657883068,\n      \"centroid\": [\n        6.095704003154149e-15,\n        -7.634685255322595e-15,\n        -5.0\n      ],\n      \"exact\": true,\n      \"index\": 3,\n      \"name\": \"F2:bottom\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        -1.0\n      ],\n      \"point\": [\n        7.10861734871184e-15,\n        21.949685171525864,\n        -5.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 78.53981633974485,\n      \"centroid\": [\n        38.183098861837905,\n        -28.183098861837905,\n        -5.4514550172047763e-17\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          35.0,\n          -25.0,\n          -5.0\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 4,\n      \"name\": \"F2:side:a2\",\n      \"plane_normal\": null,\n      \"point\": [\n        38.09150507441285,\n        -28.92970690699441,\n        4.56274464494933\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 78.53981633974485,\n      \"centroid\": [\n        38.183098861837905,\n        28.183098861837905,\n        -8.520338961511473e-17\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          35.0,\n          25.0,\n          -5.0\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 5,\n      \"name\": \"F2:side:a3\",\n      \"plane_normal\": null,\n      \"point\": [\n        38.212843497662625,\n        28.831140386298443,\n        1.229411311615996\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 78.53981633974483,\n      \"centroid\": [\n        -38.183098861837905,\n        28.183098861837905,\n        -4.326023542274397e-18\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          -35.0,\n          25.0,\n          -5.0\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 6,\n      \"name\": \"F2:side:a4\",\n      \"plane_normal\": null,\n      \"point\": [\n        -38.212843497662625,\n        28.831140386298443,\n        -1.229411311615999\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 78.53981633974485,\n      \"centroid\": [\n        -38.183098861837905,\n        -28.183098861837905,\n        -8.520338961511473e-17\n      ],\n      \"cylinder\": {\n        \"axis\": [\n          0.0,\n          0.0,\n          1.0\n        ],\n        \"origin\": [\n          -35.0,\n          -25.0,\n          -5.0\n        ],\n        \"radius\": 5.0\n      },\n      \"exact\": true,\n      \"index\": 7,\n      \"name\": \"F2:side:a1\",\n      \"plane_normal\": null,\n      \"point\": [\n        -38.212843497662625,\n        -28.831140386298443,\n        1.229411311615996\n      ],\n      \"surface_type\": \"cylinder\"\n    },\n    {\n      \"area\": 4247.610657883069,\n      \"centroid\": [\n        1.2378762245702714e-14,\n        -4.8712102242549056e-15,\n        5.0\n      ],\n      \"exact\": true,\n      \"index\": 8,\n      \"name\": \"F2:top\",\n      \"plane_normal\": [\n        0.0,\n        0.0,\n        1.0\n      ],\n      \"point\": [\n        -9.980630146361612e-15,\n        -21.949685171525864,\n        5.0\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 700.0,\n      \"centroid\": [\n        -3.2481953634747437e-16,\n        -30.0,\n        -4.85722573273506e-17\n      ],\n      \"exact\": true,\n      \"index\": 9,\n      \"name\": \"F2:side:l1\",\n      \"plane_normal\": [\n        0.0,\n        -1.0,\n        0.0\n      ],\n      \"point\": [\n        -33.3729934027144,\n        -30.0,\n        3.293673263952269\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 500.0,\n      \"centroid\": [\n        -40.0,\n        -4.547473508864641e-16,\n        -4.85722573273506e-17\n      ],\n      \"exact\": true,\n      \"index\": 10,\n      \"name\": \"F2:side:l4\",\n      \"plane_normal\": [\n        -1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        -40.0,\n        23.38882729728818,\n        3.277839369378486\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 700.0,\n      \"centroid\": [\n        3.2481953634747437e-16,\n        30.0,\n        -4.85722573273506e-17\n      ],\n      \"exact\": true,\n      \"index\": 11,\n      \"name\": \"F2:side:l3\",\n      \"plane_normal\": [\n        0.0,\n        1.0,\n        0.0\n      ],\n      \"point\": [\n        33.3729934027144,\n        30.0,\n        3.293673263952269\n      ],\n      \"surface_type\": \"plane\"\n    },\n    {\n      \"area\": 500.0,\n      \"centroid\": [\n        40.0,\n        4.547473508864641e-16,\n        -4.85722573273506e-17\n      ],\n      \"exact\": true,\n      \"index\": 12,\n      \"name\": \"F2:side:l2\",\n      \"plane_normal\": [\n        1.0,\n        0.0,\n        0.0\n      ],\n      \"point\": [\n        40.0,\n        -23.38882729728818,\n        3.277839369378486\n      ],\n      \"surface_type\": \"plane\"\n    }\n  ]\n}",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  }
+]

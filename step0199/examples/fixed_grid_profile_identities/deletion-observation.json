@@ -1,0 +1,137 @@
+{
+  "selected": [
+    "c1",
+    "c3"
+  ],
+  "initial": {
+    "c1": [
+      -20.0,
+      0.0
+    ],
+    "c2": [
+      -10.0,
+      0.0
+    ],
+    "c3": [
+      0.0,
+      0.0
+    ]
+  },
+  "grown": {
+    "c1": [
+      -20.0,
+      0.0
+    ],
+    "c2": [
+      -10.0,
+      0.0
+    ],
+    "c3": [
+      0.0,
+      0.0
+    ],
+    "c4": [
+      10.0,
+      0.0
+    ],
+    "c5": [
+      20.0,
+      0.0
+    ]
+  },
+  "shrunk": {
+    "c1": [
+      -20.0,
+      0.0
+    ],
+    "c2": [
+      -10.0,
+      0.0
+    ]
+  },
+  "change": {
+    "display_value": 2.0,
+    "errors": [],
+    "expression": "2",
+    "name": "count_count",
+    "recomputed": 2,
+    "restored": 0,
+    "value": 2.0,
+    "warnings": [
+      {
+        "feature": "Extrude1",
+        "warning": "no profile of Selected grid is bounded by exactly `c3` any more (each of those curves deleted or made construction); leaving it out of the feature"
+      }
+    ]
+  },
+  "feature": {
+    "changed_bodies": [
+      "Plate"
+    ],
+    "created_bodies": [],
+    "definition": {
+      "extent": {
+        "convention": "total_distance",
+        "direction": "negative",
+        "distance": "0",
+        "through_all": true,
+        "through_all_to_corner": true
+      },
+      "name_kept_by": [],
+      "operation": "cut",
+      "profiles": {
+        "beside": [
+          [
+            "c2"
+          ]
+        ],
+        "loops": [
+          [
+            "c1"
+          ],
+          [
+            "c3"
+          ]
+        ],
+        "sides": [
+          [
+            {
+              "curve": "c1",
+              "side": "inside"
+            }
+          ],
+          [
+            {
+              "curve": "c3",
+              "side": "inside"
+            }
+          ]
+        ],
+        "type": "curves"
+      },
+      "sketch": 2,
+      "targets": [
+        "Plate"
+      ]
+    },
+    "design_units": "mm",
+    "error": null,
+    "id": 3,
+    "inputs": [
+      {
+        "expression": "0",
+        "label": "Distance",
+        "param": "d5",
+        "unit": "mm"
+      }
+    ],
+    "name": "Extrude1",
+    "omitted": [],
+    "removed_bodies": [],
+    "rolled_back": false,
+    "suppressed": false,
+    "type": "extrude",
+    "type_name": "ExtrudeFeature",
+    "warning": "no profile of Selected grid is bounded by exactly `c3` any more (each of those curves deleted or made construction); leaving it out of the feature"
+  }
+}
