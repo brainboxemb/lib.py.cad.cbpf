@@ -396,7 +396,7 @@ class ShapeOperationCollection(OperationCollection[Shape3DOperationIR]):
                     Relation.MIRROR,
                     Relation.PATTERN,
                 )
-                or (link.relation is Relation.JOIN and not link.tools)
+                or link.relation is Relation.JOIN
             )
 
         names: list[tuple[str, Shape3DIR]] = []
@@ -405,12 +405,23 @@ class ShapeOperationCollection(OperationCollection[Shape3DOperationIR]):
                 names.append((node.operation_name, node))
             elif (
                 lineage is not None
-                and lineage.relation is Relation.CUT
+                and lineage.relation in (Relation.CUT, Relation.JOIN)
                 and node.producer.provides_named_feature_faces()
                 and node.feature_name is not None
                 and not node.feature_suppressed
             ):
                 names.append((node.feature_name, node))
+            if (
+                lineage is not None
+                and lineage.relation is Relation.JOIN
+                and lineage.tools
+                and not (
+                    node.feature_name is not None
+                    and not node.feature_suppressed
+                    and node.producer.provides_named_feature_faces()
+                )
+            ):
+                break
         return tuple(names)
 
     def join_operands(self) -> tuple[Shape3DIR, ...]:

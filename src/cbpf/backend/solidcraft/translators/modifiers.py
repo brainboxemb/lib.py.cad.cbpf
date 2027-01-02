@@ -255,7 +255,14 @@ def _operation_source(
         link = lineage_of(node)
         if (
             link is None
-            or link.source_continuity is not SourceContinuity.RETAIN
+            or (
+                link.source_continuity is not SourceContinuity.RETAIN
+                and not (
+                    node.feature_name is not None
+                    and not node.feature_suppressed
+                    and node.producer.provides_named_feature_faces()
+                )
+            )
             or link.use is MaterialUse.SCALE
         ):
             raise _named_history_error("Named operation crosses unsupported history.")
@@ -269,7 +276,7 @@ def _operation_source(
             isinstance(command, HoleCommand)
             or (
                 isinstance(command, ExtrudeCommand)
-                and command.operation == "cut"
+                and command.operation in {"join", "cut"}
                 and step.extrusion is not None
                 and step.target is not None
                 and step.tool is None

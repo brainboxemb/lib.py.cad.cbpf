@@ -105,6 +105,12 @@ class TopologyExecutor:
                             raise invalid_response("Conflicting repeat face source.")
         self._operation_required.update(self._repeat_sources)
         self._operation_faces: dict[int, frozenset[str]] = {}
+        self._joined_extrusions = {
+            index
+            for index in self._operation_required
+            if plan[index].extrusion is not None
+            and getattr(plan[index].command, "operation", None) == "join"
+        }
         self._join_required: dict[int, list[JoinEdgePlan]] = {}
         self._join_observed: dict[JoinEdgePlan, tuple[str, str | None]] = {}
         for step in plan:
@@ -257,6 +263,7 @@ class TopologyExecutor:
                     ),
                     edges["edges"],
                     faces["faces"],
+                    joined_extrusion=operation in self._joined_extrusions,
                 )
             elif picks:
                 assert step.named_source is not None
